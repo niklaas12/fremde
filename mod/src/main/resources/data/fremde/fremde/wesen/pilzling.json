@@ -1,0 +1,40 @@
+{
+  "typ": "rudel",
+  "verhalten": "neutral",
+  "familie": "fremde:pilzvolk",
+  "heimatring": 1,
+  "wanderzeit": 22,
+  "grenze": 0,
+  "aktiv": [
+    "herbst"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:dunkelwald"
+    ]
+  },
+  "orte": [
+    "untergrund"
+  ],
+  "vorstoss": {
+    "saison": {
+      "herbst": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "dunkel",
+    "tageszeit": "immer",
+    "gruppe": [
+      2,
+      4
+    ],
+    "gewicht": 8
+  },
+  "elite": "fremde:pilzling",
+  "varianten": [
+    {
+      "id": "glimmpilzling",
+      "chance": 0.01
+    }
+  ]
+}

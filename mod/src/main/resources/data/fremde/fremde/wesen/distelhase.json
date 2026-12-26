@@ -1,0 +1,27 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:kleinpelze",
+  "heimatring": 1,
+  "wanderzeit": 10,
+  "grenze": 0,
+  "aktiv": [
+    "fruehling",
+    "sommer"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:ebene",
+      "#fremde:savanne"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 8
+  }
+}

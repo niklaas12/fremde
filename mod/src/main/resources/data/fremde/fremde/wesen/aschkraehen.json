@@ -1,0 +1,38 @@
+{
+  "typ": "rudel",
+  "verhalten": "neutral",
+  "familie": "fremde:kraehenvoegel",
+  "heimatring": 1,
+  "wanderzeit": 17,
+  "grenze": 0,
+  "aktiv": [
+    "herbst",
+    "winter"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:ebene"
+    ]
+  },
+  "vorstoss": {
+    "saison": {
+      "herbst": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      4,
+      8
+    ],
+    "gewicht": 8
+  },
+  "elite": "fremde:aschkraehen",
+  "varianten": [
+    {
+      "id": "weisse_kraehe",
+      "chance": 0.01
+    }
+  ]
+}

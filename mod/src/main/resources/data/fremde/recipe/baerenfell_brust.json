@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:baerenfell"
+    },
+    "G": {
+      "item": "minecraft:leather_chestplate"
+    }
+  },
+  "result": {
+    "id": "fremde:baerenfell_brust",
+    "count": 1
+  }
+}

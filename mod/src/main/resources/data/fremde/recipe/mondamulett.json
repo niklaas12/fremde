@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "T T",
+    " G "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "fremde:mondgeweih"
+    }
+  },
+  "result": {
+    "id": "fremde:mondamulett",
+    "count": 1
+  }
+}

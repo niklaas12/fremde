@@ -1,0 +1,6 @@
+{
+  "parent": "fremde:item/frostbogen",
+  "textures": {
+    "layer0": "fremde:item/frostbogen_ziehen_2"
+  }
+}

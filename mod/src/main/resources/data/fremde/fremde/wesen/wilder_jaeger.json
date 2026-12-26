@@ -1,0 +1,26 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:waldspuk",
+  "heimatring": 2,
+  "wanderzeit": 40,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:altwald",
+      "#fremde:dunkelwald",
+      "#fremde:taiga"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "tageszeit": "nacht",
+    "gewicht": 1
+  },
+  "orte": [
+    "ereignis"
+  ]
+}

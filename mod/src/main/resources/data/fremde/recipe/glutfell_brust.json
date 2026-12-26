@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:glutfell"
+    },
+    "G": {
+      "item": "minecraft:leather_chestplate"
+    }
+  },
+  "result": {
+    "id": "fremde:glutfell_brust",
+    "count": 1
+  }
+}

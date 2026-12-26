@@ -1,0 +1,15 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "passiv",
+  "familie": "fremde:lichtgeister",
+  "ringe": [
+    4
+  ],
+  "biome": [
+    "#fremde:ueberall"
+  ],
+  "zeit": "nacht",
+  "wetter": "klar",
+  "chance": 0.004,
+  "max_unruhe": "wachsam"
+}

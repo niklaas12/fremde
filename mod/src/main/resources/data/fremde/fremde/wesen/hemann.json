@@ -1,0 +1,23 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:waldspuk",
+  "heimatring": 2,
+  "wanderzeit": 32,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:altwald",
+      "#fremde:dunkelwald"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "licht": "dunkel",
+    "tageszeit": "nacht",
+    "gewicht": 3
+  }
+}

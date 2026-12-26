@@ -1,0 +1,23 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:baeren",
+  "heimatring": 2,
+  "wanderzeit": 37,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:sumpf"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  },
+  "elite": "fremde:moorbaer"
+}

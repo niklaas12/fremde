@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:basilisk",
+    "fremde:dornling",
+    "fremde:eisweber",
+    "fremde:fluesterer",
+    "fremde:gezeitenschlinge",
+    "fremde:glutmade",
+    "fremde:glutschakal",
+    "fremde:grubenweberin",
+    "fremde:hoehlenaal",
+    "fremde:lindwurm",
+    "fremde:moorgaenger",
+    "fremde:moorschlinger",
+    "fremde:nebelspinne",
+    "fremde:riffschlinger",
+    "fremde:sandlaeufer",
+    "fremde:schattenlaeufer",
+    "fremde:schwingdrache",
+    "fremde:sturmschwinge",
+    "fremde:tatzelwurm",
+    "fremde:tiefenschleicher",
+    "fremde:uferschlinger",
+    "fremde:windreisser",
+    "fremde:wyrm",
+    "fremde:ziegensauger"
+  ]
+}

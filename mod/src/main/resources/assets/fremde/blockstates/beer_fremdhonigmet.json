@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "fake_model=false": {
+      "model": "fremde:block/beer_fremdhonigmet"
+    },
+    "fake_model=true": {
+      "model": "brewery:block/transparent"
+    }
+  }
+}

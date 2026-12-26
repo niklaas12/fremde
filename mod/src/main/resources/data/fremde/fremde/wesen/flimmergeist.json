@@ -1,0 +1,28 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:lichtgeister",
+  "heimatring": 3,
+  "wanderzeit": 45,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:wueste",
+      "#fremde:badlands"
+    ]
+  },
+  "vorstoss": {
+    "saison": {
+      "sommer": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 4
+  }
+}

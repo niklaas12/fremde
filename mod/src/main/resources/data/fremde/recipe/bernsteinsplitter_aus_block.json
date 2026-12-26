@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fremde:bernsteinblock"
+    }
+  ],
+  "result": {
+    "id": "fremde:bernsteinsplitter",
+    "count": 4
+  }
+}

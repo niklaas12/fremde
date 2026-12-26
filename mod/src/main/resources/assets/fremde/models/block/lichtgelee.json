@@ -1,0 +1,149 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "fremde:block/lichtgelee_block",
+    "gelee": "fremde:block/lichtgelee_block"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        1,
+        6.5
+      ],
+      "to": [
+        9.5,
+        4,
+        9.5
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#gelee",
+          "uv": [
+            0,
+            11,
+            3,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gelee",
+          "uv": [
+            0,
+            11,
+            3,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gelee",
+          "uv": [
+            0,
+            11,
+            3,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gelee",
+          "uv": [
+            0,
+            11,
+            3,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gelee",
+          "uv": [
+            0,
+            11,
+            3,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gelee",
+          "uv": [
+            0,
+            11,
+            3,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gelee",
+          "uv": [
+            4,
+            10,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#gelee",
+          "uv": [
+            4,
+            10,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#gelee",
+          "uv": [
+            4,
+            10,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#gelee",
+          "uv": [
+            4,
+            10,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#gelee",
+          "uv": [
+            4,
+            2,
+            12,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#gelee",
+          "uv": [
+            4,
+            2,
+            12,
+            10
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

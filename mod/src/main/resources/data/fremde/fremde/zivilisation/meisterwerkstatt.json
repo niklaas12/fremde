@@ -1,0 +1,10 @@
+{
+  "bloecke": [
+    "#minecraft:anvil",
+    "minecraft:enchanting_table",
+    "minecraft:brewing_stand"
+  ],
+  "gewicht": 6,
+  "kategorie": "werkstatt",
+  "deckel_pro_chunk": 3
+}

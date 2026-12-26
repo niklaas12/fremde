@@ -1,0 +1,26 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:schlinger",
+  "heimatring": 2,
+  "wanderzeit": 27,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:sumpf"
+    ]
+  },
+  "orte": [
+    "wasser"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  },
+  "elite": "fremde:moorschlinger"
+}

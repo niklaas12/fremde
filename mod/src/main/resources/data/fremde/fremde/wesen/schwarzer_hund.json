@@ -1,0 +1,29 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:vorboten",
+  "heimatring": 1,
+  "wanderzeit": 30,
+  "biome": {
+    "basis": [
+      "#fremde:ebene",
+      "#fremde:wald",
+      "#fremde:altwald"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "tageszeit": "nacht",
+    "gewicht": 3
+  },
+  "varianten": [
+    {
+      "id": "huettenmops",
+      "chance": 0.1,
+      "aktiv": []
+    }
+  ]
+}

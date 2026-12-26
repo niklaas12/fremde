@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "fremde:drachenblut"
+  },
+  "base": {
+    "item": "fremde:wasserdrachen_helm"
+  },
+  "addition": {
+    "type": "neoforge:components",
+    "items": "fremde:urschuppe",
+    "components": {
+      "fremde:urschuppe": "wasser"
+    }
+  },
+  "result": {
+    "id": "fremde:wasserdrachen_helm",
+    "count": 1,
+    "components": {
+      "fremde:urkraft": true,
+      "minecraft:unbreakable": {}
+    }
+  }
+}

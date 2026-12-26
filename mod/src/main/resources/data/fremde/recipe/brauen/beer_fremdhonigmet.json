@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewery"
+    }
+  ],
+  "type": "brewery:brewing",
+  "ingredients": [
+    {
+      "item": "fremde:fremdhonig"
+    },
+    {
+      "item": "brewery:dried_oat"
+    },
+    {
+      "item": "farm_and_charm:yeast"
+    }
+  ],
+  "material": "WOOD",
+  "result": {
+    "id": "fremde:beer_fremdhonigmet"
+  }
+}

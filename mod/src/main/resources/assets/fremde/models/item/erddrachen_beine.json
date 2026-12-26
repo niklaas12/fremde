@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fremde:item/erddrachen_beine"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fremde:ur": 1
+      },
+      "model": "fremde:item/erddrachen_beine_ur"
+    }
+  ]
+}

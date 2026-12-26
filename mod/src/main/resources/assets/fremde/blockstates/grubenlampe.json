@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hanging=false,waterlogged=false": {
+      "model": "fremde:block/grubenlampe"
+    },
+    "hanging=false,waterlogged=true": {
+      "model": "fremde:block/grubenlampe"
+    },
+    "hanging=true,waterlogged=false": {
+      "model": "fremde:block/grubenlampe_haengend"
+    },
+    "hanging=true,waterlogged=true": {
+      "model": "fremde:block/grubenlampe_haengend"
+    }
+  }
+}

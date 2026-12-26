@@ -1,0 +1,31 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:hufwild",
+  "heimatring": 2,
+  "wanderzeit": 20,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:altwald"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "wucherung": 0.5
+    },
+    "saison": {
+      "fruehling": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      1,
+      3
+    ],
+    "gewicht": 8
+  }
+}

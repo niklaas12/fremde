@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "B",
+    "K",
+    "S"
+  ],
+  "key": {
+    "B": {
+      "item": "fremde:riesenknochenblock"
+    },
+    "K": {
+      "item": "fremde:riesenknochen"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "fremde:riesenkeule",
+    "count": 1
+  }
+}

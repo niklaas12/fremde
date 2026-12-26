@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:vorboten",
+  "heimatring": 3,
+  "wanderzeit": 50,
+  "biome": {
+    "basis": [
+      "#fremde:berge"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 2
+  },
+  "orte": [
+    "ereignis"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/schuppentotem"
+    },
+    "facing=east": {
+      "model": "fremde:block/schuppentotem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/schuppentotem",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/schuppentotem",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:wichtel",
+  "heimatring": 2,
+  "wanderzeit": 30,
+  "biome": {
+    "basis": [
+      "#fremde:taiga",
+      "#fremde:dunkelwald"
+    ]
+  },
+  "spawn": {
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  }
+}

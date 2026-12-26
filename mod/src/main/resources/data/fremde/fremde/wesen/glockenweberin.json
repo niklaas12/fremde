@@ -1,0 +1,24 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:spinnentiere",
+  "heimatring": 2,
+  "wanderzeit": 30,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:natur"
+    ]
+  },
+  "orte": [
+    "see"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 6
+  }
+}

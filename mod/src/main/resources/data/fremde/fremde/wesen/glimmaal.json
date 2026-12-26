@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:schlinger",
+  "heimatring": 3,
+  "wanderzeit": 40,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:tiefsee"
+    ]
+  },
+  "orte": [
+    "wasser"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  }
+}

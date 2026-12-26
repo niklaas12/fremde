@@ -1,0 +1,26 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:tiefenwesen",
+  "heimatring": 2,
+  "wanderzeit": 30,
+  "grenze": 0,
+  "orte": [
+    "untergrund"
+  ],
+  "spawn": {
+    "licht": "dunkel",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 5
+  },
+  "varianten": [
+    {
+      "id": "kristallschnecke",
+      "chance": 0.01
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:greifvoegel",
+  "heimatring": 3,
+  "wanderzeit": 40,
+  "grenze": 1,
+  "aktiv": [
+    "sommer",
+    "herbst"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:berge"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "sturmfront": 1.0
+    },
+    "saison": {
+      "herbst": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      2,
+      2
+    ],
+    "gewicht": 4
+  },
+  "elite": "fremde:sturmfalke",
+  "varianten": [
+    {
+      "id": "weissfalke",
+      "chance": 0.01
+    }
+  ]
+}

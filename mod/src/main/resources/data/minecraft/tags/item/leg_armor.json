@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:moosfell_beine",
+    "fremde:dornen_beine",
+    "fremde:platten_beine",
+    "fremde:steinschuppen_beine",
+    "fremde:schlinger_beine",
+    "fremde:baerenfell_beine",
+    "fremde:glutfell_beine",
+    "fremde:firnpelz_beine",
+    "fremde:wandler_beine",
+    "fremde:frostseide_beine",
+    "fremde:lindwurm_beine",
+    "fremde:drachen_beine",
+    "fremde:erddrachen_beine",
+    "fremde:wasserdrachen_beine",
+    "fremde:luftdrachen_beine",
+    "fremde:lichtdrachen_beine",
+    "fremde:schattendrachen_beine"
+  ]
+}

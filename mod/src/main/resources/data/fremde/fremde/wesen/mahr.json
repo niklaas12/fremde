@@ -1,0 +1,23 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:feenvolk",
+  "heimatring": 1,
+  "wanderzeit": 25,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "orte": [
+    "ereignis"
+  ],
+  "spawn": {
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 1
+  }
+}

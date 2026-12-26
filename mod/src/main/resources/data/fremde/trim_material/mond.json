@@ -1,0 +1,9 @@
+{
+  "asset_name": "fremde_mond",
+  "description": {
+    "color": "#9ac8ff",
+    "translate": "trim_material.fremde.mond"
+  },
+  "ingredient": "fremde:mondsplitter",
+  "item_model_index": 0.05
+}

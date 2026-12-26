@@ -1,0 +1,22 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:kleindrachen",
+  "heimatring": 1,
+  "wanderzeit": 10,
+  "biome": {
+    "basis": [
+      "#fremde:dschungel",
+      "#fremde:wald",
+      "minecraft:mangrove_swamp"
+    ]
+  },
+  "spawn": {
+    "tageszeit": "tag",
+    "gruppe": [
+      1,
+      3
+    ],
+    "gewicht": 8
+  }
+}

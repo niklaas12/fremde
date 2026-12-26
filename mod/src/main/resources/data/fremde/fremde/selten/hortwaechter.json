@@ -1,0 +1,15 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "feindlich",
+  "familie": "fremde:drakonoide",
+  "ringe": [
+    4
+  ],
+  "biome": [
+    "#fremde:berge"
+  ],
+  "lage": [
+    "untergrund"
+  ],
+  "chance": 0
+}

@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:ungetueme",
+  "heimatring": 3,
+  "wanderzeit": 27,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 2
+  },
+  "orte": [
+    "hoehle"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:hornspaene"
+    },
+    "G": {
+      "item": "minecraft:iron_boots"
+    }
+  },
+  "result": {
+    "id": "fremde:steigeisen",
+    "count": 1
+  }
+}

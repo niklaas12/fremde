@@ -1,0 +1,43 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:greifvoegel",
+  "heimatring": 2,
+  "wanderzeit": 25,
+  "grenze": 0,
+  "aktiv": [
+    "herbst",
+    "winter"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:altwald",
+      "#fremde:taiga"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "ewige_nacht": 0.5
+    },
+    "saison": {
+      "herbst": 0.3
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 5
+  },
+  "varianten": [
+    {
+      "id": "russeule",
+      "chance": 0.01,
+      "farbschlag": true
+    }
+  ]
+}

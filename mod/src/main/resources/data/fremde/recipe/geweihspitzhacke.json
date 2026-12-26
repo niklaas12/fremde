@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GSG",
+    " S "
+  ],
+  "key": {
+    "G": {
+      "item": "fremde:geweih"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "fremde:geweihspitzhacke",
+    "count": 1
+  }
+}

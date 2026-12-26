@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "ei=true,weiss=false": {
+      "model": "fremde:block/falkennest_ei"
+    },
+    "ei=true,weiss=true": {
+      "model": "fremde:block/falkennest_ei_weiss"
+    },
+    "ei=false,weiss=false": {
+      "model": "fremde:block/falkennest"
+    },
+    "ei=false,weiss=true": {
+      "model": "fremde:block/falkennest"
+    }
+  }
+}

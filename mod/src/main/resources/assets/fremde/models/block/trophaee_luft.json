@@ -1,0 +1,724 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/blackstone",
+    "sockel": "minecraft:block/polished_blackstone",
+    "gold": "minecraft:block/gold_block",
+    "schuppe": "minecraft:block/blackstone",
+    "horn": "minecraft:block/basalt_side",
+    "zahn": "minecraft:block/bone_block_side",
+    "glut": "minecraft:block/blue_ice"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sockel"
+        },
+        "south": {
+          "texture": "#sockel"
+        },
+        "east": {
+          "texture": "#sockel"
+        },
+        "west": {
+          "texture": "#sockel"
+        },
+        "up": {
+          "texture": "#sockel"
+        },
+        "down": {
+          "texture": "#sockel"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        4
+      ],
+      "to": [
+        13,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        7
+      ],
+      "to": [
+        12,
+        11,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#schuppe"
+        },
+        "south": {
+          "texture": "#schuppe"
+        },
+        "east": {
+          "texture": "#schuppe"
+        },
+        "west": {
+          "texture": "#schuppe"
+        },
+        "up": {
+          "texture": "#schuppe"
+        },
+        "down": {
+          "texture": "#schuppe"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        7,
+        1
+      ],
+      "to": [
+        11,
+        10,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#schuppe"
+        },
+        "south": {
+          "texture": "#schuppe"
+        },
+        "east": {
+          "texture": "#schuppe"
+        },
+        "west": {
+          "texture": "#schuppe"
+        },
+        "up": {
+          "texture": "#schuppe"
+        },
+        "down": {
+          "texture": "#schuppe"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        3.5,
+        2
+      ],
+      "to": [
+        11,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#schuppe"
+        },
+        "south": {
+          "texture": "#schuppe"
+        },
+        "east": {
+          "texture": "#schuppe"
+        },
+        "west": {
+          "texture": "#schuppe"
+        },
+        "up": {
+          "texture": "#schuppe"
+        },
+        "down": {
+          "texture": "#schuppe"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        5,
+        3
+      ],
+      "to": [
+        10.5,
+        7,
+        12
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "texture": "#glut"
+        },
+        "south": {
+          "texture": "#glut"
+        },
+        "east": {
+          "texture": "#glut"
+        },
+        "west": {
+          "texture": "#glut"
+        },
+        "up": {
+          "texture": "#glut"
+        },
+        "down": {
+          "texture": "#glut"
+        }
+      }
+    },
+    {
+      "from": [
+        3.6,
+        9.5,
+        6.4
+      ],
+      "to": [
+        6.5,
+        11.6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#schuppe"
+        },
+        "south": {
+          "texture": "#schuppe"
+        },
+        "east": {
+          "texture": "#schuppe"
+        },
+        "west": {
+          "texture": "#schuppe"
+        },
+        "up": {
+          "texture": "#schuppe"
+        },
+        "down": {
+          "texture": "#schuppe"
+        }
+      }
+    },
+    {
+      "from": [
+        9.5,
+        9.5,
+        6.4
+      ],
+      "to": [
+        12.4,
+        11.6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#schuppe"
+        },
+        "south": {
+          "texture": "#schuppe"
+        },
+        "east": {
+          "texture": "#schuppe"
+        },
+        "west": {
+          "texture": "#schuppe"
+        },
+        "up": {
+          "texture": "#schuppe"
+        },
+        "down": {
+          "texture": "#schuppe"
+        }
+      }
+    },
+    {
+      "from": [
+        3.8,
+        8.2,
+        7.4
+      ],
+      "to": [
+        4,
+        9.5,
+        9.4
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "texture": "#glut"
+        },
+        "south": {
+          "texture": "#glut"
+        },
+        "east": {
+          "texture": "#glut"
+        },
+        "west": {
+          "texture": "#glut"
+        },
+        "up": {
+          "texture": "#glut"
+        },
+        "down": {
+          "texture": "#glut"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        8.2,
+        7.4
+      ],
+      "to": [
+        12.2,
+        9.5,
+        9.4
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "texture": "#glut"
+        },
+        "south": {
+          "texture": "#glut"
+        },
+        "east": {
+          "texture": "#glut"
+        },
+        "west": {
+          "texture": "#glut"
+        },
+        "up": {
+          "texture": "#glut"
+        },
+        "down": {
+          "texture": "#glut"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        10,
+        4
+      ],
+      "to": [
+        8.6,
+        12,
+        13
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "texture": "#glut"
+        },
+        "south": {
+          "texture": "#glut"
+        },
+        "east": {
+          "texture": "#glut"
+        },
+        "west": {
+          "texture": "#glut"
+        },
+        "up": {
+          "texture": "#glut"
+        },
+        "down": {
+          "texture": "#glut"
+        }
+      }
+    },
+    {
+      "from": [
+        5.4,
+        10,
+        1.6
+      ],
+      "to": [
+        6.8,
+        10.8,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#schuppe"
+        },
+        "south": {
+          "texture": "#schuppe"
+        },
+        "east": {
+          "texture": "#schuppe"
+        },
+        "west": {
+          "texture": "#schuppe"
+        },
+        "up": {
+          "texture": "#schuppe"
+        },
+        "down": {
+          "texture": "#schuppe"
+        }
+      }
+    },
+    {
+      "from": [
+        9.2,
+        10,
+        1.6
+      ],
+      "to": [
+        10.6,
+        10.8,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#schuppe"
+        },
+        "south": {
+          "texture": "#schuppe"
+        },
+        "east": {
+          "texture": "#schuppe"
+        },
+        "west": {
+          "texture": "#schuppe"
+        },
+        "up": {
+          "texture": "#schuppe"
+        },
+        "down": {
+          "texture": "#schuppe"
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        10,
+        11
+      ],
+      "to": [
+        5.4,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#horn"
+        },
+        "south": {
+          "texture": "#horn"
+        },
+        "east": {
+          "texture": "#horn"
+        },
+        "west": {
+          "texture": "#horn"
+        },
+        "up": {
+          "texture": "#horn"
+        },
+        "down": {
+          "texture": "#horn"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.4,
+          11,
+          11
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        10.6,
+        10,
+        11
+      ],
+      "to": [
+        12.6,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#horn"
+        },
+        "south": {
+          "texture": "#horn"
+        },
+        "east": {
+          "texture": "#horn"
+        },
+        "west": {
+          "texture": "#horn"
+        },
+        "up": {
+          "texture": "#horn"
+        },
+        "down": {
+          "texture": "#horn"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.6,
+          11,
+          11
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        5.1,
+        5.8,
+        1.3
+      ],
+      "to": [
+        5.8,
+        7,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zahn"
+        },
+        "south": {
+          "texture": "#zahn"
+        },
+        "east": {
+          "texture": "#zahn"
+        },
+        "west": {
+          "texture": "#zahn"
+        },
+        "up": {
+          "texture": "#zahn"
+        },
+        "down": {
+          "texture": "#zahn"
+        }
+      }
+    },
+    {
+      "from": [
+        10.2,
+        5.8,
+        1.3
+      ],
+      "to": [
+        10.9,
+        7,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zahn"
+        },
+        "south": {
+          "texture": "#zahn"
+        },
+        "east": {
+          "texture": "#zahn"
+        },
+        "west": {
+          "texture": "#zahn"
+        },
+        "up": {
+          "texture": "#zahn"
+        },
+        "down": {
+          "texture": "#zahn"
+        }
+      }
+    },
+    {
+      "from": [
+        5.1,
+        5.8,
+        4
+      ],
+      "to": [
+        5.7,
+        7,
+        4.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zahn"
+        },
+        "south": {
+          "texture": "#zahn"
+        },
+        "east": {
+          "texture": "#zahn"
+        },
+        "west": {
+          "texture": "#zahn"
+        },
+        "up": {
+          "texture": "#zahn"
+        },
+        "down": {
+          "texture": "#zahn"
+        }
+      }
+    },
+    {
+      "from": [
+        10.3,
+        5.8,
+        4
+      ],
+      "to": [
+        10.9,
+        7,
+        4.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zahn"
+        },
+        "south": {
+          "texture": "#zahn"
+        },
+        "east": {
+          "texture": "#zahn"
+        },
+        "west": {
+          "texture": "#zahn"
+        },
+        "up": {
+          "texture": "#zahn"
+        },
+        "down": {
+          "texture": "#zahn"
+        }
+      }
+    },
+    {
+      "from": [
+        5.1,
+        5,
+        2.4
+      ],
+      "to": [
+        5.7,
+        6,
+        3.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zahn"
+        },
+        "south": {
+          "texture": "#zahn"
+        },
+        "east": {
+          "texture": "#zahn"
+        },
+        "west": {
+          "texture": "#zahn"
+        },
+        "up": {
+          "texture": "#zahn"
+        },
+        "down": {
+          "texture": "#zahn"
+        }
+      }
+    },
+    {
+      "from": [
+        10.3,
+        5,
+        2.4
+      ],
+      "to": [
+        10.9,
+        6,
+        3.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#zahn"
+        },
+        "south": {
+          "texture": "#zahn"
+        },
+        "east": {
+          "texture": "#zahn"
+        },
+        "west": {
+          "texture": "#zahn"
+        },
+        "up": {
+          "texture": "#zahn"
+        },
+        "down": {
+          "texture": "#zahn"
+        }
+      }
+    }
+  ]
+}

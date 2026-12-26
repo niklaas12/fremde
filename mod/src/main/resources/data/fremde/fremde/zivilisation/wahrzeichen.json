@@ -1,0 +1,9 @@
+{
+  "bloecke": [
+    "minecraft:bell",
+    "#waystones:waystones"
+  ],
+  "gewicht": 6,
+  "kategorie": "wohnen",
+  "deckel_pro_chunk": 3
+}

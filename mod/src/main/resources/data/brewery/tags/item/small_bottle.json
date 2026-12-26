@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "fremde:whiskey_glutbrand",
+      "required": false
+    },
+    {
+      "id": "fremde:whiskey_frostkorn",
+      "required": false
+    },
+    {
+      "id": "fremde:whiskey_theriakbitter",
+      "required": false
+    },
+    {
+      "id": "fremde:whiskey_mondschein",
+      "required": false
+    },
+    {
+      "id": "fremde:whiskey_sternhagel",
+      "required": false
+    },
+    {
+      "id": "fremde:whiskey_gelber_absinth",
+      "required": false
+    }
+  ]
+}

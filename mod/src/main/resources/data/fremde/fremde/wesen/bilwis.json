@@ -1,0 +1,21 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:schrate",
+  "heimatring": 1,
+  "wanderzeit": 30,
+  "biome": {
+    "basis": [
+      "#fremde:ebene",
+      "#fremde:savanne"
+    ]
+  },
+  "spawn": {
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  }
+}

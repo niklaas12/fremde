@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SFS",
+    "L L",
+    "LLL"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "F": [
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "fremde:schrathaar"
+      }
+    ],
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "fremde:fangsack",
+    "count": 1
+  }
+}

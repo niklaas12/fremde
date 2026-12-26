@@ -1,0 +1,23 @@
+{
+  "typ": "rudel",
+  "verhalten": "neutral",
+  "familie": "fremde:drakonoide",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "grenze": 2,
+  "biome": {
+    "basis": [
+      "#fremde:sumpf",
+      "#fremde:dschungel",
+      "#fremde:fluss"
+    ]
+  },
+  "spawn": {
+    "tageszeit": "tag",
+    "gruppe": [
+      3,
+      5
+    ],
+    "gewicht": 4
+  }
+}

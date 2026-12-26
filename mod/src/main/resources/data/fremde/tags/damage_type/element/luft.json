@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wind_charge",
+    "minecraft:lightning_bolt",
+    {
+      "id": "irons_spellbooks:lightning_magic",
+      "required": false
+    }
+  ]
+}

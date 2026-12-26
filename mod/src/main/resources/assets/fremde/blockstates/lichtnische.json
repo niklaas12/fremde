@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/lichtnische"
+    },
+    "facing=east": {
+      "model": "fremde:block/lichtnische",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/lichtnische",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/lichtnische",
+      "y": 270
+    }
+  }
+}

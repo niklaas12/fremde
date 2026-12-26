@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:wolpertinger",
+    "fremde:rasselbock",
+    "fremde:distelhase",
+    "minecraft:rabbit"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/fossilsplitter"
+    },
+    "facing=east": {
+      "model": "fremde:block/fossilsplitter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/fossilsplitter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/fossilsplitter",
+      "y": 270
+    }
+  }
+}

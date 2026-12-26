@@ -1,0 +1,27 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:schemen",
+  "heimatring": 4,
+  "wanderzeit": 62,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "ewige_nacht": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  }
+}

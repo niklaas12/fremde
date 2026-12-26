@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " ST",
+    "E T",
+    " ST"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "T": {
+      "item": "fremde:frostseide"
+    },
+    "E": {
+      "item": "fremde:frostessenz"
+    }
+  },
+  "result": {
+    "id": "fremde:frostbogen",
+    "count": 1
+  }
+}

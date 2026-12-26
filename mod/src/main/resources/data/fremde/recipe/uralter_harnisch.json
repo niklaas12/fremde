@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "fremde:steinschuppe"
+  },
+  "base": {
+    "item": "fremde:steinschuppen_brust"
+  },
+  "addition": {
+    "item": "fremde:uraltpanzer"
+  },
+  "result": {
+    "id": "fremde:uralter_harnisch",
+    "count": 1
+  }
+}

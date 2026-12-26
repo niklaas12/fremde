@@ -1,0 +1,21 @@
+{
+  "bonusParameters": {
+    "irons_jewelry:attribute": {
+      "amount": 1.0,
+      "attribute": "minecraft:generic.luck",
+      "operation": "add_value"
+    },
+    "irons_jewelry:positive_effect": {
+      "effect": "minecraft:night_vision"
+    },
+    "irons_jewelry:negative_effect": {
+      "effect": "minecraft:glowing"
+    }
+  },
+  "descriptionId": "material.fremde.mond",
+  "ingredient": {
+    "item": "fremde:mondsplitter"
+  },
+  "paletteLocation": "fremde:palettes/mond",
+  "quality": 2.0
+}

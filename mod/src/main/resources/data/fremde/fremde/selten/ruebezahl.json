@@ -1,0 +1,14 @@
+{
+  "seltenheit": "legendaer",
+  "verhalten": "neutral",
+  "familie": "fremde:berggeister",
+  "ringe": [
+    4
+  ],
+  "biome": [
+    "#fremde:berge"
+  ],
+  "chance_pro_tag": 0.15,
+  "abklingzeit_tage": 20,
+  "max_unruhe": "unruhig"
+}

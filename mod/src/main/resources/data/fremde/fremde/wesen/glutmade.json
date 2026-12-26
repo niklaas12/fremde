@@ -1,0 +1,32 @@
+{
+  "typ": "rudel",
+  "verhalten": "feindlich",
+  "familie": "fremde:wuehlwuermer",
+  "heimatring": 3,
+  "wanderzeit": 42,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:wueste",
+      "#fremde:badlands"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "aschesommer": 0.5
+    },
+    "saison": {
+      "sommer": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      3,
+      5
+    ],
+    "gewicht": 6
+  },
+  "elite": "fremde:glutmade"
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:aschkraehen",
+    "fremde:horntraeger",
+    "fremde:moosbock",
+    "fremde:knochensammler",
+    "minecraft:sheep",
+    "minecraft:cow"
+  ]
+}

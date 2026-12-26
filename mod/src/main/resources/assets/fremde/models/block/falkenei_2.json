@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "fremde:block/falkenei_2",
+    "ei": "fremde:block/falkenei_2"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ei",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#ei",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#ei",
+          "uv": [
+            5,
+            6,
+            11,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#ei",
+          "uv": [
+            5,
+            6,
+            11,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#ei",
+          "uv": [
+            5,
+            6,
+            11,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#ei",
+          "uv": [
+            5,
+            6,
+            11,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        6,
+        5.5
+      ],
+      "to": [
+        10.5,
+        8,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ei",
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#ei",
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ]
+        },
+        "north": {
+          "texture": "#ei",
+          "uv": [
+            5.5,
+            4,
+            10.5,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#ei",
+          "uv": [
+            5.5,
+            4,
+            10.5,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#ei",
+          "uv": [
+            5.5,
+            4,
+            10.5,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#ei",
+          "uv": [
+            5.5,
+            4,
+            10.5,
+            6
+          ]
+        }
+      }
+    }
+  ]
+}

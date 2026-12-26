@@ -1,0 +1,41 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:lichtgeister",
+  "heimatring": 1,
+  "wanderzeit": 15,
+  "grenze": 0,
+  "aktiv": [
+    "herbst",
+    "winter"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:sumpf",
+      "#fremde:wald"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "ewige_nacht": 0.5
+    },
+    "saison": {
+      "herbst": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "dunkel",
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  },
+  "varianten": [
+    {
+      "id": "gruenes_irrlicht",
+      "chance": 0.01
+    }
+  ]
+}

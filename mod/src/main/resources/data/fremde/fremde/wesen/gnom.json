@@ -1,0 +1,23 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:wichtel",
+  "heimatring": 0,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "orte": [
+    "ereignis"
+  ],
+  "spawn": {
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 1
+  }
+}

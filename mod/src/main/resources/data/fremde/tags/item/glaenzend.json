@@ -1,0 +1,25 @@
+{
+  "values": [
+    {
+      "id": "#c:nuggets",
+      "required": false
+    },
+    {
+      "id": "#c:ingots",
+      "required": false
+    },
+    {
+      "id": "#c:gems",
+      "required": false
+    },
+    {
+      "id": "#c:tools",
+      "required": false
+    },
+    "minecraft:gold_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:amethyst_shard",
+    "minecraft:clock",
+    "minecraft:compass"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MGM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:salamanderhaut"
+    },
+    "G": {
+      "item": "minecraft:leather_boots"
+    }
+  },
+  "result": {
+    "id": "fremde:salamanderstiefel",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:drachenschuppe"
+    },
+    "G": {
+      "item": "minecraft:diamond_leggings"
+    }
+  },
+  "result": {
+    "id": "fremde:drachen_beine",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "seltenheit": "legendaer",
+  "verhalten": "passiv",
+  "familie": "fremde:kolosse",
+  "ringe": [
+    2,
+    3
+  ],
+  "biome": [
+    "#fremde:ebene",
+    "#fremde:wald",
+    "#fremde:berge"
+  ],
+  "zeit": "tag",
+  "wetter": "regen",
+  "chance_pro_tag": 0.15,
+  "abklingzeit_tage": 20,
+  "max_unruhe": "wachsam"
+}

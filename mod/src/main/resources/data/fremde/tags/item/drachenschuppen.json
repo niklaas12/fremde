@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:drachenschuppe",
+    "fremde:erdschuppe",
+    "fremde:wasserschuppe",
+    "fremde:luftschuppe",
+    "fremde:lichtschuppe",
+    "fremde:schattenschuppe"
+  ]
+}

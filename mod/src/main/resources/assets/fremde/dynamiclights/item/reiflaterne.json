@@ -1,0 +1,8 @@
+{
+  "match": {
+    "items": "fremde:reiflaterne"
+  },
+  "luminance": {
+    "type": "block_self"
+  }
+}

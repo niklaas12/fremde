@@ -1,0 +1,23 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:vorboten",
+  "heimatring": 2,
+  "wanderzeit": 45,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "tageszeit": "nacht",
+    "gewicht": 2
+  },
+  "orte": [
+    "ereignis"
+  ]
+}

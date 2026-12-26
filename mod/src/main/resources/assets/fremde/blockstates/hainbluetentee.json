@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/hainbluetentee"
+    },
+    "facing=east": {
+      "model": "fremde:block/hainbluetentee",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/hainbluetentee",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/hainbluetentee",
+      "y": 270
+    }
+  }
+}

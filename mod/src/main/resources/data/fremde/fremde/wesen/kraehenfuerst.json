@@ -1,0 +1,26 @@
+{
+  "typ": "fuerst",
+  "verhalten": "feindlich",
+  "familie": "fremde:kraehenvoegel",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "grenze": 4,
+  "aktiv": [
+    "herbst"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:ebene",
+      "#fremde:sumpf"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 1
+  }
+}

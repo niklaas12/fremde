@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#minecraft:flowers",
+    "#minecraft:saplings",
+    "#minecraft:crops",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:sweet_berry_bush",
+    "minecraft:vine",
+    "minecraft:azalea",
+    "minecraft:flowering_azalea"
+  ]
+}

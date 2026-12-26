@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:feenvolk",
+  "heimatring": 1,
+  "wanderzeit": 25,
+  "biome": {
+    "basis": [
+      "#fremde:ozean"
+    ]
+  },
+  "orte": [
+    "ereignis"
+  ],
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 1
+  }
+}

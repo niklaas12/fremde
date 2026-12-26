@@ -1,0 +1,24 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:himmelsrochen",
+  "heimatring": 2,
+  "wanderzeit": 30,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:ozean"
+    ]
+  },
+  "orte": [
+    "wasser"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 6
+  }
+}

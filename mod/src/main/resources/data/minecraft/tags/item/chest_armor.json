@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:moosfell_brust",
+    "fremde:dornen_brust",
+    "fremde:platten_brust",
+    "fremde:steinschuppen_brust",
+    "fremde:schlinger_brust",
+    "fremde:baerenfell_brust",
+    "fremde:glutfell_brust",
+    "fremde:firnpelz_brust",
+    "fremde:wandler_brust",
+    "fremde:frostseide_brust",
+    "fremde:uralter_harnisch",
+    "fremde:lindwurm_brust",
+    "fremde:drachen_brust",
+    "fremde:erddrachen_brust",
+    "fremde:wasserdrachen_brust",
+    "fremde:luftdrachen_brust",
+    "fremde:lichtdrachen_brust",
+    "fremde:schattendrachen_brust"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    "FSF"
+  ],
+  "key": {
+    "F": {
+      "item": "fremde:dornenfaser"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "fremde:stachelfalle",
+    "count": 4
+  }
+}

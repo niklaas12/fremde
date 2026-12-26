@@ -1,0 +1,29 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:mischwesen",
+  "heimatring": 1,
+  "wanderzeit": 20,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:altwald",
+      "#fremde:ebene"
+    ]
+  },
+  "spawn": {
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  },
+  "varianten": [
+    {
+      "id": "elwetritsch",
+      "chance": 0.1,
+      "aktiv": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "typ": "fuerst",
+  "verhalten": "feindlich",
+  "familie": "fremde:wuehlwuermer",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "grenze": 4,
+  "aktiv": [
+    "sommer"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:wueste",
+      "#fremde:badlands",
+      "#fremde:savanne"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 1
+  }
+}

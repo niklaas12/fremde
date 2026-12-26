@@ -1,0 +1,28 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:schemen",
+  "heimatring": 4,
+  "wanderzeit": 62,
+  "grenze": 2,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "ewige_nacht": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "dunkel",
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 4
+  },
+  "elite": "fremde:schattenlaeufer"
+}

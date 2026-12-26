@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SPS",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "fremde:schlingerschuppe"
+    },
+    "P": {
+      "item": "fremde:gezeitenperle"
+    },
+    "G": {
+      "item": "minecraft:iron_helmet"
+    }
+  },
+  "result": {
+    "id": "fremde:gezeitenhelm",
+    "count": 1
+  }
+}

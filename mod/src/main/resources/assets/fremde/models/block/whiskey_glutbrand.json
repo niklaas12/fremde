@@ -1,0 +1,7 @@
+{
+  "parent": "brewery:block/whiskey_ak",
+  "textures": {
+    "1": "fremde:block/whiskey_glutbrand",
+    "particle": "fremde:block/whiskey_glutbrand"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WFW",
+    " S "
+  ],
+  "key": {
+    "W": {
+      "item": "fremde:windfeder"
+    },
+    "F": {
+      "item": "fremde:sturmschwingenfeder"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "fremde:sturmfaecher",
+    "count": 1
+  }
+}

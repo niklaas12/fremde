@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TNT",
+    "T T"
+  ],
+  "key": {
+    "T": {
+      "item": "fremde:gelbes_tuch"
+    },
+    "N": {
+      "item": "fremde:nahtgarn"
+    }
+  },
+  "result": {
+    "id": "fremde:fahler_schleier",
+    "count": 1
+  }
+}

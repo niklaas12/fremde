@@ -1,0 +1,19 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "passiv",
+  "familie": "fremde:lurche",
+  "ringe": [
+    1,
+    2
+  ],
+  "biome": [
+    "#fremde:sumpf"
+  ],
+  "zeit": "daemmerung",
+  "lage": [
+    "oberflaeche",
+    "wasser"
+  ],
+  "chance": 0.004,
+  "max_unruhe": "wachsam"
+}

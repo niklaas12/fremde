@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:wandlerhaut"
+    },
+    "G": {
+      "item": "minecraft:leather_helmet"
+    }
+  },
+  "result": {
+    "id": "fremde:wandler_helm",
+    "count": 1
+  }
+}

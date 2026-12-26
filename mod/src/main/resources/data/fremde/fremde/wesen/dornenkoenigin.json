@@ -1,0 +1,26 @@
+{
+  "typ": "fuerst",
+  "verhalten": "feindlich",
+  "familie": "fremde:wandelgewaechse",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "grenze": 4,
+  "aktiv": [
+    "fruehling"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:altwald"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 1
+  }
+}

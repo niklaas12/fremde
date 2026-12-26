@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "junges=false": {
+      "model": "fremde:block/schwingennest"
+    },
+    "junges=true": {
+      "model": "fremde:block/schwingennest_junges"
+    }
+  }
+}

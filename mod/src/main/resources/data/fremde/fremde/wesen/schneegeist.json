@@ -1,0 +1,32 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:lichtgeister",
+  "heimatring": 3,
+  "wanderzeit": 45,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:schnee"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "ewiger_winter": 1.0
+    },
+    "saison": {
+      "winter": 1.0
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 5,
+    "niederschlag": 2.0
+  },
+  "elite": "fremde:schneegeist"
+}

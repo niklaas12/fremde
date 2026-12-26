@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GBG",
+    " S ",
+    "PPP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "B": {
+      "item": "fremde:drachenblut"
+    },
+    "S": {
+      "item": "minecraft:deepslate_bricks"
+    },
+    "P": {
+      "item": "minecraft:polished_deepslate"
+    }
+  },
+  "result": {
+    "id": "fremde:drachenaltar",
+    "count": 1
+  }
+}

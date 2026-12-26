@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:lindwurmschuppe"
+    },
+    "G": {
+      "item": "minecraft:iron_helmet"
+    }
+  },
+  "result": {
+    "id": "fremde:lindwurm_helm",
+    "count": 1
+  }
+}

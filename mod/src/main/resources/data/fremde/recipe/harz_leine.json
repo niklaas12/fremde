@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FF ",
+    "FH ",
+    "  F"
+  ],
+  "key": {
+    "H": {
+      "item": "fremde:harz"
+    },
+    "F": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "minecraft:lead",
+    "count": 2
+  }
+}

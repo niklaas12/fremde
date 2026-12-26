@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/trophaee_dunkelheit"
+    },
+    "facing=east": {
+      "model": "fremde:block/trophaee_dunkelheit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/trophaee_dunkelheit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/trophaee_dunkelheit",
+      "y": 270
+    }
+  }
+}

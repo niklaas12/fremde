@@ -1,0 +1,29 @@
+{
+  "typ": "gross",
+  "verhalten": "passiv",
+  "familie": "fremde:kolosse",
+  "heimatring": 4,
+  "wanderzeit": 75,
+  "grenze": 2,
+  "biome": {
+    "basis": [
+      "#fremde:ebene",
+      "#fremde:savanne"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 1
+  },
+  "varianten": [
+    {
+      "id": "bluetenwanderer",
+      "chance": 0.01
+    }
+  ]
+}

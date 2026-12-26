@@ -1,0 +1,8 @@
+{
+  "match": {
+    "items": "fremde:glutglas"
+  },
+  "luminance": {
+    "type": "block_self"
+  }
+}

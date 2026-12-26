@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "fremde:drachenblut"
+  },
+  "base": {
+    "item": "fremde:erddrachen_stiefel"
+  },
+  "addition": {
+    "type": "neoforge:components",
+    "items": "fremde:urschuppe",
+    "components": {
+      "fremde:urschuppe": "erde"
+    }
+  },
+  "result": {
+    "id": "fremde:erddrachen_stiefel",
+    "count": 1,
+    "components": {
+      "fremde:urkraft": true,
+      "minecraft:unbreakable": {}
+    }
+  }
+}

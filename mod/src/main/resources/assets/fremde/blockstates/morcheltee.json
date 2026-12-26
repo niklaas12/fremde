@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/morcheltee"
+    },
+    "facing=east": {
+      "model": "fremde:block/morcheltee",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/morcheltee",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/morcheltee",
+      "y": 270
+    }
+  }
+}

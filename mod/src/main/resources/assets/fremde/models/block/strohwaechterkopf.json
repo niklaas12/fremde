@@ -1,0 +1,216 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "fremde:block/strohwaechterkopf_seite",
+    "seite": "fremde:block/strohwaechterkopf_seite",
+    "gesicht": "fremde:block/strohwaechterkopf_gesicht",
+    "stroh": "minecraft:block/hay_block_side",
+    "strohoben": "minecraft:block/hay_block_top"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        10,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gesicht",
+          "uv": [
+            3,
+            2,
+            13,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#seite",
+          "uv": [
+            3,
+            2,
+            13,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#seite",
+          "uv": [
+            3,
+            2,
+            13,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#seite",
+          "uv": [
+            3,
+            2,
+            13,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#seite",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#seite",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        10,
+        1
+      ],
+      "to": [
+        15,
+        11,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stroh",
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#stroh",
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#stroh",
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#stroh",
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#strohoben",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#strohoben",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        11,
+        4
+      ],
+      "to": [
+        12,
+        15,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stroh",
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#stroh",
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#stroh",
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#stroh",
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#strohoben",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#strohoben",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

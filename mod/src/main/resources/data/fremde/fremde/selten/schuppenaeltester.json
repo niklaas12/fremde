@@ -1,0 +1,14 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "neutral",
+  "familie": "fremde:drakonoide",
+  "ringe": [
+    2
+  ],
+  "biome": [
+    "#fremde:sumpf",
+    "#fremde:dschungel",
+    "#fremde:fluss"
+  ],
+  "chance": 0
+}

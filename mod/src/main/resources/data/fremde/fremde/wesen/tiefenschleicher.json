@@ -1,0 +1,21 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:tiefenwesen",
+  "heimatring": 3,
+  "wanderzeit": 42,
+  "grenze": 1,
+  "orte": [
+    "untergrund"
+  ],
+  "spawn": {
+    "licht": "dunkel",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 6
+  },
+  "elite": "fremde:tiefenschleicher"
+}

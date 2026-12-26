@@ -1,0 +1,9 @@
+{
+  "asset_name": "fremde_gelbes_tuch",
+  "description": {
+    "color": "#d8b030",
+    "translate": "trim_material.fremde.gelbes_tuch"
+  },
+  "ingredient": "fremde:gelbes_tuch",
+  "item_model_index": 0.05
+}

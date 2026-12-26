@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "fremde:block/lichtgelee"
+    },
+    "waterlogged=true": {
+      "model": "fremde:block/lichtgelee"
+    }
+  }
+}

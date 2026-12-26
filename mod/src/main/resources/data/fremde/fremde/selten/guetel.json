@@ -1,0 +1,17 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "neutral",
+  "familie": "fremde:berggeister",
+  "ringe": [
+    2,
+    3
+  ],
+  "biome": [
+    "#fremde:ueberall"
+  ],
+  "lage": [
+    "untergrund"
+  ],
+  "chance": 0.005,
+  "max_unruhe": "wachsam"
+}

@@ -1,0 +1,28 @@
+{
+  "typ": "gross",
+  "verhalten": "feindlich",
+  "familie": "fremde:lindwuermer",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "grenze": 2,
+  "orte": [
+    "himmel",
+    "oberflaeche"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:berge",
+      "#fremde:badlands"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 4
+  },
+  "elite": "fremde:schwingdrache"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#fremde:erdstall",
+  "features": "fremde:erdstall",
+  "step": "underground_structures"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:erdschuppe"
+    },
+    "G": {
+      "item": "minecraft:diamond_chestplate"
+    }
+  },
+  "result": {
+    "id": "fremde:erddrachen_brust",
+    "count": 1
+  }
+}

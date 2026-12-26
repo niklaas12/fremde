@@ -1,0 +1,16 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "passiv",
+  "familie": "fremde:tiefenwesen",
+  "ringe": [
+    4
+  ],
+  "biome": [
+    "minecraft:deep_dark"
+  ],
+  "lage": [
+    "untergrund"
+  ],
+  "chance": 0.006,
+  "max_unruhe": "wachsam"
+}

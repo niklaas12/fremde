@@ -1,0 +1,18 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "passiv",
+  "familie": "fremde:kerfe",
+  "ringe": [
+    2
+  ],
+  "biome": [
+    "#fremde:kalt",
+    "#fremde:schnee"
+  ],
+  "aktiv": [
+    "winter"
+  ],
+  "zeit": "nacht",
+  "chance": 0.006,
+  "max_unruhe": "wachsam"
+}

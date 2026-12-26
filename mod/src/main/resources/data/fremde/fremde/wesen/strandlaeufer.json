@@ -1,0 +1,22 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:laufvoegel",
+  "heimatring": 1,
+  "wanderzeit": 15,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:strand"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      4,
+      7
+    ],
+    "gewicht": 8
+  }
+}

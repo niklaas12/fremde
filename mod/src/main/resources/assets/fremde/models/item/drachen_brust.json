@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fremde:item/drachen_brust"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fremde:ur": 1
+      },
+      "model": "fremde:item/drachen_brust_ur"
+    }
+  ]
+}

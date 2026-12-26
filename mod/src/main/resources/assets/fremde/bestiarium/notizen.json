@@ -1,0 +1,807 @@
+{
+ "aschbaer": {
+  "ecke": "ul",
+  "x": 0.729,
+  "y": 0.392
+ },
+ "aschkraehen": {
+  "ecke": "ol",
+  "x": 0.712,
+  "y": 0.292
+ },
+ "basilisk": {
+  "ecke": "ol",
+  "x": 0.816,
+  "y": 0.292
+ },
+ "bergmoench": {
+  "ecke": "ol",
+  "x": 0.5,
+  "y": 0.208
+ },
+ "bernsteinkaefer": {
+  "ecke": "ur",
+  "x": 0.712,
+  "y": 0.549
+ },
+ "bilwis": {
+  "ecke": "ol",
+  "x": 0.559,
+  "y": 0.24
+ },
+ "bluetendornling": {
+  "ecke": "or",
+  "x": 0.535,
+  "y": 0.517
+ },
+ "bluetenwanderer": {
+  "ecke": "ol",
+  "x": 0.507,
+  "y": 0.264
+ },
+ "bovistling": {
+  "ecke": "ol",
+  "x": 0.556,
+  "y": 0.486
+ },
+ "brockengespenst": {
+  "ecke": "ul",
+  "x": 0.497,
+  "y": 0.274
+ },
+ "brutsack": {
+  "ecke": "or",
+  "x": 0.528,
+  "y": 0.58
+ },
+ "buschgrossmutter": {
+  "ecke": "or",
+  "x": 0.5,
+  "y": 0.309
+ },
+ "distelhase": {
+  "ecke": "ol",
+  "x": 0.389,
+  "y": 0.535
+ },
+ "dornenkoenigin": {
+  "ecke": "or",
+  "x": 0.51,
+  "y": 0.233
+ },
+ "dornling": {
+  "ecke": "or",
+  "x": 0.535,
+  "y": 0.517
+ },
+ "duenenfuchs": {
+  "ecke": "ol",
+  "x": 0.708,
+  "y": 0.424
+ },
+ "dunkelgestirn": {
+  "ecke": "ul",
+  "x": 0.438,
+  "y": 0.587
+ },
+ "echoschnecke": {
+  "ecke": "or",
+  "x": 0.41,
+  "y": 0.493
+ },
+ "eiskauz": {
+  "ecke": "ul",
+  "x": 0.514,
+  "y": 0.278
+ },
+ "eisweber": {
+  "ecke": "ul",
+  "x": 0.295,
+  "y": 0.351
+ },
+ "elfentanz": {
+  "ecke": "ur",
+  "x": 0.649,
+  "y": 0.521
+ },
+ "elwetritsch": {
+  "ecke": "ol",
+  "x": 0.719,
+  "y": 0.378
+ },
+ "erddrache": {
+  "ecke": "or",
+  "x": 0.542,
+  "y": 0.42
+ },
+ "erzschnecke": {
+  "ecke": "or",
+  "x": 0.392,
+  "y": 0.424
+ },
+ "fahler_gast": {
+  "ecke": "or",
+  "x": 0.462,
+  "y": 0.181
+ },
+ "fee": {
+  "ecke": "ul",
+  "x": 0.538,
+  "y": 0.306
+ },
+ "felsenmurmel": {
+  "ecke": "or",
+  "x": 0.722,
+  "y": 0.41
+ },
+ "feuerdrache": {
+  "ecke": "or",
+  "x": 0.594,
+  "y": 0.434
+ },
+ "firnbaer": {
+  "ecke": "ul",
+  "x": 0.733,
+  "y": 0.413
+ },
+ "flimmergeist": {
+  "ecke": "ol",
+  "x": 0.521,
+  "y": 0.382
+ },
+ "fluesterer": {
+  "ecke": "ol",
+  "x": 0.51,
+  "y": 0.212
+ },
+ "flugdrache": {
+  "ecke": "or",
+  "x": 0.719,
+  "y": 0.385
+ },
+ "flusskiesler": {
+  "ecke": "or",
+  "x": 0.771,
+  "y": 0.462
+ },
+ "frostmotte": {
+  "ecke": "or",
+  "x": 0.698,
+  "y": 0.455
+ },
+ "frostwolf": {
+  "ecke": "or",
+  "x": 0.75,
+  "y": 0.399
+ },
+ "gezeitenschlinge": {
+  "ecke": "or",
+  "x": 0.378,
+  "y": 0.674
+ },
+ "glanzelster": {
+  "ecke": "or",
+  "x": 0.757,
+  "y": 0.323
+ },
+ "gletscherbaer": {
+  "ecke": "ul",
+  "x": 0.378,
+  "y": 0.396
+ },
+ "gliederwurm": {
+  "ecke": "ur",
+  "x": 0.684,
+  "y": 0.503
+ },
+ "glimmaal": {
+  "ecke": "ol",
+  "x": 0.389,
+  "y": 0.49
+ },
+ "glimmpilzling": {
+  "ecke": "ul",
+  "x": 0.497,
+  "y": 0.292
+ },
+ "glockenweberin": {
+  "ecke": "ur",
+  "x": 0.51,
+  "y": 0.628
+ },
+ "glutfalter": {
+  "ecke": "or",
+  "x": 0.688,
+  "y": 0.438
+ },
+ "glutmade": {
+  "ecke": "ur",
+  "x": 0.733,
+  "y": 0.556
+ },
+ "glutsalamander": {
+  "ecke": "ol",
+  "x": 0.34,
+  "y": 0.427
+ },
+ "glutschakal": {
+  "ecke": "ol",
+  "x": 0.753,
+  "y": 0.417
+ },
+ "glutwurm": {
+  "ecke": "ol",
+  "x": 0.524,
+  "y": 0.229
+ },
+ "gnom": {
+  "ecke": "ol",
+  "x": 0.493,
+  "y": 0.476
+ },
+ "goldhorn": {
+  "ecke": "ur",
+  "x": 0.708,
+  "y": 0.479
+ },
+ "grabwuehler": {
+  "ecke": "ur",
+  "x": 0.66,
+  "y": 0.674
+ },
+ "grubenweberin": {
+  "ecke": "ol",
+  "x": 0.288,
+  "y": 0.347
+ },
+ "gruenes_irrlicht": {
+  "ecke": "ol",
+  "x": 0.486,
+  "y": 0.458
+ },
+ "grundhuene": {
+  "ecke": "ol",
+  "x": 0.656,
+  "y": 0.24
+ },
+ "grundrochen": {
+  "ecke": "or",
+  "x": 0.733,
+  "y": 0.455
+ },
+ "guetel": {
+  "ecke": "or",
+  "x": 0.503,
+  "y": 0.208
+ },
+ "haintraeger": {
+  "ecke": "or",
+  "x": 0.458,
+  "y": 0.396
+ },
+ "hemann": {
+  "ecke": "ol",
+  "x": 0.5,
+  "y": 0.299
+ },
+ "hoehlenaal": {
+  "ecke": "ol",
+  "x": 0.333,
+  "y": 0.476
+ },
+ "hoehlenbaer": {
+  "ecke": "ul",
+  "x": 0.715,
+  "y": 0.382
+ },
+ "holzweibel": {
+  "ecke": "ol",
+  "x": 0.545,
+  "y": 0.267
+ },
+ "honigbaer": {
+  "ecke": "ul",
+  "x": 0.729,
+  "y": 0.392
+ },
+ "horizontgaenger": {
+  "ecke": "ol",
+  "x": 0.497,
+  "y": 0.125
+ },
+ "horntraeger": {
+  "ecke": "ur",
+  "x": 0.708,
+  "y": 0.479
+ },
+ "hortwaechter": {
+  "ecke": "ol",
+  "x": 0.656,
+  "y": 0.333
+ },
+ "huettenmops": {
+  "ecke": "ul",
+  "x": 0.753,
+  "y": 0.299
+ },
+ "irrlicht": {
+  "ecke": "ol",
+  "x": 0.486,
+  "y": 0.458
+ },
+ "jungdrache": {
+  "ecke": "or",
+  "x": 0.66,
+  "y": 0.424
+ },
+ "juwelkaefer": {
+  "ecke": "ur",
+  "x": 0.712,
+  "y": 0.549
+ },
+ "klabautermann": {
+  "ecke": "ol",
+  "x": 0.552,
+  "y": 0.25
+ },
+ "klagling": {
+  "ecke": "ur",
+  "x": 0.691,
+  "y": 0.517
+ },
+ "knochensammler": {
+  "ecke": "ur",
+  "x": 0.451,
+  "y": 0.59
+ },
+ "koenig_in_gelb": {
+  "ecke": "mr",
+  "x": 0.497,
+  "y": 0.354
+ },
+ "koeniginhummel": {
+  "ecke": "ul",
+  "x": 0.226,
+  "y": 0.385
+ },
+ "kraehenfuerst": {
+  "ecke": "ol",
+  "x": 0.431,
+  "y": 0.771
+ },
+ "kristallhaeuter": {
+  "ecke": "or",
+  "x": 0.455,
+  "y": 0.253
+ },
+ "kristallschnecke": {
+  "ecke": "or",
+  "x": 0.392,
+  "y": 0.424
+ },
+ "leitwolf": {
+  "ecke": "ol",
+  "x": 0.75,
+  "y": 0.361
+ },
+ "lichtdrache": {
+  "ecke": "or",
+  "x": 0.594,
+  "y": 0.472
+ },
+ "lichtqualle": {
+  "ecke": "ul",
+  "x": 0.625,
+  "y": 0.635
+ },
+ "lindwurm": {
+  "ecke": "ol",
+  "x": 0.337,
+  "y": 0.462
+ },
+ "lotverderber": {
+  "ecke": "ol",
+  "x": 0.59,
+  "y": 0.188
+ },
+ "luftdrache": {
+  "ecke": "or",
+  "x": 0.615,
+  "y": 0.479
+ },
+ "mahr": {
+  "ecke": "ol",
+  "x": 0.569,
+  "y": 0.292
+ },
+ "menschenfischlein": {
+  "ecke": "ur",
+  "x": 0.788,
+  "y": 0.549
+ },
+ "mondhirsch": {
+  "ecke": "ol",
+  "x": 0.622,
+  "y": 0.285
+ },
+ "moorbaer": {
+  "ecke": "ul",
+  "x": 0.722,
+  "y": 0.392
+ },
+ "moorgaenger": {
+  "ecke": "ur",
+  "x": 0.799,
+  "y": 0.545
+ },
+ "moorlaeufer": {
+  "ecke": "ol",
+  "x": 0.597,
+  "y": 0.302
+ },
+ "moorschlinger": {
+  "ecke": "ur",
+  "x": 0.75,
+  "y": 0.545
+ },
+ "moosbock": {
+  "ecke": "ol",
+  "x": 0.368,
+  "y": 0.434
+ },
+ "moosmorchel": {
+  "ecke": "ol",
+  "x": 0.497,
+  "y": 0.372
+ },
+ "moosriese": {
+  "ecke": "or",
+  "x": 0.514,
+  "y": 0.188
+ },
+ "moosschild": {
+  "ecke": "ol",
+  "x": 0.438,
+  "y": 0.438
+ },
+ "nebeleule": {
+  "ecke": "ul",
+  "x": 0.712,
+  "y": 0.597
+ },
+ "nebelkroete": {
+  "ecke": "ur",
+  "x": 0.708,
+  "y": 0.681
+ },
+ "nebelspinne": {
+  "ecke": "or",
+  "x": 0.608,
+  "y": 0.486
+ },
+ "neumondqualle": {
+  "ecke": "or",
+  "x": 0.493,
+  "y": 0.34
+ },
+ "nordlichtwolf": {
+  "ecke": "ol",
+  "x": 0.448,
+  "y": 0.431
+ },
+ "perlmuttschlinge": {
+  "ecke": "or",
+  "x": 0.378,
+  "y": 0.674
+ },
+ "pilzling": {
+  "ecke": "ul",
+  "x": 0.497,
+  "y": 0.292
+ },
+ "prachtlaeufer": {
+  "ecke": "ol",
+  "x": 0.392,
+  "y": 0.479
+ },
+ "prismenhaeuter": {
+  "ecke": "or",
+  "x": 0.455,
+  "y": 0.253
+ },
+ "rasselbock": {
+  "ecke": "ol",
+  "x": 0.698,
+  "y": 0.392
+ },
+ "reifgams": {
+  "ecke": "ol",
+  "x": 0.684,
+  "y": 0.288
+ },
+ "riese": {
+  "ecke": "ol",
+  "x": 0.326,
+  "y": 0.399
+ },
+ "riesenlaeufer": {
+  "ecke": "ol",
+  "x": 0.503,
+  "y": 0.76
+ },
+ "riffschlinger": {
+  "ecke": "or",
+  "x": 0.524,
+  "y": 0.486
+ },
+ "rindenhueter": {
+  "ecke": "ul",
+  "x": 0.51,
+  "y": 0.545
+ },
+ "rotauge": {
+  "ecke": "ur",
+  "x": 0.5,
+  "y": 0.309
+ },
+ "ruebezahl": {
+  "ecke": "or",
+  "x": 0.524,
+  "y": 0.326
+ },
+ "sandlaeufer": {
+  "ecke": "or",
+  "x": 0.177,
+  "y": 0.247
+ },
+ "schaefchenwolke": {
+  "ecke": "ul",
+  "x": 0.378,
+  "y": 0.458
+ },
+ "schattendrache": {
+  "ecke": "ur",
+  "x": 0.618,
+  "y": 0.528
+ },
+ "schattenlaeufer": {
+  "ecke": "ur",
+  "x": 0.521,
+  "y": 0.205
+ },
+ "schneegeist": {
+  "ecke": "ol",
+  "x": 0.361,
+  "y": 0.538
+ },
+ "schneehermelin": {
+  "ecke": "ol",
+  "x": 0.497,
+  "y": 0.462
+ },
+ "schneeschrat": {
+  "ecke": "ol",
+  "x": 0.559,
+  "y": 0.194
+ },
+ "schratzel": {
+  "ecke": "ol",
+  "x": 0.497,
+  "y": 0.431
+ },
+ "schuppenaeltester": {
+  "ecke": "ol",
+  "x": 0.597,
+  "y": 0.188
+ },
+ "schuppling": {
+  "ecke": "ul",
+  "x": 0.774,
+  "y": 0.583
+ },
+ "schwarzer_hund": {
+  "ecke": "ul",
+  "x": 0.753,
+  "y": 0.299
+ },
+ "schwingdrache": {
+  "ecke": "ol",
+  "x": 0.278,
+  "y": 0.406
+ },
+ "seehals": {
+  "ecke": "ol",
+  "x": 0.743,
+  "y": 0.174
+ },
+ "silberbock": {
+  "ecke": "ol",
+  "x": 0.368,
+  "y": 0.434
+ },
+ "sporenhirsch": {
+  "ecke": "ol",
+  "x": 0.649,
+  "y": 0.299
+ },
+ "staublaeufer": {
+  "ecke": "ul",
+  "x": 0.538,
+  "y": 0.774
+ },
+ "steinschild": {
+  "ecke": "ur",
+  "x": 0.434,
+  "y": 0.417
+ },
+ "sternenrochen": {
+  "ecke": "or",
+  "x": 0.684,
+  "y": 0.497
+ },
+ "sternfalter": {
+  "ecke": "or",
+  "x": 0.649,
+  "y": 0.431
+ },
+ "sternling": {
+  "ecke": "ol",
+  "x": 0.538,
+  "y": 0.274
+ },
+ "strandlaeufer": {
+  "ecke": "ol",
+  "x": 0.628,
+  "y": 0.299
+ },
+ "strohwaechter": {
+  "ecke": "ur",
+  "x": 0.507,
+  "y": 0.33
+ },
+ "stueckwerk": {
+  "ecke": "ul",
+  "x": 0.743,
+  "y": 0.344
+ },
+ "sturmfalke": {
+  "ecke": "or",
+  "x": 0.67,
+  "y": 0.403
+ },
+ "sturmschwinge": {
+  "ecke": "or",
+  "x": 0.681,
+  "y": 0.392
+ },
+ "tanggraeber": {
+  "ecke": "or",
+  "x": 0.753,
+  "y": 0.458
+ },
+ "tatzelwurm": {
+  "ecke": "ur",
+  "x": 0.767,
+  "y": 0.51
+ },
+ "tauschling": {
+  "ecke": "or",
+  "x": 0.507,
+  "y": 0.472
+ },
+ "tiefenchor": {
+  "ecke": "ol",
+  "x": 0.549,
+  "y": 0.26
+ },
+ "tiefennautilus": {
+  "ecke": "or",
+  "x": 0.747,
+  "y": 0.556
+ },
+ "tiefenschleicher": {
+  "ecke": "or",
+  "x": 0.837,
+  "y": 0.368
+ },
+ "traumschlaefer": {
+  "ecke": "ur",
+  "x": 0.733,
+  "y": 0.625
+ },
+ "uferschlinger": {
+  "ecke": "or",
+  "x": 0.58,
+  "y": 0.497
+ },
+ "unkenkoenig": {
+  "ecke": "ur",
+  "x": 0.719,
+  "y": 0.503
+ },
+ "wabenhummel": {
+  "ecke": "ol",
+  "x": 0.233,
+  "y": 0.41
+ },
+ "waldschrat": {
+  "ecke": "ol",
+  "x": 0.559,
+  "y": 0.194
+ },
+ "wanderer": {
+  "ecke": "ol",
+  "x": 0.507,
+  "y": 0.264
+ },
+ "wandler": {
+  "ecke": "ol",
+  "x": 0.562,
+  "y": 0.222
+ },
+ "wasserdrache": {
+  "ecke": "or",
+  "x": 0.639,
+  "y": 0.476
+ },
+ "weidenmutter": {
+  "ecke": "ol",
+  "x": 0.389,
+  "y": 0.444
+ },
+ "weisse_kraehe": {
+  "ecke": "ol",
+  "x": 0.712,
+  "y": 0.292
+ },
+ "weissfalke": {
+  "ecke": "or",
+  "x": 0.67,
+  "y": 0.403
+ },
+ "wilder_jaeger": {
+  "ecke": "or",
+  "x": 0.601,
+  "y": 0.611
+ },
+ "windreisser": {
+  "ecke": "or",
+  "x": 0.691,
+  "y": 0.41
+ },
+ "wolkenotter": {
+  "ecke": "ur",
+  "x": 0.774,
+  "y": 0.517
+ },
+ "wolkenrochen": {
+  "ecke": "ur",
+  "x": 0.698,
+  "y": 0.503
+ },
+ "wolkenwal": {
+  "ecke": "ur",
+  "x": 0.722,
+  "y": 0.528
+ },
+ "wolpertinger": {
+  "ecke": "ol",
+  "x": 0.719,
+  "y": 0.378
+ },
+ "wyrm": {
+  "ecke": "or",
+  "x": 0.799,
+  "y": 0.448
+ },
+ "zehrling": {
+  "ecke": "ur",
+  "x": 0.59,
+  "y": 0.66
+ },
+ "ziegensauger": {
+  "ecke": "ol",
+  "x": 0.722,
+  "y": 0.42
+ }
+}

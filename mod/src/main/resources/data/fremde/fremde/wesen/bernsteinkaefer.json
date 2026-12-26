@@ -1,0 +1,39 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:kerfe",
+  "heimatring": 3,
+  "wanderzeit": 30,
+  "grenze": 0,
+  "aktiv": [
+    "sommer",
+    "fruehling",
+    "herbst"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:wueste",
+      "#fremde:badlands"
+    ]
+  },
+  "vorstoss": {
+    "saison": {
+      "sommer": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      2,
+      4
+    ],
+    "gewicht": 6
+  },
+  "varianten": [
+    {
+      "id": "juwelkaefer",
+      "chance": 0.01
+    }
+  ]
+}

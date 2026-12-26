@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hanging=false,waterlogged=false": {
+      "model": "fremde:block/reiflaterne"
+    },
+    "hanging=false,waterlogged=true": {
+      "model": "fremde:block/reiflaterne"
+    },
+    "hanging=true,waterlogged=false": {
+      "model": "fremde:block/reiflaterne_haengend"
+    },
+    "hanging=true,waterlogged=true": {
+      "model": "fremde:block/reiflaterne_haengend"
+    }
+  }
+}

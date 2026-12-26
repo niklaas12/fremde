@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/vogelscheuche"
+    },
+    "facing=east": {
+      "model": "fremde:block/vogelscheuche",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/vogelscheuche",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/vogelscheuche",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "values": [
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod",
+    {
+      "id": "minecolonies:rice",
+      "required": false
+    },
+    {
+      "id": "minecolonies:corn",
+      "required": false
+    },
+    {
+      "id": "minecolonies:soybean",
+      "required": false
+    },
+    {
+      "id": "minecolonies:chickpea",
+      "required": false
+    },
+    {
+      "id": "minecolonies:durum",
+      "required": false
+    },
+    {
+      "id": "minecolonies:bell_pepper",
+      "required": false
+    },
+    {
+      "id": "minecolonies:eggplant",
+      "required": false
+    },
+    {
+      "id": "minecolonies:garlic",
+      "required": false
+    },
+    {
+      "id": "minecolonies:butternut_squash",
+      "required": false
+    },
+    {
+      "id": "minecolonies:nether_pepper",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:coffee_beans",
+      "required": false
+    },
+    {
+      "id": "veggiesdelight:broccoli_seeds",
+      "required": false
+    },
+    {
+      "id": "veggiesdelight:cauliflower_seeds",
+      "required": false
+    },
+    {
+      "id": "veggiesdelight:zucchini_seeds",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:strawberry_seeds",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_seeds",
+      "required": false
+    }
+  ]
+}

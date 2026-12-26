@@ -1,0 +1,30 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:wolkenzieher",
+  "heimatring": 2,
+  "wanderzeit": 22,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "vorstoss": {
+    "saison": {
+      "fruehling": 0.5
+    }
+  },
+  "orte": [
+    "wolken"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      3,
+      5
+    ],
+    "gewicht": 10
+  }
+}

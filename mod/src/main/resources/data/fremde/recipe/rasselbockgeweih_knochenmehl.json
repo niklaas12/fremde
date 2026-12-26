@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "fremde:rasselbockgeweih"}
+  ],
+  "result": {"id": "minecraft:bone_meal", "count": 6}
+}

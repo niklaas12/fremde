@@ -1,0 +1,25 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:fangarmwesen",
+  "heimatring": 2,
+  "wanderzeit": 15,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:ozean"
+    ]
+  },
+  "orte": [
+    "wasser"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "nacht",
+    "gruppe": [
+      3,
+      6
+    ],
+    "gewicht": 7
+  }
+}

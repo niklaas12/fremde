@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:drachenschuppe"
+    },
+    "G": {
+      "item": "minecraft:diamond_helmet"
+    }
+  },
+  "result": {
+    "id": "fremde:drachen_helm",
+    "count": 1
+  }
+}

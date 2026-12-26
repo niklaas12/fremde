@@ -1,0 +1,37 @@
+{
+  "typ": "gross",
+  "verhalten": "feindlich",
+  "familie": "fremde:fangarmwesen",
+  "heimatring": 3,
+  "wanderzeit": 55,
+  "grenze": 2,
+  "biome": {
+    "basis": [
+      "#fremde:tiefsee"
+    ]
+  },
+  "orte": [
+    "wasser"
+  ],
+  "vorstoss": {
+    "kataklysmus": {
+      "sturmfront": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  },
+  "elite": "fremde:gezeitenschlinge",
+  "varianten": [
+    {
+      "id": "perlmuttschlinge",
+      "chance": 0.01
+    }
+  ]
+}

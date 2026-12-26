@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:moosfell_helm",
+    "fremde:moosfell_brust",
+    "fremde:moosfell_beine",
+    "fremde:moosfell_stiefel",
+    "fremde:baerenfell_helm",
+    "fremde:baerenfell_brust",
+    "fremde:baerenfell_beine",
+    "fremde:baerenfell_stiefel",
+    "fremde:firnpelz_helm",
+    "fremde:firnpelz_brust",
+    "fremde:firnpelz_beine",
+    "fremde:firnpelz_stiefel"
+  ]
+}

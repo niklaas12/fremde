@@ -1,0 +1,33 @@
+{
+  "typ": "rudel",
+  "verhalten": "feindlich",
+  "familie": "fremde:greifvoegel",
+  "heimatring": 2,
+  "wanderzeit": 30,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "orte": [
+    "himmel"
+  ],
+  "vorstoss": {
+    "kataklysmus": {
+      "sturmfront": 0.5
+    },
+    "saison": {
+      "herbst": 0.3
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      2,
+      3
+    ],
+    "gewicht": 10
+  }
+}

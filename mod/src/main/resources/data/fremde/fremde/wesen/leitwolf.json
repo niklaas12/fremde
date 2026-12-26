@@ -1,0 +1,26 @@
+{
+  "typ": "fuerst",
+  "verhalten": "feindlich",
+  "familie": "fremde:wolfsartige",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "grenze": 4,
+  "aktiv": [
+    "winter"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:schnee",
+      "#fremde:kalt"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 1
+  }
+}

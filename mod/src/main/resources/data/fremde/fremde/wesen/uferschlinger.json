@@ -1,0 +1,36 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:schlinger",
+  "heimatring": 2,
+  "wanderzeit": 27,
+  "grenze": 0,
+  "aktiv": [
+    "sommer",
+    "fruehling"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:fluss",
+      "#fremde:strand"
+    ]
+  },
+  "orte": [
+    "wasser"
+  ],
+  "vorstoss": {
+    "saison": {
+      "sommer": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  },
+  "elite": "fremde:uferschlinger"
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:drown",
+    {
+      "id": "irons_spellbooks:ice_magic",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:aasgaenger",
+  "heimatring": 2,
+  "wanderzeit": 27,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:badlands",
+      "#fremde:savanne"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 5
+  },
+  "elite": "fremde:grabwuehler",
+  "varianten": [
+    {
+      "id": "albino_grabwuehler",
+      "chance": 0.01,
+      "farbschlag": true
+    }
+  ]
+}

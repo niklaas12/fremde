@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:dornenkoenigin",
+    "fremde:glutwurm",
+    "fremde:kraehenfuerst",
+    "fremde:leitwolf",
+    "fremde:erddrache",
+    "fremde:feuerdrache",
+    "fremde:lichtdrache",
+    "fremde:luftdrache",
+    "fremde:schattendrache",
+    "fremde:wasserdrache"
+  ]
+}

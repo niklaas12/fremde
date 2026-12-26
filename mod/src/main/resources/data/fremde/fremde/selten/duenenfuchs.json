@@ -1,0 +1,15 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "passiv",
+  "familie": "fremde:wolfsartige",
+  "ringe": [
+    2
+  ],
+  "biome": [
+    "#fremde:wueste",
+    "#fremde:badlands"
+  ],
+  "zeit": "nacht",
+  "chance": 0.004,
+  "max_unruhe": "wachsam"
+}

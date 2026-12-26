@@ -1,0 +1,25 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:wichtel",
+  "heimatring": 1,
+  "wanderzeit": 30,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:ebene",
+      "#fremde:berge"
+    ]
+  },
+  "orte": [
+    "untergrund"
+  ],
+  "spawn": {
+    "licht": "dunkel",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 2
+  }
+}

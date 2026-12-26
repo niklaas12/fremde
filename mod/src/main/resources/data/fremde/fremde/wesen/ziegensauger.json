@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:ungetueme",
+  "heimatring": 3,
+  "wanderzeit": 32,
+  "biome": {
+    "basis": [
+      "#fremde:savanne",
+      "#fremde:badlands"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "licht": "dunkel",
+    "tageszeit": "nacht",
+    "gewicht": 2
+  }
+}

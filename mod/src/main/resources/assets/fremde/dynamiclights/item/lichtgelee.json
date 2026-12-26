@@ -1,0 +1,8 @@
+{
+  "match": {
+    "items": "fremde:lichtgelee"
+  },
+  "luminance": {
+    "type": "block_self"
+  }
+}

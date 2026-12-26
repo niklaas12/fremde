@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/strohwaechterkopf"
+    },
+    "facing=east": {
+      "model": "fremde:block/strohwaechterkopf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/strohwaechterkopf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/strohwaechterkopf",
+      "y": 270
+    }
+  }
+}

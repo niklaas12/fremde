@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "fremde:sternstaub"
+  },
+  "base": {
+    "item": "minecraft:elytra"
+  },
+  "addition": {
+    "item": "fremde:sternenhaut"
+  },
+  "result": {
+    "id": "fremde:sternenschwingen",
+    "count": 1
+  }
+}

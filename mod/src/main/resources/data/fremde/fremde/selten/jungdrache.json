@@ -1,0 +1,12 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "passiv",
+  "familie": "fremde:echte_drachen",
+  "ringe": [
+    4
+  ],
+  "biome": [
+    "#fremde:berge"
+  ],
+  "chance": 0
+}

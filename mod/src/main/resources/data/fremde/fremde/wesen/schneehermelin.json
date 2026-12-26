@@ -1,0 +1,32 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:kleinpelze",
+  "heimatring": 2,
+  "wanderzeit": 17,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:kalt",
+      "#fremde:taiga",
+      "#fremde:schnee"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "ewiger_winter": 0.5
+    },
+    "saison": {
+      "winter": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  }
+}

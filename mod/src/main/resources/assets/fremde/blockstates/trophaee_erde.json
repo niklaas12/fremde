@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/trophaee_erde"
+    },
+    "facing=east": {
+      "model": "fremde:block/trophaee_erde",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/trophaee_erde",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/trophaee_erde",
+      "y": 270
+    }
+  }
+}

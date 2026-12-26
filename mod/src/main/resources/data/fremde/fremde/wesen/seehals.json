@@ -1,0 +1,24 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:ungetueme",
+  "heimatring": 2,
+  "wanderzeit": 37,
+  "biome": {
+    "basis": [
+      "#fremde:natur",
+      "#fremde:fluss"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "tageszeit": "daemmerung",
+    "gewicht": 2
+  },
+  "orte": [
+    "wasser"
+  ]
+}

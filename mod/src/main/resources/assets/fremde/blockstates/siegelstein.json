@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "element=feuer,gebrochen=false": {
+      "model": "fremde:block/siegelstein_feuer"
+    },
+    "element=feuer,gebrochen=true": {
+      "model": "fremde:block/siegelstein_gebrochen"
+    },
+    "element=erde,gebrochen=false": {
+      "model": "fremde:block/siegelstein_erde"
+    },
+    "element=erde,gebrochen=true": {
+      "model": "fremde:block/siegelstein_gebrochen"
+    },
+    "element=wasser,gebrochen=false": {
+      "model": "fremde:block/siegelstein_wasser"
+    },
+    "element=wasser,gebrochen=true": {
+      "model": "fremde:block/siegelstein_gebrochen"
+    },
+    "element=luft,gebrochen=false": {
+      "model": "fremde:block/siegelstein_luft"
+    },
+    "element=luft,gebrochen=true": {
+      "model": "fremde:block/siegelstein_gebrochen"
+    },
+    "element=licht,gebrochen=false": {
+      "model": "fremde:block/siegelstein_licht"
+    },
+    "element=licht,gebrochen=true": {
+      "model": "fremde:block/siegelstein_gebrochen"
+    },
+    "element=dunkelheit,gebrochen=false": {
+      "model": "fremde:block/siegelstein_dunkelheit"
+    },
+    "element=dunkelheit,gebrochen=true": {
+      "model": "fremde:block/siegelstein_gebrochen"
+    }
+  }
+}

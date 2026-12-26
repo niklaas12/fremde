@@ -1,0 +1,8 @@
+{
+  "bloecke": [
+    "#minecraft:campfires"
+  ],
+  "gewicht": 6,
+  "kategorie": "licht",
+  "deckel_pro_chunk": 4
+}

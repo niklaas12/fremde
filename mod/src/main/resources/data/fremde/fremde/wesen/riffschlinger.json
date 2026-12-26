@@ -1,0 +1,27 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:schlinger",
+  "heimatring": 2,
+  "wanderzeit": 30,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "minecraft:warm_ocean",
+      "minecraft:lukewarm_ocean",
+      "minecraft:deep_lukewarm_ocean"
+    ]
+  },
+  "orte": [
+    "wasser"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  },
+  "elite": "fremde:riffschlinger"
+}

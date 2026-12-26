@@ -1,0 +1,30 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:hufwild",
+  "heimatring": 3,
+  "wanderzeit": 37,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:ebene",
+      "#fremde:savanne"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      2,
+      3
+    ],
+    "gewicht": 4
+  },
+  "elite": "fremde:horntraeger",
+  "varianten": [
+    {
+      "id": "goldhorn",
+      "chance": 0.01
+    }
+  ]
+}

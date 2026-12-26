@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:moosfell_stiefel",
+    "fremde:dornen_stiefel",
+    "fremde:platten_stiefel",
+    "fremde:steinschuppen_stiefel",
+    "fremde:schlinger_stiefel",
+    "fremde:baerenfell_stiefel",
+    "fremde:glutfell_stiefel",
+    "fremde:firnpelz_stiefel",
+    "fremde:wandler_stiefel",
+    "fremde:frostseide_stiefel",
+    "fremde:distelstiefel",
+    "fremde:steigeisen",
+    "fremde:leise_sohlen",
+    "fremde:lotstiefel",
+    "fremde:salamanderstiefel",
+    "fremde:lindwurm_stiefel",
+    "fremde:drachen_stiefel",
+    "fremde:erddrachen_stiefel",
+    "fremde:wasserdrachen_stiefel",
+    "fremde:luftdrachen_stiefel",
+    "fremde:lichtdrachen_stiefel",
+    "fremde:schattendrachen_stiefel"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "G",
+    "G",
+    "K"
+  ],
+  "key": {
+    "G": {
+      "item": "fremde:gliederknochen"
+    },
+    "K": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "id": "fremde:gliederkette",
+    "count": 1
+  }
+}

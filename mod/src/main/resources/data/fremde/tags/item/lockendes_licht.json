@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lava_bucket",
+    "minecraft:glowstone_dust",
+    "minecraft:glow_berries",
+    "minecraft:glow_ink_sac",
+    "minecraft:blaze_rod",
+    "minecraft:blaze_powder",
+    "minecraft:fire_charge",
+    "minecraft:magma_cream",
+    "minecraft:nether_star",
+    "minecraft:prismarine_crystals",
+    "minecraft:spectral_arrow"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "typ": "rudel",
+  "verhalten": "neutral",
+  "familie": "fremde:kerfe",
+  "heimatring": 2,
+  "wanderzeit": 22,
+  "grenze": 0,
+  "aktiv": [
+    "fruehling",
+    "sommer"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:ebene",
+      "#fremde:wald"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "wucherung": 0.5
+    },
+    "saison": {
+      "fruehling": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      3,
+      6
+    ],
+    "gewicht": 7
+  },
+  "elite": "fremde:wabenhummel",
+  "varianten": [
+    {
+      "id": "koeniginhummel",
+      "chance": 0.01
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "asset_name": "fremde_nahtgarn",
+  "description": {
+    "color": "#8a2a3a",
+    "translate": "trim_material.fremde.nahtgarn"
+  },
+  "ingredient": "fremde:nahtgarn",
+  "item_model_index": 0.05
+}

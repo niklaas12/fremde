@@ -1,0 +1,6 @@
+{
+  "parent": "brewery:block/beer_barley",
+  "textures": {
+    "1": "fremde:block/beer_glimmbraeu"
+  }
+}

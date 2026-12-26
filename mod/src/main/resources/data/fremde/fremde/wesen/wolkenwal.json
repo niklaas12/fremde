@@ -1,0 +1,25 @@
+{
+  "typ": "gross",
+  "verhalten": "passiv",
+  "familie": "fremde:wolkenzieher",
+  "heimatring": 3,
+  "wanderzeit": 40,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "orte": [
+    "wolken"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 5
+  }
+}

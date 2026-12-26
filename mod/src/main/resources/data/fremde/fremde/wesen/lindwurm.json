@@ -1,0 +1,27 @@
+{
+  "typ": "gross",
+  "verhalten": "feindlich",
+  "familie": "fremde:lindwuermer",
+  "heimatring": 3,
+  "wanderzeit": 0,
+  "grenze": 2,
+  "orte": [
+    "wasser"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:sumpf",
+      "#fremde:natur"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  },
+  "elite": "fremde:lindwurm"
+}

@@ -1,0 +1,28 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:kleindrachen",
+  "heimatring": 3,
+  "wanderzeit": 22,
+  "grenze": 1,
+  "orte": [
+    "untergrund"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "vorstoss": {
+    "saison": {
+      "sommer": 0.5
+    }
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 12
+  }
+}

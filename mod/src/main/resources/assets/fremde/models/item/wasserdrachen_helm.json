@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fremde:item/wasserdrachen_helm"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fremde:ur": 1
+      },
+      "model": "fremde:item/wasserdrachen_helm_ur"
+    }
+  ]
+}

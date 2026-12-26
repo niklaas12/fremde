@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "fremde:baerenfell"
+    },
+    "G": {
+      "item": "minecraft:leather_boots"
+    }
+  },
+  "result": {
+    "id": "fremde:baerenfell_stiefel",
+    "count": 1
+  }
+}

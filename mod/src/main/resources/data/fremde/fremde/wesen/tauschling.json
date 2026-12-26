@@ -1,0 +1,23 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:flickwesen",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer"
+  },
+  "einbruch": {
+    "chance": {
+      "3": 0.005,
+      "4": 0.01
+    },
+    "ab": "unruhig"
+  }
+}

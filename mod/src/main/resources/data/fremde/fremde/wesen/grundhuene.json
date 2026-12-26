@@ -1,0 +1,26 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:huenen",
+  "heimatring": 4,
+  "wanderzeit": 55,
+  "grenze": 2,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "orte": [
+    "tiefer_untergrund",
+    "hoehle"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 2
+  },
+  "elite": "fremde:grundhuene"
+}

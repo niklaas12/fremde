@@ -1,0 +1,140 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Automatische Tests (GameTest) - getrennt vom Mod-Code, landen nicht in der Jar
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+configurations {
+    gametestCompileOnly.extendsFrom compileOnly
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    runs {
+        // Ladetest ohne Welt/EULA: startet Mods, Registries und Datapacks, fuehrt die GameTests aus und beendet sich
+        gameTestServer {
+            type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        // Zweiter Ordner, damit zwei Laeufe zugleich moeglich sind (werkzeuge/test.sh zugleich)
+        gameTestServerB {
+            type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('run-b')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        // Dieselben Tests und KompatModTests mit den echten Jars der Mods, an die fremde andockt (werkzeuge/test.sh kompat)
+        gameTestServerKompat {
+            type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('run-kompat')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + ',' + project.mod_id + '_kompat'
+        }
+        // Nur KompatModTests: Iron's Spellbooks braucht Curios, und damit scheitern Tests mit Testspielern
+        gameTestServerZauber {
+            type = "gameTestServer"
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('run-zauber')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + '_kompat'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
+        }
+    }
+}
+
+// Abhaengigkeiten aus dem Modpack kommen mit den Meilensteinen, die sie brauchen (
+// GeckoLib mit den ersten Wesen, Apotheosis ab M8). Nur zum Kompilieren: im Testserver fehlen sie, der Code prueft
+// zur Laufzeit per ModList, ob sie geladen sind.
+dependencies {
+    // GeckoLib ist harte Abhaengigkeit (Modelle der Wesen) und laeuft auch im Testserver mit
+    implementation files("${modpack_mods}/geckolib-neoforge-1.21.1-4.9.6.jar")
+    compileOnly files("${modpack_mods}/EclipticSeasons-1.21.1-neoforge-0.15.6.0.1.jar")
+    compileOnly files("${modpack_mods}/minecolonies-1.1.1427-1.21.1-snapshot.jar",
+            "${modpack_mods}/structurize-1.0.840-1.21.1.jar",
+            "${modpack_mods}/blockui-1.0.212-1.21.1-snapshot.jar",
+            "${modpack_mods}/domum-ornamentum-1.0.237-snapshot-main.jar")
+    // Apotheosis (Welt-Stufen, Eliten): nur zum Kompilieren, der Code prueft zur Laufzeit per ModList
+    compileOnly files("${modpack_mods}/Apotheosis-1.21.1-8.9.0.jar")
+    compileOnly files("${modpack_mods}/neoorigins-2.2.44+1.21.1.jar")
+    // Curios (Moorherz im Talisman-Slot); ohne Curios wirkt das Moorherz in der Nebenhand
+    compileOnly files("${modpack_mods}/curios-neoforge-9.6.1+1.21.1.jar")
+    // Paket kompat: Getraenke und Tees (Let's Do), Jade und JourneyMap (dessen API steckt als Jar in der Jar)
+    compileOnly files("${modpack_mods}/letsdo-brewery-neoforge-2.1.14.jar",
+            "${modpack_mods}/letsdo-foundation-neoforge-1.1.0.jar",
+            "${modpack_mods}/letsdo-herbalbrews-neoforge-1.1.4.jar",
+            "${modpack_mods}/Jade-1.21.1-NeoForge-15.10.6.jar")
+    // Nur fuer KompatModTests
+    gametestCompileOnly files("${modpack_mods}/bettercombat-neoforge-2.4.0+1.21.1.jar",
+            "${modpack_mods}/tide-neoforge-1.21.1-2.1.1.jar",
+            "${modpack_mods}/ApothicEnchanting-1.21.1-1.6.4.jar",
+            "${modpack_mods}/Placebo-1.21.1-9.9.4.jar",
+            "${modpack_mods}/carryon-neoforge-1.21.1-2.2.6.13.jar",
+            "${modpack_mods}/letsdo-wildernature-neoforge-1.1.9.jar",
+            "${modpack_mods}/liteminer-neoforge-4.7.2-1.21.1.jar")
+    compileOnly files(zipTree("${modpack_mods}/journeymap-neoforge-1.21.1-6.0.10.jar").matching { include 'META-INF/jarjar/journeymap-api-*.jar' })
+}
+
+// Jars fuer die Testlaeufe mit fremden Mods. Die Ordner gehoeren nur diesen Laeufen, run/ bleibt ohne fremde Mods.
+def kompatJars = [
+        Kompat: ['letsdo-brewery-*', 'letsdo-farm_and_charm-*', 'letsdo-foundation-*', 'letsdo-herbalbrews-*', 'letsdo-wildernature-*', 'architectury-*',
+                 'bettercombat-*', 'cloth-config-*', 'player-animation-lib-*', 'tide-neoforge-*', 'carryon-*', 'liteminer-*', 'amber-*', 'konfig-*',
+                 'Placebo-*', 'ApothicAttributes-*', 'ApothicEnchanting-*', 'ApothicSpawners-*', 'Jade-1*',
+                 'minecolonies-*', 'structurize-*', 'blockui-*', 'domum-ornamentum-*', 'trimeffects-*'],
+        Zauber: ['irons_spellbooks-*', 'irons_lib-*', 'curios-neoforge-*', 'player-animation-lib-*']
+]
+kompatJars.each { lauf, jars ->
+    var kopie = tasks.register("jars${lauf}", Sync) {
+        from(modpack_mods) { jars.each { include it + '.jar' } }
+        into "run-${lauf.toLowerCase()}/mods"
+    }
+    tasks.matching { it.name == "runGameTestServer${lauf}" }.configureEach { dependsOn kopie }
+}
+// Configs aus dem Pack, die eine Anbindung ausmachen (TrimsEffects liest nur seine Config, erzeugt von werkzeuge/kompat.py)
+var configKompat = tasks.register("configKompat", Copy) {
+    from("${modpack_mods}/../config") { include 'trimseffects-config2.json' }
+    into "run-kompat/config"
+}
+tasks.matching { it.name == "runGameTestServerKompat" }.configureEach { dependsOn configKompat }
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version: minecraft_version,
+            neo_version      : neo_version,
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_version      : mod_version
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

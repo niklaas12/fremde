@@ -1,0 +1,7 @@
+{
+  "parent": "fremde:block/falkenei_1",
+  "textures": {
+    "particle": "fremde:block/weissfalkenei_1",
+    "ei": "fremde:block/weissfalkenei_1"
+  }
+}

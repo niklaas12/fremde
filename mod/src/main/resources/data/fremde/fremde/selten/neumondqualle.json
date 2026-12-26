@@ -1,0 +1,19 @@
+{
+  "seltenheit": "legendaer",
+  "verhalten": "passiv",
+  "familie": "fremde:fangarmwesen",
+  "ringe": [
+    3
+  ],
+  "biome": [
+    "#fremde:tiefsee"
+  ],
+  "zeit": "nacht",
+  "mondphase": "neu",
+  "lage": [
+    "wasser"
+  ],
+  "chance_pro_tag": 0.15,
+  "abklingzeit_tage": 20,
+  "max_unruhe": "wachsam"
+}

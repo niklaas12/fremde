@@ -1,0 +1,1093 @@
+# Der König in Gelb – Buchdatei des Stücks (Format: docs/fremde/FORMATE.md, Abschnitt Stück)
+# Text: Claude, 2026-12-17, Regieanweisungen ergänzt 2026-12-18. Wörtlich nach Chambers (1895, gemeinfrei) und nur übersetzt:
+# das Lied der Cassilda und der Dialog der Maske (Akt 1, Szene 2), der Ruf der Cassilda (Akt 2).
+# NICHT VON HAND ÄNDERN: gebaut von werkzeuge/stueck.py aus werkzeuge/stueck_koenig_in_gelb.txt (ein Absatz je Zeile).
+# == Akt 1 == und == Akt 2 == beginnen die Akte, --- beginnt eine neue Seite. Beide Akte stehen in einem Buch.
+# Eine Buchseite fasst 14 Zeilen zu etwa 19 Zeichen.
+# Zeilen in (Klammern) sind Regieanweisungen, auch über mehrere Zeilen. Zeilen wie CASSILDA: sind Rollen.
+# Der zweite Akt ist nahezu unleserlich, auch die Regieanweisungen. Lesbar bleiben nur [Wörter in eckigen Klammern].
+
+== Akt 1 ==
+
+       DER KÖNIG
+         IN GELB
+
+        Ein Stück
+      in zwei Akten
+---
+PERSONEN:
+Cassilda, Regentin
+Camilla, ihre Tochter
+Der Kämmerer
+Der Fremde
+Der König in Gelb
+Gäste, Damen,
+Diener, Spielleute
+---
+(Ort der Handlung:
+ein Palast, eine Stadt
+am Rande eines
+Gartens. Zeit: ein Tag
+und eine Nacht, im
+letzten Sommer.)
+---
+ERSTER AKT
+Erste Szene
+
+(Ein Saal im Palaste.
+Seide an den Wänden,
+Spiegel in goldenen
+Rahmen, Schalen voll
+Lilien, die zu welken
+beginnen. Hinten ein
+hohes Fenster zum
+Garten, links die Tür.
+Auf der Terrasse
+schreit ein Pfau.)
+---
+(Später Nachmittag.
+Das Licht fällt
+schräg und golden.
+Cassilda sitzt vor
+einem Spiegel. Camilla
+ruht auf einem Diwan
+und isst Trauben,
+eine um die andere,
+ohne Lust.)
+
+CAMILLA:
+(ohne aufzusehen)
+Frau Mutter, ich
+langweile mich.
+---
+CASSILDA:
+(kämmt sich, ohne sich
+umzuwenden)
+Du langweilst dich seit
+deinem zwölften
+Jahre, mein Kind. Es
+kleidet dich.
+
+CAMILLA:
+(lässt eine Traube
+auf den Boden fallen)
+Jedweden Wein habe
+ich getrunken,
+jedwede Seide
+---
+getragen. Perlen
+habe ich in Essig
+gelöst, allein um zu
+schauen, wie sie
+vergehen. Es ist
+nichts mehr unter
+dem Himmel, das ich
+nicht kenne.
+
+CASSILDA:
+Heute Nacht wird ein
+Fest gegeben.
+Vielleicht kennst du
+es noch nicht.
+---
+CAMILLA:
+(gähnt hinter der
+Hand)
+Ich kenne alle Feste.
+Man trägt Masken,
+man trinkt, man errät
+einander. Schlägt es
+Mitternacht, so legt
+man die Masken ab
+und ist enttäuscht.
+---
+CASSILDA:
+Man ist nicht
+enttäuscht. Man ist
+erlöst. Ein Fest, auf
+dem keiner weiß, wer
+zugegen ist, darf
+nicht ewig währen.
+(Sie neigt sich zum
+Spiegel.)
+Sieh doch, an der
+Schläfe. Ein Faden,
+grau wie Asche. Das
+Glas lügt nicht. Darum
+hasse ich es.
+---
+CAMILLA:
+So lasst alle Spiegel
+verhängen, Frau
+Mutter.
+
+CASSILDA:
+(legt den Kamm fort)
+Dann sähe ich nur
+noch dich. Das wäre
+ärger.
+---
+(Pause. Der Pfau
+schreit. Von links tritt
+der Kämmerer auf, mit
+einer langen Liste.)
+
+DER KÄMMERER:
+(verneigt sich tief)
+Gebieterin. Die Tafel
+ist bereitet: Zungen
+von Pfauen, Feigen in
+Honig, Wein in Kelchen
+von Amethyst. Die
+Lilien sind frisch
+geschnitten, die
+---
+Spielleute gestimmt.
+Allein die Liste der
+Gäste bereitet mir
+Kummer.
+
+CASSILDA:
+Wer hat abgesagt?
+
+DER KÄMMERER:
+Niemand, Gebieterin.
+Eben dies ist es.
+Einundvierzig
+Einladungen haben
+wir geschrieben, und
+---
+eine jede habe ich mit
+eigener Hand
+gesiegelt. Doch es
+sind zweiundvierzig
+Zusagen gekommen.
+
+CAMILLA:
+(vom Diwan, träge)
+So bringt einer einen
+Freund mit. Das tun
+sie immer.
+---
+DER KÄMMERER:
+Mit Verlaub, edles
+Fräulein. Die Zusage
+ist auf unserem
+Papiere geschrieben,
+unter unserem Siegel.
+(Er reicht Cassilda
+ein Blatt. Sie
+betrachtet es lange.)
+
+CASSILDA:
+So habt Ihr Euch
+verzählt. Zählt noch
+einmal, und dann
+---
+stellt einen Stuhl
+mehr an die Tafel. Ein
+Gast mehr hat noch
+keinem Feste
+geschadet.
+(Sie gibt ihm das Blatt
+zurück.)
+
+DER KÄMMERER:
+Sehr wohl, Gebieterin.
+(Er zögert.)
+Und was soll ich auf
+die Tischkarte
+schreiben?
+---
+CASSILDA:
+Was steht denn in der
+Zusage?
+
+DER KÄMMERER:
+Ein einziger Satz,
+Gebieterin. Ich werde
+erwartet.
+
+CASSILDA:
+So schreibt: Ein Gast.
+Mehr bedarf es nicht.
+---
+(Der Kämmerer
+verneigt sich und
+geht links ab.)
+
+CAMILLA:
+(richtet sich auf)
+Ein Gast, den niemand
+kennt. Endlich etwas
+Neues.
+
+CASSILDA:
+Das Neue ist selten
+das Gute, mein Kind.
+Hilf mir mit dem Kleide.
+---
+(Camilla hilft ihr. Dann
+tritt sie ans Fenster
+und sieht lange
+hinaus.)
+
+CAMILLA:
+Wie bleich die Sonne
+heute ist. Sie ist wie
+eine Münze, die man
+einem Toten unter die
+Zunge legt. Sie ist wie
+eine Münze aus altem
+Golde.
+---
+CASSILDA:
+(scharf)
+Du sollst die Sonne
+nicht so ansehen.
+
+CAMILLA:
+(wendet sich vom
+Fenster ab)
+Werdet Ihr heute
+singen?
+---
+CASSILDA:
+Wenn man mich darum
+bittet. Man bittet mich
+in jedem Jahre.
+
+CAMILLA:
+Das alte Lied? Von
+den zwei Sonnen und
+den schwarzen
+Sternen? Woher habt
+Ihr es?
+---
+CASSILDA:
+Von meiner Mutter. Sie
+hatte es von der
+ihren. Keine von uns
+hat je zwei Sonnen
+gesehen.
+
+CAMILLA:
+(leise, mehr zu sich)
+Ich will sie sehen. Ein
+einziges Mal will ich
+etwas schauen, das
+es nicht gibt.
+---
+CASSILDA:
+(fährt herum)
+Sprich das nicht aus.
+Nicht heute.
+
+CAMILLA:
+Warum nicht heute?
+
+CASSILDA:
+Weil Wünsche an
+Festtagen Gäste
+mitbringen. So sprach
+auch meine Mutter.
+---
+(Von fern Musik, die
+Spielleute stimmen. Die
+Sonne rührt an die
+Dächer. Das Licht im
+Saale wird rot.)
+
+CASSILDA:
+(reicht ihr eine Maske
+aus Gold)
+Es beginnt. Deine
+Maske, Camilla.
+---
+(Sie legen die Masken
+an und gehen links
+ab. Der Saal bleibt
+leer. Auf der
+Terrasse schreit der
+Pfau.)
+
+(Dunkel.)
+---
+Zweite Szene
+
+(Derselbe Saal,
+geschmückt zum
+Feste. Hunderte
+Kerzen, Rosenblätter
+auf dem Boden,
+Weihrauch. Musik.
+Gäste in Masken von
+Gold, Elfenbein und
+Federn. Die Sonne ist
+gesunken, am Himmel
+stehen die gewohnten
+Sterne.)
+---
+(Der Kämmerer steht
+an der Tür und zählt
+die Gäste, die
+eintreten. Cassilda
+und Camilla
+empfangen sie.)
+
+DER KÄMMERER:
+Neununddreißig.
+Vierzig. Einundvierzig.
+---
+(Er wendet sich um.
+Am Fenster steht ein
+hoher Herr, den
+niemand eintreten
+sah. Er trägt eine
+bleiche, glatte Maske
+und einen schlichten
+Mantel.)
+
+(Er steht dort, als
+gehöre er an diesen
+Platz wie die Säulen
+und das Fenster
+selbst.)
+---
+DER KÄMMERER:
+(leise)
+Zweiundvierzig.
+
+CAMILLA:
+Wann ist er
+gekommen?
+
+DER KÄMMERER:
+---
+Ich habe ihn
+eingelassen, edles
+Fräulein. Ich muss ihn
+eingelassen haben.
+Ich weiß nur nicht
+mehr, wann.
+
+EIN GAST:
+Er kam mit dem
+Gesandten aus Alar,
+im selben Wagen.
+---
+EINE DAME:
+(den Fächer vor dem
+Munde)
+Mitnichten. Er stand
+schon dort, als man
+die Kerzen
+entzündete. Er stand
+schon dort, als wir
+kamen. Mich dünkt, er
+stand immer schon
+dort.
+---
+(Man lacht und
+wendet sich ab. Die
+Musik spielt lauter.
+Von nun an tritt
+keiner mehr nahe ans
+Fenster. Keiner
+bemerkt es.)
+
+EIN GAST:
+(zu Cassilda, mit einer
+Verbeugung)
+Ein herrliches Fest,
+Gebieterin, wie in
+jedem Jahre.
+---
+CASSILDA:
+Ihr seid zu gütig.
+Kenne ich Euch?
+
+EIN GAST:
+Noch nicht. Erst um
+Mitternacht.
+(Er lacht und geht
+weiter.)
+---
+EINE DAME:
+Der Gesandte aus
+Alar hat schon
+zweimal nach dem
+Weine gefragt und
+einmal nach mir.
+
+EIN GAST:
+Man sagt, er bade in
+Milch und lese nur
+Bücher, die verboten
+sind.
+---
+EINE DAME:
+Wer täte das nicht?
+
+(Gelächter. Die Gäste
+ziehen weiter. Camilla
+tritt nahe zu
+Cassilda.)
+
+CAMILLA:
+(leise, zu Cassilda)
+---
+Frau Mutter. Der dort
+am Fenster. Ich kann
+ihn nicht ansehen,
+und ich kann nicht
+fortsehen.
+
+CASSILDA:
+Viele tragen bleiche
+Masken.
+
+CAMILLA:
+Er tanzt nicht. Er
+trinkt nicht. Er neigt
+sich nicht über die
+---
+Lilien. Er steht nur
+da und schaut hinaus,
+als harre draußen
+etwas seiner. Und
+sein Schatten ist
+länger als die der
+anderen. Und seht in
+Euren Spiegel, Frau
+Mutter.
+---
+(Cassilda sieht in den
+Spiegel. Darin ist der
+Saal, sind die Kerzen,
+die Gäste, das
+Fenster. Am Fenster
+steht niemand.)
+
+CASSILDA:
+(wendet sich rasch
+vom Spiegel ab)
+Das Glas ist alt, mein
+Kind. Und es brennen
+viele Kerzen.
+---
+CAMILLA:
+(ohne den Blick von
+ihm zu lassen)
+Wie schön er ist. Er
+ist wie eine weiße
+Blume, die im Dunkel
+wächst. Er ist wie ein
+Bild aus Elfenbein,
+auf das der Mond
+geschienen hat.
+
+CASSILDA:
+Du siehst sein Antlitz
+nicht.
+---
+CAMILLA:
+Darum.
+
+(Eine Dame tritt zum
+Fremden, den Fächer
+vor dem Munde.)
+
+EINE DAME:
+Woher kommt Ihr,
+Herr?
+---
+DER FREMDE:
+(ohne sich
+umzuwenden)
+Von jenseits des
+Sees.
+
+EINE DAME:
+Welches Sees? Hier
+ist kein See, Herr.
+
+DER FREMDE:
+Noch nicht.
+---
+(Die Dame lacht, als
+habe er gescherzt,
+und geht rasch fort.
+Ein Diener reicht dem
+Fremden einen Kelch.
+Der Fremde sieht
+hinein. Der Wein darin
+wird trüb.)
+
+(Der Diener weicht
+zurück. Der
+Kämmerer tritt zu
+Cassilda, leise.)
+---
+DER KÄMMERER:
+Gebieterin, der Stuhl
+mehr an der Tafel.
+Der Herr am Fenster
+hat die Tischkarte
+gewendet. Auf der
+Rückseite steht etwas
+geschrieben.
+
+CASSILDA:
+Was steht dort?
+---
+DER KÄMMERER:
+(stockend)
+Ich vermag es nicht
+zu lesen, Gebieterin.
+Es ist kein Wort. Es
+ist ein Zeichen, gelb,
+und es tut den Augen
+weh.
+---
+CASSILDA:
+So wendet die Karte
+wieder um. Und heißt
+die Spielleute
+schweigen. Ich will
+singen.
+
+(Der Kämmerer
+klatscht in die Hände.
+Die Gäste wenden sich
+der Mitte zu.)
+---
+GÄSTE:
+Das Lied! Das Lied
+der Cassilda!
+
+(Die Musik verstummt.
+Cassilda tritt in die
+Mitte des Saales und
+singt. Der Fremde
+wendet sich vom
+Fenster ab. Zum
+ersten Mal sieht er
+sie an.)
+---
+CASSILDA:
+(singt)
+Am Ufer brechen
+die Wolkenwogen,
+die Zwillingssonnen
+sinken hinter den See,
+die Schatten
+längen sich
+in Karkosa.
+---
+Seltsam ist die Nacht,
+da schwarze Sterne
+steigen,
+und seltsame Monde
+kreisen durch
+die Himmel,
+doch seltsamer noch
+ist das verlorene
+Karkosa.
+---
+Lieder, so
+die Hyaden
+singen werden,
+wo des Königs
+Fetzen flattern,
+müssen ungehört
+sterben im
+düstern Karkosa.
+---
+Lied meiner Seele,
+meine Stimme ist tot;
+stirb du, ungesungen,
+wie ungeweinte Tränen
+verdorren
+und sterben werden
+im
+verlorenen Karkosa.
+---
+(Stille. Eine Kerze
+erlischt, niemand
+achtet darauf. Dann
+höflicher Beifall. Nur
+der Fremde rührt die
+Hände nicht.)
+
+(Er hat die Worte
+unter der Maske
+mitgesprochen, stets
+ein wenig vor ihr, als
+lese er sie ab.)
+---
+EINE DAME:
+Wie traurig. Wie schön.
+Was bedeutet es?
+
+CASSILDA:
+Niemand weiß es mehr.
+Man singt es, und
+danach ist der Abend
+kühler.
+---
+(Camilla geht langsam
+durch den Saal, auf
+das Fenster zu. Die
+Gäste weichen ihr
+aus.)
+
+CAMILLA:
+(zum Fremden, der
+sich nicht gerührt
+hat)
+Hat es Euch gefallen,
+Herr?
+---
+DER FREMDE:
+(nach einer langen
+Pause)
+Ihr habt Euch etwas
+gewünscht.
+
+(Camilla erbleicht und
+tritt zurück. Die
+Glocke schlägt
+Mitternacht. Sie
+schlägt dreizehnmal.
+Niemand zählt mit
+außer Camilla.)
+---
+DER KÄMMERER:
+(laut)
+Mitternacht! Legt ab,
+Ihr Herren und
+Damen, legt ab!
+
+(Die Gäste nehmen die
+Masken ab. Gelächter,
+Rufe, man erkennt
+einander. Camilla nimmt
+ihre Maske ab, dann
+Cassilda.)
+---
+(Allein der Fremde am
+Fenster steht wie
+zuvor. Das Gelächter
+verstummt, einer nach
+dem anderen sieht zu
+ihm hin. Es wird still im
+Saale.)
+
+CAMILLA:
+Ihr, Herr, solltet
+Euch demaskieren.
+
+DER FREMDE:
+Fürwahr?
+---
+CASSILDA:
+Fürwahr, es ist an
+der Zeit. Wir alle
+haben die Verkleidung
+abgelegt, nur Ihr
+nicht.
+
+DER FREMDE:
+Ich trage keine
+Maske.
+---
+CAMILLA:
+(Entsetzt, beiseite zu
+Cassilda.)
+Keine Maske? Keine
+Maske!
+
+(Camilla schreit. Die
+Kerzen erlöschen,
+alle zugleich. Durch
+die dunklen Straßen
+draußen hallen ihre
+Worte wider, von
+überall und von
+nirgends.)
+---
+(Rasch Vorhang.)
+---
+
+
+        Ende des
+      ersten Akts
+
+== Akt 2 ==
+
+
+      [ZWEITER AKT]
+
+ (Ohne Pause. Der
+ Vorhang hebt sich
+ auf dasselbe
+ Dunkel.)
+---
+Erste Szene
+
+(Derselbe Saal. Die
+Kerzen brennen
+wieder, doch ihr Licht
+ist gelb. Niemand hat
+sie entzündet. Vor
+den Fenstern, wo der
+Garten war, liegt ein
+Ufer. Wolkenwogen
+brechen daran,
+lautlos.)
+---
+(Die Gäste sind noch
+da, an denselben
+Plätzen wie zuvor.
+Keiner ist gegangen.
+Die Masken liegen am
+Boden.)
+
+CASSILDA:
+(sieht sich um)
+Wo ist der Fremde?
+Dort am Fenster
+stand er. Kämmerer,
+wohin ist er
+gegangen?
+---
+DER KÄMMERER:
+Er ist nicht gegangen,
+Gebieterin. Das Tor
+ist verschlossen, und
+der Schlüssel ruht in
+meiner Hand.
+(Er öffnet die Hand.
+Sie ist leer.)
+Er ist nicht gegangen.
+
+EIN GAST:
+(tastet nach seinem
+Gesicht)
+---
+Ich finde meine Maske
+nicht. Hier auf den
+Tisch habe ich sie
+gelegt. Nun liegt sie
+nicht mehr da, und
+mein Antlitz fühlt sich
+an wie eine.
+
+(Die Gäste heben ihre
+Masken auf und legen
+sie wieder an,
+langsam, alle zugleich.
+Niemand hat es ihnen
+geheißen.)
+---
+CAMILLA:
+(deutet zur Tafel)
+Frau Mutter. Der
+Stuhl mehr an der
+Tafel. Dort sitzt
+einer, in [Gelb]
+gewandet.
+---
+(Am Ende der Tafel
+sitzt eine hohe
+Gestalt in gelben
+Fetzen. Die Fetzen
+bewegen sich,
+obgleich kein Wind
+geht. Die Lilien vor
+ihr sind schwarz
+geworden.)
+
+DER KÄMMERER:
+(verneigt sich, als
+könne er nicht
+anders)
+---
+Der Gast, Gebieterin.
+Der
+zweiundvierzigste. Er
+ward erwartet.
+
+CASSILDA:
+Ich habe niemanden
+erwartet.
+Einundvierzig Briefe
+habe ich geschrieben
+und keines Wortes an
+ihn.
+---
+DER KÖNIG:
+(ohne sich zu
+erheben)
+Ihr habt gesungen.
+Eure Tochter hat
+sich etwas gewünscht.
+Dies war die
+Einladung.
+---
+(Hinter dem See, der
+nie da war, sinken
+zwei Sonnen. Die
+Schatten im Saale
+wenden sich ihnen
+zu.)
+
+(Der König schlägt
+ein Buch auf und
+liest. Mit jeder Seite
+wird es dunkler im
+Saale.)
+---
+EINE DAME:
+Was liest er? Was
+steht in dem Buche?
+
+CASSILDA:
+(hält Camilla die
+Augen zu)
+Seht nicht hin. Seht
+nicht auf die Seiten.
+Wer mitliest, der liest
+weiter.
+---
+(Über einem der
+Gäste leuchtet ein
+Zeichen auf. Der Gast
+schaut zum König und
+fällt. Keiner hebt ihn
+auf.)
+
+(Dunkel. Das
+Rauschen der
+Wolkenwogen wird
+lauter.)
+---
+Zweite Szene
+
+(Nacht. Schwarze
+Sterne steigen auf,
+fremde Monde kreisen
+über dem Ufer. Die
+Gäste tragen alle
+dieselbe Maske. Sie ist
+bleich. Sie bewegen
+sich wie zu einer
+Musik, die nicht spielt.)
+---
+CAMILLA:
+(reißt einem Gast
+nach dem anderen an
+der Maske)
+Welcher von Euch ist
+es? Nehmt die Masken
+ab, alle, ich will Eure
+Gesichter sehen.
+
+EIN GAST:
+Wir haben sie
+abgenommen, edles
+Fräulein. Um
+Mitternacht. Dies hier
+---
+sind unsere
+Gesichter.
+
+(Der König ist unter
+den Gästen. Man
+erkennt ihn nicht. Der
+Platz an der Tafel ist
+leer.)
+
+EIN GAST:
+(flüsternd)
+Ich habe ihn
+gefunden. Er steht
+hinter mir. Sein
+---
+Schatten fällt zur
+falschen Seite.
+
+(Der Gast spricht
+nicht weiter. Er bleibt
+stehen, mitten im
+Schritt, und rührt
+sich nicht mehr.)
+
+CAMILLA:
+(sinkt auf die Knie)
+Ich wollte etwas
+schauen, das es nicht
+gibt. Nun schaue ich
+---
+es, und es schaut
+mich an.
+
+CASSILDA:
+(breitet die Arme
+über Camilla)
+Nicht über uns, o
+König, nicht über uns!
+
+(Alle Masken wenden
+sich zugleich zu ihr.
+Einer tritt hervor. Er
+ist der König.)
+---
+DER KÖNIG:
+Ihr habt die Maske
+abgelegt. Ich trage
+keine. Wer von uns ist
+nun verkleidet?
+
+(Er hebt die Hand. Die
+Monde stehen still.)
+---
+Dritte Szene
+
+(Die Schatten längen
+sich. Die Seide fällt
+von den Wänden, die
+Spiegel erblinden, die
+Mauern zerfallen.
+Dahinter liegt keine
+Stadt, nur Trümmer,
+Dornen und alte
+Gräber.)
+---
+(Die Gäste sind fort.
+Nur ihre Masken
+liegen im Staube, mit
+dem Antlitz nach
+oben.)
+
+DER KÄMMERER:
+(sieht zu Boden)
+Gebieterin, mein
+Schatten. Er ist
+länger als ich. Er
+geht ohne mich.
+---
+(Sein Schatten geht
+fort. Wer in den
+Schatten steht, steht
+nicht mehr.)
+
+(Die bleiche Maske
+des Fremden reißt.
+Darunter ist kein
+Antlitz. Darunter ist
+nichts. Die Maske fällt
+zu Boden.)
+---
+(Camilla kniet nieder
+und hebt die Maske
+auf, behutsam, wie
+man ein Haupt
+aufhebt. Sie hält sie
+vor sich ins gelbe
+Licht.)
+
+CAMILLA:
+Du hattest kein
+Antlitz, und ich fand
+dich schön. Du hast
+keinen Mund, und den
+ganzen Abend
+---
+verlangte mich nach
+deinem Munde. Alle
+haben mich
+gelangweilt, alle. Du
+nicht. Du bist wie
+Elfenbein, auf das
+der Mond geschienen
+hat. Sieh mich an. Du
+hast keine Augen, und
+doch siehst du mich.
+Nun will ich deinen
+Mund küssen.
+---
+(Camilla küsst die
+leere Maske auf den
+Mund. Die Lippen der
+Maske sind kalt, und
+sie lächeln.)
+
+(Cassilda wandelt
+zwischen den
+Gräbern. Sie wischt
+den Staub von einem
+Steine. Darauf liest
+sie einen Namen.)
+---
+CASSILDA:
+Hier steht mein Name.
+Und dort der ihre,
+und dort der Eure,
+Kämmerer. Die Zahlen
+sind so alt, dass
+niemand sie mehr zu
+lesen vermag.
+---
+DER KÄMMERER:
+(von fern, ohne
+Schatten)
+Gebieterin, wie lange
+ist das Fest schon
+vorüber?
+
+CASSILDA:
+Es war nie ein Fest.
+Wir haben hier immer
+gewohnt. Wir haben
+nur gesungen, was
+wir vergessen hatten.
+[Karkosa].
+---
+(Sie singt, mit
+brechender Stimme.)
+Lied meiner Seele,
+meine Stimme ist tot;
+stirb du, ungesungen,
+wie ungeweinte Tränen
+verdorren
+und sterben werden
+im
+verlorenen [Karkosa].
+---
+(Über den Trümmern
+stehen Aldebaran
+und die Hyaden.
+Cassildas Stimme
+bricht. Es ist still in
+Karkosa.)
+
+DER KÖNIG:
+Das Stück ist aus.
+[Nur einer liest noch.]
+---
+(Der König wendet
+sich von den Gräbern
+ab, dem zu, der
+dieses Buch in
+Händen hält.)
+
+(Er trägt keine
+Maske.)
+---
+
+
+
+    (Der Vorhang
+     hebt sich.)

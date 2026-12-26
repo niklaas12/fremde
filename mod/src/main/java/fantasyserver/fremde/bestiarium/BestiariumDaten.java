@@ -1,0 +1,129 @@
+package fantasyserver.fremde.bestiarium;
+
+import fantasyserver.fremde.Fremde;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.List;
+
+/**
+ * Inhalt des Bestiariums fuer einen Spieler, vom Server beim Oeffnen des Buchs geschickt. Der Client braucht dadurch
+ * weder das Datapack noch eigene Speicherung.
+ *
+ * @param spieler  Name auf der Titelseite
+ * @param spieltag aktueller Spieltag (Chronik)
+ * @param familien Familien mit mindestens einem Eintrag, in Buchreihenfolge
+ * @param seiten   alle Eintraege in Buchreihenfolge, auch unbekannte (Stufe 0)
+ * @param chronik  Chronik-Eintraege, neueste zuerst
+ * @param erstgeborene Elemente der bezwungenen Erstgeborenen (Titelseite)
+ */
+public record BestiariumDaten(String spieler, long spieltag, List<Familie> familien, List<Seite> seiten, List<Component> chronik,
+                              List<fantasyserver.fremde.drache.Drachenelement> erstgeborene)
+        implements CustomPacketPayload
+{
+    public static final Type<BestiariumDaten> TYP = new Type<>(Fremde.id("bestiarium"));
+
+    /**
+     * @param id       ID der Familie (Texte unter familie.&lt;ns&gt;.&lt;pfad&gt;)
+     * @param klasse   Klasse (Text unter klasse.fremde.&lt;klasse&gt;)
+     * @param fachname wissenschaftlicher Name
+     */
+    public record Familie(ResourceLocation id, String klasse, String fachname)
+    {
+        public static final StreamCodec<ByteBuf, Familie> CODEC = StreamCodec.composite(
+                ResourceLocation.STREAM_CODEC, Familie::id,
+                ByteBufCodecs.STRING_UTF8, Familie::klasse,
+                ByteBufCodecs.STRING_UTF8, Familie::fachname,
+                Familie::new);
+    }
+
+    /**
+     * @param wesen      ID des Eintrags, z. B. fremde:moosbock (Zeichnung und Texte)
+     * @param name       Uebersetzungsschluessel des Namens
+     * @param familie    Familie
+     * @param ring       Heimatring, 5 = Fremdfuerst
+     * @param seltenheit siehe {@link Art}
+     * @param stufe      Wissensstufe 0 bis 3
+     * @param funde      wie oft gefunden
+     * @param faehrte    Ringe und Jahreszeiten, nur bei vollstaendiger Familie (sonst {@link Faehrte#KEINE})
+     * @param farbschlaege Uebersetzungsschluessel der gesehenen Farbschlaege
+     */
+    public record Seite(ResourceLocation wesen, String name, ResourceLocation familie, int ring, int seltenheit, int stufe, int funde,
+                        Faehrte faehrte, List<String> farbschlaege)
+    {
+        public static final StreamCodec<ByteBuf, Seite> CODEC = StreamCodec.of((buf, s) -> {
+            ResourceLocation.STREAM_CODEC.encode(buf, s.wesen());
+            ByteBufCodecs.STRING_UTF8.encode(buf, s.name());
+            ResourceLocation.STREAM_CODEC.encode(buf, s.familie());
+            ByteBufCodecs.VAR_INT.encode(buf, s.ring());
+            ByteBufCodecs.VAR_INT.encode(buf, s.seltenheit());
+            ByteBufCodecs.VAR_INT.encode(buf, s.stufe());
+            ByteBufCodecs.VAR_INT.encode(buf, s.funde());
+            Faehrte.CODEC.encode(buf, s.faehrte());
+            ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).encode(buf, s.farbschlaege());
+        }, buf -> new Seite(ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
+                ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), Faehrte.CODEC.decode(buf),
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf)));
+
+    }
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, BestiariumDaten> CODEC = StreamCodec.composite(
+            ByteBufCodecs.STRING_UTF8, BestiariumDaten::spieler,
+            ByteBufCodecs.VAR_LONG, BestiariumDaten::spieltag,
+            Familie.CODEC.apply(ByteBufCodecs.list()), BestiariumDaten::familien,
+            Seite.CODEC.apply(ByteBufCodecs.list()), BestiariumDaten::seiten,
+            ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list()), BestiariumDaten::chronik,
+            ByteBufCodecs.fromCodec(fantasyserver.fremde.drache.Drachenelement.CODEC.listOf()), BestiariumDaten::erstgeborene,
+            BestiariumDaten::new);
+
+    /** Eintraege einer Familie in Buchreihenfolge. */
+    public List<Seite> seiten(final ResourceLocation familie)
+    {
+        return seiten.stream().filter(s -> s.familie().equals(familie)).toList();
+    }
+
+    /** Alle Arten der Familie (ohne Formen) mindestens gesichtet. */
+    public boolean vollstaendig(final ResourceLocation familie)
+    {
+        final List<Seite> arten = seiten(familie);
+        return !arten.isEmpty() && arten.stream().allMatch(s -> s.stufe() > BestiariumWissen.UNBEKANNT);
+    }
+
+    /** Klassen in Buchreihenfolge (Lesezeichen). */
+    public List<String> klassen()
+    {
+        return familien.stream().map(Familie::klasse).distinct().toList();
+    }
+
+    /** Erste Familie der Klasse im Buch oder {@code null}. */
+    public Familie ersteFamilie(final String klasse)
+    {
+        return familien.stream().filter(f -> f.klasse().equals(klasse)).findFirst().orElse(null);
+    }
+
+    /** Alle Familien der Klasse vollstaendig: Lesezeichen (docs/fremde/05-systematik.md, Abschnitt 4). */
+    public boolean klasseVollstaendig(final String klasse)
+    {
+        final List<Familie> liste = familien.stream().filter(f -> f.klasse().equals(klasse)).toList();
+        return !liste.isEmpty() && liste.stream().allMatch(f -> vollstaendig(f.id()));
+    }
+
+    /** Alle Familien vollstaendig: Goldschnitt (docs/fremde/05-systematik.md, Abschnitt 4). */
+    public boolean alleVollstaendig()
+    {
+        return !familien.isEmpty() && familien.stream().allMatch(f -> vollstaendig(f.id()));
+    }
+
+    @Override
+    public Type<? extends CustomPacketPayload> type()
+    {
+        return TYP;
+    }
+}

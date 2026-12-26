@@ -1,0 +1,45 @@
+{
+  "typ": "rudel",
+  "verhalten": "feindlich",
+  "familie": "fremde:wandelgewaechse",
+  "heimatring": 1,
+  "wanderzeit": 25,
+  "grenze": 0,
+  "aktiv": [
+    "fruehling",
+    "sommer"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:ebene"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "wucherung": 1.0
+    },
+    "saison": {
+      "fruehling": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "dunkel",
+    "tageszeit": "immer",
+    "gruppe": [
+      3,
+      5
+    ],
+    "gewicht": 10
+  },
+  "elite": "fremde:dornling",
+  "varianten": [
+    {
+      "id": "bluetendornling",
+      "chance": 0.01,
+      "aktiv": [
+        "fruehling"
+      ]
+    }
+  ]
+}

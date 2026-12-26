@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:spinnentiere",
+  "heimatring": 3,
+  "wanderzeit": 37,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "orte": [
+    "hoehle"
+  ],
+  "spawn": {
+    "licht": "dunkel",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  },
+  "elite": "fremde:grubenweberin"
+}

@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:aasgaenger",
+  "heimatring": 2,
+  "wanderzeit": 25,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:strand"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 5
+  },
+  "elite": "fremde:tanggraeber"
+}

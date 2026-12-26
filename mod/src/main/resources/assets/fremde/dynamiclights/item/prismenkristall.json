@@ -1,0 +1,8 @@
+{
+  "match": {
+    "items": "fremde:prismenkristall"
+  },
+  "luminance": {
+    "type": "block_self"
+  }
+}

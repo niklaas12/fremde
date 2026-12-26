@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:schlinger",
+  "heimatring": 3,
+  "wanderzeit": 40,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "orte": [
+    "hoehlensee"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 8
+  },
+  "elite": "fremde:hoehlenaal"
+}

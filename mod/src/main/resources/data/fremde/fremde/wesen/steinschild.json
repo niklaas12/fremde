@@ -1,0 +1,32 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:kolosse",
+  "heimatring": 2,
+  "wanderzeit": 40,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:berge"
+    ]
+  },
+  "orte": [
+    "untergrund"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  },
+  "elite": "fremde:steinschild",
+  "varianten": [
+    {
+      "id": "moosschild",
+      "chance": 0.01
+    }
+  ]
+}

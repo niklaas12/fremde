@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "fremde:beer_fremdhonigmet",
+      "required": false
+    },
+    {
+      "id": "fremde:beer_glimmbraeu",
+      "required": false
+    },
+    {
+      "id": "fremde:beer_wolkenweizen",
+      "required": false
+    },
+    {
+      "id": "fremde:beer_bernsteinbraeu",
+      "required": false
+    }
+  ]
+}

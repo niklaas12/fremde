@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:drachenaltar",
+    "fremde:siegelstein",
+    "fremde:schwingennest",
+    "fremde:wyrmei",
+    "fremde:drachenei",
+    "fremde:drachenhort",
+    "fremde:erddrachenei",
+    "fremde:knochenhort",
+    "fremde:lichtdrachenei",
+    "fremde:lichtnische",
+    "fremde:luftdrachenei",
+    "fremde:schattendrachenei",
+    "fremde:schuppentotem",
+    "fremde:spur",
+    "fremde:wasserdrachenei"
+  ]
+}

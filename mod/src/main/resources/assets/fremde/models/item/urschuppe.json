@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fremde:item/urschuppe",
+    "layer1": "fremde:item/urschuppe_rand"
+  }
+}

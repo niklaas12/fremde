@@ -1,0 +1,10 @@
+{
+  "bloecke": [
+    "#minecraft:fences",
+    "#minecraft:fence_gates",
+    "minecraft:dirt_path"
+  ],
+  "gewicht": 1,
+  "kategorie": "wohnen",
+  "deckel_pro_chunk": 32
+}

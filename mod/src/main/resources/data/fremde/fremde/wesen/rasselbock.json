@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:mischwesen",
+  "heimatring": 2,
+  "wanderzeit": 22,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:taiga",
+      "#fremde:berge"
+    ]
+  },
+  "spawn": {
+    "tageszeit": "nacht",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  }
+}

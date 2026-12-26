@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "schlupf=0": {
+      "model": "fremde:block/lichtdrachenei_0"
+    },
+    "schlupf=1": {
+      "model": "fremde:block/lichtdrachenei_1"
+    },
+    "schlupf=2": {
+      "model": "fremde:block/lichtdrachenei_2"
+    }
+  }
+}

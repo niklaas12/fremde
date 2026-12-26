@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fremde:block/kreuzstumpf_oben",
+    "side": "minecraft:block/oak_log"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:fehlformen",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer"
+  },
+  "einbruch": {
+    "chance": {
+      "4": 0.01
+    },
+    "ab": "unruhig"
+  },
+  "orte": [
+    "untergrund"
+  ]
+}

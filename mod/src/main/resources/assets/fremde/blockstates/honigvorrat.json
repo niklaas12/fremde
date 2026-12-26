@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "gross=false": {
+      "model": "fremde:block/honigvorrat"
+    },
+    "gross=true": {
+      "model": "fremde:block/honigvorrat"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/ruebezahls_kraeutertee"
+    },
+    "facing=east": {
+      "model": "fremde:block/ruebezahls_kraeutertee",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/ruebezahls_kraeutertee",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/ruebezahls_kraeutertee",
+      "y": 270
+    }
+  }
+}

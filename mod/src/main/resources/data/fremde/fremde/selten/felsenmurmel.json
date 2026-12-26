@@ -1,0 +1,17 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "passiv",
+  "familie": "fremde:kleinpelze",
+  "ringe": [
+    3
+  ],
+  "biome": [
+    "#fremde:berge"
+  ],
+  "aktiv": [
+    "sommer"
+  ],
+  "zeit": "tag",
+  "chance": 0.004,
+  "max_unruhe": "wachsam"
+}

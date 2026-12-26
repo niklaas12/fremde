@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "fremde:drachenblut"
+  },
+  "base": {
+    "item": "fremde:lichtdrachen_stiefel"
+  },
+  "addition": {
+    "type": "neoforge:components",
+    "items": "fremde:urschuppe",
+    "components": {
+      "fremde:urschuppe": "licht"
+    }
+  },
+  "result": {
+    "id": "fremde:lichtdrachen_stiefel",
+    "count": 1,
+    "components": {
+      "fremde:urkraft": true,
+      "minecraft:unbreakable": {}
+    }
+  }
+}

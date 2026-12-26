@@ -1,0 +1,17 @@
+{
+  "seltenheit": "verborgen",
+  "verhalten": "neutral",
+  "familie": "fremde:wandelgewaechse",
+  "ringe": [
+    1
+  ],
+  "biome": [
+    "#fremde:ebene"
+  ],
+  "aktiv": [
+    "herbst"
+  ],
+  "zeit": "daemmerung",
+  "chance": 0.02,
+  "max_unruhe": "wachsam"
+}

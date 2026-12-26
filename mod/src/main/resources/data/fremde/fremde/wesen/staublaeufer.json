@@ -1,0 +1,42 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:laufvoegel",
+  "heimatring": 2,
+  "wanderzeit": 20,
+  "grenze": 0,
+  "aktiv": [
+    "sommer",
+    "fruehling"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:savanne",
+      "#fremde:wueste"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "aschesommer": 0.5
+    },
+    "saison": {
+      "sommer": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      3,
+      6
+    ],
+    "gewicht": 7
+  },
+  "varianten": [
+    {
+      "id": "albino_staublaeufer",
+      "chance": 0.01,
+      "farbschlag": true
+    }
+  ]
+}

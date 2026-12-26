@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "fremde:riesenknochen"
+    }
+  },
+  "result": {
+    "id": "fremde:riesenknochenblock",
+    "count": 1
+  }
+}

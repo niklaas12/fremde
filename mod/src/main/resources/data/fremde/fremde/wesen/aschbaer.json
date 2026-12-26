@@ -1,0 +1,43 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:baeren",
+  "heimatring": 3,
+  "wanderzeit": 45,
+  "grenze": 1,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:taiga"
+    ]
+  },
+  "orte_saison": {
+    "winter": [
+      "untergrund"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "aschesommer": 0.5
+    },
+    "saison": {
+      "fruehling": 0.3
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  },
+  "elite": "fremde:aschbaer",
+  "varianten": [
+    {
+      "id": "honigbaer",
+      "chance": 0.01
+    }
+  ]
+}

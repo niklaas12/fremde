@@ -1,0 +1,10 @@
+{
+  "values": {
+    "fremde:glutschleim": {
+      "burn_time": 3200
+    },
+    "fremde:harz": {
+      "burn_time": 1200
+    }
+  }
+}

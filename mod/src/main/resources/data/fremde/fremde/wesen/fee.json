@@ -1,0 +1,27 @@
+{
+  "typ": "rudel",
+  "verhalten": "neutral",
+  "familie": "fremde:feenvolk",
+  "heimatring": 1,
+  "wanderzeit": 20,
+  "biome": {
+    "basis": [
+      "minecraft:flower_forest",
+      "minecraft:meadow",
+      "minecraft:cherry_grove",
+      "minecraft:sunflower_plains"
+    ]
+  },
+  "aktiv": [
+    "fruehling",
+    "sommer"
+  ],
+  "spawn": {
+    "tageszeit": "tag",
+    "gruppe": [
+      3,
+      5
+    ],
+    "gewicht": 6
+  }
+}

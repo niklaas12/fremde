@@ -1,0 +1,30 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:huenen",
+  "heimatring": 4,
+  "wanderzeit": 50,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:berge",
+      "#fremde:ebene"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  },
+  "elite": "fremde:riese",
+  "varianten": [
+    {
+      "id": "moosriese",
+      "chance": 0.01
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#fremde:wald",
+    "#fremde:dunkelwald",
+    "#fremde:altwald",
+    "#fremde:taiga",
+    "#fremde:sumpf",
+    "#fremde:ebene",
+    "#fremde:savanne"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewery"
+    }
+  ],
+  "type": "brewery:brewing",
+  "ingredients": [
+    {
+      "item": "fremde:frostessenz"
+    },
+    {
+      "item": "brewery:dried_wheat"
+    },
+    {
+      "item": "farm_and_charm:yeast"
+    }
+  ],
+  "material": "COPPER",
+  "result": {
+    "id": "fremde:whiskey_frostkorn"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:stueckwerk",
+    "fremde:gliederwurm",
+    "fremde:tauschling",
+    "fremde:brutsack",
+    "fremde:lotverderber",
+    "fremde:zehrling"
+  ]
+}

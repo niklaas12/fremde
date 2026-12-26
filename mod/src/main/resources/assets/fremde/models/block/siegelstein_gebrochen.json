@@ -1,0 +1,204 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/deepslate_bricks",
+    "stein": "minecraft:block/deepslate_bricks",
+    "fuss": "minecraft:block/polished_deepslate",
+    "gold": "minecraft:block/gold_block",
+    "riss": "minecraft:block/cracked_deepslate_bricks"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fuss"
+        },
+        "south": {
+          "texture": "#fuss"
+        },
+        "east": {
+          "texture": "#fuss"
+        },
+        "west": {
+          "texture": "#fuss"
+        },
+        "up": {
+          "texture": "#fuss"
+        },
+        "down": {
+          "texture": "#fuss"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#riss"
+        },
+        "south": {
+          "texture": "#riss"
+        },
+        "east": {
+          "texture": "#riss"
+        },
+        "west": {
+          "texture": "#riss"
+        },
+        "up": {
+          "texture": "#riss"
+        },
+        "down": {
+          "texture": "#riss"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        8,
+        3
+      ],
+      "to": [
+        8,
+        11,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#riss"
+        },
+        "south": {
+          "texture": "#riss"
+        },
+        "east": {
+          "texture": "#riss"
+        },
+        "west": {
+          "texture": "#riss"
+        },
+        "up": {
+          "texture": "#riss"
+        },
+        "down": {
+          "texture": "#riss"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        8,
+        3
+      ],
+      "to": [
+        13,
+        9.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#riss"
+        },
+        "south": {
+          "texture": "#riss"
+        },
+        "east": {
+          "texture": "#riss"
+        },
+        "west": {
+          "texture": "#riss"
+        },
+        "up": {
+          "texture": "#riss"
+        },
+        "down": {
+          "texture": "#riss"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        0,
+        12
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#riss"
+        },
+        "south": {
+          "texture": "#riss"
+        },
+        "east": {
+          "texture": "#riss"
+        },
+        "west": {
+          "texture": "#riss"
+        },
+        "up": {
+          "texture": "#riss"
+        },
+        "down": {
+          "texture": "#riss"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        2,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

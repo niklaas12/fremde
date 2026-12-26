@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "fremde:gezeitenperle"
+  },
+  "base": {
+    "item": "fremde:gezeitenhelm"
+  },
+  "addition": {
+    "item": "fremde:quallenkrone"
+  },
+  "result": {
+    "id": "fremde:quallenhelm",
+    "count": 1
+  }
+}

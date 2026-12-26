@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:himmelsfremde",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "#fremde:ueberall"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "daemmerung"
+  },
+  "einbruch": {
+    "chance": {
+      "4": 0.003
+    },
+    "ab": "aufgewuehlt"
+  }
+}

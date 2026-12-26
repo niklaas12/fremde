@@ -1,0 +1,18 @@
+{
+  "seltenheit": "legendaer",
+  "verhalten": "passiv",
+  "familie": "fremde:hufwild",
+  "ringe": [
+    1,
+    2
+  ],
+  "biome": [
+    "#fremde:wald",
+    "#fremde:altwald"
+  ],
+  "zeit": "nacht",
+  "mondphase": "voll",
+  "chance_pro_tag": 0.15,
+  "abklingzeit_tage": 20,
+  "max_unruhe": "wachsam"
+}

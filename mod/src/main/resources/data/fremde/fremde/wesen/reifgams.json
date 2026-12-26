@@ -1,0 +1,42 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:hufwild",
+  "heimatring": 2,
+  "wanderzeit": 22,
+  "grenze": 0,
+  "aktiv": [
+    "herbst",
+    "winter"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:berge",
+      "#fremde:schnee"
+    ]
+  },
+  "vorstoss": {
+    "kataklysmus": {
+      "ewiger_winter": 0.5
+    },
+    "saison": {
+      "winter": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      2,
+      4
+    ],
+    "gewicht": 8
+  },
+  "varianten": [
+    {
+      "id": "kohlgams",
+      "chance": 0.01,
+      "farbschlag": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewery"
+    }
+  ],
+  "type": "brewery:brewing",
+  "ingredients": [
+    {
+      "item": "fremde:gelbes_tuch"
+    },
+    {
+      "item": "minecraft:fern"
+    },
+    {
+      "item": "farm_and_charm:yeast"
+    }
+  ],
+  "material": "NETHERITE",
+  "result": {
+    "id": "fremde:whiskey_gelber_absinth"
+  }
+}

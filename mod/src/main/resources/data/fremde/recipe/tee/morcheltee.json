@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "herbalbrews"
+    }
+  ],
+  "type": "herbalbrews:kettle_brewing",
+  "experience": 0.8,
+  "crafting_duration": 30,
+  "fluid_amount": 15,
+  "heat_amount": 40,
+  "ingredients": [
+    {
+      "item": "fremde:morchelsporen"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "id": "fremde:morcheltee",
+    "count": 2
+  },
+  "effect": "fremde:genuegsamkeit",
+  "effect_duration": 6000
+}

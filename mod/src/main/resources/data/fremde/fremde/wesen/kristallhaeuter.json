@@ -1,0 +1,27 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:tiefenwesen",
+  "heimatring": 4,
+  "wanderzeit": 62,
+  "grenze": 2,
+  "orte": [
+    "tiefer_untergrund"
+  ],
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  },
+  "elite": "fremde:kristallhaeuter",
+  "varianten": [
+    {
+      "id": "prismenhaeuter",
+      "chance": 0.01
+    }
+  ]
+}

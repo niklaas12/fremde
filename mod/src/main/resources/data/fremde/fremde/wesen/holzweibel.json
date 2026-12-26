@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:wichtel",
+  "heimatring": 1,
+  "wanderzeit": 25,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:altwald",
+      "#fremde:dunkelwald"
+    ]
+  },
+  "spawn": {
+    "tageszeit": "tag",
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 3
+  }
+}

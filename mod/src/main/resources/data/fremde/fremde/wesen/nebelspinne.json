@@ -1,0 +1,23 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:spinnentiere",
+  "heimatring": 2,
+  "wanderzeit": 30,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:sumpf"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "immer",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 6
+  },
+  "elite": "fremde:nebelspinne"
+}

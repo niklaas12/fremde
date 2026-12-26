@@ -1,0 +1,38 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:laufvoegel",
+  "heimatring": 4,
+  "wanderzeit": 55,
+  "grenze": 1,
+  "aktiv": [
+    "fruehling",
+    "sommer"
+  ],
+  "biome": {
+    "basis": [
+      "#fremde:savanne",
+      "#fremde:wueste"
+    ]
+  },
+  "vorstoss": {
+    "saison": {
+      "sommer": 0.5
+    }
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      3,
+      5
+    ],
+    "gewicht": 6
+  },
+  "varianten": [
+    {
+      "id": "prachtlaeufer",
+      "chance": 0.01
+    }
+  ]
+}

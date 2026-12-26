@@ -1,0 +1,9 @@
+{
+  "asset_name": "fremde_silbermoos",
+  "description": {
+    "color": "#dfe9e6",
+    "translate": "trim_material.fremde.silbermoos"
+  },
+  "ingredient": "fremde:silbermoos",
+  "item_model_index": 0.05
+}

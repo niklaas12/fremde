@@ -1,0 +1,13 @@
+{
+  "bloecke": [
+    "#minecraft:beds",
+    "#minecraft:doors",
+    "minecraft:chest",
+    "minecraft:trapped_chest",
+    "minecraft:barrel",
+    "minecraft:farmland"
+  ],
+  "gewicht": 3,
+  "kategorie": "wohnen",
+  "deckel_pro_chunk": 12
+}

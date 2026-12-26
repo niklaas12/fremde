@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:moosfell_helm",
+    "fremde:dornen_helm",
+    "fremde:platten_helm",
+    "fremde:steinschuppen_helm",
+    "fremde:schlinger_helm",
+    "fremde:baerenfell_helm",
+    "fremde:glutfell_helm",
+    "fremde:firnpelz_helm",
+    "fremde:wandler_helm",
+    "fremde:frostseide_helm",
+    "fremde:gezeitenhelm",
+    "fremde:quallenhelm",
+    "fremde:fahler_schleier",
+    "fremde:lindwurm_helm",
+    "fremde:drachen_helm",
+    "fremde:erddrachen_helm",
+    "fremde:wasserdrachen_helm",
+    "fremde:luftdrachen_helm",
+    "fremde:lichtdrachen_helm",
+    "fremde:schattendrachen_helm"
+  ]
+}

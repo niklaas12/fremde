@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "fremde:dornenkoenigin",
+    "fremde:dunkelgestirn",
+    "fremde:fahler_gast",
+    "fremde:glutwurm",
+    "fremde:horizontgaenger",
+    "fremde:koenig_in_gelb",
+    "fremde:kraehenfuerst",
+    "fremde:leitwolf",
+    "fremde:tiefenchor",
+    "fremde:traumschlaefer",
+    "fremde:erddrache",
+    "fremde:feuerdrache",
+    "fremde:lichtdrache",
+    "fremde:luftdrache",
+    "fremde:schattendrache",
+    "fremde:wasserdrache",
+    "fremde:gliederwurm_glied",
+    "fremde:brutling",
+    "fremde:jagdhund",
+    "fremde:dornenranke",
+    "fremde:eisnetz"
+  ]
+}

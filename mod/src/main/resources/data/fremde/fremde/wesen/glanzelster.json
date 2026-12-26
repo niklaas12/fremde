@@ -1,0 +1,31 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:kraehenvoegel",
+  "heimatring": 2,
+  "wanderzeit": 22,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:ebene"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 6
+  },
+  "elite": "fremde:glanzelster",
+  "varianten": [
+    {
+      "id": "zimtelster",
+      "chance": 0.01,
+      "farbschlag": true
+    }
+  ]
+}

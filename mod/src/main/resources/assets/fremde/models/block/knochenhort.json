@@ -1,0 +1,233 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "fremde:block/knochenhort_oben",
+    "oben": "fremde:block/knochenhort_oben",
+    "seite": "fremde:block/knochenhort_seite"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#oben",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#oben",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#seite",
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#seite",
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#seite",
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#seite",
+          "uv": [
+            1,
+            12,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        6,
+        6
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          4,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "up": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        4,
+        9
+      ],
+      "to": [
+        13,
+        5.5,
+        11
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          4,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "up": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#oben",
+          "uv": [
+            8,
+            8,
+            12,
+            9
+          ]
+        }
+      }
+    }
+  ]
+}

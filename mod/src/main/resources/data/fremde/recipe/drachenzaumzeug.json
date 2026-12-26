@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LSL",
+    "K K",
+    "LSL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "tag": "fremde:drachenschuppen"
+    },
+    "K": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "id": "fremde:drachenzaumzeug",
+    "count": 1
+  }
+}

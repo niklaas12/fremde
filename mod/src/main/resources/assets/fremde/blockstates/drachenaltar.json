@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "aktiv=false": {
+      "model": "fremde:block/drachenaltar"
+    },
+    "aktiv=true": {
+      "model": "fremde:block/drachenaltar_aktiv"
+    }
+  }
+}

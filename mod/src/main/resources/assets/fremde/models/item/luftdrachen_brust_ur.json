@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fremde:item/luftdrachen_brust_ur"
+  }
+}

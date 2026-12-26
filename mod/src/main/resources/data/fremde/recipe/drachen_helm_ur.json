@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "fremde:drachenblut"
+  },
+  "base": {
+    "item": "fremde:drachen_helm"
+  },
+  "addition": {
+    "type": "neoforge:components",
+    "items": "fremde:urschuppe",
+    "components": {
+      "fremde:urschuppe": "feuer"
+    }
+  },
+  "result": {
+    "id": "fremde:drachen_helm",
+    "count": 1,
+    "components": {
+      "fremde:urkraft": true,
+      "minecraft:unbreakable": {}
+    }
+  }
+}

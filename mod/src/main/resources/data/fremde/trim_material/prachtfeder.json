@@ -1,0 +1,9 @@
+{
+  "asset_name": "fremde_prachtfeder",
+  "description": {
+    "color": "#2ac8c0",
+    "translate": "trim_material.fremde.prachtfeder"
+  },
+  "ingredient": "fremde:prachtfeder",
+  "item_model_index": 0.05
+}

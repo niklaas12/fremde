@@ -1,0 +1,9 @@
+{
+  "asset_name": "fremde_mantelfetzen",
+  "description": {
+    "color": "#b89a50",
+    "translate": "trim_material.fremde.mantelfetzen"
+  },
+  "ingredient": "fremde:mantelfetzen",
+  "item_model_index": 0.05
+}

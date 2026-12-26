@@ -1,0 +1,29 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:hufwild",
+  "heimatring": 1,
+  "wanderzeit": 7,
+  "grenze": 0,
+  "biome": {
+    "basis": [
+      "#fremde:wald",
+      "#fremde:taiga"
+    ]
+  },
+  "spawn": {
+    "licht": "egal",
+    "tageszeit": "tag",
+    "gruppe": [
+      2,
+      4
+    ],
+    "gewicht": 10
+  },
+  "varianten": [
+    {
+      "id": "silberbock",
+      "chance": 0.01
+    }
+  ]
+}

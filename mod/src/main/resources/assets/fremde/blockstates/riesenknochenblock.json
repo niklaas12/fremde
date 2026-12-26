@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "fremde:block/riesenknochenblock",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "fremde:block/riesenknochenblock"
+    },
+    "axis=z": {
+      "model": "fremde:block/riesenknochenblock",
+      "x": 90
+    }
+  }
+}
