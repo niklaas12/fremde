@@ -40,6 +40,13 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
+modId = "kataklysmen"
+type = "optional"
+versionRange = "[0.2,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
 modId = "minecolonies"
 type = "optional"
 versionRange = "*"

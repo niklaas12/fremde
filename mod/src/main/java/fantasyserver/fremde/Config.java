@@ -53,6 +53,7 @@ public final class Config
     public static final ModConfigSpec.DoubleValue RIESENTOETER_BEZUG;
 
     public static final ModConfigSpec.BooleanValue BEZIEHUNGEN;
+    public static final ModConfigSpec.BooleanValue AUFRUHR;
     public static final ModConfigSpec.DoubleValue RUHE_SCHWELLE;
     public static final ModConfigSpec.DoubleValue RUHE_FEIND_PRO_GRAD;
     public static final ModConfigSpec.DoubleValue RUHE_FEIND_MIN;
@@ -249,6 +250,9 @@ public final class Config
         BEZIEHUNGEN = BUILDER
                 .comment("Die Wesen der Fremde jagen, bekaempfen und besuchen einander (Entity-Tags fremde:beute/..., rivalen/..., freunde/...)")
                 .define("beziehungen", true);
+        AUFRUHR = BUILDER
+                .comment("Im Ausbruch eines Kataklysmus verhalten sich die Wesen anders: Die passenden werden schneller, angriffslustig und ziehen zum Spawn, die uebrigen verkriechen sich")
+                .define("aufruhrImKataklysmus", true);
         RUHE_SCHWELLE = BUILDER
                 .comment("Ab diesem Zivilisationsgrad gilt ein Ort als bewohnt: keine Eliten, keine feindlichen Wesen bei Licht, die Unruhe steigt nicht")
                 .defineInRange("bewohntAb", 0.3, 0.0, 1.0);

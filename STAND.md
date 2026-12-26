@@ -1,15 +1,21 @@
-# Wesen der Fremde – Stand 25.12.2026
+# Wesen der Fremde – Stand 26.12.2026
 
 | | |
 |---|---|
-| Version | 0.1.4, Mod-ID `fremde` |
+| Version | 0.2.0, Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
-| Freiwillig angebunden | Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
+| Freiwillig angebunden | Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
 | Umfang | 161 Arten in 39 Familien |
-| Letzte Änderung am Mod | 25.12.2026, 12:00 Uhr |
-| Automatische Tests | alle grün: zwei volle Läufe mit je 540 Tests, mit den echten Mod-Jars 551 und 11 Tests |
+| Letzte Änderung am Mod | 26.12.2026 |
+| Automatische Tests | alle grün: zwei volle Läufe mit je 544 Tests, mit den echten Mod-Jars 555 und 11 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
+
+## Neu in 0.2.0 (Kataklysmen)
+
+- **Getriebene:** Arten, die zum laufenden Kataklysmus passen, kommen weiter Richtung Spawn, sind schneller und stärker, und ihre Treffer frieren, brennen, stoßen, bremsen oder verdunkeln.
+- **Alle übrigen** verkriechen sich unter Dächer und jagen nicht, bis es vorbei ist.
+- Bewohnte Orte bleiben außen vor. Werte und Regeln: `04-kataklysmen.md`, Testplan: `testplans/fremde-kataklysmen.md`.
 
 ## Neu in 0.1.4 (Unruhe durch Taten, schnellere Wanderung)
 
@@ -57,7 +63,7 @@ Damit ist das Drachenkonzept (`13-echte-drachen.md`) vollständig gebaut. Der ga
 ## Offen
 
 - Spieltests der Wellen 7a bis 8g. Fluggefühl, Kampfdauer und Schwierigkeit zeigen nur sie. Alle Zahlen sind Startwerte.
-- Die Anbindung an den Mod Kataklysmen ist ausgesetzt, bis dieser einsatzbereit ist.
+- 0.2.0: Die Anbindung an den Mod Kataklysmen ist umgesetzt (04, Abschnitte 2 bis 4), aber noch nicht im Spiel geprüft.
 
 Noch zu entscheiden:
 

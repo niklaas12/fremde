@@ -15,7 +15,7 @@ Dieses Dokument beschreibt die Systeme des Mods, unabhängig von den einzelnen W
 | Plattform | NeoForge 1.21.1, Mod-ID `fremde` |
 | Abhängigkeiten (hart) | GeckoLib |
 | Ecliptic Seasons 0.15.6 | Im Pack Pflicht. Technisch weich: Ohne den Mod gibt es keine Jahreszeit, alle Wesen sind aktiv und der Jahreszeiten-Vorstoß ist 0 |
-| Abhängigkeiten (weich, die Funktion entfällt ohne den Mod) | MineColonies, Apotheosis. Kataklysmen geplant, Anbindung ausgesetzt (siehe [04-kataklysmen.md](04-kataklysmen.md)) |
+| Abhängigkeiten (weich, die Funktion entfällt ohne den Mod) | MineColonies, Apotheosis, Kataklysmen (siehe [04-kataklysmen.md](04-kataklysmen.md)) |
 | Dimension | Nur die Oberwelt. Nether und End bleiben unberührt. |
 | Aufteilung | Server: Zähler, Front, Unruhe, Zivilisation, Spawning, KI. Client: Modelle, Sounds, Atmosphäre. |
 | Code | `_tools/fremde/mod/` im Modpack-Ordner (Wunsch des Users) |

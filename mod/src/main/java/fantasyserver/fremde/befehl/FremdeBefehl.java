@@ -482,7 +482,7 @@ public final class FremdeBefehl
 
     private static int kataklysmus(final CommandContext<CommandSourceStack> ctx)
     {
-        final String quelle = Kataklysmus.wirdErzwungen() ? "erzwungen per Befehl" : "Anbindung an den Mod Kataklysmen ausgesetzt";
+        final String quelle = Kataklysmus.wirdErzwungen() ? "erzwungen per Befehl" : Kataklysmus.verbunden() ? "vom Mod Kataklysmen" : "Mod Kataklysmen nicht vorhanden";
         zeile(ctx.getSource(), "Kataklysmus im Ausbruch: " + Kataklysmus.name(Kataklysmus.aktuell()) + " (" + quelle + ")", ChatFormatting.GOLD);
         return 1;
     }
@@ -499,7 +499,7 @@ public final class FremdeBefehl
         }
         ctx.getSource().sendSuccess(() -> Component.literal(!erzwingen
                 ? "Kataklysmus nicht mehr erzwungen"
-                : "Kataklysmus für die Fremde auf " + Kataklysmus.name(id) + " erzwungen (bis zum Neustart oder 'auto', nur für den Vorstoß der Fremde)"), true);
+                : "Kataklysmus für die Fremde auf " + Kataklysmus.name(id) + " erzwungen (bis zum Neustart oder 'auto', nur für die Fremde)"), true);
         return 1;
     }
 

@@ -75,7 +75,7 @@ public final class Beziehungen
     // ---------------------------------------------------------------- Wer darf
 
     /** Gehoert niemandem und handelt frei. */
-    private static boolean frei(final Mob m)
+    static boolean frei(final Mob m)
     {
         if (!m.isAlive() || m.isLeashed() || m.isPassenger() || m.isVehicle() || m.isNoAi() || m instanceof TamableAnimal t && t.isTame()
                 || Fremdfuerst.istGefolge(m))
@@ -209,7 +209,8 @@ public final class Beziehungen
 
         private boolean kann()
         {
-            return mob.getTarget() == null && frei(mob) && !mob.isBaby();
+            // Im Kataklysmus jagen nur noch die Getriebenen, und niemand streitet mehr um sein Revier
+            return mob.getTarget() == null && frei(mob) && !mob.isBaby() && (Aufruhr.kataklysmus(mob) == null || jagd && Aufruhr.getrieben(mob));
         }
 
         private boolean taugt(final Mob e)
@@ -355,7 +356,18 @@ public final class Beziehungen
 
         private boolean gefaehrlich(final Mob j)
         {
-            if (j == mob || !frei(j) || !mob.getType().is(tag("beute", j.getType())))
+            if (j == mob || !frei(j))
+            {
+                return false;
+            }
+            if (!mob.getType().is(tag("beute", j.getType())))
+            {
+                // Vor den getriebenen Feindlichen weicht im Kataklysmus alles Uebrige
+                return Aufruhr.kataklysmus(mob) != null && !Aufruhr.getrieben(mob) && Aufruhr.getrieben(j) && Aufruhr.feindlich(j)
+                        && mob.distanceToSqr(j) < ALARM * ALARM && mob.getSensing().hasLineOfSight(j);
+            }
+            // Unter demselben Dach herrscht Waffenruhe: Wer selbst Schutz sucht, jagt nicht
+            if (Aufruhr.kataklysmus(j) != null && !Aufruhr.getrieben(j))
             {
                 return false;
             }

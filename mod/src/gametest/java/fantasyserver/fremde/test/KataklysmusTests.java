@@ -17,8 +17,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.Map;
 
 /**
- * Vorstoss im Ausbruch eines Kataklysmus (docs/fremde/04-kataklysmen.md). Die Anbindung an den Mod Kataklysmen ist
- * ausgesetzt: Der Kataklysmus wird erzwungen oder direkt an die Rechnung gegeben.
+ * Vorstoss im Ausbruch eines Kataklysmus (docs/fremde/04-kataklysmen.md). Der Mod Kataklysmen
+ * ist hier nicht dabei: Der Kataklysmus wird erzwungen oder direkt an die Rechnung gegeben.
  */
 @GameTestHolder(Fremde.MOD_ID)
 @PrefixGameTestTemplate(false)

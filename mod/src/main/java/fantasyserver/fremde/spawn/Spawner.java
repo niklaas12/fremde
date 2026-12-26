@@ -230,9 +230,20 @@ public final class Spawner
         if ("rudel".equals(def.daten().typ()))
         {
             n += stufe.ordinal() >= Stufe.AUFGEWUEHLT.ordinal() ? 2 : stufe.ordinal() >= Stufe.UNRUHIG.ordinal() ? 1 : 0;
+            // Im Kataklysmus sammeln sich die Rudel der passenden Arten
+            n += getrieben(def) ? 1 : 0;
         }
         return n;
     }
+
+    /** Stoesst die Art im laufenden Kataklysmus vor? Dann kommt sie auch oefter ({@link #GETRIEBEN}). */
+    private static boolean getrieben(final WesenDefinition def)
+    {
+        return Config.AUFRUHR.get() && Vorkommen.kataklysmusVorstoss(def, fantasyserver.fremde.welt.Kataklysmus.aktuell()) > 0;
+    }
+
+    /** So viel haeufiger als sonst wird eine passende Art im Kataklysmus gewaehlt, im Verhaeltnis zu den uebrigen. Startwert. */
+    public static final double GETRIEBEN = 2.0;
 
     public static double chance(final Stufe stufe)
     {
@@ -433,7 +444,7 @@ public final class Spawner
             if (g > 0)
             {
                 kandidaten.add(def);
-                gewichte.add(g);
+                gewichte.add(getrieben(def) ? g * GETRIEBEN : g);
                 groesste = Math.max(groesste, g / def.daten().spawn().gewicht());
             }
         }

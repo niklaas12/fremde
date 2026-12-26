@@ -84,6 +84,7 @@ public class Fremde
 
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
             Spielzeit.onServerTick(event.getServer());
+            Kataklysmus.onServerTick(event.getServer());
             Unruhe.onServerTick(event.getServer());
             Spawner.onServerTick(event.getServer());
             fantasyserver.fremde.selten.Selten.onServerTick(event.getServer());
@@ -149,12 +150,15 @@ public class Fremde
             {
                 fantasyserver.fremde.entity.Ziele.pruefen(m);
                 fantasyserver.fremde.entity.Beziehungen.schlichten(m);
+                fantasyserver.fremde.entity.Aufruhr.takt(m);
             }
         });
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Ziele::onZiel);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Beziehungen::onJoin);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Ziele::onJoin);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Beziehungen::onDrops);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Aufruhr::onJoin);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Aufruhr::onTreffer);
         fantasyserver.fremde.drache.Schulter.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Lager.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Griff.register(NeoForge.EVENT_BUS);

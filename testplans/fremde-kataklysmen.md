@@ -1,8 +1,8 @@
-# Testplan – Wesen der Fremde: Vorstoß im Kataklysmus (Stand 17.12.2026)
+# Testplan – Wesen der Fremde im Kataklysmus (Stand 26.12.2026)
 
 **Tester:** ____________  **Datum:** ____________  **Umgebung:** ____________
 
-**Vorbereitung:** Testwelt mit OP-Rechten, nicht der Live-Server. Die Mod-Datei `fremde-1.21.1-0.1.0.jar` liegt im Ordner `mods` (der Spieltag der Fremde startet mit dem ersten Start). Ecliptic Seasons ist im Pack.
+**Vorbereitung:** Testwelt mit OP-Rechten, nicht der Live-Server. Die Mod-Datei `fremde-1.21.1-0.2.0.jar` liegt im Ordner `mods` (der Spieltag der Fremde startet mit dem ersten Start). Ecliptic Seasons ist im Pack.
 
 **Hintergrund:** Während ein Kataklysmus ausbricht, stoßen passende Wesen weiter Richtung Spawn vor. Beispiel: Frostwölfe im Winter +1 Ring, im Ewigen Winter +2 Ringe. Die Zahlen stehen in `04-kataklysmen.md`, Abschnitt 3. `/fremde status` zeigt pro Wesen die effektive Front am eigenen Ort: Je kleiner die Zahl, desto näher am Spawn.
 
@@ -10,7 +10,13 @@
 
 ### 1. Ewiger Winter aus dem Mod Kataklysmen
 
-Zurückgestellt: Die Anbindung an den Mod Kataklysmen ist ausgesetzt, bis er einsatzbereit ist (`04-kataklysmen.md`).
+**Wo:** Oberwelt — **Weg dorthin:** Mod Kataklysmen ab 0.2 liegt mit im Ordner `mods`
+
+- [ ] Mit den Befehlen des Mods Kataklysmen den Ewigen Winter bis in den Ausbruch bringen
+- [ ] `/fremde kataklysmus` nennt „Ewiger Winter“ und „vom Mod Kataklysmen“
+- [ ] In den Vorzeichen und nach dem Ausbruch nennt es keinen Kataklysmus
+
+☐ OK  ☐ Nicht OK — Bemerkung: ______________________________
 
 ### 2. Erzwingen per Befehl
 
@@ -42,11 +48,25 @@ Zurückgestellt: Die Anbindung an den Mod Kataklysmen ist ausgesetzt, bis er ein
 
 ☐ OK  ☐ Nicht OK — Bemerkung: ______________________________
 
+### 5. Verhalten im Ausbruch
+
+**Wo:** Wildnis ohne Fackeln und Werkbänke, Überlebensmodus — **Weg dorthin:** `/fremde kataklysmus set ewiger_winter`, Wesen per Spawn-Ei
+
+- [ ] Frostwolf: Schneeflocken um ihn, er läuft schneller und zieht in Richtung Weltspawn, wenn er dich nicht sieht. Seine Treffer lassen dich frieren
+- [ ] Firnbär (sonst neutral): geht auf dich los, wenn du näher als 12 Blöcke kommst
+- [ ] Ein Wesen, das nicht zum Winter gehört (z. B. Glutschakal): jagt nicht und stellt sich unter Bäume oder in Höhlen
+- [ ] An einem bewohnten Ort: Der Firnbär greift dich nicht von sich aus an
+- [ ] Ein zahmes Wesen verhält sich wie immer
+- [ ] `/fremde kataklysmus set keiner`: Nach wenigen Sekunden ist alles wieder normal
+
+☐ OK  ☐ Nicht OK — Bemerkung: ______________________________
+
 ## Zusammenfassung
 
 | Test | OK | Nicht OK | Bemerkung |
 |---|---|---|---|
-| 1. Ewiger Winter aus dem Mod | – | – | zurückgestellt |
+| 1. Ewiger Winter aus dem Mod | ☐ | ☐ | |
 | 2. Erzwingen | ☐ | ☐ | |
 | 3. Wesen weiter innen | ☐ | ☐ | |
 | 4. Kills und Bestiarium | ☐ | ☐ | |
+| 5. Verhalten im Ausbruch | ☐ | ☐ | |

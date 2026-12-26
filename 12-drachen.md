@@ -117,7 +117,7 @@ Testplan: `testplans/fremde-basilisk.md`. Im Spiel noch nicht geprüft.
 - **NeoOrigins (optional):** Spieler mit einer Drachen-Origin werden von Schupplingen und Hortwächtern nicht angegriffen, und der Hortdrache wacht erst beim Hortfrevel auf. Die genauen Origin-IDs sind noch zu prüfen. In der Kataklysmen-Doku stehen Draconic, Sea Dragon, Cave Dragon und Forest Dragon. Umsetzung wie bei den anderen optionalen Mods: `compileOnly` plus `ModList`-Prüfung, IDs als Config-Liste.
 - **Ausrüstung (07):** Drachenschuppen-Rüstung (beste Feuer- und Geschossabwehr der Fremde), Wurmzahn-Speer, Drachenherz-Talisman (Curios, optional: alle 5 Spieltage tödlichen Schaden überleben).
 - **Familienbelohnung (05):** Wer alle Drachen erforscht, bekommt einen Komfortbonus. Vorschlag: Feuer in der Nähe des eigenen Betts brennt keine Blöcke ab.
-- **Kataklysmen (04):** Feuerausbrüche könnten Glutsalamander und Schwingdrachen vorschieben. Das ruht, bis Kataklysmen einsatzbereit ist.
+- **Kataklysmen (04):** Feuerausbrüche könnten Glutsalamander und Schwingdrachen vorschieben. Noch nicht umgesetzt, im Aschesommer stoßen Drachen bisher nicht vor.
 
 ## 8. Entscheidungen (2026-12-22)
 
