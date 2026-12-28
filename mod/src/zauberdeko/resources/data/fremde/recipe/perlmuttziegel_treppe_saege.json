@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fremde:perlmuttziegel"
+  },
+  "result": {
+    "id": "fremde:perlmuttziegel_treppe",
+    "count": 1
+  }
+}

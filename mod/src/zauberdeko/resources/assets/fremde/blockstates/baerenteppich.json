@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/baerenteppich"
+    },
+    "facing=east": {
+      "model": "fremde:block/baerenteppich",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/baerenteppich",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/baerenteppich",
+      "y": 270
+    }
+  }
+}

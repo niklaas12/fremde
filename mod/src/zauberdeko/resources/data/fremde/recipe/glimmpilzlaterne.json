@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "nnn",
+    "nxn",
+    "nnn"
+  ],
+  "key": {
+    "n": {
+      "item": "minecraft:stick"
+    },
+    "x": {
+      "item": "fremde:glimmsporen"
+    }
+  },
+  "result": {
+    "id": "fremde:glimmpilzlaterne",
+    "count": 2
+  }
+}

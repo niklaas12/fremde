@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "fremde:block/schattenschuppen",
+    "top": "fremde:block/schattenschuppen",
+    "side": "fremde:block/schattenschuppen"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fremde:block/schattenschuppen_stufe"
+    },
+    "type=top": {
+      "model": "fremde:block/schattenschuppen_stufe_oben"
+    },
+    "type=double": {
+      "model": "fremde:block/schattenschuppen"
+    }
+  }
+}

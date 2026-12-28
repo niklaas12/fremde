@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fremde:erdschuppen"
+    }
+  },
+  "result": {
+    "id": "fremde:erdschuppen_stufe",
+    "count": 6
+  }
+}

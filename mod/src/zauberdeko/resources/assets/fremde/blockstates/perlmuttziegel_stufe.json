@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fremde:block/perlmuttziegel_stufe"
+    },
+    "type=top": {
+      "model": "fremde:block/perlmuttziegel_stufe_oben"
+    },
+    "type=double": {
+      "model": "fremde:block/perlmuttziegel"
+    }
+  }
+}

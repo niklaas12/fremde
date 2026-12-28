@@ -26,6 +26,7 @@ Generatoren: `modelle` (Modell, Animation, Textur, Vorschau; nimmt Namen an), `b
 ## Aufbau
 
 - `entity/` Wesen · `wesen/` Datapack-Definition, Front, Zurückdrängen · `selten/` seltene Arten · `spawn/` Spawner, Ruhe, Stärke · `unruhe/` · `zivil/` · `welt/` Spielzeit, Ringe, Jahreszeit, gespeicherte Daten · `flug/` Flugbann · `fuerst/` Fremdfürsten · `koenig/` König in Gelb: Stück, Vorhang, Einladungen · `kryptid/` Kryptiden: Spuren, Fernrohr, Erdstall, Lichtnische, Kreuzstumpf, Kadaver, Pfennigbrot (`Bergbrot`), Vorzeichen (Ereignisse: Rotauge, Brockengespenst, Wilde Jagd) · `drache/` Drachen: Schulterbegleiter, Lager und Schuppentotem, Griff, Drachenhort (`Drachenhort`, `HortDaten`), Drachenei, Drachenblut und Drachenherz, zahme Verwandte (`Reitdrache`, `Graben`, Wyrmei, Nest), `Heiligtum` mit Siegelsteinen, Erstgeborene (`DrachenaltarBlockEntity` Ritual, `Urkampf` Kampf, `Erstgeborene` Gegenstände) · `bestiarium/`, `familie/` · `ausruestung/` · `inhalt/` Gegenstände, Blöcke, Effekte, Sounds · `befehl/` · `client/`
+- `src/zauberdeko/` Zauber für Iron's Spellbooks und Deko, eigener Einstieg `ZauberDeko`. Ressourcen dort nie von Hand ändern: `python werkzeuge/zauberdeko/inhalt.py`.
 - Daten: `data/fremde/fremde/{wesen,selten,familien,zivilisation}/*.json`, `loot_table/entities`, `recipe`.
 
 ## Neues Wesen

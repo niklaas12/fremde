@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fremde:luftschuppen"
+  },
+  "result": {
+    "id": "fremde:luftschuppen_stufe",
+    "count": 2
+  }
+}

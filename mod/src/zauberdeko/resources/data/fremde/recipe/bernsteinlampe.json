@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " c ",
+    "cbc",
+    " c "
+  ],
+  "key": {
+    "c": {
+      "item": "minecraft:copper_ingot"
+    },
+    "b": {
+      "item": "fremde:bernsteinblock"
+    }
+  },
+  "result": {
+    "id": "fremde:bernsteinlampe",
+    "count": 1
+  }
+}

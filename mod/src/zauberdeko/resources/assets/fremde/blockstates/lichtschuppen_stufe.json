@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fremde:block/lichtschuppen_stufe"
+    },
+    "type=top": {
+      "model": "fremde:block/lichtschuppen_stufe_oben"
+    },
+    "type=double": {
+      "model": "fremde:block/lichtschuppen"
+    }
+  }
+}

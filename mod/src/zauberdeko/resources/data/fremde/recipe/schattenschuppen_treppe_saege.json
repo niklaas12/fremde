@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fremde:schattenschuppen"
+  },
+  "result": {
+    "id": "fremde:schattenschuppen_treppe",
+    "count": 1
+  }
+}

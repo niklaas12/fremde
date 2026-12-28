@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#x#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:deepslate_tiles"
+    },
+    "x": {
+      "item": "fremde:drachenschuppe"
+    }
+  },
+  "result": {
+    "id": "fremde:feuerschuppen",
+    "count": 8
+  }
+}

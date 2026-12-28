@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "fremde:block/luftschuppen",
+    "top": "fremde:block/luftschuppen",
+    "side": "fremde:block/luftschuppen"
+  }
+}

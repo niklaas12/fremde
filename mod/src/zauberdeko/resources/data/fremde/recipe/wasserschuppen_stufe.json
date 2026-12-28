@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fremde:wasserschuppen"
+    }
+  },
+  "result": {
+    "id": "fremde:wasserschuppen_stufe",
+    "count": 6
+  }
+}

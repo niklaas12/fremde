@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "fremde:block/mondlaterne"
+    },
+    "hanging=true": {
+      "model": "fremde:block/mondlaterne_haengend"
+    }
+  }
+}

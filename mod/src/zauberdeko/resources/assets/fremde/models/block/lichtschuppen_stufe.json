@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "fremde:block/lichtschuppen",
+    "top": "fremde:block/lichtschuppen",
+    "side": "fremde:block/lichtschuppen"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fremde:feuerschuppen"
+    }
+  },
+  "result": {
+    "id": "fremde:feuerschuppen_stufe",
+    "count": 6
+  }
+}

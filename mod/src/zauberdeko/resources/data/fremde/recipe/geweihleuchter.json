@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " k ",
+    "wgw",
+    "gwg"
+  ],
+  "key": {
+    "k": {
+      "item": "minecraft:chain"
+    },
+    "g": {
+      "item": "fremde:geweih"
+    },
+    "w": {
+      "item": "minecraft:candle"
+    }
+  },
+  "result": {
+    "id": "fremde:geweihleuchter",
+    "count": 1
+  }
+}

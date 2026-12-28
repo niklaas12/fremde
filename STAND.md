@@ -2,14 +2,21 @@
 
 | | |
 |---|---|
-| Version | 0.4.1, Mod-ID `fremde` |
+| Version | 0.5.0, Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
-| Freiwillig angebunden | Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
+| Freiwillig angebunden | Iron's Spellbooks ab 3.16 (fünf eigene Zauber), Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
 | Umfang | 161 Arten in 39 Familien |
 | Letzte Änderung am Mod | 28.12.2026 |
-| Automatische Tests | alle grün: voller Lauf mit 562 Tests, mit den echten Mod-Jars 573 und 11 Tests |
+| Automatische Tests | alle grün: voller Lauf mit 565 Tests, mit den echten Mod-Jars 582 und 17 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
+
+## Neu in 0.5.0 (Zauber und Deko)
+
+- **Fünf Zauber** für Iron's Spellbooks: Tauschgriff, Basiliskenblick, Irrlichtreigen, Wilde Jagd, Mondlichtung. Ohne Iron's gibt es sie nicht, die Deko schon.
+- **30 Deko-Blöcke** aus Materialien der Fremden: Drachenschuppen in sechs Elementen, Perlmuttziegel, vier Lampen, Bärenfellteppich, Knochenwindspiel, Wolkenkissen, Drachenschild.
+- Quellen in `mod/src/zauberdeko`, Generator `python werkzeuge/zauberdeko/inhalt.py`. Alle Zahlen sind Startwerte.
+- Testplan: `testplans/fremde-zauber-deko-0.5.0.md`.
 
 ## Neu in 0.4.1 (Glockenweberin)
 
@@ -85,6 +92,7 @@ Der ganze Verlauf steht in `mod/NOTIZEN.md`.
 
 ## Offen
 
+- 0.5.0: Zauber und Deko sind nur in Tests geprüft. Aussehen, Wirkung und Stärke zeigt erst das Spiel.
 - Spieltests der Wellen 7a bis 8g und der Versionen 0.3.2 und 0.4.0. Fluggefühl, Kampfdauer und Schwierigkeit zeigen nur sie. Alle Zahlen sind Startwerte.
 - 0.3.0: Bossregeln und Stärke der Erstgeborenen sind nur in Tests gemessen, nicht gespielt.
 - Ein eigener Server mit dem ganzen Modpack und mehreren Spielern wurde noch nicht getestet (Last, Speicher).

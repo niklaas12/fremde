@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fremde:luftschuppen"
+    }
+  },
+  "result": {
+    "id": "fremde:luftschuppen_stufe",
+    "count": 6
+  }
+}

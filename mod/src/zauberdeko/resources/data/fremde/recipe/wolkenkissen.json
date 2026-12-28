@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ff",
+    "ww"
+  ],
+  "key": {
+    "f": {
+      "item": "fremde:wolkenflaum"
+    },
+    "w": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "id": "fremde:wolkenkissen",
+    "count": 2
+  }
+}

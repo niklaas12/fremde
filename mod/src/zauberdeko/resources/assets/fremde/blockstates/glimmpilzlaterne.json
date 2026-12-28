@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "fremde:block/glimmpilzlaterne"
+    },
+    "hanging=true": {
+      "model": "fremde:block/glimmpilzlaterne_haengend"
+    }
+  }
+}

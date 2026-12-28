@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fremde:schattenschuppen"
+    }
+  },
+  "result": {
+    "id": "fremde:schattenschuppen_stufe",
+    "count": 6
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fremde:lichtschuppen"
+    }
+  },
+  "result": {
+    "id": "fremde:lichtschuppen_treppe",
+    "count": 4
+  }
+}

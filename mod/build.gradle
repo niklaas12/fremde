@@ -138,3 +138,27 @@ neoForge.ideSyncTask generateModMetadata
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+// Zauber fuer Iron's Spells und Deko: eigener Quell- und Ressourcenordner (werkzeuge/zauberdeko erzeugt die Ressourcen).
+// Iron's ist eine weiche Abhaengigkeit, nur zum Kompilieren; ohne den Mod gibt es nur die Deko.
+sourceSets.main.java.srcDir 'src/zauberdeko/java'
+sourceSets.main.resources.srcDir 'src/zauberdeko/resources'
+dependencies {
+    compileOnly fileTree(modpack_mods) { include 'irons_spellbooks-*.jar', 'irons_lib-*.jar' }
+    gametestCompileOnly fileTree(modpack_mods) { include 'irons_spellbooks-*.jar', 'irons_lib-*.jar' }
+}
+
+// Eintraege fuer Tags aus src/zauberdeko/ergaenzt an die Dateien aus src/main anfuegen (dort teils von Generatoren geschrieben)
+tasks.named('processResources') {
+    var ergaenzt = file('src/zauberdeko/ergaenzt'), ziel = destinationDir
+    inputs.dir(ergaenzt)
+    doLast {
+        ergaenzt.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+            var z = new File(ziel, ergaenzt.toPath().relativize(f.toPath()).toString())
+            var alt = z.exists() ? new groovy.json.JsonSlurper().parse(z, 'UTF-8') : [values: []]
+            alt.values = (alt.values + new groovy.json.JsonSlurper().parse(f, 'UTF-8').values).unique()
+            z.parentFile.mkdirs()
+            z.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(alt)), 'UTF-8')
+        }
+    }
+}

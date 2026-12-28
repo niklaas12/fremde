@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fremde:block/knochenspiel"
+    },
+    "facing=east": {
+      "model": "fremde:block/knochenspiel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fremde:block/knochenspiel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fremde:block/knochenspiel",
+      "y": 270
+    }
+  }
+}

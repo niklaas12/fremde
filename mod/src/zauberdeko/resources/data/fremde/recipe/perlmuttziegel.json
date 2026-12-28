@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "pp",
+    "pp"
+  ],
+  "key": {
+    "p": {
+      "item": "fremde:perlmutt"
+    }
+  },
+  "result": {
+    "id": "fremde:perlmuttziegel",
+    "count": 4
+  }
+}

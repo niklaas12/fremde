@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fremde:erdschuppen"
+  },
+  "result": {
+    "id": "fremde:erdschuppen_stufe",
+    "count": 2
+  }
+}

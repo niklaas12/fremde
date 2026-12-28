@@ -1,0 +1,30 @@
+{
+  "values": [
+    "fremde:feuerschuppen",
+    "fremde:feuerschuppen_treppe",
+    "fremde:feuerschuppen_stufe",
+    "fremde:wasserschuppen",
+    "fremde:wasserschuppen_treppe",
+    "fremde:wasserschuppen_stufe",
+    "fremde:luftschuppen",
+    "fremde:luftschuppen_treppe",
+    "fremde:luftschuppen_stufe",
+    "fremde:erdschuppen",
+    "fremde:erdschuppen_treppe",
+    "fremde:erdschuppen_stufe",
+    "fremde:lichtschuppen",
+    "fremde:lichtschuppen_treppe",
+    "fremde:lichtschuppen_stufe",
+    "fremde:schattenschuppen",
+    "fremde:schattenschuppen_treppe",
+    "fremde:schattenschuppen_stufe",
+    "fremde:perlmuttziegel",
+    "fremde:perlmuttziegel_treppe",
+    "fremde:perlmuttziegel_stufe",
+    "fremde:perlmuttziegel_mauer",
+    "fremde:mondlaterne",
+    "fremde:glimmpilzlaterne",
+    "fremde:bernsteinlampe",
+    "fremde:drachenschild"
+  ]
+}

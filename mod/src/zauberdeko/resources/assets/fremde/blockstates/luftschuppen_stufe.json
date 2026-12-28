@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fremde:block/luftschuppen_stufe"
+    },
+    "type=top": {
+      "model": "fremde:block/luftschuppen_stufe_oben"
+    },
+    "type=double": {
+      "model": "fremde:block/luftschuppen"
+    }
+  }
+}

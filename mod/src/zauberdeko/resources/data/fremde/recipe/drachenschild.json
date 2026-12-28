@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "gsg",
+    "sxs",
+    "gsg"
+  ],
+  "key": {
+    "g": {
+      "item": "minecraft:gold_nugget"
+    },
+    "s": {
+      "item": "fremde:drachenschuppe"
+    },
+    "x": {
+      "item": "minecraft:shield"
+    }
+  },
+  "result": {
+    "id": "fremde:drachenschild",
+    "count": 1
+  }
+}

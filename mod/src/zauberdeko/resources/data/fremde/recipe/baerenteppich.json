@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "fff"
+  ],
+  "key": {
+    "f": {
+      "item": "fremde:baerenfell"
+    }
+  },
+  "result": {
+    "id": "fremde:baerenteppich",
+    "count": 2
+  }
+}

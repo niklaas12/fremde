@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "fremde:perlmuttziegel"
+    }
+  },
+  "result": {
+    "id": "fremde:perlmuttziegel_stufe",
+    "count": 6
+  }
+}
