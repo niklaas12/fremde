@@ -161,7 +161,7 @@ public class Schwingdrache extends NeutralesWesen implements Himmelsjaeger, Enem
     public boolean diebesbeute(final Player p)
     {
         return p.getUUID().equals(dieb) && level().getGameTime() < diebBis && (imFreien(p)
-                || p.isAlive() && Flugbann.fliegt(p) && p.level().getDifficulty() != Difficulty.PEACEFUL && !Flugbann.gesegnet(p) && !Flugbann.gefuerchtet(p));
+                || p.isAlive() && Flugbann.fliegt(p) && Flugbann.imFreien(p) && p.level().getDifficulty() != Difficulty.PEACEFUL && !Flugbann.gesegnet(p) && !Flugbann.gefuerchtet(p));
     }
 
     public boolean jagdbar(final LivingEntity e)
@@ -254,7 +254,7 @@ public class Schwingdrache extends NeutralesWesen implements Himmelsjaeger, Enem
                 aufgeben();
                 return;
             }
-            kreisen(ziel.position(), KREIS_RADIUS, KREIS_HOEHE + 5, 0.8);
+            kreisen(Flugbann.kreismitte(ziel), KREIS_RADIUS, KREIS_HOEHE + 5, 0.8);
             return;
         }
         warten = 0;
@@ -502,6 +502,10 @@ public class Schwingdrache extends NeutralesWesen implements Himmelsjaeger, Enem
             e.stopRiding();
             e.resetFallDistance();
             e.setDeltaMovement(Vec3.ZERO);
+            if (e instanceof net.minecraft.server.level.ServerPlayer p)
+            {
+                fantasyserver.fremde.flug.Landung.beginne(p);
+            }
         }
     }
 

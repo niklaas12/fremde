@@ -1,6 +1,6 @@
 # Wesen der Fremde – Zusammenspiel mit Kataklysmen
 
-Stand 2026-12-26 (Fremde 0.2.0). Dieses Dokument beschreibt, wie die Fremde auf die Kataklysmen des Mods Kataklysmen reagiert (`_tools/kataklysmen`, Schnittstelle in `SCHNITTSTELLE.md`, Version 1).
+Stand 2026-12-28 (Fremde 0.4.1 mit Kataklysmen 0.6.0). Dieses Dokument beschreibt, wie die Fremde auf die Kataklysmen des Mods Kataklysmen reagiert (`_tools/kataklysmen`, Schnittstelle in `SCHNITTSTELLE.md`, Version 1).
 
 > **Anbindung aktiv (2026-12-26, Wunsch des Users):** Die Fremde liest den laufenden Kataklysmus aus dem Mod Kataklysmen. Er bleibt freiwillig: Ohne ihn gibt es einen Kataklysmus nur per Befehl. Die Systeme dahinter (Front, Vorstoß, Zivilisation, Zurückdrängen) stehen in [01-grundlagen.md](01-grundlagen.md).
 
@@ -61,6 +61,11 @@ Es wirkt nur in der Oberwelt und auch auf Wesen, die schon da sind. Abschaltbar 
 - Zahme Wesen, Fremdfürsten und ihr Gefolge betrifft nichts davon.
 - Die Fährte im Bestiarium (05, Abschnitt 4) zeigt die normale Front ohne Kataklysmus.
 
+**Was der Mod Kataklysmen von seiner Seite dazugibt (ab 0.6.0, über Tags, die Fremde muss dafür nichts tun):**
+- Passende Wesen lassen im Ausbruch mit 20 % das Event-Material fallen, wenn ein Spieler sie tötet. Nur in der Oberwelt, nicht bei zahmen und Jungtieren. Friedliche Arten (Reifgams, Schneehermelin, Staubläufer, Sporenhirsch, Irrlicht, Nebeleule) gehören nicht dazu.
+- Frostwolf, Glutschakal und Dornling helfen dem passenden Boss. In der Arena (Dimension `kataklysmen:riss`) gilt der Aufruhr nicht, dort haben sie ihre normalen Werte. Ihr Tod dort verschiebt die Front nicht.
+- Die vier Fremdfürsten können ein Omen fallen lassen. Pelze, Tees, Tränke, Lampen und fünf Zutaten der Fremde zählen bei Kälte, Hitze, Licht und den Talismanen mit.
+
 ## 5. Befehle
 
 | Befehl | Wirkung |
@@ -76,7 +81,8 @@ Es wirkt nur in der Oberwelt und auch auf Wesen, die schon da sind. Abschaltbar 
 - `welt/Kataklysmus.java` liest `KataklysmenApi.aktivesEvent` und `phase` über Reflexion. Beim Bauen hängt die Fremde nicht vom anderen Mod ab, in der `mods.toml` steht er als optional ab 0.2.
 - Die Rechnung steckt in `Vorkommen.berechne`, die Werte in den Wesen-Dateien unter `vorstoss.kataklysmus`. Unbekannte Schlüssel meldet die Prüfung beim Laden.
 - **Tests:** `KataklysmusTests` (Vorstoß, Erzwingen, Daten) und `AufruhrTests` (Verhalten). Insgesamt 544 GameTests, alle grün. Dass die Fremde den echten Mod Kataklysmen in allen Phasen richtig liest, prüft `VerbundTests` im Mod Botanik, dort laufen alle unsere Mods zusammen.
-- **Nicht im Spiel geprüft.** Testplan: [testplans/fremde-kataklysmen.md](testplans/fremde-kataklysmen.md).
+- **Mit den echten Mods geprüft (2026-12-28):** Server mit Fremde 0.4.1 und Kataklysmen 0.6.0, alle fünf Kataklysmen per `/kataklysmen start` und `phase active`. Der Ausbruch kommt an, Vorzeichen und Nachwirkung zählen nicht. Tempo und Sicht der Getriebenen steigen und gehen danach zurück, die Sicht der übrigen halbiert sich, alle fünf Treffer-Effekte wirken. In der Arena bleibt das Tempo normal. Nicht geprüft: Zug zum Spawn, Unterschlupf, Spawns und Material-Drops.
+- **Vom User noch nicht gespielt.** Testplan: [testplans/fremde-kataklysmen.md](testplans/fremde-kataklysmen.md).
 
 ## 7. Offene Fragen
 

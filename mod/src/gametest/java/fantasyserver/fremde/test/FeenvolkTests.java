@@ -135,6 +135,43 @@ public class FeenvolkTests
         });
     }
 
+    /** Ohne Truhe, mit voller Truhe oder nur mit einer Schatztruhe bleibt das Feld stehen. Eine Truhe in 28 Bloecken findet er. */
+    @GameTest(template = TEMPLATE, batch = "feenvolk_truhe", timeoutTicks = 400)
+    public static void gnomErntetNurMitTruhe(final GameTestHelper h)
+    {
+        final BlockPos p = plattform(h, 48, Blocks.FARMLAND, 5, 4, true);
+        sobaldGeladen(h, p, 32, () -> {
+            final var l = h.getLevel();
+            final BlockPos fern = p.east(28);
+            l.setBlock(p, Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7), 2);
+            final Gnom g = starr(h, FremdeEntities.GNOM.get(), p.west(2));
+            g.setzeZuhause(p);
+            final boolean ohne = g.kannAbliefern(l, p) || g.ernte(l, p);
+            l.setBlock(fern, Blocks.CHEST.defaultBlockState(), 2);
+            final ChestBlockEntity c = (ChestBlockEntity) l.getBlockEntity(fern);
+            c.setLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
+            final boolean schatz = g.kannAbliefern(l, p) || g.ernte(l, p);
+            c.setLootTable(null);
+            for (int i = 0; i < c.getContainerSize(); i++)
+            {
+                c.setItem(i, new ItemStack(Items.STICK, 64));
+            }
+            final boolean voll = g.kannAbliefern(l, p) || g.ernte(l, p);
+            final int alter = l.getBlockState(p).getValue(CropBlock.AGE);
+            c.clearContent();
+            final boolean frei = g.kannAbliefern(l, p) && g.ernte(l, p);
+            final int weizen = c.countItem(Items.WHEAT);
+            final boolean liegt = !l.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(4)).isEmpty();
+            c.clearContent();
+            l.setBlock(fern, Blocks.AIR.defaultBlockState(), 2);
+            g.discard();
+            abbauen(h, p, 5, 4);
+            h.assertTrue(!ohne && !schatz && !voll && alter == 7, "erntet nicht: ohne " + ohne + ", Schatz " + schatz + ", voll " + voll);
+            h.assertTrue(frei && weizen >= 1 && !liegt, "erntet in die ferne Truhe: " + frei + ", " + weizen + ", liegt " + liegt);
+            h.succeed();
+        });
+    }
+
     @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 200)
     public static void mahrUndHuehnergott(final GameTestHelper h)
     {

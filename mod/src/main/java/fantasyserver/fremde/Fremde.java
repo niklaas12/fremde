@@ -96,6 +96,7 @@ public class Fremde
             fantasyserver.fremde.spawn.Wolkenmeer.onServerTick(event.getServer());
             fantasyserver.fremde.inhalt.Entrueckung.onServerTick(event.getServer());
             fantasyserver.fremde.koenig.Vorhang.onServerTick(event.getServer());
+            fantasyserver.fremde.fuerst.Bossregeln.onServerTick(event.getServer());
         });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, fantasyserver.fremde.spawn.Staerke::onJoin);
         fantasyserver.fremde.drache.Drachenhort.register(NeoForge.EVENT_BUS);
@@ -103,6 +104,9 @@ public class Fremde
         fantasyserver.fremde.drache.Drachengabe.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Elementkreis.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Urkampf.register(NeoForge.EVENT_BUS);
+        // Nach Koenig und Urkampf: Deren Grenze je Treffer gilt zuerst, dann der Vorrat
+        fantasyserver.fremde.fuerst.Bossregeln.register(NeoForge.EVENT_BUS);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> fantasyserver.fremde.fuerst.Bossregeln.vergessen());
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.kompat.Zauberschutz::onJoin);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, fantasyserver.fremde.kompat.Riesentoeter::onSchaden);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Bestiarium::onFinalizeSpawn);
@@ -162,6 +166,8 @@ public class Fremde
         fantasyserver.fremde.drache.Schulter.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Lager.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Griff.register(NeoForge.EVENT_BUS);
+        fantasyserver.fremde.flug.Landung.register(NeoForge.EVENT_BUS);
+        fantasyserver.fremde.welt.Ringwechsel.register(modBus, NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Zurueckdraengen::onDeath);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> {
             event.addListener(new WesenRegister());
@@ -188,6 +194,7 @@ public class Fremde
             fantasyserver.fremde.selten.Selten.zuruecksetzen();
             fantasyserver.fremde.fuerst.Fuersten.zuruecksetzen();
             fantasyserver.fremde.flug.Flugbann.zuruecksetzen();
+            fantasyserver.fremde.flug.Landung.zuruecksetzen();
             fantasyserver.fremde.spawn.Wolkenmeer.zuruecksetzen();
         });
     }

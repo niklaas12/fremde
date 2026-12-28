@@ -1,15 +1,42 @@
-# Wesen der Fremde – Stand 26.12.2026
+# Wesen der Fremde – Stand 28.12.2026
 
 | | |
 |---|---|
-| Version | 0.2.0, Mod-ID `fremde` |
+| Version | 0.4.1, Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
 | Freiwillig angebunden | Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
 | Umfang | 161 Arten in 39 Familien |
-| Letzte Änderung am Mod | 26.12.2026 |
-| Automatische Tests | alle grün: zwei volle Läufe mit je 544 Tests, mit den echten Mod-Jars 555 und 11 Tests |
+| Letzte Änderung am Mod | 28.12.2026 |
+| Automatische Tests | alle grün: voller Lauf mit 562 Tests, mit den echten Mod-Jars 573 und 11 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
+
+## Neu in 0.4.1 (Glockenweberin)
+
+- Die Glockenweberin ertrinkt nicht mehr im Wasser. Testplan: `testplans/fremde-rueckmeldung.md`, Test 7.
+
+## Neu in 0.4.0 (Greifenhorste)
+
+- **Windreißer und Sturmschwinge** haben Nester und verteidigen sie.
+- **Höhere Spawnrate** in der Wildnis, an bewohnten Orten bleibt die alte.
+- **Schriftzug** in der Bildmitte beim Betreten eines Rings. Testplan: `testplans/fremde-horste-0.4.0.md`.
+
+## Neu in 0.3.2 (vier Fixes)
+
+- Drachenrüstungen zeigen ihre Wirkung, Flugjäger lassen Höhlen in Ruhe, sichere Landung nach Treffern im Flug. Testplan: `testplans/fremde-fixes-0.3.2.md`.
+
+## Neu in 0.3.1 (Gnome)
+
+- Gnome kommen viel seltener (etwa einer je Nacht statt ständig bis zu drei), tragen die Ernte bis zu 32 statt 8 Blöcke weit und ernten nur, wenn eine Truhe oder ein Fass mit Platz da ist (`10`, Abschnitt 3.8). Testplan: `testplans/fremde-feenvolk.md`, Test 4.
+
+## Neu in 0.3.0 (Bossregeln, stärkere Erstgeborene)
+
+- **Bossregeln gegen sehr starke Ausrüstung**, übernommen aus Kataklysmen: Mindestdauer, Schutz vor „Executing“, Mindesttreffer, Wunde, Einschlag beim Stehenbleiben. Gelten für alle großen Gegner, je nach Stärke anteilig (`02-wesen.md`, Abschnitt 1.7).
+- **Erstgeborene auf 90 % der Kataklysmen-Bosse:** mehr Leben und Schaden auf Haven, Nachsetzen, kürzere Pausen, Wachstum mit der Zahl der Gegner. Ihr Odem trifft jetzt auch den, der dicht vor ihnen steht (`13`, Abschnitt 19.2).
+- **Drachenruf und letzter Atem sagen, was zu tun ist:** große Schrift, dazu bis zuletzt die Anzeige, ob die Deckung reicht. Der Drachenruf lässt 4 statt 3 Sekunden Zeit (`13`, Abschnitt 19.3).
+- **Zahme Drachenverwandte** kehren nach einigen Spieltagen zurück, statt endgültig zu sterben (`13`, Abschnitt 17.4).
+- **Schutz für alte Welten:** Ein Test schlägt Alarm, wenn eine ID verschwindet oder ein gespeicherter Stand nicht mehr lesbar ist.
+- Testplan: `testplans/fremde-welle9a.md`.
 
 ## Neu in 0.2.0 (Kataklysmen)
 
@@ -43,37 +70,34 @@
 - Neue Modelle: Irrlicht, Elfentanz, Rindenhüter, Kristallhäuter. Überarbeitet: Fee, Nebelkröte, Unkenkönig, Klabautermann, Weidenmutter, Bewegungen von Moosbock und Glutwurm.
 - Drachenherz abgeschwächt, der Fahle Gast gibt die Einladung immer, die Glockenweberin überlebt an Land.
 
-## Neu seit dem Paket vom 22.12.2026 (Stand Welle 7b)
+## Neu seit dem Paket vom 23.12.2026 (Version 0.1.0)
 
-| Welle | Inhalt | Testplan |
+| Version | Inhalt | Testplan |
 |---|---|---|
-| 7c | Drachenhort, Hortwächter, Drachenei, Drachenblut und Drachenherz | `fremde-welle7c.md` |
-| Basilisk | Basilisk und Spiegelschild | `fremde-basilisk.md` |
-| 8a | Feuerdrache (früher Hortdrache) und Erddrache in den Stufen Jung, Erwachsen, Alt, Uralt | `fremde-welle8a.md` |
-| 8b | eigener Drache: Ei ausbrüten oder Jungdrachen bezwingen, wachsen, reiten, fliegen | `fremde-welle8b.md` |
-| 8c | Wasserdrache und Luftdrache | `fremde-welle8c.md` |
-| 8d | Lichtdrache, Schattendrache und Kreis der Elemente | `fremde-welle8d.md` |
-| Formen | jedes Element mit eigener Grundform, größere Flügel, Erddrache ohne Flügel | `fremde-drachenformen.md` |
-| 8e | Schwingdrache, Lindwurm und Wyrm zum Reiten, Rüstungen für alle Elemente | `fremde-welle8e.md` |
-| 8f | Heilige Drachen mit Heiligtum | `fremde-welle8f.md` |
-| 8g | Erstgeborene als Endgegner, Drachenaltar, Urschuppen | `fremde-welle8g.md` |
+| 0.1.3 | Im Heimatland spawnen keine Fremden mehr | – |
+| 0.1.4 | Unruhe steigt durch eigene Taten, Unbeteiligte an bewohnten Orten bleiben verschont | – |
+| 0.3.0 | Bossregeln, deutlich stärkere Erstgeborene | – |
+| 0.3.1 | Gnome ernten nur noch mit Truhe, suchen sie weiter weg und spawnen seltener | – |
+| 0.3.2 | Drachenrüstungen zeigen ihre Wirkung, Flugjäger lassen Höhlen in Ruhe, sichere Landung nach Treffern | `fremde-fixes-0.3.2.md` |
+| 0.4.0 | Windreißer und Sturmschwinge haben Nester und verteidigen sie, höhere Spawnrate in der Wildnis, Schriftzug beim Betreten eines Rings | `fremde-horste-0.4.0.md` |
 
-Damit ist das Drachenkonzept (`13-echte-drachen.md`) vollständig gebaut. Der ganze Verlauf steht in `mod/NOTIZEN.md`.
+Der ganze Verlauf steht in `mod/NOTIZEN.md`.
 
 ## Offen
 
-- Spieltests der Wellen 7a bis 8g. Fluggefühl, Kampfdauer und Schwierigkeit zeigen nur sie. Alle Zahlen sind Startwerte.
+- Spieltests der Wellen 7a bis 8g und der Versionen 0.3.2 und 0.4.0. Fluggefühl, Kampfdauer und Schwierigkeit zeigen nur sie. Alle Zahlen sind Startwerte.
+- 0.3.0: Bossregeln und Stärke der Erstgeborenen sind nur in Tests gemessen, nicht gespielt.
+- Ein eigener Server mit dem ganzen Modpack und mehreren Spielern wurde noch nicht getestet (Last, Speicher).
 - 0.2.0: Die Anbindung an den Mod Kataklysmen ist umgesetzt (04, Abschnitte 2 bis 4), aber noch nicht im Spiel geprüft.
 
 Noch zu entscheiden:
 
-1. Soll der Wasserdrache weiter fliegen?
-2. Soll ein bezwungener Drache bis Alt wachsen (so ist es jetzt) oder nur bis Erwachsen?
-3. Sollen Drachenverwandte endgültig sterben (so ist es jetzt) oder zurückkehren?
-4. Soll man beim Tauchen mit dem Wyrm weiter nichts sehen?
-5. Soll der eigene Heilige Drache etwas Besonderes können?
-6. Ist der Preis von drei Drachenherzen für einen Erstgeborenen richtig?
-7. Passen die Namen „Erstgeboren“ und „Drachenverwandte“?
+1. Soll man beim Tauchen mit dem Wyrm weiter nichts sehen?
+2. Soll der eigene Heilige Drache etwas Besonderes können?
+3. Ist der Preis von drei Drachenherzen für einen Erstgeborenen richtig?
+4. Passen die Namen „Erstgeboren“ und „Drachenverwandte“?
+
+Entschieden am 26.12.2026: Der Wasserdrache fliegt weiter. Ein bezwungener Drache wächst bis Alt. Zahme Drachenverwandte kehren zurück.
 
 ## Weiterarbeiten
 

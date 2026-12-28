@@ -49,6 +49,9 @@ public final class Spawner
 {
     public static final double CAP_RADIUS = 128;
     private static final int VERSUCHE_ORT = 6;
+    /** An bewohnten Orten kommt so viel wie vor der Erhoehung vom 2026-12-27. */
+    private static final double BEWOHNT_CHANCE = 0.6;
+    private static final int BEWOHNT_CAP = 4;
     private static int ticks;
 
     /**
@@ -348,7 +351,9 @@ public final class Spawner
             return 0;
         }
         final Stufe stufe = Unruhe.stufe(level.getServer(), ppos);
-        double chance = chance(stufe);
+        final double zivil = Zivilisation.grad(level, ppos);
+        // Ruhe fuer Bauende: Die hoehere Spawnrate gilt nur in der Wildnis
+        double chance = chance(stufe) * (Ruhe.bewohnt(zivil) ? BEWOHNT_CHANCE : 1);
         if (stufe.ordinal() >= Stufe.AUFGEWUEHLT.ordinal() && !level.isDay())
         {
             chance = Math.min(1.0, chance * 1.3);
@@ -358,7 +363,6 @@ public final class Spawner
             return 0;
         }
         final int ringSpieler = Ringe.ring(Ringe.ringWert(level, ppos));
-        final double zivil = Zivilisation.grad(level, ppos);
         final String saison = Jahreszeit.aktuell(level);
         // Ein Wurf fuer alle Orte dieses Versuchs, sonst kaeme Seltenes durch die Wiederholungen oefter
         final double wurf = zufall.nextDouble();
@@ -389,7 +393,8 @@ public final class Spawner
             int platz = frei;
             if (Ruhe.feindlich(def))
             {
-                platz = Math.min(platz, Config.RUHE_CAP_FEINDLICH.get() - anzahlFeindlichNahe(level, ppos));
+                platz = Math.min(platz, (Ruhe.bewohnt(zivil) ? Math.min(BEWOHNT_CAP, Config.RUHE_CAP_FEINDLICH.get()) : Config.RUHE_CAP_FEINDLICH.get())
+                        - anzahlFeindlichNahe(level, ppos));
                 if (platz <= 0 || zufall.nextDouble() >= Ruhe.feindAnteil(zivil))
                 {
                     return 0;

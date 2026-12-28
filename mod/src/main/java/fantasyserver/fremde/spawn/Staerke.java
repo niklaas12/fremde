@@ -117,7 +117,7 @@ public final class Staerke
             return;
         }
         final int stufe = ApotheosisStufe.stufe(spieler);
-        mob.getPersistentData().putInt(STUFE_MARKE, stufe + 1);
+        merkeStufe(mob, stufe);
         final float anteil = mob.getMaxHealth() > 0 ? mob.getHealth() / mob.getMaxHealth() : 1f;
         if (fuerst)
         {
@@ -143,10 +143,20 @@ public final class Staerke
      */
     public static void fuerstProfil(final Mob mob, final int stufe)
     {
-        modifikator(mob, Attributes.MAX_HEALTH, STUFE_LEBEN, stufenWert(Config.FUERST_LEBEN.get(), stufe, 1) - 1);
-        modifikator(mob, Attributes.ATTACK_DAMAGE, STUFE_SCHADEN, stufenWert(Config.FUERST_SCHADEN.get(), stufe, 1) - 1);
+        final boolean erst = mob instanceof fantasyserver.fremde.entity.EchterDrache d && d.erstgeboren();
+        modifikator(mob, Attributes.MAX_HEALTH, STUFE_LEBEN, stufenWert((erst ? Config.ERST_LEBEN : Config.FUERST_LEBEN).get(), stufe, 1) - 1);
+        modifikator(mob, Attributes.ATTACK_DAMAGE, STUFE_SCHADEN, stufenWert((erst ? Config.ERST_SCHADEN : Config.FUERST_SCHADEN).get(), stufe, 1) - 1);
         durchschlag(mob, ATTR_RUESTUNGSDURCHSCHLAG, stufenWert(Config.FUERST_RUESTUNGSDURCHSCHLAG.get(), stufe, 0));
         durchschlag(mob, ATTR_SCHUTZDURCHSCHLAG, stufenWert(Config.FUERST_SCHUTZDURCHSCHLAG.get(), stufe, 0));
+    }
+
+    /** Ein Drache wird erst nach dem Erscheinen zum Erstgeborenen: Dann gelten dessen Werte statt der eines Fuersten. */
+    public static void profilErneuern(final Mob mob)
+    {
+        if (mob.getAttribute(Attributes.MAX_HEALTH).hasModifier(STUFE_LEBEN))
+        {
+            fuerstProfil(mob, stufe(mob));
+        }
     }
 
     private static void durchschlag(final Mob mob, final String attribut, final double wert)
@@ -193,6 +203,18 @@ public final class Staerke
     public static double eliteChance(final WesenDefinition def, final Stufe stufe, final int ring, final double zivilGrad)
     {
         return eliteChance(def, stufe, ring, zivilGrad, Config.ELITE_CHANCEN.get(), Config.ELITE_FAKTOR_RING0.get(), Config.RUHE_SCHWELLE.get());
+    }
+
+    /** Welt-Stufe, nach der dieses Wesen skaliert wurde (0 Haven bis 4 Pinnacle), ohne Skalierung 0. */
+    public static int stufe(final Mob mob)
+    {
+        return Math.max(0, mob.getPersistentData().getInt(STUFE_MARKE) - 1);
+    }
+
+    /** Merkt sich die Welt-Stufe, ohne etwas zu skalieren (Tests). */
+    public static void merkeStufe(final Mob mob, final int stufe)
+    {
+        mob.getPersistentData().putInt(STUFE_MARKE, stufe + 1);
     }
 
     /** Welt-Stufe des Spielers (0 Haven bis 4 Pinnacle), -1 ohne Apotheosis. */

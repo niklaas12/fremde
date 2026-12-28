@@ -12,8 +12,8 @@
 
 **Wo:** Wildnis bei x 7000 — **Weg dorthin:** Trank des Fliegens (Apotheosis) trinken und abheben
 
-- [ ] Etwa 1 Minute geradeaus fliegen. `/fremde flug` zeigt, dass die Flugzeit steigt und der Ort ein „Jagdgebiet“ ist
-- [ ] Das soll passieren: Nach 20 Sekunden oder etwas später erscheinen 2 bis 3 graue Falken über einem und kreisen
+- [ ] Einige Minuten geradeaus fliegen. `/fremde flug` zeigt, dass die Flugzeit steigt und der Ort ein „Jagdgebiet“ ist
+- [ ] Das soll passieren: Nach 60 Sekunden oder später (es kann ein paar Minuten dauern) erscheinen 1 bis 2 graue Falken über einem und kreisen
 - [ ] Die Falken stoßen herab. Nach einem Treffer endet der Flug, man sinkt langsam zu Boden (Langsamer Fall), und es gibt keinen Fallschaden
 - [ ] Oben links erscheint der Effekt „Flugbann“ mit dem Symbol einer Feder mit rotem Riss
 - [ ] Das darf nicht passieren: Absturz mit Fallschaden oder Tod

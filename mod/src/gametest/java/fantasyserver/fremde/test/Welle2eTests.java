@@ -104,10 +104,10 @@ public class Welle2eTests
         h.assertFalse(Flugbann.frei(2, 0), "Ring 2 in der Wildnis ist Jagdgebiet");
         h.assertTrue(Flugbann.frei(3, 0.5), "Bewohnte Orte sind frei");
 
-        // Chance steigt mit Ring und Flugzeit, hoechstens 90 %
+        // Chance steigt mit Ring und Flugzeit, hoechstens 40 %
         h.assertTrue(Flugbann.jagdChance(4, 0) > Flugbann.jagdChance(1, 0), "Chance steigt mit dem Ring");
         h.assertTrue(Flugbann.jagdChance(2, 30) > Flugbann.jagdChance(2, 0), "Chance steigt mit der Flugzeit");
-        h.assertTrue(Flugbann.jagdChance(4, 10_000) <= 0.9, "Hoechstens 90 %");
+        h.assertTrue(Flugbann.jagdChance(4, 10_000) <= 0.4, "Hoechstens 40 %");
 
         // Versuche erst ab der Schwelle, dann alle 5 Sekunden
         h.assertFalse(Flugbann.versuchFaellig(380, 400, 20), "Vor der Schwelle kein Versuch");
@@ -136,6 +136,17 @@ public class Welle2eTests
         h.assertTrue(z.flugTicks() == 220 && z.bodenTicks() == 0, "Weiterfliegen setzt die Bodenzeit zurueck");
         z.schritt(false, 30 * 20, 600);
         h.assertTrue(z.flugTicks() == 0, "Nach 30 Sekunden am Boden beginnt die Flugzeit bei 0");
+
+        // Nach einer Jagd ist Ruhe: Die Flugzeit waechst erst nach der Pause wieder
+        z.schritt(true, 20, 600);
+        z.gejagt(60);
+        for (int i = 0; i < 3; i++)
+        {
+            z.schritt(true, 20, 600);
+        }
+        h.assertTrue(z.flugTicks() == 0, "In der Jagdpause keine Flugzeit: " + z.flugTicks());
+        z.schritt(true, 20, 600);
+        h.assertTrue(z.flugTicks() == 20, "Danach waechst sie wieder");
 
         // Die Testwelt liegt Millionen Bloecke vom Spawn entfernt (Ring 4): Wer dort fliegt, sammelt Flugzeit und ist Beute.
         // Machen Zivilisationsbloecke anderer Tests den Ort bewohnt, gilt das Gegenteil.

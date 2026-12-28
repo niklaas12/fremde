@@ -376,7 +376,7 @@ def main():
             "block": "fremde:" + name, "stats": {"maxEterna": 0, "eterna": 0, "quanta": quanta, "arcana": arcana, "clues": 0}})
     for (raum, name), arten in listen(wesen()).items():
         tag(raum, "entity_type", name, arten)
-    tag("carryon", "block", "block_blacklist", ["fremde:drachenaltar", "fremde:siegelstein", "fremde:schwingennest", "fremde:wyrmei", "fremde:drachenei", "fremde:drachenhort", "fremde:erddrachenei", "fremde:knochenhort", "fremde:lichtdrachenei", "fremde:lichtnische", "fremde:luftdrachenei", "fremde:schattendrachenei", "fremde:schuppentotem", "fremde:spur", "fremde:wasserdrachenei"])
+    tag("carryon", "block", "block_blacklist", ["fremde:drachenaltar", "fremde:siegelstein", "fremde:greifenhorst", "fremde:schwingennest", "fremde:wyrmei", "fremde:drachenei", "fremde:drachenhort", "fremde:erddrachenei", "fremde:knochenhort", "fremde:lichtdrachenei", "fremde:lichtnische", "fremde:luftdrachenei", "fremde:schattendrachenei", "fremde:schuppentotem", "fremde:spur", "fremde:wasserdrachenei"])
     # LiteMiner: der Riesenhammer schlaegt schon selbst 3 mal 3
     tag("liteminer", "item", "excluded_tools", ["fremde:riesenhammer", "fremde:wyrmschaufel"])
     licht()

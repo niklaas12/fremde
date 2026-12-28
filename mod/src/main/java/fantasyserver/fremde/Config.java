@@ -51,6 +51,18 @@ public final class Config
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> FUERST_RUESTUNGSDURCHSCHLAG;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> FUERST_SCHUTZDURCHSCHLAG;
     public static final ModConfigSpec.DoubleValue RIESENTOETER_BEZUG;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> ERST_LEBEN;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> ERST_SCHADEN;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> ERST_NACHSETZEN;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> ERST_PAUSEN;
+    public static final ModConfigSpec.DoubleValue ERST_GRUPPE_LEBEN;
+    public static final ModConfigSpec.DoubleValue ERST_GRUPPE_SCHADEN;
+    public static final ModConfigSpec.BooleanValue BOSS_REGELN;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> BOSS_MINDEST_SEK;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> BOSS_MINDEST_TREFFER;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> BOSS_WUNDE;
+    public static final ModConfigSpec.DoubleValue BOSS_STEHEN_SEK;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> BOSS_STEHEN_SCHADEN;
 
     public static final ModConfigSpec.BooleanValue BEZIEHUNGEN;
     public static final ModConfigSpec.BooleanValue AUFRUHR;
@@ -105,8 +117,12 @@ public final class Config
     public static final ModConfigSpec.IntValue FLUGBANN_DAUER;
     public static final ModConfigSpec.IntValue FLUGBANN_FLUGZEIT;
     public static final ModConfigSpec.IntValue FLUGBANN_BODENZEIT;
+    public static final ModConfigSpec.IntValue FLUGBANN_JAGDPAUSE;
     public static final ModConfigSpec.IntValue FLUGBANN_CAP_SPIELER;
     public static final ModConfigSpec.IntValue FLUGBANN_BANNFELD;
+    public static final ModConfigSpec.DoubleValue HORST_CHANCE;
+    public static final ModConfigSpec.IntValue HORST_CAP;
+    public static final ModConfigSpec.BooleanValue RING_SCHRIFTZUG;
 
     public static final ModConfigSpec.DoubleValue BESTIARIUM_ABSTAND;
     public static final ModConfigSpec.IntValue BESTIARIUM_DAUER;
@@ -194,13 +210,13 @@ public final class Config
                 .defineInRange("intervallSekunden", 10, 1, 600);
         SPAWNER_CAP_SPIELER = BUILDER
                 .comment("Hoechstens so viele Wesen im Umkreis von 128 Bloecken um einen Spieler")
-                .defineInRange("capProSpieler", 8, 0, 100);
+                .defineInRange("wesenProSpieler", 12, 0, 100);
         SPAWNER_CAP_GLOBAL = BUILDER
                 .comment("Hoechstens so viele geladene Wesen in der Oberwelt")
-                .defineInRange("capGlobal", 60, 0, 1000);
+                .defineInRange("wesenGlobal", 100, 0, 1000);
         SPAWNER_CHANCEN = BUILDER
                 .comment("Chance je Versuch nach Unruhe-Stufe: Still, Wachsam, Unruhig, Aufgewuehlt, Erwacht")
-                .defineList("chanceProStufe", List.of(0.15, 0.25, 0.4, 0.55, 0.75), () -> 0.5, o -> o instanceof Double d && d >= 0 && d <= 1);
+                .defineList("chanceJeStufe", List.of(0.25, 0.4, 0.6, 0.75, 0.9), () -> 0.5, o -> o instanceof Double d && d >= 0 && d <= 1);
         SPAWNER_ABSTAND_MIN = BUILDER
                 .comment("Mindestabstand zum naechsten Spieler beim Spawnen")
                 .defineInRange("abstandMin", 24, 8, 128);
@@ -246,6 +262,49 @@ public final class Config
                 .defineInRange("currentHpDeckel", 100.0, 0.0, 1000000.0);
         BUILDER.pop();
 
+        BUILDER.comment("Erstgeborene Drachen: 90 % der Bosse aus dem Mod Kataklysmen. Die Listen gelten je Welt-Stufe (Haven bis Pinnacle)").push("erstgeborene");
+        ERST_LEBEN = BUILDER
+                .comment("Vielfaches des Grundlebens (2230) je Stufe")
+                .defineList("lebenFaktor", List.of(1.0, 2.43, 6.5, 16.1, 36.3), () -> 1.0, o -> o instanceof Double d && d >= 1 && d <= 1000);
+        ERST_SCHADEN = BUILDER
+                .comment("Vielfaches des Grundschadens (35) je Stufe, gilt auch fuer Faehigkeiten")
+                .defineList("schadenFaktor", List.of(1.0, 1.4, 2.3, 3.7, 6.4), () -> 1.0, o -> o instanceof Double d && d >= 1 && d <= 1000);
+        ERST_NACHSETZEN = BUILDER
+                .comment("Nachsetzen: So oft (Sekunden) schlagen zusaetzlich drei weisse Kreise bei den Spielern ein. 0 = nie")
+                .defineList("nachsetzenSekunden", List.of(0.0, 11.0, 9.0, 7.8, 6.7), () -> 0.0, o -> o instanceof Double d && d >= 0 && d <= 600);
+        ERST_PAUSEN = BUILDER
+                .comment("Pausen vor dem naechsten Odem, Schwanzhieb und Sturzflug: 1 = normal, 0.5 = halb so lang")
+                .defineList("pausenFaktor", List.of(1.0, 0.96, 0.81, 0.7, 0.59), () -> 1.0, o -> o instanceof Double d && d >= 0.1 && d <= 10);
+        ERST_GRUPPE_LEBEN = BUILDER
+                .comment("Mehr Leben je weiterem Mitkaempfer (0.675 = 67,5 %), ab dem sechsten zwei Drittel davon")
+                .defineInRange("lebenJeSpieler", 0.675, 0.0, 10.0);
+        ERST_GRUPPE_SCHADEN = BUILDER
+                .comment("Mehr Schaden je weiterem Mitkaempfer, hoechstens das Doppelte")
+                .defineInRange("schadenJeSpieler", 0.09, 0.0, 10.0);
+        BUILDER.pop();
+
+        BUILDER.comment("Bossregeln gegen sehr starke Ausruestung, wie im Mod Kataklysmen. Die Listen gelten je Welt-Stufe (Haven bis Pinnacle) fuer den "
+                + "Koenig in Gelb. Andere bekommen einen Teil davon: Erstgeborene 90 %, Fremdfuersten die Haelfte.").push("bossregeln");
+        BOSS_REGELN = BUILDER
+                .comment("Alle Regeln dieses Abschnitts, auch der Schutz vor Effekten, die ohne Treffer toeten (Affix Executing)")
+                .define("aktiv", true);
+        BOSS_MINDEST_SEK = BUILDER
+                .comment("So viele Sekunden haelt sein Leben wenigstens, egal wie stark die Gruppe ist. 0 = keine Grenze")
+                .defineList("mindestSekunden", List.of(90.0, 105.0, 120.0, 135.0, 150.0), () -> 0.0, o -> o instanceof Double d && d >= 0 && d <= 3600);
+        BOSS_MINDEST_TREFFER = BUILDER
+                .comment("Ein voller Treffer nimmt wenigstens diesen Anteil am Leben des Spielers, ein schwaecherer entsprechend weniger. Ausgewichenes und Geblocktes nimmt nichts")
+                .defineList("mindestTreffer", List.of(0.0, 0.03, 0.06, 0.1, 0.15), () -> 0.0, o -> o instanceof Double d && d >= 0 && d <= 1);
+        BOSS_WUNDE = BUILDER
+                .comment("Wunde: Vier Sekunden nach einem Treffer kommt je Sekunde hoechstens dieser Anteil am Leben zurueck, Schutzherzen eingeschlossen. 1 = ohne Grenze")
+                .defineList("wundHeilung", List.of(1.0, 0.4, 0.15, 0.06, 0.03), () -> 1.0, o -> o instanceof Double d && d >= 0 && d <= 1);
+        BOSS_STEHEN_SEK = BUILDER
+                .comment("Wer im Kampf so viele Sekunden auf einem Fleck bleibt, bekommt dort einen Einschlag ab (roter Kreis, gut eine Sekunde vorher). 0 = nie")
+                .defineInRange("stehenSekunden", 3.0, 0.0, 60.0);
+        BOSS_STEHEN_SCHADEN = BUILDER
+                .comment("Schaden dieses Einschlags als Anteil am Leben des Spielers, Ruestung hilft nicht. Jeder weitere in Folge ist um die Haelfte staerker")
+                .defineList("stehenSchaden", List.of(0.1, 0.12, 0.15, 0.18, 0.2), () -> 0.0, o -> o instanceof Double d && d >= 0 && d <= 1);
+        BUILDER.pop();
+
         BUILDER.comment("Ruhe fuer Bauende: Zivilisation schuetzt vor feindlichen Wesen, dort steigt die Unruhe nie").push("ruhe");
         BEZIEHUNGEN = BUILDER
                 .comment("Die Wesen der Fremde jagen, bekaempfen und besuchen einander (Entity-Tags fremde:beute/..., rivalen/..., freunde/...)")
@@ -263,8 +322,8 @@ public final class Config
                 .comment("Mindestanteil feindlicher Spawns in voller Zivilisation")
                 .defineInRange("feindMinimum", 0.1, 0.0, 1.0);
         RUHE_CAP_FEINDLICH = BUILDER
-                .comment("Hoechstens so viele feindliche Wesen im Umkreis von 128 Bloecken um einen Spieler (Teil von capProSpieler)")
-                .defineInRange("capFeindlichProSpieler", 4, 0, 100);
+                .comment("Hoechstens so viele feindliche Wesen im Umkreis von 128 Bloecken um einen Spieler (Teil von wesenProSpieler), an bewohnten Orten hoechstens 4")
+                .defineInRange("feindeProSpieler", 6, 0, 100);
         BUILDER.pop();
 
         BUILDER.comment("Zurueckdraengen: Kills im vordersten Ring schieben die Front eines Wesens nach aussen").push("rueckdraengen");
@@ -306,6 +365,12 @@ public final class Config
                 .defineInRange("faktorLegenden", 1.0, 0.0, 100.0);
         BUILDER.pop();
 
+        BUILDER.push("anzeige");
+        RING_SCHRIFTZUG = BUILDER
+                .comment("Wer einen Ring betritt, sieht dessen Namen gross auf dem Bildschirm")
+                .define("ringSchriftzug", true);
+        BUILDER.pop();
+
         BUILDER.comment("Flugbann und Himmelsjaeger (docs/fremde/06-flugbann.md). Ring 0 und bewohnte Orte bleiben immer frei.").push("flugbann");
         FLUGBANN_AKTIV = BUILDER
                 .comment("Himmelsjaeger jagen Fliegende, ihre Treffer geben Flugbann")
@@ -318,16 +383,25 @@ public final class Config
                 .defineInRange("dauerSekunden", 15, 1, 600);
         FLUGBANN_FLUGZEIT = BUILDER
                 .comment("So viele Sekunden Flug (Ring 1 und weiter, ausserhalb bewohnter Orte), bis Himmelsjaeger auftauchen koennen")
-                .defineInRange("flugzeitBisJagd", 20, 0, 3600);
+                .defineInRange("flugzeitSekunden", 60, 0, 3600);
+        FLUGBANN_JAGDPAUSE = BUILDER
+                .comment("Nach einer Jagd tauchen so viele Sekunden lang keine neuen Himmelsjaeger auf")
+                .defineInRange("jagdpauseSekunden", 300, 0, 7200);
         FLUGBANN_BODENZEIT = BUILDER
                 .comment("Nach so vielen Sekunden ohne Flug beginnt die Flugzeit wieder bei 0")
                 .defineInRange("bodenzeitReset", 30, 1, 3600);
         FLUGBANN_CAP_SPIELER = BUILDER
                 .comment("Hoechstens so viele Himmelsjaeger im Umkreis von 128 Bloecken um einen Spieler (zaehlen nicht zu den uebrigen Caps)")
-                .defineInRange("capSpieler", 3, 0, 20);
+                .defineInRange("hoechstensJaeger", 2, 0, 20);
         FLUGBANN_BANNFELD = BUILDER
                 .comment("Radius des Bannfelds um einen Wolkenrochen in Bloecken: Wer darin fliegt, verliert den Flug")
                 .defineInRange("bannfeldRadius", 24, 1, 64);
+        HORST_CHANCE = BUILDER
+                .comment("Chance je Versuch (alle 10 Sekunden je Spieler, ausserhalb des Heimatlands), dass in der Umgebung ein Greifenhorst entsteht")
+                .defineInRange("horstChance", 0.35, 0.0, 1.0);
+        HORST_CAP = BUILDER
+                .comment("Hoechstens so viele Greifenhorste im Umkreis von 128 Bloecken um einen Spieler")
+                .defineInRange("horsteProSpieler", 3, 0, 20);
         BUILDER.pop();
 
         BUILDER.comment("Fremdfuersten: Minibosse in erwachten Regionen von Ring 4").push("fuersten");

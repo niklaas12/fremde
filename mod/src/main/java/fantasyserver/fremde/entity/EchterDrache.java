@@ -112,8 +112,10 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     public static final double FELD_RADIUS_GROSS = 14;
     public static final int FELD_PAUSE_GROSS = 340;
     public static final int FLUG_PAUSE_KURZ = 100;
+    /** Schaden von Drachenruf und letztem Atem: wie der Schrei des Waechters, aber wer daran stirbt, liest, was geholfen haette. */
+    public static final ResourceKey<net.minecraft.world.damagesource.DamageType> SCHREI = ResourceKey.create(Registries.DAMAGE_TYPE, fantasyserver.fremde.Fremde.id("drachenschrei"));
     /** Drachenruf: so viele Ticks bleiben, um in Deckung zu gehen. */
-    public static final int RUF_LADEN = 60;
+    public static final int RUF_LADEN = 80;
     public static final int RUF_PAUSE = 700;
     public static final double RUF_WEITE = 24;
     public static final float RUF_SCHADEN = 18f;
@@ -146,6 +148,8 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     private int odemPause = 60;
     private int schwanz;
     private int schwanzPause;
+    /** Rest beim Verkuerzen der Pausen */
+    private double eile;
     private int flugPause;
     private int sturz;
     private int kreis;
@@ -299,6 +303,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(s.leben);
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(s.schaden);
         getAttribute(Attributes.SCALE).setBaseValue(s.groesse);
+        fantasyserver.fremde.spawn.Staerke.profilErneuern(this);
         setHealth(getMaxHealth() * anteil);
         xpReward = s.erfahrung;
         ur = s != Drachenstufe.ERSTGEBOREN ? null : ur != null ? ur : new fantasyserver.fremde.drache.Urkampf(this);
@@ -634,6 +639,36 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         return super.hurt(quelle, menge);
     }
 
+    // ---------------------------------------------------------------- Bossregeln
+
+    /** Je Stufe mehr. Drachen, die einem Erstgeborenen helfen, zaehlen wie andere Erwachsene. */
+    @Override
+    public double gewicht()
+    {
+        return switch (stufe())
+        {
+            case JUNG -> 0.25;
+            case ERWACHSEN -> 0.5;
+            case ALT -> 0.6;
+            case URALT -> 0.7;
+            case HEILIG -> 0.8;
+            case ERSTGEBOREN -> 0.9;
+        };
+    }
+
+    /** Nicht beim Zureiten, nicht in seinem Feld (Lichtinseln), nicht vor dem letzten Atem (Deckung). Helfer schlagen nicht auch noch ein. */
+    @Override
+    public boolean stehenZaehlt()
+    {
+        return stufe() != Drachenstufe.JUNG && !istGefolge(this) && feld <= 0 && ruf <= 0 && ritt == null && (ur == null || !ur.laedt());
+    }
+
+    @Override
+    public double verwundbar()
+    {
+        return taumelt > 0 ? 1.5 : 1;
+    }
+
     // ---------------------------------------------------------------- Ablauf
 
     @Override
@@ -864,8 +899,11 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     @Override
     protected void kampf(final ServerLevel level, final LivingEntity ziel)
     {
-        odemPause = Math.max(0, odemPause - 1);
-        schwanzPause = Math.max(0, schwanzPause - 1);
+        eile += 1 / pausenFaktor();
+        final int schritt = (int) eile;
+        eile -= schritt;
+        odemPause = Math.max(0, odemPause - schritt);
+        schwanzPause = Math.max(0, schwanzPause - schritt);
         flugPause = Math.max(0, flugPause - 1);
         if (flieht())
         {
@@ -890,7 +928,8 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
             odem++;
             if (odem >= ODEM_AB && odem <= (stufe() == Drachenstufe.JUNG ? ODEM_BIS_JUNG : ODEM_BIS))
             {
-                speien(level, odem % 10 == 0);
+                // Der Odem eines Erstgeborenen ist dichter
+                speien(level, odem % (erstgeboren() ? 6 : 10) == 0);
             }
             odem = odem >= ODEM_ENDE ? 0 : odem;
             return;
@@ -1045,7 +1084,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         schwanz = 0;
         triggerAnim("ausloeser", "rufen");
         level.playSound(null, blockPosition(), stimme("ambient"), SoundSource.HOSTILE, 5f, 0.5f);
-        gegner(RUF_WEITE).forEach(p -> p.displayClientMessage(Component.translatable("drache.fremde.ruf").withStyle(net.minecraft.ChatFormatting.GOLD), true));
+        bedrohte(level).forEach(p -> fantasyserver.fremde.drache.Deckung.ansage(p, "drache.fremde.ruf", RUF_LADEN));
         if (!jungerGerufen && !erstgeboren() && !Ziele.bewohnt(ziel))
         {
             jungerGerufen = rufeJungen(level, ziel) != null;
@@ -1072,6 +1111,28 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         return d;
     }
 
+    /** Wen der Ruf treffen koennte, auch wer gerade knapp ausser Reichweite ist. */
+    private List<net.minecraft.server.level.ServerPlayer> bedrohte(final ServerLevel level)
+    {
+        return level.players().stream().filter(p -> distanceTo(p) <= RUF_WEITE + 8 && schadet(p)).toList();
+    }
+
+    /** Holt er gerade zum Drachenruf aus? */
+    public boolean ruft()
+    {
+        return ruf > 0;
+    }
+
+    /** Verlangt sein Feld gerade, etwas Bestimmtes zu tun (springen, ducken, Inseln zerstoeren)? */
+    public boolean feldFordert()
+    {
+        return feld > 0 && switch (element())
+        {
+            case ERDE, LUFT, LICHT -> true;
+            default -> false;
+        };
+    }
+
     private void rufen(final ServerLevel level)
     {
         getNavigation().stop();
@@ -1085,6 +1146,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
                 level.sendParticles(ParticleTypes.CLOUD, getX() + Math.cos(w) * 6, getY() + 1.5, getZ() + Math.sin(w) * 6, 0, -Math.cos(w), 0.05, -Math.sin(w), 0.4);
             }
         }
+        bedrohte(level).forEach(p -> fantasyserver.fremde.drache.Deckung.zeige(this, p, RUF_WEITE, RUF_LADEN - ruf));
         if (++ruf > RUF_LADEN)
         {
             ruf = 0;
@@ -1100,7 +1162,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         int n = 0;
         for (final LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(RUF_WEITE), this::schadet))
         {
-            if (distanceTo(e) <= RUF_WEITE && hasLineOfSight(e) && e.hurt(level.damageSources().source(DamageTypes.SONIC_BOOM, this), skaliert(RUF_SCHADEN)))
+            if (distanceTo(e) <= RUF_WEITE && hasLineOfSight(e) && e.hurt(level.damageSources().source(SCHREI, this), skaliert(RUF_SCHADEN)))
             {
                 e.knockback(2.2, getX() - e.getX(), getZ() - e.getZ());
                 n++;
@@ -1119,6 +1181,21 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     private double schwanzWeite()
     {
         return SCHWANZ_WEITE * stufe().groesse;
+    }
+
+    /** Erstgeborene lassen auf hohen Welt-Stufen weniger Zeit zwischen zwei Angriffen. */
+    private double pausenFaktor()
+    {
+        return erstgeboren() ? fantasyserver.fremde.spawn.Staerke.stufenWert(fantasyserver.fremde.Config.ERST_PAUSEN.get(), fantasyserver.fremde.spawn.Staerke.stufe(this), 1) : 1;
+    }
+
+    /** Treffer eines Erstgeborenen verfallen nicht, nur weil kurz vorher ein anderer kam. */
+    protected void nachsetzbar(final LivingEntity e)
+    {
+        if (erstgeboren() && e instanceof Player)
+        {
+            e.invulnerableTime = 0;
+        }
     }
 
     private Vec3 maul()
@@ -1144,7 +1221,9 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         final Vec3 von = maul();
         final LivingEntity ziel = getTarget();
         final Vec3 zum = ziel == null ? Vec3.ZERO : ziel.getEyePosition().subtract(von);
-        final double neigung = ziel == null ? -0.1 : Mth.clamp(zum.y / Math.max(1, zum.horizontalDistance()), -0.7, 0.7);
+        // Das Maul eines Erstgeborenen sitzt hoch: Wer dicht vor ihm steht, waere sonst im toten Winkel
+        final double steil = erstgeboren() ? 4 : 0.7;
+        final double neigung = ziel == null ? -0.1 : Mth.clamp(zum.y / Math.max(1, zum.horizontalDistance()), -steil, steil);
         final Vec3 richtung = Vec3.directionFromRotation(0, yHeadRot).add(0, neigung, 0).normalize();
         for (int i = 1; i <= 8; i++)
         {
@@ -1160,6 +1239,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
             final Vec3 hin = e.getBoundingBox().getCenter().subtract(von);
             if (hin.length() <= weite && (hin.length() < 1.5 || hin.normalize().dot(richtung) > odemEnge()) && hasLineOfSight(e))
             {
+                nachsetzbar(e);
                 if (odemTrifft(level, e, skaliert(ODEM_SCHADEN)))
                 {
                     n++;
@@ -1180,7 +1260,12 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         int n = 0;
         for (final LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(schwanzWeite(), 1, schwanzWeite()), this::schadet))
         {
-            if (distanceTo(e) <= schwanzWeite() + 1 && hasLineOfSight(e) && e.hurt(damageSources().mobAttack(this), skaliert(SCHWANZ_SCHADEN)))
+            if (distanceTo(e) > schwanzWeite() + 1 || !hasLineOfSight(e))
+            {
+                continue;
+            }
+            nachsetzbar(e);
+            if (e.hurt(damageSources().mobAttack(this), skaliert(SCHWANZ_SCHADEN)))
             {
                 e.knockback(1.6, getX() - e.getX(), getZ() - e.getZ());
                 n++;
@@ -1209,7 +1294,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
             entityData.set(FLIEGT, true);
             setNoGravity(hatFluegel());
             getNavigation().stop();
-            kreis = kreisen();
+            kreis = (int) Math.round(kreisen() * pausenFaktor());
             sturz = 0;
             stuerze = 0;
         }
@@ -1236,7 +1321,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
             }
             if (sturz == 0)
             {
-                kreis = kreisen();
+                kreis = (int) Math.round(kreisen() * pausenFaktor());
                 stuerze++;
                 aufprall((ServerLevel) level());
             }
@@ -1259,6 +1344,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
 
     public boolean stossen(final LivingEntity ziel)
     {
+        nachsetzbar(ziel);
         final boolean getroffen = ziel.hurt(damageSources().mobAttack(this), skaliert(STURZ_SCHADEN));
         if (getroffen)
         {
@@ -1316,6 +1402,10 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     @Override
     public void die(final DamageSource quelle)
     {
+        if (regeln().wehrtTodAb())
+        {
+            return;
+        }
         final boolean faellt = !isRemoved() && !dead;
         super.die(quelle);
         if (faellt && hort != null && level() instanceof ServerLevel sl)

@@ -68,7 +68,7 @@ import java.util.UUID;
  *     zum Wanderer.</li>
  * </ul>
  */
-public class Ruebezahl extends NeutralesWesen implements Kryptid, SeltenesWesen
+public class Ruebezahl extends NeutralesWesen implements Kryptid, SeltenesWesen, fantasyserver.fremde.fuerst.Bossregeln.Boss
 {
     public static final float GROSS = 1.9f;
     public static final double KAMPF = 40.0;
@@ -110,6 +110,8 @@ public class Ruebezahl extends NeutralesWesen implements Kryptid, SeltenesWesen
     private final Verweilen verweilen = new Verweilen();
     private final Set<UUID> beschenkt = new HashSet<>();
     private final Set<UUID> feinde = new HashSet<>();
+    /** Regeln gegen sehr starke Ausruestung. */
+    private final fantasyserver.fremde.fuerst.Bossregeln regeln = new fantasyserver.fremde.fuerst.Bossregeln(this);
     private final List<Korn> hagel = new ArrayList<>();
     private int ruhe;
     private int sturmUhr = STURM_PAUSE / 2;
@@ -268,7 +270,7 @@ public class Ruebezahl extends NeutralesWesen implements Kryptid, SeltenesWesen
     {
         if (!(level() instanceof ServerLevel sl) || quelle.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
         {
-            return super.hurt(quelle, menge);
+            return regeln.treffer(() -> super.hurt(quelle, menge));
         }
         final Player p = quelle.getEntity() instanceof Player q && !q.isCreative() ? q : null;
         if (p != null && sl.getDifficulty() == Difficulty.PEACEFUL)
@@ -282,12 +284,50 @@ public class Ruebezahl extends NeutralesWesen implements Kryptid, SeltenesWesen
             feinde.add(p.getUUID());
         }
         // Den Wanderer faellt niemand mit einem Schlag: Der erste weckt nur den Riesen
-        final boolean getroffen = super.hurt(quelle, p != null && !riese() ? Math.min(menge, 1f) : menge);
+        final float zaehlt = p != null && !riese() ? Math.min(menge, 1f) : menge;
+        final boolean getroffen = regeln.treffer(() -> super.hurt(quelle, zaehlt));
         if (getroffen && p != null && !isRemoved())
         {
             reize(p);
         }
         return getroffen;
+    }
+
+    // ---------------------------------------------------------------- Bossregeln
+
+    @Override
+    public fantasyserver.fremde.fuerst.Bossregeln regeln()
+    {
+        return regeln;
+    }
+
+    @Override
+    public double gewicht()
+    {
+        return 0.5;
+    }
+
+    @Override
+    public boolean kaempftGegen(final Player p)
+    {
+        return feinde.contains(p.getUUID());
+    }
+
+    /** Auch vom Konstruktor der Basis gerufen, dann gibt es die Regeln noch nicht. */
+    @Override
+    public void setHealth(final float leben)
+    {
+        if (regeln == null || !regeln.wehrtAb(leben))
+        {
+            super.setHealth(leben);
+        }
+    }
+
+    /** Sein Hagel treibt schon alle vor sich her, und wer Rueben wirft, darf stehen bleiben. */
+    @Override
+    public boolean stehenZaehlt()
+    {
+        return false;
     }
 
     /** Der erste Schlag macht ihn zum Riesen, jeder weitere merkt sich den Schlaeger. */
@@ -341,6 +381,10 @@ public class Ruebezahl extends NeutralesWesen implements Kryptid, SeltenesWesen
     @Override
     public void die(final DamageSource quelle)
     {
+        if (regeln.wehrtTodAb())
+        {
+            return;
+        }
         if (quelle.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !(level() instanceof ServerLevel sl))
         {
             super.die(quelle);
@@ -410,6 +454,7 @@ public class Ruebezahl extends NeutralesWesen implements Kryptid, SeltenesWesen
             }
             return;
         }
+        regeln.tick(sl);
         hagelTick(sl);
         if (isNoAi())
         {

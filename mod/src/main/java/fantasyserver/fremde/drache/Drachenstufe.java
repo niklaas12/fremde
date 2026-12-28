@@ -19,8 +19,8 @@ public enum Drachenstufe implements StringRepresentable
     URALT(675, 19, 1.85, 600),
     /** An einem Heiligtum. Greift nicht von selbst an, und seine Wunden schliessen sich, solange ein Siegelstein steht. */
     HEILIG(975, 24, 2.2, 1000),
-    /** Nur durch das Ritual am Drachenaltar, eigener Kampf in fuenf Phasen ({@link Urkampf}). */
-    ERSTGEBOREN(1800, 32, 3.0, 5000);
+    /** Nur durch das Ritual am Drachenaltar, eigener Kampf in fuenf Phasen ({@link Urkampf}). Leben und Schaden: 90 % der Bosse aus Kataklysmen. */
+    ERSTGEBOREN(2230, 35, 3.0, 5000);
 
     public static final Codec<Drachenstufe> CODEC = StringRepresentable.fromEnum(Drachenstufe::values);
 

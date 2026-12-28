@@ -1,6 +1,7 @@
 package fantasyserver.fremde.entity;
 
 import fantasyserver.fremde.flug.Flugbann;
+import fantasyserver.fremde.flug.Horst;
 import fantasyserver.fremde.inhalt.FremdeSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -32,11 +33,14 @@ import java.util.Comparator;
  *     <li>Landet die Beute oder fliegt sie ueber einen freien Ort, kreist sie noch {@link #WARTEN} Ticks darueber, ohne
  *     anzugreifen. Hebt die Beute wieder ab, geht die Jagd weiter, sonst zieht sie ab.</li>
  *     <li>Ihr Stoss gibt {@link #BANN_SEKUNDEN} Sekunden Flugbann und schleudert das Ziel zurueck.</li>
+ *     <li>Hat sie einen Horst ({@link Horst}), bleibt sie dort und verteidigt ihn, dicht am Nest auch gegen Fussgaenger.</li>
  *     <li>Drops: Sturmschwingenfeder (selten), Windfedern, Federn.</li>
  * </ul>
  */
-public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Enemy
+public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Horst.Vogel, Enemy
 {
+    public static final double REVIER = 60;
+    public static final double REVIER_BODEN = 14;
     public static final int BANN_SEKUNDEN = 30;
     public static final double SUCHWEITE = 96;
     public static final double VERFOLGWEITE = 160;
@@ -46,6 +50,28 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Enem
     public static final double RUECKSTOSS = 2.2;
     private static final double KREIS_RADIUS = 14;
     private static final double KREIS_HOEHE = 10;
+    private final Horst horst = new Horst(this, REVIER, REVIER_BODEN);
+
+    @Override
+    public Horst horst()
+    {
+        return horst;
+    }
+
+    @Override
+    public void addAdditionalSaveData(final net.minecraft.nbt.CompoundTag tag)
+    {
+        super.addAdditionalSaveData(tag);
+        horst.speichern(tag);
+    }
+
+    @Override
+    public void readAdditionalSaveData(final net.minecraft.nbt.CompoundTag tag)
+    {
+        super.readAdditionalSaveData(tag);
+        horst.laden(tag);
+    }
+
     private int ohneZiel;
     private int warten;
     private int stossPause = 30;
@@ -89,6 +115,7 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Enem
     protected void customServerAiStep()
     {
         super.customServerAiStep();
+        horst.tick();
         if (anker == null)
         {
             anker = position();
@@ -108,6 +135,11 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Enem
             setTarget(null);
             ziel = null;
         }
+        if (ziel instanceof Player p && horst.nest() != null && !horst.jagt(p))
+        {
+            setTarget(null);
+            ziel = null;
+        }
         if (ziel == null && tickCount % 10 == 0)
         {
             ziel = sucheBeute();
@@ -116,6 +148,14 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Enem
                 setTarget(ziel);
                 ziel = getTarget();
             }
+        }
+        if (ziel == null && horst.nest() != null)
+        {
+            warten = 0;
+            ohneZiel = 0;
+            anker = Vec3.atBottomCenterOf(horst.nest());
+            kreisen(anker, KREIS_RADIUS, KREIS_HOEHE, 0.8);
+            return;
         }
         if (ziel == null)
         {
@@ -129,8 +169,8 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Enem
             return;
         }
         ohneZiel = 0;
-        anker = ziel.position();
-        if (ziel instanceof Player p && !Flugbann.beute(p))
+        anker = Flugbann.kreismitte(ziel);
+        if (ziel instanceof Player p && !horst.jagt(p))
         {
             // Gelandet oder ueber einem freien Ort: darueber kreisen und warten, ob die Beute wieder abhebt
             if (++warten > WARTEN)
@@ -184,7 +224,7 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Enem
 
     private LivingEntity sucheBeute()
     {
-        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(SUCHWEITE), Flugbann::beute).stream()
+        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(SUCHWEITE), horst::jagt).stream()
                 .min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
     }
 
@@ -238,7 +278,12 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Enem
     public void setLastHurtByMob(final LivingEntity angreifer)
     {
         super.setLastHurtByMob(angreifer);
-        if (angreifer instanceof Player p && Flugbann.beute(p))
+        if (angreifer instanceof Player p && horst.nest() != null)
+        {
+            horst.zuernen(p);
+            abzug = -1;
+        }
+        else if (angreifer instanceof Player p && Flugbann.beute(p))
         {
             setTarget(p);
             abzug = -1;

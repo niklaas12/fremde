@@ -754,6 +754,21 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         return super.mobInteract(spieler, hand);
     }
 
+    /** Dicht am Fels nie in den Stein absetzen: sonst drueckt das Spiel den Reiter in die naechste Hoehle. */
+    @Override
+    public Vec3 getDismountLocationForPassenger(final LivingEntity wer)
+    {
+        final Vec3 oben = super.getDismountLocationForPassenger(wer);
+        for (final Vec3 v : new Vec3[] {oben, wer.position(), position()})
+        {
+            if (level().noCollision(wer, wer.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(v)))
+            {
+                return v;
+            }
+        }
+        return oben;
+    }
+
     /** Nur das Aussehen aendert sich, keine Werte. Die erste Schuppe wird verbraucht. @return Schluessel der Meldung */
     private String trageUrschuppe(final Player spieler, final InteractionHand hand, final ItemStack stack)
     {
@@ -1075,19 +1090,13 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
     @Override
     public void die(final DamageSource quelle)
     {
-        if (!isRemoved() && !dead && isTame() && getOwnerUUID() != null && level() instanceof ServerLevel sl)
-        {
-            // Wer alle Erstgeborenen bezwungen hat, wartet nur einen Spieltag
-            final int ruhe = getOwner() instanceof net.minecraft.server.level.ServerPlayer sp && fantasyserver.fremde.bestiarium.Bestiarium.wissen(sp).alleErstgeborenen()
-                    ? Math.min(1, Config.DRACHE_RUHE.get()) : Config.DRACHE_RUHE.get();
-            final long bis = FremdeDaten.get(sl.getServer()).spieltag() + ruhe;
-            EigeneDrachen.get(sl.getServer()).ruhen(getOwnerUUID(), this, bis);
-            if (getOwner() instanceof Player p)
-            {
-                p.displayClientMessage(Component.translatable("drache.fremde.ruht", getDisplayName(), ruhe).withStyle(ChatFormatting.GOLD), false);
-            }
-        }
+        // Vorher festhalten, eintragen erst, wenn ihn niemand mehr rettet (ein anderer Mod kann den Tod abbrechen)
+        final CompoundTag stand = !isRemoved() && !dead && isTame() && !level().isClientSide() ? saveWithoutId(new CompoundTag()) : null;
         super.die(quelle);
+        if (stand != null && dead)
+        {
+            EigeneDrachen.gefallen(this, stand);
+        }
     }
 
     // ---------------------------------------------------------------- Allgemeines

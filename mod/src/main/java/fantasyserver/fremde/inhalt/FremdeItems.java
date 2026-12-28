@@ -212,6 +212,10 @@ public final class FremdeItems
     public static final DeferredBlock<fantasyserver.fremde.drache.SchwingennestBlock> SCHWINGENNEST = BLOCKS.register("schwingennest",
             () -> new fantasyserver.fremde.drache.SchwingennestBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8f)
                     .sound(SoundType.WOOD).noOcclusion().noLootTable().randomTicks().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    /** Nest der Windreisser und Sturmschwingen (06-flugbann.md, Abschnitt 10). */
+    public static final DeferredBlock<fantasyserver.fremde.flug.GreifenhorstBlock> GREIFENHORST = BLOCKS.register("greifenhorst",
+            () -> new fantasyserver.fremde.flug.GreifenhorstBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.2f)
+                    .sound(SoundType.WOOD).noOcclusion().randomTicks().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final DeferredItem<Fangsack> FANGSACK = ITEMS.registerItem("fangsack", p -> new Fangsack(p, false), new Item.Properties());
     public static final DeferredItem<Fangsack> FANGSACK_VOLL = ITEMS.registerItem("fangsack_voll", p -> new Fangsack(p, true), new Item.Properties());
 

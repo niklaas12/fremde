@@ -44,8 +44,9 @@ import java.util.UUID;
 public final class Feenvolk
 {
     public static final int TAKT = 200;
-    public static final double GNOM_CHANCE = 0.25;
-    public static final int GNOM_MAX = 3;
+    /** Eine Nacht hat etwa 55 Pruefungen: im Schnitt ein Gnom je Nacht, in jeder dritten keiner. */
+    public static final double GNOM_CHANCE = 0.02;
+    public static final int GNOM_MAX = 2;
     public static final double GNOM_WEITE = 48.0;
     public static final int GNOM_SUCHE = 24;
     /** So viele Spieltage bleiben die Gnome einer Region fern, wenn einer geschlagen wurde. */

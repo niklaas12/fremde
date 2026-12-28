@@ -163,7 +163,8 @@ public class Welle4eTests
         final ServerPlayer s = ueberlebender(h, p.offset(3, 0, 0));
         h.assertTrue(koenigin.rufeGefolge(h.getLevel(), null) > 0, "Gefolge gerufen");
         final List<Mob> gefolge = koenigin.gefolge();
-        koenigin.hurt(h.getLevel().damageSources().playerAttack(s), 100_000f);
+        // An seiner Mindestdauer vorbei
+        koenigin.hurt(h.getLevel().damageSources().source(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL, s), 100_000f);
         h.assertFalse(koenigin.isAlive(), "gefallen");
         h.assertTrue(gefolge.stream().allMatch(Entity::isRemoved), "Gefolge zerstreut sich");
         h.assertTrue(unruhe.eintrag(region) == null || unruhe.eintrag(region).wert() == 0, "Region ist still");

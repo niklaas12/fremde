@@ -334,7 +334,7 @@ public class Welle8bTests
                 h.assertTrue(alle.zurueck(s, heute) == null, "nicht vor der Zeit");
                 final EigeneDrachen geladen = EigeneDrachen.laden(alle.save(new CompoundTag(), l.registryAccess()), l.registryAccess());
                 h.assertTrue(geladen.ruht(d.getUUID()), "gespeichert");
-                final Jungdrache neu = alle.zurueck(s, heute + Config.DRACHE_RUHE.get());
+                final Jungdrache neu = (Jungdrache) alle.zurueck(s, heute + Config.DRACHE_RUHE.get());
                 h.assertTrue(neu != null && neu.isAlive() && neu.stufe() == Drachenstufe.ALT && neu.isOwnedBy(s) && neu.getHealth() == neu.getMaxHealth()
                         && neu.gepaeck().getItem(0).getCount() == 7, "zurueck mit allem");
                 h.assertTrue(alle.anzahl(s.getUUID()) == 1 && !alle.ruht(d.getUUID()), "zaehlt nur einmal");

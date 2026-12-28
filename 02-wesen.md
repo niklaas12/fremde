@@ -112,6 +112,36 @@ Die Wesen lassen einander nicht mehr links liegen. Wer mit wem zu tun hat, steht
 - Fremdfürsten, ihr Gefolge und Abkömmlinge halten sich heraus. Ein Spieler als Ziel geht immer vor.
 - Moorbär, Moorschlinger, Riffschlinger, Höhlenaal und Ziegensauger behalten daneben ihre eigene Jagd.
 
+### 1.7 Bossregeln (2026-12-26, Startwerte)
+
+Gegen sehr starke Ausrüstung hilft mehr Leben allein nicht. Die Regeln stammen aus unserem Mod Kataklysmen und gelten für alle großen Gegner. Alle Werte stehen in der Config unter `bossregeln`.
+
+| Regel | Haven | Frontier | Ascent | Summit | Pinnacle |
+|---|---|---|---|---|---|
+| **Mindestdauer:** So lange hält sein Leben, egal wie viel Schaden ankommt | 90 s | 105 s | 120 s | 135 s | 150 s |
+| **Mindesttreffer:** Ein voller Treffer nimmt wenigstens diesen Anteil am Leben | 0 | 3 % | 6 % | 10 % | 15 % |
+| **Wunde:** Vier Sekunden nach einem Treffer heilt man je Sekunde höchstens so viel, Schutzherzen eingeschlossen | ohne Grenze | 40 % | 15 % | 6 % | 3 % |
+| **Stehenbleiben:** Wer 3 Sekunden auf einem Fleck bleibt, bekommt dort nach einem roten Kreis einen Einschlag ab, jeder weitere ist um die Hälfte stärker | 10 % | 12 % | 15 % | 18 % | 20 % |
+
+- **Hinrichten wirkt nicht:** Das Affix „Executing“ setzt das Leben auf 0, ohne zu treffen. Ein großer Gegner stirbt nur an einem Treffer.
+- **Ausgewichenes und Geblocktes** nimmt nichts.
+
+Jeder Gegner bekommt einen Anteil dieser Werte:
+
+| Gegner | Anteil |
+|---|---|
+| König in Gelb | 100 % |
+| Erstgeborener | 90 % |
+| Heiliger Drache | 80 % |
+| Uralter Drache | 70 % |
+| Alter Drache, Dunkelgestirn, Traumschläfer | 60 % |
+| Fremdfürsten, erwachsener Drache, Rübezahl | 50 % |
+| Junger Drache | 25 % |
+
+Der Einschlag beim Stehenbleiben entfällt beim König in Gelb (seine Regieanweisungen verlangen es manchmal), bei Rübezahl, bei jungen Drachen, bei den Helfern eines Erstgeborenen, während Elementarfeld, Drachenruf und letztem Atem und solange man gefesselt ist.
+
+Nicht übernommen, weil es dort zum Kampfaufbau gehört: Diener, Flugverbot und Aufgaben. Nachsetzen und kürzere Pausen haben nur die Erstgeborenen (`13-echte-drachen.md`, Abschnitt 19.2).
+
 ## 2. Übersicht
 
 Die Spalte **Wanderzeit** gibt die Spieltage pro Ring an. Ein „–“ bei der Grenze heißt, das Wesen wandert nicht.
@@ -627,7 +657,7 @@ Wunsch des Users: Wesen, die über den Wolken fliegen. Alle drei Arten sind frie
 **Glockenweberin** (Ring 2, Spinnentiere, neutral, 14 Leben, Ort `see`)
 - Olivbraune Wasserspinne, gebaut wie Eis- und Grubenweberin (gestufter Hinterleib mit Querbinden, Gelenke an den Beinen). Silbrige Haare halten einen dünnen Luftfilm auf dem Hinterleib, unter dem Vorderleib hängt eine kleine, durchscheinende Luftglocke aus Seide.
 - Spieler im Wasser näher als 2,5 Blöcke bekommen jede Sekunde 90 Luft (etwa 3 Blasen) zurück. Wer sie angreift, wird gebissen (3 Sekunden Gift) und bekommt keine Luft mehr.
-- An Land atmet sie weiter und läuft zum Wasser zurück (2026-12-23). Vorher erstickte sie dort wie ein Fisch.
+- An Land atmet sie weiter und läuft zum Wasser zurück (2026-12-23). Vorher erstickte sie dort wie ein Fisch. Unter Wasser ertrinkt sie nicht (behoben in 0.4.1).
 - Drops: **Glockenseide** (2 Glockenseide und eine Glasflasche ergeben einen langen Trank der Wasseratmung), Faden.
 
 Das **Menschenfischlein** (verborgene Art der Lurche) steht in [03-bestiarium.md](03-bestiarium.md), Abschnitt 5e.

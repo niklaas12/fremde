@@ -89,6 +89,10 @@ public final class AusruestungEreignisse
             {
                 e.getToolTip().add(Math.min(1, e.getToolTip().size()), hinweis.copy().withStyle(ChatFormatting.GRAY));
             }
+            if (e.getItemStack().getItem() instanceof Ruestung r)
+            {
+                e.getToolTip().addAll(Math.min(2, e.getToolTip().size()), Schutzanzeige.zeilen(r.satz(), e.getEntity()));
+            }
         });
     }
 

@@ -30,6 +30,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -55,6 +57,10 @@ import java.util.UUID;
  *     <li><b>Der Bann</b> (Effekt {@link FremdeEffekte#FLUGBANN}) schaltet das Flug-Attribut ab, beendet jeden Tick den
  *     Flug ({@link #durchsetzen}) und gibt beim Treffer Langsamen Fall: Der Bann holt herunter, er toetet nicht. Wer nach dem Langsamen
  *     Fall noch hoch in der Luft ist, sinkt deshalb sanft weiter ({@link #sanftWeiter}).</li>
+ *     <li>Greifvoegel jagen nicht mehr aus dem Nichts: Sie haben einen Horst und verteidigen ihn ({@link Horste}). Aus der Flugzeit
+ *     kommt nur noch der Wolkenrochen.</li>
+ *     <li>Nach einer Jagd ist {@code jagdpauseSekunden} lang Ruhe.</li>
+ *     <li>Unter der Erde jagt niemand ({@link #imFreien}): Wer in eine Hoehle fliegt, ist dort sicher.</li>
  *     <li>Auf Friedlich jagt niemand.</li>
  * </ul>
  */
@@ -72,9 +78,12 @@ public final class Flugbann
     private static final int FALL_REST = 20;
     /** Aus dieser Hoehe tut ein Sturz noch nichts. */
     private static final int STURZ_FREI = 3;
+    /** Ab diesem Himmelslicht gilt ein Ort als im Freien. Hoehleneingaenge, Baeume und Vordaecher zaehlen noch dazu. */
+    private static final int LICHT_FREI = 8;
 
     private static final Map<UUID, Zustand> ZUSTAND = new HashMap<>();
     private static int ticks;
+    private static int horstZaehler;
 
     private Flugbann()
     {
@@ -87,6 +96,7 @@ public final class Flugbann
     {
         private int flug;
         private int boden;
+        private int pause;
         private boolean frei = true;
         private int ring;
 
@@ -99,6 +109,12 @@ public final class Flugbann
          */
         public void schritt(final boolean zaehlt, final int schritt, final int resetTicks)
         {
+            if (pause > 0)
+            {
+                pause = Math.max(0, pause - schritt);
+                flug = 0;
+                return;
+            }
             if (zaehlt)
             {
                 flug += schritt;
@@ -110,6 +126,14 @@ public final class Flugbann
             {
                 flug = 0;
             }
+        }
+
+        /** Nach einer Jagd: So lange waechst keine Flugzeit. */
+        public void gejagt(final int pauseTicks)
+        {
+            pause = pauseTicks;
+            flug = 0;
+            boden = 0;
         }
 
         public int flugTicks()
@@ -165,12 +189,12 @@ public final class Flugbann
     }
 
     /**
-     * Chance je Versuch: steigt mit dem Ring und mit der Flugzeit ueber der Schwelle, hoechstens 90 %.
-     * Ring 1 beginnt bei 15 %, Ring 4 bei 30 %; jede weitere Sekunde Flug +1 Prozentpunkt.
+     * Chance je Versuch: steigt mit dem Ring und mit der Flugzeit ueber der Schwelle, hoechstens 40 %.
+     * Ring 1 beginnt bei 5 %, Ring 4 bei 11 %; je 5 weitere Sekunden Flug +1 Prozentpunkt.
      */
     public static double jagdChance(final int ring, final double sekundenUeber)
     {
-        return Math.min(0.9, 0.1 + 0.05 * ring + 0.01 * Math.max(0, sekundenUeber));
+        return Math.min(0.4, 0.03 + 0.02 * ring + 0.002 * Math.max(0, sekundenUeber));
     }
 
     /**
@@ -191,6 +215,27 @@ public final class Flugbann
         return Math.min(Math.max(0, restTicks) + dauerTicks, 4 * dauerTicks);
     }
 
+    /** Nicht unter der Erde. Geprueft wird das Himmelslicht: Es haengt nicht von der Tageszeit ab. */
+    public static boolean imFreien(final Level level, final BlockPos pos)
+    {
+        return level.getBrightness(LightLayer.SKY, pos) >= LICHT_FREI;
+    }
+
+    public static boolean imFreien(final Player spieler)
+    {
+        return imFreien(spieler.level(), BlockPos.containing(spieler.getX(), spieler.getY(0.5), spieler.getZ()));
+    }
+
+    /** Worum ein Himmelsjaeger kreist: Steckt die Beute unter der Erde, bleibt er ueber der Oberflaeche. */
+    public static Vec3 kreismitte(final LivingEntity ziel)
+    {
+        if (!(ziel instanceof Player p) || imFreien(p))
+        {
+            return ziel.position();
+        }
+        return new Vec3(p.getX(), Math.max(p.getY(), p.level().getHeight(Heightmap.Types.MOTION_BLOCKING, p.getBlockX(), p.getBlockZ())), p.getZ());
+    }
+
     // ---------------------------------------------------------------- Zustand
 
     public static Zustand zustand(final Player spieler)
@@ -205,7 +250,7 @@ public final class Flugbann
     public static boolean beute(final Player spieler)
     {
         if (!spieler.isAlive() || !fliegt(spieler) || spieler.level().dimension() != net.minecraft.world.level.Level.OVERWORLD
-                || spieler.level().getDifficulty() == Difficulty.PEACEFUL || gesegnet(spieler) || gefuerchtet(spieler))
+                || spieler.level().getDifficulty() == Difficulty.PEACEFUL || gesegnet(spieler) || gefuerchtet(spieler) || !imFreien(spieler))
         {
             return false;
         }
@@ -255,6 +300,11 @@ public final class Flugbann
         {
             pruefe(level, p, PRUEF_TICKS);
         }
+        if (++horstZaehler >= Horste.VERSUCH_TICKS / PRUEF_TICKS)
+        {
+            horstZaehler = 0;
+            level.players().forEach(p -> Horste.versuch(level, p, level.getRandom()));
+        }
     }
 
     /**
@@ -272,7 +322,7 @@ public final class Flugbann
             z.ring = Ringe.ring(Ringe.ringWert(level, pos));
             z.frei = frei(z.ring, Zivilisation.grad(level, pos));
         }
-        final boolean zaehlt = fliegt && !z.frei && !gesegnet(spieler) && !gefuerchtet(spieler);
+        final boolean zaehlt = fliegt && !z.frei && !gesegnet(spieler) && !gefuerchtet(spieler) && imFreien(spieler);
         z.schritt(zaehlt, schritt, Config.FLUGBANN_BODENZEIT.get() * 20);
         final int schwelle = Config.FLUGBANN_FLUGZEIT.get() * 20;
         if (!zaehlt || !versuchFaellig(z.flug, schwelle, schritt) || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)
@@ -281,7 +331,7 @@ public final class Flugbann
             return 0;
         }
         final RandomSource zufall = level.getRandom();
-        final Auswahl auswahl = auswahl(level, spieler, z.ring);
+        final Auswahl auswahl = auswahl(level, spieler, z.ring, def -> !Horste.nistet(def));
         if (auswahl == null)
         {
             return 0;
@@ -291,7 +341,12 @@ public final class Flugbann
         {
             return 0;
         }
-        return rufe(level, spieler, auswahl.def(), zufall);
+        final int n = rufe(level, spieler, auswahl.def(), zufall);
+        if (n > 0)
+        {
+            z.gejagt(Config.FLUGBANN_JAGDPAUSE.get() * 20);
+        }
+        return n;
     }
 
     /**
@@ -309,7 +364,7 @@ public final class Flugbann
     /**
      * Welcher Himmelsjaeger hier jagt: gewichtet nach Vorkommen (Front, Biom und Jahreszeit am Spieler) mal Spawngewicht.
      */
-    public static Auswahl auswahl(final ServerLevel level, final Player spieler, final int ring)
+    public static Auswahl auswahl(final ServerLevel level, final Player spieler, final int ring, final java.util.function.Predicate<WesenDefinition> wer)
     {
         final List<WesenDefinition> kandidaten = new ArrayList<>();
         final List<Double> gewichte = new ArrayList<>();
@@ -318,7 +373,7 @@ public final class Flugbann
         double groesster = 0;
         for (final WesenDefinition def : WesenRegister.alle())
         {
-            if (!himmelsjaeger(def) || !BuiltInRegistries.ENTITY_TYPE.containsKey(def.entity()) || !hochGenug(def, spieler))
+            if (!himmelsjaeger(def) || !wer.test(def) || !BuiltInRegistries.ENTITY_TYPE.containsKey(def.entity()) || !hochGenug(def, spieler))
             {
                 continue;
             }
@@ -401,7 +456,7 @@ public final class Flugbann
     public static int anzahlNahe(final ServerLevel level, final BlockPos pos)
     {
         return level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(Spawner.CAP_RADIUS),
-                e -> e instanceof Himmelsjaeger && e.isAlive()).size();
+                e -> e instanceof Himmelsjaeger && e.isAlive() && !(e instanceof Horst.Vogel v && v.horst().nest() != null)).size();
     }
 
     // ---------------------------------------------------------------- Der Bann
@@ -418,6 +473,10 @@ public final class Flugbann
         ziel.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, LANGSAMER_FALL_TICKS, 0, false, false, true));
         if (ziel instanceof Player spieler)
         {
+            if (spieler instanceof ServerPlayer p)
+            {
+                Landung.beginne(p);
+            }
             durchsetzen(spieler);
         }
     }
@@ -433,7 +492,7 @@ public final class Flugbann
      */
     public static boolean imBannfeld(final Player spieler)
     {
-        if (!fliegt(spieler) || gesegnet(spieler))
+        if (!fliegt(spieler) || gesegnet(spieler) || !imFreien(spieler))
         {
             return false;
         }
@@ -465,6 +524,10 @@ public final class Flugbann
         if (fall == null || fall.getDuration() < LANGSAMER_FALL_TICKS)
         {
             spieler.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, LANGSAMER_FALL_TICKS, 0, false, false, true));
+        }
+        if (spieler instanceof ServerPlayer p)
+        {
+            Landung.beginne(p);
         }
         durchsetzen(spieler);
     }

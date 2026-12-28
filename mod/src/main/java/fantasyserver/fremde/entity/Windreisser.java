@@ -1,6 +1,7 @@
 package fantasyserver.fremde.entity;
 
 import fantasyserver.fremde.flug.Flugbann;
+import fantasyserver.fremde.flug.Horst;
 import fantasyserver.fremde.inhalt.FremdeSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -31,17 +32,42 @@ import java.util.Comparator;
  *     <li>Jagt nur Fliegende ({@link Flugbann#beute}). Kreist ueber dem Ziel und stoesst herab; jeder Treffer gibt Flugbann.</li>
  *     <li>Am Boden greift er nie an. Ohne Beute kreist er noch {@link #GEDULD} Ticks (so lange, wie ein Bann dauert) und
  *     zieht dann nach oben ab.</li>
+ *     <li>Hat er einen Horst ({@link Horst}), bleibt er dort und verteidigt ihn, dicht am Nest auch gegen Fussgaenger.</li>
  *     <li>Wenig Leben, aber schnell und schwer zu treffen: Geschossen weicht er mit {@link #AUSWEICHEN} aus.</li>
  *     <li>Drops: Windfedern.</li>
  * </ul>
  */
-public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Enemy
+public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Horst.Vogel, Enemy
 {
+    public static final double REVIER = 40;
+    public static final double REVIER_BODEN = 9;
     public static final int GEDULD = 400;
     public static final float AUSWEICHEN = 0.4f;
     public static final double SUCHWEITE = 64;
     private static final double KREIS_RADIUS = 10;
     private static final double KREIS_HOEHE = 7;
+    private final Horst horst = new Horst(this, REVIER, REVIER_BODEN);
+
+    @Override
+    public Horst horst()
+    {
+        return horst;
+    }
+
+    @Override
+    public void addAdditionalSaveData(final net.minecraft.nbt.CompoundTag tag)
+    {
+        super.addAdditionalSaveData(tag);
+        horst.speichern(tag);
+    }
+
+    @Override
+    public void readAdditionalSaveData(final net.minecraft.nbt.CompoundTag tag)
+    {
+        super.readAdditionalSaveData(tag);
+        horst.laden(tag);
+    }
+
     private int ohneZiel;
     private int stossPause = 20;
     private double winkel;
@@ -82,6 +108,7 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Enemy
     protected void customServerAiStep()
     {
         super.customServerAiStep();
+        horst.tick();
         if (anker == null)
         {
             anker = position();
@@ -91,7 +118,7 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Enemy
             stossPause--;
         }
         LivingEntity ziel = getTarget();
-        if (ziel instanceof Player p && !Flugbann.beute(p) || ziel != null && !ziel.isAlive())
+        if (ziel instanceof Player p && !horst.jagt(p) || ziel != null && !ziel.isAlive())
         {
             setTarget(null);
             ziel = null;
@@ -104,6 +131,12 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Enemy
                 setTarget(ziel);
                 ziel = getTarget();
             }
+        }
+        if (ziel == null && horst.nest() != null)
+        {
+            anker = Vec3.atBottomCenterOf(horst.nest());
+            kreisen(anker, KREIS_RADIUS, KREIS_HOEHE + 2, 0.7);
+            return;
         }
         if (ziel == null)
         {
@@ -144,7 +177,7 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Enemy
 
     private LivingEntity sucheBeute()
     {
-        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(SUCHWEITE), Flugbann::beute).stream()
+        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(SUCHWEITE), horst::jagt).stream()
                 .min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
     }
 
@@ -191,7 +224,11 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Enemy
     public void setLastHurtByMob(final LivingEntity angreifer)
     {
         super.setLastHurtByMob(angreifer);
-        if (angreifer instanceof Player p && Flugbann.beute(p))
+        if (angreifer instanceof Player p && horst.nest() != null)
+        {
+            horst.zuernen(p);
+        }
+        else if (angreifer instanceof Player p && Flugbann.beute(p))
         {
             setTarget(p);
         }

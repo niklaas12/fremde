@@ -144,8 +144,9 @@ public class Welle8dTests
             final var luft = drache(h, FremdeEntities.LUFTDRACHE.get(), p.north(6), Drachenstufe.ERWACHSEN);
             final DamageSource vonWasser = l.damageSources().indirectMagic(wasser, wasser);
             final DamageSource vonLuft = l.damageSources().indirectMagic(luft, luft);
-            final float stark = verlust(d, () -> d.hurt(vonWasser, 20));
-            final float normal = verlust(d, () -> d.hurt(vonLuft, 20));
+            final float stark = verlust(d, () -> d.hurt(vonWasser, 10));
+            d.regeln().erhole();
+            final float normal = verlust(d, () -> d.hurt(vonLuft, 10));
             h.assertTrue(normal > 0 && Math.abs(stark / normal - Elementkreis.FAKTOR) < 0.02, "Wasser gegen Feuer: " + stark + " statt " + normal);
             fertig(h, p);
         });
@@ -231,6 +232,7 @@ public class Welle8dTests
                 frisch(s);
                 h.assertTrue(d.schatten(l, List.of(s)) == 0 && !d.schattensprung(l, s), "Licht schuetzt");
                 h.assertFalse(DracheneiBlock.ortPasst(l, p.west(6), Drachenelement.DUNKELHEIT), "im Licht bruetet nichts");
+                d.regeln().erhole();
                 final float hell = verlust(d, () -> d.hurt(l.damageSources().mobAttack(s), 20));
                 h.assertTrue(dunkel[0] > 0 && hell > dunkel[0] * 1.2f, "Licht schmerzt: " + hell + " statt " + dunkel[0]);
                 fertig(h, p);

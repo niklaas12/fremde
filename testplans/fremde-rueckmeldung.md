@@ -68,6 +68,7 @@
 **Wo:** Seeufer — **Weg dorthin:** `/fremde spawn fremde:glockenweberin` an Land
 
 - [ ] Das soll passieren: Sie stirbt nicht und läuft zum Wasser zurück
+- [ ] Im Wasser mindestens eine Minute zusehen: Sie nimmt keinen Schaden (behoben in 0.4.1)
 
 ☐ OK  ☐ Nicht OK — Bemerkung: ______________________________
 

@@ -150,7 +150,7 @@ public class Welle8gTests
                     .thenExecute(() -> {
                         final EchterDrache d = l.getEntitiesOfClass(EchterDrache.class, new AABB(p).inflate(WEIT + 4)).getFirst();
                         d.setNoAi(true);
-                        h.assertTrue(d.erstgeboren() && d.getAttributeBaseValue(Attributes.MAX_HEALTH) == 1800 && d.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) == 32,
+                        h.assertTrue(d.erstgeboren() && d.getAttributeBaseValue(Attributes.MAX_HEALTH) == 2230 && d.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) == 35,
                                 "Werte: " + d.getAttributeBaseValue(Attributes.MAX_HEALTH) + ", " + d.getAttributeBaseValue(Attributes.ATTACK_DAMAGE));
                         h.assertTrue(DrachenaltarBlockEntity.pruefe(l, p, e) == Grund.LEBT && DrachenaltarBlockEntity.pruefe(l, p, Drachenelement.LUFT) != Grund.LEBT, "je Element einer");
                         final UrDaten daten = UrDaten.laden(UrDaten.get(l).save(new CompoundTag(), l.registryAccess()), l.registryAccess());

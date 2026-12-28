@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "gross=false": {
+      "model": "fremde:block/greifenhorst"
+    },
+    "gross=true": {
+      "model": "fremde:block/greifenhorst_gross"
+    }
+  }
+}

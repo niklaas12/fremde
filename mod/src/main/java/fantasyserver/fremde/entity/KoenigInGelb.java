@@ -73,7 +73,7 @@ import java.util.UUID;
  * Ist niemand mehr in {@link #BUEHNE} Bloecken, klappt er das Buch zu und geht, ohne zu heilen. Er stirbt nie: Ist sein Leben verbraucht, ist das
  * Stueck zu Ende. Er verneigt sich, laesst seine Gaben da und geht ({@link #abgangTick}). Das Stueck zerfaellt. Alle Werte sind Startwerte.
  */
-public class KoenigInGelb extends NeutralesWesen implements Enemy, Jenseitiges
+public class KoenigInGelb extends NeutralesWesen implements Enemy, Jenseitiges, fantasyserver.fremde.fuerst.Bossregeln.Boss
 {
     public static final double BUEHNE = 64;
     public static final int RUHE_TICKS = 100;
@@ -171,6 +171,8 @@ public class KoenigInGelb extends NeutralesWesen implements Enemy, Jenseitiges
     }
 
     private final ServerBossEvent leiste;
+    /** Regeln gegen sehr starke Ausruestung. */
+    private final fantasyserver.fremde.fuerst.Bossregeln regeln = new fantasyserver.fremde.fuerst.Bossregeln(this);
     private final Set<UUID> hof = new LinkedHashSet<>();
     private final List<Schatten> schatten = new ArrayList<>();
     private final Set<UUID> sonnenGetroffen = new HashSet<>();
@@ -410,6 +412,7 @@ public class KoenigInGelb extends NeutralesWesen implements Enemy, Jenseitiges
             abgangTick(s);
             return;
         }
+        regeln.tick(s);
         // Die Leiste zeigt nicht sein Leben, sondern wie weit das Stueck ist
         leiste.setProgress(Mth.clamp(1 - getHealth() / getMaxHealth(), 0f, 1f));
         if (buehne == null)
@@ -1068,13 +1071,46 @@ public class KoenigInGelb extends NeutralesWesen implements Enemy, Jenseitiges
             return false;
         }
         letzterSchlag = quelle;
-        return super.hurt(quelle, menge);
+        return regeln.treffer(() -> super.hurt(quelle, menge));
     }
 
     /** Wie viel ein Treffer hoechstens nimmt. Nach allen anderen berechnet ({@link fantasyserver.fremde.koenig.Koenig}). */
     public float begrenzt(final float menge)
     {
         return stockt() ? Math.min(menge * STOCKT_MEHR, getMaxHealth() * TREFFER * 2) : Math.min(menge, getMaxHealth() * TREFFER);
+    }
+
+    // ---------------------------------------------------------------- Bossregeln
+
+    @Override
+    public fantasyserver.fremde.fuerst.Bossregeln regeln()
+    {
+        return regeln;
+    }
+
+    @Override
+    public double gewicht()
+    {
+        return 1;
+    }
+
+    @Override
+    public boolean kaempftGegen(final Player p)
+    {
+        return !unbeteiligt(p);
+    }
+
+    /** Er gibt selbst Anweisungen, auch die, stehen zu bleiben. */
+    @Override
+    public boolean stehenZaehlt()
+    {
+        return false;
+    }
+
+    @Override
+    public double verwundbar()
+    {
+        return stockt() ? STOCKT_MEHR : 1;
     }
 
     // ---------------------------------------------------------------- Karkosa: Schatten
@@ -1147,6 +1183,10 @@ public class KoenigInGelb extends NeutralesWesen implements Enemy, Jenseitiges
     @Override
     public void setHealth(final float leben)
     {
+        if (regeln != null && regeln.wehrtAb(leben))
+        {
+            return;
+        }
         if (leben <= 0 && level() instanceof ServerLevel s && !isRemoved())
         {
             super.setHealth(1);
@@ -1162,7 +1202,7 @@ public class KoenigInGelb extends NeutralesWesen implements Enemy, Jenseitiges
     @Override
     public void die(final DamageSource quelle)
     {
-        if (level() instanceof ServerLevel s && !isRemoved() && !geht())
+        if (!regeln.wehrtTodAb() && level() instanceof ServerLevel s && !isRemoved() && !geht())
         {
             super.setHealth(1);
             abgangBeginnt(s);

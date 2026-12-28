@@ -1,8 +1,8 @@
-# Testplan – Wesen der Fremde im Kataklysmus (Stand 26.12.2026)
+# Testplan – Wesen der Fremde im Kataklysmus (Stand 28.12.2026)
 
 **Tester:** ____________  **Datum:** ____________  **Umgebung:** ____________
 
-**Vorbereitung:** Testwelt mit OP-Rechten, nicht der Live-Server. Die Mod-Datei `fremde-1.21.1-0.2.0.jar` liegt im Ordner `mods` (der Spieltag der Fremde startet mit dem ersten Start). Ecliptic Seasons ist im Pack.
+**Vorbereitung:** Testwelt mit OP-Rechten, nicht der Live-Server. Die Mod-Dateien `fremde-1.21.1-0.4.1.jar` und `kataklysmen-0.6.0.jar` liegen im Ordner `mods` (der Spieltag der Fremde startet mit dem ersten Start). Ecliptic Seasons ist im Pack.
 
 **Hintergrund:** Während ein Kataklysmus ausbricht, stoßen passende Wesen weiter Richtung Spawn vor. Beispiel: Frostwölfe im Winter +1 Ring, im Ewigen Winter +2 Ringe. Die Zahlen stehen in `04-kataklysmen.md`, Abschnitt 3. `/fremde status` zeigt pro Wesen die effektive Front am eigenen Ort: Je kleiner die Zahl, desto näher am Spawn.
 
@@ -10,11 +10,12 @@
 
 ### 1. Ewiger Winter aus dem Mod Kataklysmen
 
-**Wo:** Oberwelt — **Weg dorthin:** Mod Kataklysmen ab 0.2 liegt mit im Ordner `mods`
+**Wo:** Oberwelt — **Weg dorthin:** `/kataklysmen start ewiger_winter`, dann `/kataklysmen phase active`
 
 - [ ] Mit den Befehlen des Mods Kataklysmen den Ewigen Winter bis in den Ausbruch bringen
 - [ ] `/fremde kataklysmus` nennt „Ewiger Winter“ und „vom Mod Kataklysmen“
-- [ ] In den Vorzeichen und nach dem Ausbruch nennt es keinen Kataklysmus
+- [ ] In den Vorzeichen und nach dem Ausbruch (`/kataklysmen stop`) nennt es keinen Kataklysmus
+- [ ] Im Ausbruch mehrere Frostwölfe in der Oberwelt töten: Etwa jeder fünfte lässt Event-Material fallen
 
 ☐ OK  ☐ Nicht OK — Bemerkung: ______________________________
 

@@ -169,7 +169,7 @@ Der absolute Endgegner des Mods, gedacht für eine ganze Gruppe auf Pinnacle.
 | **Drachenei, Drachenherz, Drachenschuppe** | gelten als Feuer, die anderen Elemente kommen dazu |
 | **Lindwurm, Schwingdrache** | bleiben wie sie sind und werden zusätzlich zähmbar |
 
-Der Mod lief noch auf keinem Server. Namen und Daten lassen sich deshalb ohne Rücksicht auf alte Welten ändern.
+Der Mod lief noch auf keinem Server. Sobald er dort läuft, dürfen Namen (IDs) und gespeicherte Daten nicht mehr wegfallen. `AlteWeltenTests` prüft das.
 
 **Technik in Kürze:** eine gemeinsame Klasse für alle echten Drachen, Element und Stufe als Eigenschaft statt 36 einzelner Wesen. Sechs Modelle auf einem Skelett, Bewegungen gemeinsam. Im Bestiarium zählen sechs Arten, die Stufen stehen auf derselben Seite.
 
@@ -215,7 +215,7 @@ Der Hortdrache heißt jetzt **Feuerdrache**, neu ist der **Erddrache**. Beide bi
 | **Jung** | 220 | 9 | 0,7 | 100 | Biss, Schwanzhieb, kurzer Odem (6 Blöcke). Flieht unter einem Viertel Leben und zieht nach 30 Sekunden ab |
 | **Erwachsen** | 300 | 12 | 1,2 | 200 | voller Odem (10 Blöcke), Flug und Sturz |
 | **Alt** | 450 | 15 | 1,5 | 350 | dazu das Elementarfeld: 8 Blöcke Radius, 2 Sekunden Warnung, 10 Sekunden Wirkung |
-| **Uralt** | 675 | 19 | 1,85 | 600 | dazu der Drachenruf: 3 Sekunden Luftholen, dann eine Druckwelle über 24 Blöcke. Deckung schützt. Einmal je Kampf kommt ein junger Drache |
+| **Uralt** | 675 | 19 | 1,85 | 600 | dazu der Drachenruf: 4 Sekunden Luftholen (seit 0.3.0, vorher 3), dann eine Druckwelle über 24 Blöcke. Deckung schützt. Einmal je Kampf kommt ein junger Drache |
 
 Fähigkeiten verletzen im selben Verhältnis wie der Biss. Die Welt-Stufen wirken wie bei den Fremdfürsten.
 
@@ -518,7 +518,7 @@ Aufsitzen mit leerer Hand, schleichend anklicken lässt sie sitzen. Die Taste f�
 ### 17.4 Regeln
 
 - Sie zählen nicht für die Grenze „ein Drache je Spieler“, und es gibt keine eigene Grenze.
-- Sie sterben endgültig, wie andere Reittiere.
+- Gefallene zahme Tiere kehren nach 5 Spieltagen zurück wie echte Drachen, nach einem, wenn alle Erstgeborenen bezwungen sind (entschieden 26.12.2026). Ein Junges kehrt als Junges zurück.
 - Die Welt-Stufe macht wilde Wyrme stärker wie jedes andere Wesen.
 
 ### 17.5 Befehle
@@ -547,7 +547,7 @@ Die bisherige Drachenrüstung heißt jetzt **Feuerdrachenrüstung**, ihre Werte 
 ### 17.8 Nach dem Spielen zu entscheiden
 
 1. Ist die Blindheit unter der Erde richtig, oder nimmt sie dem Tauchen den Spaß?
-2. Sollen Drachenverwandte endgültig sterben, oder nach einigen Spieltagen zurückkehren wie echte Drachen?
+2. *Entschieden 26.12.2026:* Drachenverwandte kehren zurück wie echte Drachen.
 3. Sind 12 % je Truhe für das Wyrmei genug?
 4. Macht der schnelle Schwingdrache die echten Drachen als Flugtier überflüssig?
 
@@ -619,9 +619,24 @@ Rezept: zwei Goldblöcke und ein Drachenblut in der oberen Reihe, Tiefenschiefer
 
 | Leben | Biss | Größe | Erfahrung |
 |---|---|---|---|
-| 1.800 | 32 | 3,0 | 5.000 |
+| 2.230 | 35 | 3,0 | 5.000 |
 
-- **Ringbonus:** Er kommt nur in Ring 4, hat dort also 2.520 Leben. Die Welt-Stufe von Apotheosis kommt wie bei allen Drachen dazu.
+**Maßstab: 90 % eines Kataklysmen-Bosses** (User 26.12.2026, vorher 1.800 Leben und Biss 32). Anlass: Auf Pinnacle fiel der Feuerdrache in 1:36, die letzten 40 % seines Lebens in rund 4 Sekunden.
+
+| | Haven | Frontier | Ascent | Summit | Pinnacle |
+|---|---|---|---|---|---|
+| **Leben** (Vielfaches) | 1 | 2,43 | 6,5 | 16,1 | 36,3 (rund 81.000) |
+| **Schaden** (Vielfaches) | 1 | 1,4 | 2,3 | 3,7 | 6,4 |
+| **Nachsetzen** alle | nie | 11 s | 9 s | 7,8 s | 6,7 s |
+| **Pausen** zwischen Odem, Schwanz, Sturzflug | 100 % | 96 % | 81 % | 70 % | 59 % |
+
+- **Nachsetzen:** drei weiße Kreise kurz nacheinander, abwechselnd dort, wohin ein Spieler läuft, und dort, wo er steht. Knapp eine Sekunde Vorwarnung, 35 % seines Bisses.
+- **Gruppe:** je weiterem Mitkämpfer 67,5 % mehr Leben und 9 % mehr Schaden.
+- **Bossregeln:** 90 % der Werte aus `02-wesen.md`, Abschnitt 1.7. Auf Pinnacle hält sein Leben also mindestens 135 Sekunden, und ein voller Treffer nimmt mindestens 13,5 % des Lebens.
+- **Odem:** Sein Maul sitzt hoch. Bis 0.2.0 ging der Odem über jeden hinweg, der dicht vor ihm stand. Er trifft jetzt auch dort und dichter. Schutz vor Feuer hilft beim Feuerdrachen nur zur Hälfte.
+- **Gemessen** (Test `welle9a_druck`): Wer ständig ausweicht und dessen Rüstung fast alles schluckt, verliert 6 bis 10 % seines Lebens je Sekunde.
+
+- **Ringbonus:** Er kommt nur in Ring 4, hat dort also 3.122 Leben. Die Welt-Stufe von Apotheosis kommt wie bei allen Drachen dazu.
 - **Ein Treffer nimmt höchstens 2 % seines Lebens.** Es braucht also mindestens 50 Treffer, egal wie stark die Waffe ist.
 - **Aussehen:** fast schwarze Schuppen, Bauch und Flügelränder glühen in der Farbe des Elements, auch im Dunkeln. Der Himmel verdunkelt sich, solange man gegen ihn kämpft.
 - Eine Herkunft als Drache (NeoOrigins) schützt nicht vor ihm.
@@ -636,7 +651,9 @@ Rezept: zwei Goldblöcke und ein Drachenblut in der oberen Reihe, Tiefenschiefer
 | 4 | 40 % | Zwei erwachsene Drachen anderer Elemente kommen ihm zu Hilfe. Sie hinterlassen nichts und verschwinden mit ihm |
 | 5 | 20 % | **Der letzte Atem**, alle 45 Sekunden |
 
-**Der letzte Atem:** Er hält 6 Sekunden inne, ein Ring aus Licht zieht sich um ihn zusammen, und auf dem Bildschirm zählt eine Warnung herunter. Danach stirbt jeder Spieler im Umkreis von 48 Blöcken, den er sehen kann. Zahme Tiere und andere Wesen verlieren die Hälfte ihres Lebens. Jede feste Deckung schützt, auch eine selbst gebaute Mauer.
+**Der letzte Atem:** Er hält 6 Sekunden inne, ein Ring aus Licht zieht sich um ihn zusammen, und eine Ansage sagt, was zu tun ist. Danach stirbt jeder Spieler im Umkreis von 48 Blöcken, den er sehen kann. Zahme Tiere und andere Wesen verlieren die Hälfte ihres Lebens. Jede feste Deckung schützt, auch eine selbst gebaute Mauer.
+
+**Ansage vor Drachenruf und letztem Atem** (User 26.12.2026: „es sollte dazu stehen, was man tun muss“): Groß in der Mitte steht „Drachenruf!“ oder „Der letzte Atem!“ und darunter „Hinter eine Wand, oder bau dir eine! Er darf dich nicht sehen“. Über der Schnellleiste läuft die Zeit herunter. Dort steht rot „Er sieht dich!“ mit einem Warnton oder grün „Er sieht dich nicht. Bleib so!“. Die Anzeige prüft dasselbe wie der Schaden. Drei Blöcke übereinander direkt vor einem reichen im Test auf 12 Blöcke Abstand. Auch die Todesmeldung nennt den Grund. Der Schaden ist unverändert.
 
 ### 19.4 Scheitern und Sieg
 

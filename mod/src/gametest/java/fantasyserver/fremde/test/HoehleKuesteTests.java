@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import java.util.List;
 
 import static fantasyserver.fremde.test.TestHilfe.abbauen;
 import static fantasyserver.fremde.test.TestHilfe.plattform;
@@ -235,6 +236,21 @@ public class HoehleKuesteTests
             beckenWeg(h, p, 3, 6);
             h.succeed();
         });
+    }
+
+    /** Alle Schwimmwesen halten es unter Wasser aus, auch mit leerer Luft. Gemeldet: Die Glockenweberin ertrank. */
+    @GameTest(template = TEMPLATE, batch = "hoehlekueste_luft", timeoutTicks = 300)
+    public static void schwimmwesenErtrinkenNicht(final GameTestHelper h)
+    {
+        final BlockPos p = becken(h, 140, 4, 3, false);
+        final List<Mob> wesen = List.of(starr(h, FremdeEntities.GLOCKENWEBERIN.get(), p), starr(h, FremdeEntities.HOEHLENAAL.get(), p.west(3)),
+                starr(h, FremdeEntities.RIFFSCHLINGER.get(), p.east(3)), starr(h, FremdeEntities.GRUNDROCHEN.get(), p.north(3)));
+        h.startSequence().thenIdle(3)
+                .thenWaitUntil(() -> wesen.forEach(w -> h.assertTrue(w.isUnderWater(), w.getType() + " noch nicht unter Wasser")))
+                .thenExecute(() -> wesen.forEach(w -> w.setAirSupply(1)))
+                .thenExecuteFor(80, () -> wesen.forEach(w -> h.assertTrue(w.isUnderWater() && w.getHealth() == w.getMaxHealth(), w.getType() + " ertrinkt")))
+                .thenExecute(() -> beckenWeg(h, p, 5, 6))
+                .thenSucceed();
     }
 
     @GameTest(template = TEMPLATE, batch = "hoehlekueste", timeoutTicks = 200)

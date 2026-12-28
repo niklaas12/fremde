@@ -97,6 +97,8 @@ Apothic Attributes hat das Attribut **Current HP Damage**: Jeder Nahkampfschlag 
 - Einstellung: `weltstufen.currentHpDeckel` in der Config der Fremde (0 schaltet den Deckel ab).
 - Code: `kompat/Riesentoeter`. Erkennt den Schadenstyp `apothic_attributes:current_hp_damage` über seinen Schlüssel, ohne Code-Abhängigkeit. Ohne Apothic Attributes passiert nichts.
 
+Weitere Regeln gegen starke Ausrüstung, auch gegen das Affix „Executing“, stehen in `02-wesen.md`, Abschnitt 1.7.
+
 ## 5. Tarnung (Jade, JourneyMap)
 
 Getarnte Wesen bleiben getarnt, auch mit Hilfsmitteln.

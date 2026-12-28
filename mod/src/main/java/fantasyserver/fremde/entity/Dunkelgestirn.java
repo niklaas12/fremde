@@ -49,7 +49,7 @@ import java.util.UUID;
  *     <li>Fuersten-Profil der Welt-Stufen.</li>
  * </ul>
  */
-public class Dunkelgestirn extends SchwebeWesen implements Jenseitiges
+public class Dunkelgestirn extends SchwebeWesen implements Jenseitiges, fantasyserver.fremde.fuerst.Bossregeln.Boss
 {
     public static final double DUNKEL = 24;
     public static final double SOG = 16;
@@ -70,6 +70,8 @@ public class Dunkelgestirn extends SchwebeWesen implements Jenseitiges
     private static final RawAnimation PULS = RawAnimation.begin().thenPlay("attack.puls");
     private final List<UUID> beute = new ArrayList<>();
     private final ServerBossEvent leiste;
+    /** Regeln gegen sehr starke Ausruestung. */
+    private final fantasyserver.fremde.fuerst.Bossregeln regeln = new fantasyserver.fremde.fuerst.Bossregeln(this);
     private int puls = PULS_ALLE;
     private int hoehe;
 
@@ -130,6 +132,42 @@ public class Dunkelgestirn extends SchwebeWesen implements Jenseitiges
         return beute.size();
     }
 
+    // ---------------------------------------------------------------- Bossregeln
+
+    @Override
+    public fantasyserver.fremde.fuerst.Bossregeln regeln()
+    {
+        return regeln;
+    }
+
+    @Override
+    public double gewicht()
+    {
+        return 0.6;
+    }
+
+    @Override
+    public boolean kaempftGegen(final Player p)
+    {
+        return !Ziele.bewohnt(p) && !fantasyserver.fremde.koenig.Koenig.verschont(this, p);
+    }
+
+    /** Auch vom Konstruktor der Basis gerufen, dann gibt es die Regeln noch nicht. */
+    @Override
+    public void setHealth(final float leben)
+    {
+        if (regeln == null || !regeln.wehrtAb(leben))
+        {
+            super.setHealth(leben);
+        }
+    }
+
+    @Override
+    public boolean hurt(final net.minecraft.world.damagesource.DamageSource quelle, final float menge)
+    {
+        return regeln.treffer(() -> super.hurt(quelle, menge));
+    }
+
     // ---------------------------------------------------------------- Takt
 
     @Override
@@ -145,6 +183,7 @@ public class Dunkelgestirn extends SchwebeWesen implements Jenseitiges
             verdunkle();
         }
         sog(s);
+        regeln.tick(s);
         final boolean zornig = getTarget() != null;
         leiste.setVisible(zornig);
         leiste.setProgress(getHealth() / getMaxHealth());
@@ -313,6 +352,10 @@ public class Dunkelgestirn extends SchwebeWesen implements Jenseitiges
     @Override
     public void die(final net.minecraft.world.damagesource.DamageSource quelle)
     {
+        if (regeln.wehrtTodAb())
+        {
+            return;
+        }
         super.die(quelle);
         if (!level().isClientSide())
         {

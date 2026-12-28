@@ -393,4 +393,40 @@ public class Welle8eTests
         }
         return n;
     }
+
+    /** Ein gefallener Verwandter ruht und kehrt wieder. Er zaehlt nicht fuer die Grenze der echten Drachen. */
+    @GameTest(template = TEMPLATE, batch = "welle8e_tod", timeoutTicks = 400)
+    public static void verwandterKehrtZurueck(final GameTestHelper h)
+    {
+        aufErde(h, (p, s) -> {
+            final ServerLevel l = h.getLevel();
+            final var alle = fantasyserver.fremde.drache.EigeneDrachen.get(l.getServer());
+            alle.vergiss(s.getUUID());
+            final long bis = fantasyserver.fremde.welt.FremdeDaten.get(l.getServer()).spieltag() + fantasyserver.fremde.Config.DRACHE_RUHE.get();
+            final Verwandter gross = zahm(h, p, s, Verwandter.Art.LINDWURM, false);
+            gross.kill();
+            final Verwandter klein = zahm(h, p, s, Verwandter.Art.WYRM, true);
+            klein.kill();
+            h.assertTrue(alle.ruht(gross.getUUID()) && alle.ruht(klein.getUUID()) && alle.anzahl(s.getUUID()) == 0
+                    && fantasyserver.fremde.drache.EigeneDrachen.platz(s), "beide ruhen, ein echter Drache ist weiter moeglich");
+            gross.discard();
+            klein.discard();
+            h.startSequence().thenWaitUntil(() -> TestHilfe.lichtDa(h, l.canSeeSky(s.blockPosition()), "noch kein Himmel")).thenExecute(() -> {
+                s.setOnGround(true);
+                h.assertTrue(alle.zurueck(s, bis - 1) == null, "nicht vor der Zeit");
+                final var geladen = fantasyserver.fremde.drache.EigeneDrachen.laden(alle.save(new net.minecraft.nbt.CompoundTag(), l.registryAccess()), l.registryAccess());
+                h.assertTrue(geladen.ruht(gross.getUUID()) && geladen.anzahl(s.getUUID()) == 0, "gespeichert, auch die Art");
+                final var arten = new java.util.TreeMap<Verwandter.Art, Boolean>();
+                for (int i = 0; i < 2; i++)
+                {
+                    final var neu = alle.zurueck(s, bis);
+                    h.assertTrue(neu instanceof Verwandter v && v.isAlive() && v.isOwnedBy(s) && v.getHealth() == v.getMaxHealth(), "kehrt heil zurueck: " + neu);
+                    arten.put(((Verwandter) neu).art(), ((Verwandter) neu).klein());
+                }
+                h.assertTrue(arten.equals(java.util.Map.of(Verwandter.Art.LINDWURM, false, Verwandter.Art.WYRM, true)), "dieselben, das Junge bleibt jung: " + arten);
+                h.assertTrue(alle.zurueck(s, bis) == null && alle.anzahl(s.getUUID()) == 0, "nur einmal");
+                fertig(h, p, s);
+            });
+        });
+    }
 }

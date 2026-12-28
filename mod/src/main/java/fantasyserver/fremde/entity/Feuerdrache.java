@@ -83,7 +83,16 @@ public class Feuerdrache extends EchterDrache
     protected boolean odemTrifft(final ServerLevel level, final LivingEntity e, final float schaden)
     {
         e.igniteForSeconds(4);
-        return e.hurt(level.damageSources().source(DamageTypes.IN_FIRE, this), schaden);
+        return brenne(level, e, schaden);
+    }
+
+    /** Feuer. Gegen einen Erstgeborenen hilft Schutz vor Feuer nur zur Haelfte: Den Rest macht seine Magie. */
+    private boolean brenne(final ServerLevel level, final LivingEntity e, final float schaden)
+    {
+        final net.minecraft.world.damagesource.DamageSource feuer = level.damageSources().source(DamageTypes.IN_FIRE, this);
+        final boolean frei = e.invulnerableTime <= 10;
+        return e.hurt(feuer, schaden) || erstgeboren() && frei && !e.isDamageSourceBlocked(feuer)
+                && e.hurt(level.damageSources().source(DamageTypes.INDIRECT_MAGIC, this), schaden / 2);
     }
 
     @Override
@@ -138,7 +147,7 @@ public class Feuerdrache extends EchterDrache
         {
             final Vec3 vorher = standort.put(e.getUUID(), e.position());
             if (vorher != null && e.onGround() && vorher.distanceTo(e.position()) < STEHT
-                    && e.hurt(level.damageSources().source(DamageTypes.IN_FIRE, this), skaliert(GLUT_SCHADEN)))
+                    && brenne(level, e, skaliert(GLUT_SCHADEN)))
             {
                 e.igniteForSeconds(2);
                 n++;

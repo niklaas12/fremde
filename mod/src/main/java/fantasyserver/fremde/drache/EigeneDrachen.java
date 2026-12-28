@@ -3,6 +3,7 @@ package fantasyserver.fremde.drache;
 import fantasyserver.fremde.Config;
 import fantasyserver.fremde.entity.FremdeEntities;
 import fantasyserver.fremde.entity.Jungdrache;
+import net.minecraft.world.entity.TamableAnimal;
 import fantasyserver.fremde.welt.FremdeDaten;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -25,6 +26,7 @@ import java.util.UUID;
 /**
  * Welche Drachen wem gehoeren (docs/fremde/13-echte-drachen.md, Abschnitt 5). Daran haengen die Obergrenze je Spieler und die Rueckkehr:
  * Ein gefallener Drache ruht einige Spieltage und erscheint dann bei seinem Besitzer, sobald der unter freiem Himmel steht.
+ * Zahme Drachenverwandte stehen hier nur, solange sie ruhen, und zaehlen nie fuer die Obergrenze.
  */
 public class EigeneDrachen extends SavedData
 {
@@ -32,8 +34,8 @@ public class EigeneDrachen extends SavedData
     private static final int TAKT = 100;
     private static int ticks;
 
-    /** @param zurueck Spieltag der Rueckkehr, -1 solange er lebt */
-    private record Eintrag(UUID herr, long zurueck, CompoundTag daten)
+    /** @param zurueck Spieltag der Rueckkehr, -1 solange er lebt  @param verwandt ein Drachenverwandter, kein echter Drache */
+    private record Eintrag(UUID herr, long zurueck, CompoundTag daten, boolean verwandt)
     {
     }
 
@@ -50,7 +52,7 @@ public class EigeneDrachen extends SavedData
         for (final Tag t : tag.getList("drachen", Tag.TAG_COMPOUND))
         {
             final CompoundTag c = (CompoundTag) t;
-            e.drachen.put(c.getUUID("drache"), new Eintrag(c.getUUID("herr"), c.getLong("zurueck"), c.getCompound("daten")));
+            e.drachen.put(c.getUUID("drache"), new Eintrag(c.getUUID("herr"), c.getLong("zurueck"), c.getCompound("daten"), c.getBoolean("verwandt")));
         }
         return e;
     }
@@ -65,16 +67,17 @@ public class EigeneDrachen extends SavedData
             c.putUUID("herr", e.herr);
             c.putLong("zurueck", e.zurueck);
             c.put("daten", e.daten);
+            c.putBoolean("verwandt", e.verwandt);
             liste.add(c);
         });
         tag.put("drachen", liste);
         return tag;
     }
 
-    /** Lebende und ruhende Drachen dieses Spielers. */
+    /** Lebende und ruhende echte Drachen dieses Spielers. */
     public int anzahl(final UUID herr)
     {
-        return (int) drachen.values().stream().filter(e -> e.herr.equals(herr)).count();
+        return (int) drachen.values().stream().filter(e -> !e.verwandt && e.herr.equals(herr)).count();
     }
 
     public boolean ruht(final UUID drache)
@@ -94,7 +97,7 @@ public class EigeneDrachen extends SavedData
         final Eintrag alt = drachen.get(drache);
         if (alt == null || alt.zurueck < 0 && !alt.herr.equals(herr))
         {
-            drachen.put(drache, new Eintrag(herr, -1, new CompoundTag()));
+            drachen.put(drache, new Eintrag(herr, -1, new CompoundTag(), false));
             setDirty();
         }
     }
@@ -110,17 +113,35 @@ public class EigeneDrachen extends SavedData
     /** Vergisst alle Drachen eines Spielers, auch ruhende (Testbefehl). */
     public int vergiss(final UUID herr)
     {
-        final int n = anzahl(herr);
+        final int n = (int) drachen.values().stream().filter(e -> e.herr.equals(herr)).count();
         drachen.values().removeIf(e -> e.herr.equals(herr));
         setDirty();
         return n;
     }
 
-    /** Er ist gefallen und zieht sich zurueck. */
-    public void ruhen(final UUID herr, final Jungdrache drache, final long bis)
+    /**
+     * Er ist gefallen, zieht sich zurueck und sagt seinem Besitzer, wann er wiederkommt. Ohne Besitzer geschieht nichts.
+     *
+     * @param stand er selbst, kurz vor dem Tod
+     */
+    public static void gefallen(final TamableAnimal drache, final CompoundTag stand)
     {
-        drachen.put(drache.getUUID(), new Eintrag(herr, bis, drache.saveWithoutId(new CompoundTag())));
-        setDirty();
+        if (drache.getOwnerUUID() == null || !(drache.level() instanceof ServerLevel sl))
+        {
+            return;
+        }
+        // Wer alle Erstgeborenen bezwungen hat, wartet nur einen Spieltag
+        final ServerPlayer herr = sl.getServer().getPlayerList().getPlayer(drache.getOwnerUUID());
+        final int ruhe = herr != null && fantasyserver.fremde.bestiarium.Bestiarium.wissen(herr).alleErstgeborenen()
+                ? Math.min(1, Config.DRACHE_RUHE.get()) : Config.DRACHE_RUHE.get();
+        final EigeneDrachen alle = get(sl.getServer());
+        alle.drachen.put(drache.getUUID(), new Eintrag(drache.getOwnerUUID(), FremdeDaten.get(sl.getServer()).spieltag() + ruhe,
+                stand, !(drache instanceof Jungdrache)));
+        alle.setDirty();
+        if (herr != null)
+        {
+            herr.displayClientMessage(Component.translatable("drache.fremde.ruht", drache.getDisplayName(), ruhe).withStyle(ChatFormatting.GOLD), false);
+        }
     }
 
     // ---------------------------------------------------------------- Rueckkehr
@@ -141,7 +162,7 @@ public class EigeneDrachen extends SavedData
     }
 
     /** Bringt einen ausgeruhten Drachen zurueck, wenn um den Besitzer Platz ist. */
-    public Jungdrache zurueck(final ServerPlayer p, final long heute)
+    public TamableAnimal zurueck(final ServerPlayer p, final long heute)
     {
         if (!p.isAlive() || p.isSpectator() || p.isPassenger() || !p.onGround() || !p.serverLevel().canSeeSky(p.blockPosition()))
         {
@@ -152,17 +173,18 @@ public class EigeneDrachen extends SavedData
         return id == null ? null : bringe(p, id);
     }
 
-    private Jungdrache bringe(final ServerPlayer p, final UUID id)
+    private TamableAnimal bringe(final ServerPlayer p, final UUID id)
     {
         final ServerLevel level = p.serverLevel();
-        final Jungdrache d = FremdeEntities.JUNGDRACHE.get().create(level);
+        final boolean verwandt = drachen.get(id).verwandt;
+        final TamableAnimal d = verwandt ? FremdeEntities.VERWANDTER.get().create(level) : FremdeEntities.JUNGDRACHE.get().create(level);
         if (d == null)
         {
             return null;
         }
         final CompoundTag daten = drachen.get(id).daten.copy();
         // Todeszustand und alte Kennung bleiben zurueck
-        for (final String weg : new String[] {"UUID", "DeathTime", "HurtTime", "Health", "Fire", "FallDistance", "Motion", "Passengers", "Leash", "leash"})
+        for (final String weg : new String[] {"UUID", "DeathTime", "HurtTime", "Health", "Fire", "FallDistance", "Motion", "Passengers", "Leash", "leash", "Ausstieg"})
         {
             daten.remove(weg);
         }
@@ -179,7 +201,10 @@ public class EigeneDrachen extends SavedData
             return null;
         }
         drachen.remove(id);
-        melde(p.getUUID(), d.getUUID());
+        if (!verwandt)
+        {
+            melde(p.getUUID(), d.getUUID());
+        }
         setDirty();
         level.sendParticles(ParticleTypes.POOF, d.getX(), d.getY() + 1, d.getZ(), 30, 1, 0.8, 1, 0.03);
         p.displayClientMessage(Component.translatable("drache.fremde.zurueck", d.getDisplayName()).withStyle(ChatFormatting.GOLD), false);

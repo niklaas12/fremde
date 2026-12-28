@@ -259,6 +259,8 @@ public class Welle6dTests
             }).thenIdle(Ruebezahl.HAGEL_WARNUNG / 2).thenExecute(() -> h.assertTrue(s.getHealth() == 400, "erst die Warnung"))
                     .thenWaitUntil(() -> h.assertTrue(s.getHealth() < 400, "getroffen")).thenExecute(() -> {
                         r.invulnerableTime = 0;
+                        // Der letzte Schlag nach einem langen Kampf
+                        r.setHealth(1);
                         r.hurt(l.damageSources().playerAttack(s), 100_000f);
                         h.assertTrue(r.isRemoved(), "geht");
                         h.assertTrue(liegt(l, p, FremdeItems.RUEBEZAHLS_LAUB.get()) == Ruebezahl.BEUTE_LAUB, "laesst Laub da");

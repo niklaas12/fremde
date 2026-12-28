@@ -157,6 +157,14 @@ public final class FremdeBefehl
                                 .executes(ctx -> verwandter(ctx, false))
                                 .then(Commands.literal("jung").executes(ctx -> verwandter(ctx, true)))))
                 .then(Commands.literal("nest").requires(FremdeBefehl::admin).executes(FremdeBefehl::nest))
+                .then(Commands.literal("greifenhorst").requires(FremdeBefehl::admin)
+                        .then(Commands.literal("windreisser").executes(ctx -> greifenhorst(ctx, "windreisser")))
+                        .then(Commands.literal("sturmschwinge").executes(ctx -> greifenhorst(ctx, "sturmschwinge"))))
+                .then(Commands.literal("schriftzug").requires(FremdeBefehl::admin)
+                        .then(Commands.argument("ring", IntegerArgumentType.integer(0, 4)).executes(ctx -> {
+                            fantasyserver.fremde.welt.Ringwechsel.zeige(ctx.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(ctx, "ring"));
+                            return 1;
+                        })))
                 .then(Commands.literal("lager").requires(FremdeBefehl::admin).executes(FremdeBefehl::lager))
                 .then(Commands.literal("fuersten").requires(FremdeBefehl::admin).executes(FremdeBefehl::fuersten)
                         .then(Commands.literal("bereit").executes(FremdeBefehl::fuerstenBereit)))
@@ -827,6 +835,18 @@ public final class FremdeBefehl
     }
 
     /** Testhilfe: ein wilder Schwingdrache mit Nest in der Naehe des Spielers. */
+    /** Testhilfe: ein Greifenhorst 24 Bloecke vor dem Spieler, an der Oberflaeche. */
+    private static int greifenhorst(final CommandContext<CommandSourceStack> ctx, final String wer) throws CommandSyntaxException
+    {
+        final ServerPlayer sp = ctx.getSource().getPlayerOrException();
+        final net.minecraft.world.phys.Vec3 vor = sp.position().add(sp.getLookAngle().multiply(1, 0, 1).normalize().scale(24));
+        final BlockPos platz = sp.serverLevel().getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, BlockPos.containing(vor));
+        final int n = fantasyserver.fremde.flug.Horste.baue(sp.serverLevel(), fantasyserver.fremde.wesen.WesenRegister.get(fantasyserver.fremde.Fremde.id(wer)), platz,
+                sp.getRandom());
+        ctx.getSource().sendSuccess(() -> Component.literal("Greifenhorst an " + platz.toShortString() + ", Vogel: " + n), true);
+        return n;
+    }
+
     private static int nest(final CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException
     {
         final ServerPlayer sp = ctx.getSource().getPlayerOrException();

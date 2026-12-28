@@ -586,6 +586,7 @@ public class VerhaltenKryptidenTests
             l.setBlock(p.below(), Blocks.FARMLAND.defaultBlockState(), STILL);
             l.setBlock(p, Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7), STILL);
             final Aschkraehe k = starr(h, FremdeEntities.ASCHKRAEHEN.get(), p.east(3));
+            l.setBlock(p.south(3), Blocks.CHEST.defaultBlockState(), STILL);
             final Gnom g = starr(h, FremdeEntities.GNOM.get(), p.west(2));
             final Rindenhueter r = starr(h, FremdeEntities.RINDENHUETER.get(), p.north(3));
             final GameRules.BooleanValue regel = l.getGameRules().getRule(GameRules.RULE_MOBGRIEFING);

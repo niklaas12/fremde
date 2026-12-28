@@ -157,8 +157,8 @@ Kleine Wesen aus Elfen- und Feensagen, für Orte, an denen bisher nichts geschah
 - Keine Spuren (sie fliegt). Leuchtet schwach (Licht 6).
 
 **Gnom** (Heinzelmännchen, Gartenzwerg) · friedlich · ohne Wanderung, auch im Heimatland · nur über `Feenvolk`
-- Erscheint nachts an Feldern bewohnter Orte (ab 30 % Zivilisation): alle 10 Sekunden je Spieler mit 25 % Chance, höchstens 3 Gnome in 48 Blöcken. Das Feld wird in 24 Blöcken Umkreis gesucht.
-- Unbeobachtet erntet er reife Feldfrüchte in 12 Blöcken um sein Feld (nur mit der Spielregel `mobGriefing`), sät mit einem Samen aus der Ernte neu und legt den Rest in die nächste Truhe oder das nächste Fass in 8 Blöcken. Was nicht passt, bleibt liegen. Pause 3 Sekunden je Feld. Ein Feld, das er nicht erreicht (Zaun, Graben), lässt er nach drei Versuchen aus. Doppeltruhen füllt er ganz.
+- Erscheint nachts an Feldern bewohnter Orte (ab 30 % Zivilisation): alle 10 Sekunden je Spieler mit 2 % Chance (im Schnitt etwa ein Gnom je Nacht), höchstens 2 Gnome in 48 Blöcken (seit 0.3.1, vorher 25 % und 3). Das Feld wird in 24 Blöcken Umkreis gesucht.
+- Unbeobachtet erntet er reife Feldfrüchte in 12 Blöcken um sein Feld (nur mit der Spielregel `mobGriefing`), sät mit einem Samen aus der Ernte neu und legt den Rest in die nächste Truhe oder das nächste Fass in 32 Blöcken um sein Feld (8 hoch und tief, seit 0.3.1, vorher 8 Blöcke). Ist die nächste voll, nimmt er die übernächste. Findet er keine mit Platz, erntet er nicht. Truhen mit ungeöffneter Beute (Schatztruhen) rührt er nicht an. Pause 3 Sekunden je Feld. Ein Feld, das er nicht erreicht (Zaun, Graben), lässt er nach drei Versuchen aus. Doppeltruhen füllt er ganz.
 - Schaut ihn jemand an (16 Blöcke, wie die Scheu der Kryptiden), erstarrt er zum Gartenzwerg aus Stein (eigene Textur). Zwei Sekunden nach dem letzten Blick bewegt er sich wieder.
 - Schlägt ihn ein Spieler, verschwinden alle Gnome in 48 Blöcken, und die Region bleibt 3 Spieltage ohne Gnome. Der Groll gilt bis zum Neustart des Servers (nicht gespeichert).
 - Bei Tag geht er, sobald niemand hinsieht. Drop: 1–3 Weizensamen. Kleine Spuren.

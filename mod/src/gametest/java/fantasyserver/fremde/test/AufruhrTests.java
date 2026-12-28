@@ -133,21 +133,24 @@ public class AufruhrTests
                 h.getLevel().setBlock(p.offset(x, HOCH, z), Blocks.AIR.defaultBlockState(), 2);
             }
         }
-        sobaldGeladen(h, p, R + 3, () -> {
-            Kataklysmus.erzwinge("aschesommer");
-            final Mob bock = setze(h, FremdeEntities.MOOSBOCK.get(), p.west(6));
-            final Mob wolf = setze(h, FremdeEntities.FROSTWOLF.get(), p.west(3).north(5));
-            h.assertTrue(h.getLevel().canSeeSky(bock.blockPosition()), "steht im Freien");
-            h.onEachTick(() -> Beziehungen.wecke(wolf));
-            h.startSequence()
-                    .thenWaitUntil(() -> h.assertTrue(!h.getLevel().canSeeSky(bock.blockPosition()) && bock.getNavigation().isDone(), "noch im Freien"))
-                    .thenExecuteFor(200, () -> h.assertTrue(!h.getLevel().canSeeSky(bock.blockPosition()), "laeuft wieder hinaus"))
-                    .thenExecute(() -> {
-                        h.assertTrue(bock.getHealth() == bock.getMaxHealth(), "der Wolf jagt im Aschesommer nicht");
-                        abbauen(h, p, R, HOCH);
-                    })
-                    .thenSucceed();
-        });
+        // Das Licht unter dem entfernten Dach rechnet Minecraft zeitversetzt nach
+        sobaldGeladen(h, p, R + 3, () -> h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(h.getLevel().canSeeSky(p.west(6)) && h.getLevel().canSeeSky(p.west(3).north(5)), "noch kein Himmelslicht"))
+                .thenExecute(() -> {
+                    Kataklysmus.erzwinge("aschesommer");
+                    final Mob bock = setze(h, FremdeEntities.MOOSBOCK.get(), p.west(6));
+                    final Mob wolf = setze(h, FremdeEntities.FROSTWOLF.get(), p.west(3).north(5));
+                    h.assertTrue(h.getLevel().canSeeSky(bock.blockPosition()), "steht im Freien");
+                    h.onEachTick(() -> Beziehungen.wecke(wolf));
+                    h.startSequence()
+                            .thenWaitUntil(() -> h.assertTrue(!h.getLevel().canSeeSky(bock.blockPosition()) && bock.getNavigation().isDone(), "noch im Freien"))
+                            .thenExecuteFor(200, () -> h.assertTrue(!h.getLevel().canSeeSky(bock.blockPosition()), "laeuft wieder hinaus"))
+                            .thenExecute(() -> {
+                                h.assertTrue(bock.getHealth() == bock.getMaxHealth(), "der Wolf jagt im Aschesommer nicht");
+                                abbauen(h, p, R, HOCH);
+                            })
+                            .thenSucceed();
+                }));
     }
 
     /** Ein sonst neutraler Schneegeist geht im Ewigen Winter von sich aus auf Spieler los, danach laesst er ab. */

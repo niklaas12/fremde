@@ -1,5 +1,6 @@
 package fantasyserver.fremde.entity;
 
+import fantasyserver.fremde.fuerst.Bossregeln;
 import fantasyserver.fremde.fuerst.Fuersten;
 import fantasyserver.fremde.spawn.Ruhe;
 import fantasyserver.fremde.unruhe.Unruhe;
@@ -54,7 +55,7 @@ import java.util.UUID;
  *     <li>Er despawnt nicht, zieht aber weiter, wenn lange kein Spieler in der Naehe war.</li>
  * </ul>
  */
-public abstract class Fremdfuerst extends Monster implements GeoEntity, FremdWesen
+public abstract class Fremdfuerst extends Monster implements GeoEntity, FremdWesen, Bossregeln.Boss
 {
     public static final int RUHE_BIS_ERHOLUNG = 200;
     /** Alle so viele Ticks ruft er im Kampf neues Gefolge. */
@@ -72,6 +73,8 @@ public abstract class Fremdfuerst extends Monster implements GeoEntity, FremdWes
     private final SeltenesWesen.Verweilen verweilen = new SeltenesWesen.Verweilen();
     private final Set<UUID> gefolge = new LinkedHashSet<>();
     private final Map<UUID, Long> groll = new HashMap<>();
+    /** Regeln gegen sehr starke Ausruestung. */
+    private final Bossregeln regeln = new Bossregeln(this);
     private int fremd;
     private Long region;
     private int phase = 1;
@@ -151,7 +154,7 @@ public abstract class Fremdfuerst extends Monster implements GeoEntity, FremdWes
     @Override
     public boolean hurt(final DamageSource quelle, final float menge)
     {
-        final boolean getroffen = super.hurt(quelle, menge);
+        final boolean getroffen = regeln.treffer(() -> super.hurt(quelle, menge));
         if (getroffen && !level().isClientSide() && quelle.getEntity() instanceof Player p && !p.isCreative())
         {
             groll.put(p.getUUID(), level().getGameTime() + GROLL_TICKS);
@@ -182,6 +185,46 @@ public abstract class Fremdfuerst extends Monster implements GeoEntity, FremdWes
     {
         return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(radius),
                 p -> p.isAlive() && !p.isCreative() && !p.isSpectator() && p.distanceTo(this) <= radius && erreichbar(p));
+    }
+
+    // ---------------------------------------------------------------- Bossregeln
+
+    @Override
+    public Bossregeln regeln()
+    {
+        return regeln;
+    }
+
+    @Override
+    public double gewicht()
+    {
+        return 0.5;
+    }
+
+    @Override
+    public boolean kaempftGegen(final Player p)
+    {
+        return erreichbar(p);
+    }
+
+    /** Auch vom Konstruktor der Basis gerufen, dann gibt es die Regeln noch nicht. */
+    @Override
+    public void setHealth(final float leben)
+    {
+        if (regeln == null || !regeln.wehrtAb(leben))
+        {
+            super.setHealth(leben);
+        }
+    }
+
+    @Override
+    public void aiStep()
+    {
+        super.aiStep();
+        if (level() instanceof ServerLevel sl && isAlive())
+        {
+            regeln.tick(sl);
+        }
     }
 
     // ---------------------------------------------------------------- Ablauf
@@ -423,6 +466,10 @@ public abstract class Fremdfuerst extends Monster implements GeoEntity, FremdWes
     @Override
     public void die(final DamageSource quelle)
     {
+        if (regeln.wehrtTodAb())
+        {
+            return;
+        }
         if (!isRemoved() && !dead && level() instanceof ServerLevel sl)
         {
             if (bringtRuhe() && (getKillCredit() instanceof ServerPlayer || quelle.getEntity() instanceof ServerPlayer))

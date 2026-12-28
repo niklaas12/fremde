@@ -416,16 +416,17 @@ Die Zivilisationsblöcke haben ein eigenes Format, siehe Abschnitt 8.
 | `flugbann.aktiv` | an |
 | `flugbann.gleitflug` | an (Elytra und Engelsflügel zählen als Fliegen) |
 | `flugbann.dauerSekunden` | 15 |
-| `flugbann.flugzeitBisJagd` | 20 |
+| `flugbann.flugzeitSekunden` | 60 |
+| `flugbann.jagdpauseSekunden` | 300 |
 | `flugbann.bodenzeitReset` | 30 |
-| `flugbann.capSpieler` | 3 |
+| `flugbann.hoechstensJaeger` | 2 |
 | `bestiarium.fundAbstand` | 8 |
 | `bestiarium.fundDauerTicks` | 20 (1 Sekunde) |
 | `bestiarium.beobachtetAbFunden` | 5 |
 | `spawner.intervallSekunden` | 10 |
-| `spawner.capProSpieler` | 8 |
-| `spawner.capGlobal` | 60 |
-| `spawner.chanceProStufe` | 0,15 / 0,25 / 0,4 / 0,55 / 0,75 |
+| `spawner.wesenProSpieler` | 12 (bis 0.3.2 `capProSpieler`, 8) |
+| `spawner.wesenGlobal` | 100 (bis 0.3.2 `capGlobal`, 60) |
+| `spawner.chanceJeStufe` | 0,25 / 0,4 / 0,6 / 0,75 / 0,9 (bis 0.3.2 `chanceProStufe`, 0,15 / 0,25 / 0,4 / 0,55 / 0,75) |
 | `spawner.abstandMin` | 24 |
 | `spawner.abstandMax` | 48 |
 
@@ -501,3 +502,8 @@ M6 wird mit den ersten Wesen aus Welle 1 getestet, nicht mit Platzhaltern.
 | W4 | 4 – Das Unbekannte | Riese, Wandler, Riesenläufer, Eisweber, Wanderer der Weite, Schattenläufer, Kristallhäuter, der Firnbär aus [05-systematik.md](05-systematik.md), die Sturmschwinge ([06-flugbann.md](06-flugbann.md)), die 4 Fremdfürsten. In Teilen: 4a Landwesen (Riese, Riesenläufer, Wanderer der Weite, Firnbär; fertig), 4b Schemen und Tiefe (Wandler, Schattenläufer, Eisweber, Kristallhäuter; fertig), 4c Sturmschwinge (fertig), 4d seltene Arten (fertig), 4e Fremdfürsten (fertig) |
 
 Jede Welle ist ein eigenes Release. Abnahme pro Wesen: Es spawnt nach seinen Regeln, Verhalten und Möglichkeit funktionieren wie in 02-wesen.md beschrieben, und Modell, Animationen und Sounds sind vorhanden.
+
+## Nachtrag 27.12.2026 (Version 0.4.0)
+
+- **Spawnrate:** In der Wildnis je nach Unruhe 20 bis 67 % mehr Versuche, höchstens 12 statt 8 Wesen je Spieler, davon 6 statt 4 feindliche (`ruhe.feindeProSpieler`). An bewohnten Orten gilt das 0,6-Fache der Chance und weiter höchstens 4 feindliche, damit Bauende Ruhe haben. Geänderte Einstellungen haben neue Namen, weil vorhandene Config-Dateien sonst die alten Werte behalten.
+- **Schriftzug:** Wer 2 Sekunden in einem neuen Ring ist, sieht dessen Namen groß in der Bildschirmmitte, etwa 6 Sekunden lang. Derselbe Name erscheint frühestens nach einer Minute wieder, beim Einloggen gar nicht. Farbe je Ring. Abschaltbar mit `anzeige.ringSchriftzug`. Zum Ansehen: `/fremde schriftzug 0` bis `4`. Vorschau: `bilder/schriftzug.png` (`werkzeuge/schriftzug.py`).

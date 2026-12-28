@@ -40,7 +40,7 @@ import java.util.List;
  *     <li>Wer ihn erschlaegt, beendet den Traum: In {@link #TRAUM} Bloecken {@link #RUHE_TAGE} Spieltage keine Aberrationen.</li>
  * </ul>
  */
-public class Traumschlaefer extends NeutralesWesen implements Jenseitiges
+public class Traumschlaefer extends NeutralesWesen implements Jenseitiges, fantasyserver.fremde.fuerst.Bossregeln.Boss
 {
     public static final double TRAUM = 96;
     public static final int TRAUM_FAKTOR = 5;
@@ -66,6 +66,8 @@ public class Traumschlaefer extends NeutralesWesen implements Jenseitiges
     private static final RawAnimation TRAUMSCHLAG = RawAnimation.begin().thenPlay("attack.traumschlag");
     private static final RawAnimation STAMPF = RawAnimation.begin().thenPlay("attack.stampf");
     private final ServerBossEvent leiste;
+    /** Regeln gegen sehr starke Ausruestung. */
+    private final fantasyserver.fremde.fuerst.Bossregeln regeln = new fantasyserver.fremde.fuerst.Bossregeln(this);
     private int schlag = SCHLAG_ALLE;
     private int stampf = STAMPF_ALLE;
     private int stampfSchritt;
@@ -176,7 +178,7 @@ public class Traumschlaefer extends NeutralesWesen implements Jenseitiges
     @Override
     public boolean hurt(final DamageSource quelle, final float menge)
     {
-        final boolean ok = super.hurt(quelle, menge);
+        final boolean ok = regeln.treffer(() -> super.hurt(quelle, menge));
         if (ok && !level().isClientSide() && isAlive())
         {
             wecken();
@@ -212,6 +214,7 @@ public class Traumschlaefer extends NeutralesWesen implements Jenseitiges
             }
             return;
         }
+        regeln.tick(s);
         final List<Player> nahe = spielerNahe(WACHE);
         einsam = nahe.isEmpty() ? einsam + 1 : 0;
         if (einsam >= EINSCHLAFEN_TICKS)
@@ -294,12 +297,46 @@ public class Traumschlaefer extends NeutralesWesen implements Jenseitiges
     @Override
     public void die(final DamageSource quelle)
     {
+        if (regeln.wehrtTodAb())
+        {
+            return;
+        }
         super.die(quelle);
         if (level() instanceof ServerLevel s)
         {
             final FremdeDaten daten = FremdeDaten.get(s.getServer());
             daten.setzeTraumRuhe(blockPosition(), daten.aktiveTicks() + RUHE_TAGE * FremdeDaten.TICKS_PRO_TAG);
             leiste.setVisible(false);
+        }
+    }
+
+    // ---------------------------------------------------------------- Bossregeln
+
+    @Override
+    public fantasyserver.fremde.fuerst.Bossregeln regeln()
+    {
+        return regeln;
+    }
+
+    @Override
+    public double gewicht()
+    {
+        return 0.6;
+    }
+
+    @Override
+    public boolean kaempftGegen(final Player p)
+    {
+        return !Ziele.bewohnt(p) && !fantasyserver.fremde.koenig.Koenig.verschont(this, p);
+    }
+
+    /** Auch vom Konstruktor der Basis gerufen, dann gibt es die Regeln noch nicht. */
+    @Override
+    public void setHealth(final float leben)
+    {
+        if (regeln == null || !regeln.wehrtAb(leben))
+        {
+            super.setHealth(leben);
         }
     }
 

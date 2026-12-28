@@ -273,6 +273,11 @@ public class Welle5dTests
                         k.hurt(h.getLevel().damageSources().playerAttack(s), 1_000_000);
                         h.assertTrue(vorher - k.getHealth() <= k.getMaxHealth() * KoenigInGelb.TREFFER + 0.1, "kein Schlag nimmt ihm mehr als einen Bruchteil");
                         k.setHealth(0);
+                        h.assertFalse(k.geht(), "ohne Treffer faellt er nicht");
+                        k.regeln().treffer(() -> {
+                            k.setHealth(0);
+                            return true;
+                        });
                         h.assertTrue(k.isAlive() && k.geht() && !k.isRemoved(), "er stirbt nicht, er geht");
                         h.assertFalse(k.hurt(h.getLevel().damageSources().playerAttack(s), 50), "auf dem Weg hinaus ist er nicht zu treffen");
                         for (int i = 0; i < KoenigInGelb.ABGANG_DAUER; i++)

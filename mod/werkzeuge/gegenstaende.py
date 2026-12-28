@@ -2641,6 +2641,7 @@ def drachenbloecke(mod_block, mod_item):
         with open(pfad, "w", encoding="utf-8") as f:
             json.dump(inhalt, f, indent=2)
     nest_modelle(mod_block)
+    greifenhorst_modelle(mod_block)
     siegelstein_modelle(mod_block)
     erstgeborene_modelle(mod_block, mod_item)
     haufen = [([0, 0, 0], [16, 4, 16]), ([1, 4, 2], [14, 7, 15]), ([3, 7, 4], [12, 9, 13]), ([5, 9, 6], [10, 10, 11]),
@@ -2776,6 +2777,38 @@ def nest_modelle(mod_block):
             json.dump(inhalt, f, indent=2)
     with open(os.path.join(ASSETS, "blockstates", "schwingennest.json"), "w", encoding="utf-8") as f:
         json.dump({"variants": {"junges=false": {"model": "fremde:block/schwingennest"}, "junges=true": {"model": "fremde:block/schwingennest_junges"}}}, f, indent=2)
+
+
+
+def greifenhorst_modelle(mod_block):
+    """Horst der Greifvoegel: Geflecht mit hellen Federn, darin drei Eier. Gross (Sturmschwinge): hoeherer Rand, zwei dunkle Eier."""
+    rand = [([1, 0, 1], [15, 2, 15]), ([0, 1, 0], [16, 4, 3]), ([0, 1, 13], [16, 4, 16]), ([0, 1, 3], [3, 4, 13]), ([13, 1, 3], [16, 4, 13]),
+            ([3, 4, 0.5], [12, 5, 2]), ([5, 4, 14], [14, 5, 15.5]), ([0.5, 4, 4], [2, 5, 11]), ([14, 4, 6], [15.5, 5, 13])]
+    hoch = [([0.5, 4, 0.5], [15.5, 6, 2.5]), ([0.5, 4, 13.5], [15.5, 6, 15.5]), ([0.5, 4, 2.5], [2.5, 6, 13.5]), ([13.5, 4, 2.5], [15.5, 6, 13.5]), ([4, 6, 1], [11, 7, 2]), ([14, 6, 5], [15, 7, 12])]
+    klein_ei = [([4.5, 2, 5], [7, 5, 7.5]), ([8.5, 2, 4.5], [11, 5, 7]), ([6.5, 2, 9], [9, 5, 11.5])]
+    gross_ei = [([4, 2, 4.5], [8, 7, 8.5]), ([8.5, 2, 8], [12.5, 7, 12])]
+    for name, nest, eier, ton in (("greifenhorst", rand, klein_ei, "minecraft:block/bone_block_side"), ("greifenhorst_gross", rand + hoch, gross_ei, "minecraft:block/light_blue_terracotta")):
+        modell = _stufenmodell(nest, "fremde:block/schwingennest_ast", "fremde:block/schwingennest_ast")
+        for kasten, tex in [(k, "ei") for k in eier] + [(([11.5, 2, 10], [12.5, 2.6, 13]), "feder"), (([3.2, 2, 9], [6, 2.6, 10]), "feder")]:
+            teil = _stufenmodell([kasten], "x", "x")["elements"][0]
+            for flaeche in teil["faces"].values():
+                flaeche["texture"] = "#" + tex
+            modell["elements"].append(teil)
+        modell["textures"].update(ei=ton, feder="minecraft:block/white_wool")
+        with open(os.path.join(mod_block, name + ".json"), "w", encoding="utf-8") as f:
+            json.dump(modell, f, indent=2)
+    with open(os.path.join(ASSETS, "blockstates", "greifenhorst.json"), "w", encoding="utf-8") as f:
+        json.dump({"variants": {"gross=false": {"model": "fremde:block/greifenhorst"}, "gross=true": {"model": "fremde:block/greifenhorst_gross"}}}, f, indent=2)
+
+    def pool(was, von, bis, *bedingungen):
+        return {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": was, "functions": [
+            {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": von, "max": bis}}]}], "conditions": [*bedingungen, {"condition": "minecraft:survives_explosion"}]}
+    gross = {"condition": "minecraft:block_state_property", "block": "fremde:greifenhorst", "properties": {"gross": "true"}}
+    ziel = os.path.join(os.path.dirname(os.path.dirname(ASSETS)), "data", "fremde", "loot_table", "blocks", "greifenhorst.json")
+    with open(ziel, "w", encoding="utf-8") as f:
+        json.dump({"type": "minecraft:block", "pools": [pool("minecraft:stick", 3, 6), pool("fremde:windfeder", 1, 3),
+                                                        pool("fremde:sturmschwingenfeder", 1, 1, gross, {"condition": "minecraft:random_chance", "chance": 0.25})],
+                   "random_sequence": "fremde:blocks/greifenhorst"}, f, indent=2)
 
 
 def totem_modell():

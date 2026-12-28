@@ -27,27 +27,35 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.constant.DefaultAnimations;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 /**
  * Gnom (Wichtel, 2026-12-22). Kommt nachts an die Felder bewohnter Orte (Spawn: {@link Feenvolk}). Unbeobachtet erntet er reife
- * Feldfruechte, saet nach und traegt die Ernte in die naechste Truhe oder das naechste Fass. Schaut ihn jemand an, erstarrt er wie
+ * Feldfruechte, saet nach und traegt die Ernte in die naechste Truhe oder das naechste Fass, ohne Truhe mit Platz erntet er nicht. Schaut ihn jemand an, erstarrt er wie
  * ein Gartenzwerg aus Stein. Schlaegt ihn ein Spieler, verschwinden alle Gnome der Gegend fuer einige Spieltage. Bei Tag geht er,
  * sobald niemand hinsieht. Alle Zahlen sind Startwerte (10-kryptiden.md, Abschnitt Feenvolk).
  */
 public class Gnom extends KryptidWesen implements Ereigniswesen
 {
     public static final int ERNTE_WEITE = 12;
-    public static final int TRUHE_WEITE = 8;
+    public static final int TRUHE_WEITE = 32;
+    public static final int TRUHE_HOEHE = 8;
     public static final int ERNTE_PAUSE = 60;
+    /** So lange wartet er, wenn keine Truhe die Ernte aufnimmt. */
+    public static final int TRUHE_PAUSE = 200;
     /** So viele Ticks ohne Blick, bis er sich wieder bewegt. */
     public static final int STARRE_NACH = 40;
     /** So oft setzt er neu an, bevor er ein Feld aufgibt, das er nicht erreicht (Zaun, Mauer, Graben). */
@@ -206,10 +214,16 @@ public class Gnom extends KryptidWesen implements Ereigniswesen
         return net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this);
     }
 
+    /** Um diesen Ort arbeitet er: sein Zuhause am Feld, sonst wo er steht. */
+    private BlockPos mitte()
+    {
+        return zuhause() != null ? zuhause() : blockPosition();
+    }
+
     /** Das naechste reife Feld um sein Zuhause (oder um ihn), zu dem er nicht schon vergeblich ging, sonst null. */
     public BlockPos sucheFeld()
     {
-        final BlockPos mitte = zuhause() != null ? zuhause() : blockPosition();
+        final BlockPos mitte = mitte();
         BlockPos best = null;
         double abstand = Double.MAX_VALUE;
         for (final BlockPos p : BlockPos.betweenClosed(mitte.offset(-ERNTE_WEITE, -2, -ERNTE_WEITE), mitte.offset(ERNTE_WEITE, 2, ERNTE_WEITE)))
@@ -229,8 +243,8 @@ public class Gnom extends KryptidWesen implements Ereigniswesen
     }
 
     /**
-     * Erntet ein reifes Feld, saet mit einem Samen aus der Ernte neu und legt den Rest in die naechste Truhe oder das naechste Fass.
-     * Was nicht hineinpasst, bleibt am Feld liegen.
+     * Erntet ein reifes Feld, saet mit einem Samen aus der Ernte neu und legt den Rest in die naechsten Truhen oder Faesser.
+     * Ohne Truhe mit Platz fuer die Ernte bleibt das Feld stehen.
      *
      * @return ob geerntet wurde
      */
@@ -241,22 +255,21 @@ public class Gnom extends KryptidWesen implements Ereigniswesen
         {
             return false;
         }
-        final List<ItemStack> ernte = Block.getDrops(s, level, pos, null);
-        final ItemStack saat = c.getCloneItemStack(level, pos, s);
-        for (final ItemStack e : ernte)
+        final List<ItemStack> ernte = ertrag(level, pos, s, c);
+        final List<Container> truhen = truhen(level, mitte());
+        if (!passt(truhen, ernte))
         {
-            if (ItemStack.isSameItem(e, saat))
-            {
-                e.shrink(1);
-                break;
-            }
+            return false;
         }
         level.setBlock(pos, c.getStateForAge(0), 3);
-        final Container truhe = truhe(level, pos);
         for (ItemStack e : ernte)
         {
-            if (truhe != null && !e.isEmpty())
+            for (final Container truhe : truhen)
             {
+                if (e.isEmpty())
+                {
+                    break;
+                }
                 e = HopperBlockEntity.addItem(null, truhe, e, null);
             }
             if (!e.isEmpty())
@@ -268,21 +281,83 @@ public class Gnom extends KryptidWesen implements Ereigniswesen
         return true;
     }
 
-    /** Die naechste Truhe (auch eine doppelte, dann beide Haelften) oder das naechste Fass um das Feld, sonst null. */
-    public static Container truhe(final ServerLevel level, final BlockPos feld)
+    /** Was das Feld abwirft, ohne den einen Samen zum Nachsaeen. */
+    private static List<ItemStack> ertrag(final ServerLevel level, final BlockPos pos, final BlockState s, final CropBlock c)
     {
-        BlockPos best = null;
-        double abstand = Double.MAX_VALUE;
-        for (final BlockPos p : BlockPos.betweenClosed(feld.offset(-TRUHE_WEITE, -2, -TRUHE_WEITE), feld.offset(TRUHE_WEITE, 2, TRUHE_WEITE)))
+        final List<ItemStack> ernte = Block.getDrops(s, level, pos, null);
+        final ItemStack saat = c.getCloneItemStack(level, pos, s);
+        for (final ItemStack e : ernte)
         {
-            final BlockEntity be = level.getBlockEntity(p);
-            if ((be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity) && p.distSqr(feld) < abstand)
+            if (ItemStack.isSameItem(e, saat))
             {
-                abstand = p.distSqr(feld);
-                best = p.immutable();
+                e.shrink(1);
+                break;
             }
         }
-        return best == null ? null : HopperBlockEntity.getContainerAt(level, best);
+        return ernte;
+    }
+
+    /** Gibt es ueberhaupt eine Truhe, und ist fuer jedes Stueck der Ernte noch Platz? */
+    private static boolean passt(final List<Container> truhen, final List<ItemStack> ernte)
+    {
+        return !truhen.isEmpty() && ernte.stream().allMatch(e -> e.isEmpty() || platz(truhen, e) >= e.getCount());
+    }
+
+    private static int platz(final List<Container> truhen, final ItemStack e)
+    {
+        int platz = 0;
+        for (final Container t : truhen)
+        {
+            for (int i = 0; i < t.getContainerSize() && platz < e.getCount(); i++)
+            {
+                final ItemStack da = t.getItem(i);
+                if (t.canPlaceItem(i, e) && (da.isEmpty() || ItemStack.isSameItemSameComponents(da, e)))
+                {
+                    platz += Math.max(0, t.getMaxStackSize(e) - da.getCount());
+                }
+            }
+        }
+        return platz;
+    }
+
+    /** Lohnt der Weg? Nur wenn eine Truhe in der Naehe die Ernte dieses Feldes aufnimmt. */
+    public boolean kannAbliefern(final ServerLevel level, final BlockPos pos)
+    {
+        final BlockState s = level.getBlockState(pos);
+        return s.getBlock() instanceof CropBlock c && passt(truhen(level, mitte()), ertrag(level, pos, s, c));
+    }
+
+    /**
+     * Alle Truhen (auch doppelte) und Faesser um diesen Ort, die naechsten zuerst. Nur in geladenen Chunks. Behaelter mit noch nicht
+     * ausgewuerfelter Beute bleiben aussen vor, sonst oeffnete er fremde Schatztruhen.
+     */
+    public static List<Container> truhen(final ServerLevel level, final BlockPos um)
+    {
+        final List<BlockPos> orte = new ArrayList<>();
+        for (int cx = um.getX() - TRUHE_WEITE >> 4; cx <= um.getX() + TRUHE_WEITE >> 4; cx++)
+        {
+            for (int cz = um.getZ() - TRUHE_WEITE >> 4; cz <= um.getZ() + TRUHE_WEITE >> 4; cz++)
+            {
+                final LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null)
+                {
+                    continue;
+                }
+                for (final BlockEntity be : chunk.getBlockEntities().values())
+                {
+                    final BlockPos p = be.getBlockPos();
+                    if ((be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity)
+                            && ((RandomizableContainerBlockEntity) be).getLootTable() == null
+                            && Math.abs(p.getX() - um.getX()) <= TRUHE_WEITE && Math.abs(p.getZ() - um.getZ()) <= TRUHE_WEITE
+                            && Math.abs(p.getY() - um.getY()) <= TRUHE_HOEHE)
+                    {
+                        orte.add(p);
+                    }
+                }
+            }
+        }
+        orte.sort(Comparator.comparingDouble(p -> p.distSqr(um)));
+        return orte.stream().map(p -> HopperBlockEntity.getContainerAt(level, p)).filter(Objects::nonNull).toList();
     }
 
     @Override
@@ -317,6 +392,11 @@ public class Gnom extends KryptidWesen implements Ereigniswesen
             }
             erntePause = 20;
             feld = sucheFeld();
+            if (feld != null && !kannAbliefern((ServerLevel) level(), feld))
+            {
+                feld = null;
+                erntePause = reducedTickDelay(TRUHE_PAUSE);
+            }
             return feld != null;
         }
 

@@ -92,6 +92,13 @@ public class Glockenweberin extends Schwimmwesen
     {
     }
 
+    /** WaterAnimal fuellt die Luft im Wasser in handleAirSupply auf, das hier leer ist: Ohne diese Methode ertrinkt sie. */
+    @Override
+    public boolean canDrownInFluidType(final net.neoforged.neoforge.fluids.FluidType typ)
+    {
+        return false;
+    }
+
     @Override
     protected boolean zappelt()
     {

@@ -47,6 +47,9 @@
 - [ ] Das soll passieren: Ein kleiner Gnom mit roter Zipfelmütze und weißem Bart steht am Feld
 - [ ] Solange man ihn ansieht, steht er starr und grau wie ein Gartenzwerg aus Stein
 - [ ] Wegsehen und warten: Danach sind reife Pflanzen geerntet und neu gesät, der Weizen liegt in der Truhe
+- [ ] Truhe etwa 25 Blöcke vom Feld entfernt: Die Ernte landet trotzdem darin (seit 0.3.1)
+- [ ] Keine Truhe in 32 Blöcken, oder alle voll: Der Gnom erntet nicht, das Feld bleibt reif stehen (seit 0.3.1)
+- [ ] Ohne Befehl, mehrere Nächte in der Siedlung: im Schnitt etwa ein Gnom je Nacht (seit 0.3.1)
 - [ ] `/time set day` und wegsehen: Der Gnom ist bald verschwunden
 
 ☐ OK  ☐ Nicht OK — Bemerkung: ______________________________

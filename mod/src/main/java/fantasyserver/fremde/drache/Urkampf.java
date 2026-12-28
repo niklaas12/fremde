@@ -1,10 +1,13 @@
 package fantasyserver.fremde.drache;
 
+import fantasyserver.fremde.Config;
+import fantasyserver.fremde.Fremde;
 import fantasyserver.fremde.bestiarium.Bestiarium;
 import fantasyserver.fremde.entity.EchterDrache;
 import fantasyserver.fremde.spawn.Spawner;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -15,9 +18,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.Difficulty;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -27,8 +32,10 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Der Kampf eines Erstgeborenen (docs/fremde/13-echte-drachen.md, Abschnitte 7 und 19). Fuenf Phasen, je ein Fuenftel seines Lebens:
@@ -39,6 +46,7 @@ import java.util.Set;
  *     <li>Zwei erwachsene Drachen anderer Elemente kommen ihm zu Hilfe.</li>
  *     <li>Der letzte Atem: Wer nach {@link #ATEM_LADEN} Ticks nicht in Deckung ist, stirbt.</li>
  * </ol>
+ * Er ist so stark wie 90 % eines Bosses aus Kataklysmen: Er setzt nach ({@link Nachsetzen}) und waechst mit der Zahl der Gegner.
  * Ein Treffer nimmt ihm hoechstens {@link #TREFFER} seines Lebens. Ist {@link #VERLASSEN} Ticks lang kein Gegner mehr da, verschwindet er,
  * und am Altar bleibt ein Drittel der Zutaten.
  */
@@ -62,10 +70,14 @@ public final class Urkampf
     private int verlassen;
     private int atem;
     private int atemPause;
+    private final Nachsetzen nachsetzen;
+    private final Set<UUID> dabei = new HashSet<>();
+    private int gruppe = 1;
 
     public Urkampf(final EchterDrache drache)
     {
         this.drache = drache;
+        nachsetzen = new Nachsetzen(drache);
     }
 
     public static void register(final IEventBus bus)
@@ -121,13 +133,15 @@ public final class Urkampf
         {
             return false;
         }
+        final LivingEntity gegner = drache.getTarget();
+        nachsetzen.tick(level, gegner(level), gegner == null || !gegner.isAlive() || laedt() || drache.ruft() || drache.feldFordert());
         if (atem > 0)
         {
             laden(level);
             return false;
         }
         atemPause = Math.max(0, atemPause - 1);
-        final LivingEntity ziel = drache.getTarget();
+        final LivingEntity ziel = gegner;
         if (ziel == null || !ziel.isAlive())
         {
             return true;
@@ -153,6 +167,11 @@ public final class Urkampf
             drache.weiterziehen();
             return false;
         }
+        gegner(level).forEach(p -> dabei.add(p.getUUID()));
+        if (dabei.size() > gruppe)
+        {
+            setzeGruppe(dabei.size());
+        }
         verlassen = gegner(level).isEmpty() ? verlassen + 20 : 0;
         if (verlassen >= VERLASSEN || level.getDifficulty() == Difficulty.PEACEFUL)
         {
@@ -169,6 +188,24 @@ public final class Urkampf
             }
         }
         return true;
+    }
+
+    // ---------------------------------------------------------------- Zahl der Gegner
+
+    /** Je weiterem Mitkaempfer mehr Leben und Schaden. Wer geht, macht ihn nicht wieder schwaecher. */
+    public void setzeGruppe(final int n)
+    {
+        gruppe = Math.max(1, n);
+        final double je = Config.ERST_GRUPPE_LEBEN.get();
+        final float anteil = drache.getHealth() / drache.getMaxHealth();
+        zuschlag(Attributes.MAX_HEALTH, je * (Math.min(gruppe, 5) - 1) + je * 2 / 3 * Math.max(0, gruppe - 5));
+        zuschlag(Attributes.ATTACK_DAMAGE, Math.min(1, Config.ERST_GRUPPE_SCHADEN.get() * (gruppe - 1)));
+        drache.setHealth(drache.getMaxHealth() * anteil);
+    }
+
+    private void zuschlag(final Holder<Attribute> attribut, final double wert)
+    {
+        drache.getAttribute(attribut).addOrReplacePermanentModifier(new AttributeModifier(Fremde.id("erst_gruppe"), wert, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
     // ---------------------------------------------------------------- Phase 4: Geschwister
@@ -202,16 +239,17 @@ public final class Urkampf
         drache.halte();
         atem = 1;
         level.playSound(null, drache.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 6f, 0.5f);
+        gegner(level).forEach(p -> Deckung.ansage(p, "drache.fremde.erst.atem", ATEM_LADEN));
     }
 
     private void laden(final ServerLevel level)
     {
         drache.getNavigation().stop();
         drache.setDeltaMovement(drache.getDeltaMovement().multiply(0.2, 1, 0.2));
+        gegner(level).forEach(p -> Deckung.zeige(drache, p, ATEM_WEITE, ATEM_LADEN - atem));
         if (atem % 20 == 1)
         {
             final int rest = (ATEM_LADEN - atem + 1) / 20;
-            gegner(level).forEach(p -> p.displayClientMessage(Component.translatable("drache.fremde.erst.atem", rest).withStyle(ChatFormatting.RED, ChatFormatting.BOLD), true));
             level.playSound(null, drache.blockPosition(), drache.stimme("ambient"), SoundSource.HOSTILE, 5f, 0.4f + 0.1f * (6 - rest));
         }
         if (atem % 60 == 1)
@@ -250,7 +288,7 @@ public final class Urkampf
             if (drache.distanceTo(e) <= ATEM_WEITE && drache.hasLineOfSight(e))
             {
                 e.invulnerableTime = 0;
-                if (e.hurt(level.damageSources().source(DamageTypes.SONIC_BOOM, drache), e.getMaxHealth() * (e instanceof Player ? 20 : 0.5f)))
+                if (e.hurt(level.damageSources().source(EchterDrache.SCHREI, drache), e.getMaxHealth() * (e instanceof Player ? 20 : 0.5f)))
                 {
                     n++;
                 }
@@ -314,6 +352,7 @@ public final class Urkampf
         }
         tag.putIntArray("Geschwister", geschwister.stream().map(Enum::ordinal).toList());
         tag.putInt("AtemPause", atemPause);
+        tag.putInt("Gruppe", gruppe);
     }
 
     public void laden(final CompoundTag tag)
@@ -325,5 +364,6 @@ public final class Urkampf
             geschwister.add(Drachenelement.values()[i]);
         }
         atemPause = tag.getInt("AtemPause");
+        gruppe = Math.max(1, tag.getInt("Gruppe"));
     }
 }

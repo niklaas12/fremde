@@ -366,6 +366,8 @@ public class VerhaltenBerggeisterTests
             }
             weizen(l, ummauert);
             weizen(l, frei);
+            l.setBlock(p.north(5), Blocks.CHEST.defaultBlockState(), 2);
+            l.setBlock(eng.north(2), Blocks.CHEST.defaultBlockState(), 2);
             final Gnom g = setze(h, FremdeEntities.GNOM.get(), p);
             g.setzeZuhause(p);
             h.assertTrue(ummauert.equals(g.sucheFeld()), "das ummauerte Feld ist das naechste");

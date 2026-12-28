@@ -69,7 +69,7 @@ import java.util.function.Supplier;
  *     <li><b>Wyrm:</b> taucht mit dem Reiter einige Sekunden durch lockeren Boden ({@link Graben}), ohne einen Block zu aendern.</li>
  * </ul>
  * Anders als echte Drachen haben sie weder Element noch Stufen, wachsen in {@link #BIS_GROSS} Ticks heran, zaehlen nicht fuer die Grenze
- * je Spieler und sterben endgueltig.
+ * je Spieler. Gefallen ziehen sie sich zurueck und kehren nach einigen Spieltagen wieder ({@link fantasyserver.fremde.drache.EigeneDrachen}).
  */
 public class Verwandter extends Begleiter implements Reitdrache
 {
@@ -915,6 +915,19 @@ public class Verwandter extends Begleiter implements Reitdrache
             ausstieg = Vec3.atBottomCenterOf(BlockPos.of(tag.getLong("Ausstieg")));
             setzeUnten(true);
             ausdauer = 0;
+        }
+    }
+
+    /** Ein Junges kehrt als Junges wieder. */
+    @Override
+    public void die(final DamageSource quelle)
+    {
+        // Vorher festhalten, eintragen erst, wenn ihn niemand mehr rettet (ein anderer Mod kann den Tod abbrechen)
+        final CompoundTag stand = !isRemoved() && !dead && isTame() && !level().isClientSide() ? saveWithoutId(new CompoundTag()) : null;
+        super.die(quelle);
+        if (stand != null && dead)
+        {
+            fantasyserver.fremde.drache.EigeneDrachen.gefallen(this, stand);
         }
     }
 

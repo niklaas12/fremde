@@ -22,6 +22,8 @@ ASSETS = os.path.join(MOD, "src", "main", "resources", "assets", "fremde")
 BILDER = os.path.join(os.path.dirname(MOD), "bilder", "modelle")
 
 BLOECKE = {
+    "greifenhorst": ("Greifenhorst", "Nest der Windreißer auf Gipfeln und Baumkronen · sie verteidigen es"),
+    "greifenhorst_gross": ("Greifenhorst der Sturmschwinge", "Größeres Nest im Unbekannten · abgebaut manchmal eine Sturmschwingenfeder"),
     "drachenaltar": ("Drachenaltar", "Ruft in Ring 4 einen Erstgeborenen · braucht drei Drachenherzen eines Elements und Drachenblut"),
     "trophaee_feuer": ("Haupt des Erstgeborenen Feuerdrachen", "Trophäe · brüllt bei Berührung"),
     "trophaee_erde": ("Haupt des Erstgeborenen Erddrachen", "Trophäe · brüllt bei Berührung"),

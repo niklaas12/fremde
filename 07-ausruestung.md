@@ -157,3 +157,7 @@ Welcher Wert und welcher Effekt an einem Schmuckstück landet, bestimmt das Schm
 - **Tests:** 17 neue GameTests (Rezepte vollständig, eindeutig und ladbar, Verwendung jedes Materials, Schmieden mit Verzauberungen, Texte, Tränke, Rüstungswirkungen, Waffen, Werkzeuge, Hilfsmittel, Stachelfalle, Pfeile). Insgesamt 187, alle grün.
 - **Ladetest mit Iron's Jewelry, Curios und Ecliptic Seasons:** Der Testserver startet, alle 4 Schmuckmaterialien sind registriert. Das Verhalten mit diesen Mods ist nur im Spiel prüfbar.
 - **Nicht im Spiel geprüft:** Aussehen am Körper, Flügel der Sternenschwingen, Farben des Besatzes, Schmuck, Hitzschlag und Talisman-Slot. Testplan: [testplans/fremde-ausruestung.md](testplans/fremde-ausruestung.md).
+
+## Anzeige der Drachenrüstungen (27.12.2026, 0.3.2)
+
+Der Tooltip jeder Drachenrüstung nennt die Wirkungen in Prozent je Teil und darunter die Summe der getragenen Teile desselben Satzes. Schwimmtempo, Atem, Lauftempo und Standfestigkeit zeigt Minecraft selbst als Attribute.
