@@ -75,6 +75,8 @@ class Modell:
 
     # -------- UV packen und Textur malen
     def baue(self, tex=64):
+        import tagewerk             # misc.fressen und misc.ruhen, aus dem Koerperbau berechnet
+        tagewerk.posen(sys.modules[__name__], self)
         self._entflimmern()
         while True:
             ok = self._packe(tex)
@@ -13002,11 +13004,17 @@ def _drachenbewegung(m, s, o, haut=0.42):
         hieb_[n] = {"rotation": kf((0, [0, 0, 0]), (0.35, [4, -w * 0.7, 0]), (0.62, [0, w, 0]), (0.78, [0, w * 0.6, 0]), (1.1, [0, 0, 0]))}
     m.anim("attack.schwanz", 1.1, dict(hieb_, body={"rotation": kf((0, [0, 0, 0]), (0.35, [0, -16, 3]), (0.62, [0, 24, -4]), (1.1, [0, 0, 0]))},
                                        head={"rotation": kf((0, [0, 0, 0]), (0.35, [0, 28, 0]), (0.62, [0, -20, 0]), (1.1, [0, 0, 0]))}), loop=False)
-    speien = kf((0, [0, 0, 0]), (0.5, [-16, 0, 0]), (0.75, [-22, 0, 0]), (0.95, [8, -18, 0]), (1.4, [8, 16, 0]), (1.85, [8, -14, 0]), (2.2, [6, 0, 0]), (2.5, [0, 0, 0]))
-    m.anim("attack.feuer", 2.5, {"head": {"rotation": speien},
-                                 "hals": {"rotation": kf((0, [0, 0, 0]), (0.5, [-20, 0, 0]), (0.75, [-26, 0, 0]), (0.95, [16, 0, 0]), (2.2, [16, 0, 0]), (2.5, [0, 0, 0]))},
-                                 "kiefer": {"rotation": kf((0, [0, 0, 0]), (0.7, [6, 0, 0]), (0.9, [40, 0, 0]), (2.1, [36, 0, 0]), (2.5, [0, 0, 0]))},
-                                 "body": {"scale": kf((0, [1, 1, 1]), (0.75, [1.05, 1.06, 1]), (2.1, [0.98, 0.98, 1]), (2.5, [1, 1, 1]))}}, loop=False)
+    # Luft holen bis auf, dann dauer Sekunden Odem, passend zu EchterDrache (0,9 s Auftakt) und Jungdrache (0,35 s). Der Kopf schwenkt nur
+    # wenig: Der Odem geht dorthin, wohin der Drache schaut
+    for name, auf, dauer in (("attack.feuer", 0.9, 1.5), ("attack.feuer_lang", 0.9, 3.0), ("attack.feuer_reiter", 0.35, 3.0), ("attack.feuer_klein", 0.35, 1.5)):
+        zu, laenge = auf + dauer, auf + dauer + 0.4
+        schwenk = [(round(auf + 0.05 + k * 0.45, 3), [8, (-5, 5)[k % 2], 0]) for k in range(int((dauer - 0.1) / 0.45) + 1)]
+        beben = [(round(auf + 0.1 + k * 0.3, 3), [(40, 36)[k % 2], 0, 0]) for k in range(int((dauer - 0.2) / 0.3) + 1)]
+        m.anim(name, round(laenge, 3), {
+            "head": {"rotation": kf((0, [0, 0, 0]), (round(auf * 0.55, 3), [-16, 0, 0]), (round(auf * 0.83, 3), [-22, 0, 0]), *schwenk, (round(zu, 3), [6, 0, 0]), (round(laenge, 3), [0, 0, 0]))},
+            "hals": {"rotation": kf((0, [0, 0, 0]), (round(auf * 0.55, 3), [-20, 0, 0]), (round(auf * 0.83, 3), [-26, 0, 0]), (round(auf + 0.05, 3), [16, 0, 0]), (round(zu, 3), [16, 0, 0]), (round(laenge, 3), [0, 0, 0]))},
+            "kiefer": {"rotation": kf((0, [0, 0, 0]), (round(auf * 0.78, 3), [6, 0, 0]), (round(auf, 3), [40, 0, 0]), *beben, (round(zu, 3), [34, 0, 0]), (round(laenge, 3), [0, 0, 0]))},
+            "body": {"scale": kf((0, [1, 1, 1]), (round(auf * 0.83, 3), [1.05, 1.06, 1]), (round(zu, 3), [0.97, 0.97, 1]), (round(laenge, 3), [1, 1, 1]))}}, loop=False)
     m.anim("misc.rufen", 2.0, dict(baerenbruellen(2.0), kiefer={"rotation": kf((0, [0, 0, 0]), (0.5, [4, 0, 0]), (0.75, [38, 0, 0]), (1.6, [34, 0, 0]), (2.0, [0, 0, 0]))}), loop=False)
     # Sitzt wie ein Hund: Vorderbeine gestreckt, Hinterteil unten, der Schwanz liegt zur Seite. Neigung und Tiefe folgen aus Beinen und Leib
     zv, zhi, hoch = -o["vorn"][1], o["hinten"][1], o["hinten"][2]

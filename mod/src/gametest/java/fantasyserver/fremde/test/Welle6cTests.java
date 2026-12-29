@@ -252,7 +252,7 @@ public class Welle6cTests
             l.setBlock(ufer.below(), Blocks.STONE.defaultBlockState(), 2);
             final ServerPlayer s = ueberlebender(h, ufer);
             Bestiarium.wissen(s).leeren();
-            h.assertTrue(Seehals.platz(l, see) && Seehals.spawnOrt(l, see), "genug Wasser");
+            h.assertTrue(Seehals.platz(l, see) && Seehals.spawnOrt(l, see), "genug Wasser: Platz " + Seehals.platz(l, see) + ", Spieler " + l.players().stream().map(x -> x.position().subtract(see.getCenter())).toList());
             h.assertFalse(Seehals.platz(l, see.east(6)), "zu nah am Ufer");
             h.assertFalse(Seehals.platz(l, ufer), "an Land");
             final Seehals t = setze(h, FremdeEntities.SEEHALS.get(), p.above(3));

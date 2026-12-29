@@ -680,6 +680,9 @@ minecraft:mob_effect fremde:tiefensegen
 minecraft:mob_effect fremde:unbemerkt
 minecraft:mob_effect fremde:unterkuehlung
 minecraft:mob_effect fremde:verlegt
+minecraft:particle_type fremde:odem_flamme
+minecraft:particle_type fremde:odem_glanz
+minecraft:particle_type fremde:odem_wolke
 minecraft:point_of_interest_type fremde:falkennest
 minecraft:point_of_interest_type fremde:strohwaechterkopf
 minecraft:point_of_interest_type fremde:vogelscheuche
@@ -1215,4 +1218,6 @@ minecraft:worldgen/configured_feature fremde:erdstall
 minecraft:worldgen/feature fremde:erdstall
 minecraft:worldgen/placed_feature fremde:erdstall
 neoforge:attachment_types fremde:bestiarium
+neoforge:attachment_types fremde:tun
 neoforge:biome_modifier fremde:erdstall
+neoforge:synced_attachment_types fremde:tun

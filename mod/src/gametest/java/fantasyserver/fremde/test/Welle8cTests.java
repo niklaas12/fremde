@@ -148,7 +148,11 @@ public class Welle8cTests
             d.trockne();
             final double trocken = d.getAttributeValue(Attributes.MOVEMENT_SPEED);
             h.assertTrue(!d.feucht() && Math.abs(trocken - nass * 0.7) < 0.001, "trocken langsamer");
-            h.assertTrue(d.wasserNahe(l) == null, "noch kein Wasser da");
+            // Reste frueherer Tests in der Naehe
+            for (BlockPos rest = d.wasserNahe(l); rest != null; rest = d.wasserNahe(l))
+            {
+                l.setBlock(rest, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
             final BlockPos w = p.west(4).north(5);
             l.setBlock(w, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
             h.assertTrue(d.wasserNahe(l) != null, "findet Wasser");

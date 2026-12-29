@@ -218,6 +218,8 @@ public class WolkenTests
                 s.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
                 h.assertTrue(wal.getBoundingBox().distanceToSqr(s.getEyePosition()) < 9, "noch nicht in Reichweite: " + wal.position());
             }).thenExecute(() -> {
+                // Den Wal zu sehen bringt das Bestiarium in die leere Hand, und mit etwas in der Hand steigt man nicht auf
+                s.getInventory().clearContent();
                 wal.mobInteract(s, InteractionHand.MAIN_HAND);
                 h.assertTrue(s.getVehicle() == wal, "steigt auf");
                 s.stopRiding();

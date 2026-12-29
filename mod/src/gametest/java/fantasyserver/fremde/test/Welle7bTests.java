@@ -396,7 +396,7 @@ public class Welle7bTests
         h.assertTrue(d.inReichweite(ziel) && d.stossen(ziel), "Stoss trifft");
         final var bann = ziel.getEffect(FremdeEffekte.FLUGBANN);
         h.assertTrue(bann != null && bann.getDuration() >= (Schwingdrache.BANN_SEKUNDEN - 1) * 20, "Flugbann");
-        h.assertTrue(ziel.hasEffect(MobEffects.POISON) && ziel.hasEffect(MobEffects.SLOW_FALLING), "Gift, aber kein Absturz");
+        h.assertTrue(ziel.hasEffect(MobEffects.POISON) && !ziel.hasEffect(MobEffects.SLOW_FALLING), "Gift, kein Langsamer Fall");
         h.assertTrue(d.stossPause() > 0, "steigt wieder auf");
         ziel.discard();
         d.discard();

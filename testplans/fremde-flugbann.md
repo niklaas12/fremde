@@ -14,7 +14,7 @@
 
 - [ ] Einige Minuten geradeaus fliegen. `/fremde flug` zeigt, dass die Flugzeit steigt und der Ort ein „Jagdgebiet“ ist
 - [ ] Das soll passieren: Nach 60 Sekunden oder später (es kann ein paar Minuten dauern) erscheinen 1 bis 2 graue Falken über einem und kreisen
-- [ ] Die Falken stoßen herab. Nach einem Treffer endet der Flug, man sinkt langsam zu Boden (Langsamer Fall), und es gibt keinen Fallschaden
+- [ ] Die Falken stoßen herab. Nach einem Treffer endet der Flug, man stürzt zu Boden, seit 0.7.1 ohne Langsamen Fall
 - [ ] Oben links erscheint der Effekt „Flugbann“ mit dem Symbol einer Feder mit rotem Riss
 - [ ] Das darf nicht passieren: Absturz mit Fallschaden oder Tod
 

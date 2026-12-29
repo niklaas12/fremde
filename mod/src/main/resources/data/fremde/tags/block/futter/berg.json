@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:grass_block",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:moss_block",
+    "minecraft:moss_carpet",
+    "#minecraft:small_flowers",
+    "minecraft:snow",
+    "minecraft:snow_block",
+    "minecraft:podzol",
+    "minecraft:gravel",
+    "minecraft:coarse_dirt"
+  ]
+}

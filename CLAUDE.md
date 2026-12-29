@@ -21,7 +21,7 @@ Aufruf aus `_tools/fremde/mod`:
 | `python werkzeuge/film.py leitwolf` | Filmstreifen je Animation nach `bilder/animationen/` (`--seite`, `--gif`, `--pruefe`) |
 | `bash werkzeuge/test.sh [Anzahl \| kompilieren \| zugleich]` | bauen und testen, gibt nur Ergebnis und Fehler aus. `zugleich`: zwei volle Läufe auf einmal, danach kompat (`build/test-a`, `-b`, `-kompat`, `-zauber.log`) |
 
-Generatoren: `modelle` (Modell, Animation, Textur, Vorschau; nimmt Namen an), `bestiarium` (Zeichnungen; nimmt Namen an), `gegenstaende`, `ausruestung`, `sounds`.
+Generatoren: `modelle` (Modell, Animation, Textur, Vorschau; nimmt Namen an), `bestiarium` (Zeichnungen; nimmt Namen an), `gegenstaende`, `ausruestung`, `sounds`, `tagewerk` (Alltag: Tags aus der Tabelle in `werkzeuge/tagewerk.py`).
 
 ## Aufbau
 
@@ -35,9 +35,10 @@ Ziel: etwa 10 Aufrufe. Keine Klassen, Generatoren oder Registrierungsdateien les
 
 1. **Lesen (ein Aufruf):** `python werkzeuge/neu.py vorlage`, dazu `zeig.py doku FORMATE <Abschnitt>` (Wesen, Modell, Klänge, Verhalten). Höchstens eine ähnliche Methode gezielt mit `zeig.py methode`.
 2. **Anlegen:** Modellfunktion als eigene Datei und Beschreibung als JSON ins Scratchpad, dann `python werkzeuge/neu.py wesen datei.json`. Das legt Klassengerüst, Registrierung, Renderer, Klänge, Spawn-Ei, Daten, Drops, Gegenstände, Fundstück und Texte an, führt die Generatoren aus und prüft auf Lücken. Mehrere Wesen in einem Aufruf anlegen, danach die Bilder in einem Aufruf ansehen.
-3. **Von Hand:** Verhalten in der Klasse. Basisklassen: `NeutralesWesen` (friedlich oder wehrt sich), `SchwebeWesen` (schwebt mit Wegfindung), `Wolkenwesen` (über den Wolken, Spawner `Wolkenmeer`, Ort `wolken`), `Begleiter` (zähmbar), `Reittier`, `Fremdfuerst` (Boss, ohne Gerüst), `Abkoemmling` (an ein Mutterwesen gebunden, ohne Art: Glied, Brutling). `Schwimmwesen` (nur im Wasser, ohne Gerüst in neu.py: Klasse vorher schreiben). Schnittstellen `SeltenesWesen`, `Himmelsjaeger`, `Variantentraeger`, `Jenseitiges` (Entrückung in Reichweite, `fuerstenProfil()` für große Einzelgegner). Klänge, Geckolib-Cache und Speichern der Variante stecken schon in der Basis.
-4. **Tests:** `python werkzeuge/neu.py test <Thema> <name>` legt die Testklasse an. Arten- und Familienzahlen zählen die Tests selbst.
-5. **Abschluss:** Rezept oder andere Verwendung für jedes Material, Katalogeintrag (02, 03 oder 05), Testplan, `python werkzeuge/neu.py zahlen` (README).
+3. **Alltag:** Für ein Tier eine Zeile in `werkzeuge/tagewerk.py` (grast, trinkt, schläft, jagt), dann `gen.py tagewerk` und `gen.py modelle <name>`. Die Haltungen rechnet der Generator.
+4. **Von Hand:** Verhalten in der Klasse. Basisklassen: `NeutralesWesen` (friedlich oder wehrt sich), `SchwebeWesen` (schwebt mit Wegfindung), `Wolkenwesen` (über den Wolken, Spawner `Wolkenmeer`, Ort `wolken`), `Begleiter` (zähmbar), `Reittier`, `Fremdfuerst` (Boss, ohne Gerüst), `Abkoemmling` (an ein Mutterwesen gebunden, ohne Art: Glied, Brutling). `Schwimmwesen` (nur im Wasser, ohne Gerüst in neu.py: Klasse vorher schreiben). Schnittstellen `SeltenesWesen`, `Himmelsjaeger`, `Variantentraeger`, `Jenseitiges` (Entrückung in Reichweite, `fuerstenProfil()` für große Einzelgegner). Klänge, Geckolib-Cache und Speichern der Variante stecken schon in der Basis.
+5. **Tests:** `python werkzeuge/neu.py test <Thema> <name>` legt die Testklasse an. Arten- und Familienzahlen zählen die Tests selbst.
+6. **Abschluss:** Rezept oder andere Verwendung für jedes Material, Katalogeintrag (02, 03 oder 05), Testplan, `python werkzeuge/neu.py zahlen` (README).
 
 Die Einfügestellen im Code sind mit `// neu.py: ...` markiert. Nicht entfernen.
 

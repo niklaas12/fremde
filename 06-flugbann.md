@@ -18,7 +18,7 @@ Die beiden Quellen arbeiten unterschiedlich. Der Flugbann setzt deshalb an beide
 - **Ruhe für Bauende:** An bewohnten Orten (Zivilisation ab 30 %, siehe [01-grundlagen.md](01-grundlagen.md), Abschnitt 10a) spawnen keine Himmelsjäger, und Bannfelder wirken dort nicht. Wer an der eigenen Basis mit Flug baut, wird nicht gestört.
 - **Ausnahme Wolkenwal:** Wer auf ihm mitreist, fliegt nicht und wird nicht gejagt (bestätigt, siehe [02-wesen.md](02-wesen.md), „Über den Wolken“).
 - **Nur wer fliegt:** Himmelsjäger beachten Spieler am Boden nicht. Für Bauende und Wanderer bleiben sie Kulisse am Himmel. Auf „Friedlich“ jagt niemand.
-- **Kein Tod durch Absturz:** Wen der Flugbann trifft, bekommt **Langsamer Fall** für 8 Sekunden. Der Bann holt Spieler herunter, aber er tötet sie nicht. Wer danach noch hoch in der Luft ist, sinkt weiter sanft, bis er landet, solange der Bann wirkt.
+- **Kein Tod durch Absturz** (gilt seit 0.7.1 nicht mehr, siehe Abschnitt 11)**:** Wen der Flugbann trifft, bekommt **Langsamer Fall** für 8 Sekunden. Der Bann holt Spieler herunter, aber er tötet sie nicht. Wer danach noch hoch in der Luft ist, sinkt weiter sanft, bis er landet, solange der Bann wirkt.
 - **Flugzeit:** Wer außerhalb bewohnter Orte in Ring 1 oder weiter draußen fliegt, sammelt Flugzeit. Nach 60 Sekunden können Himmelsjäger auftauchen. Die Chance steigt mit dem Ring und der Flugzeit, die Unruhe spielt dafür keine Rolle. Nach 30 Sekunden am Boden beginnt die Flugzeit wieder bei 0. Nach einer Jagd ist 5 Minuten Ruhe.
 - **Eigene Obergrenze:** höchstens 2 Himmelsjäger pro Spieler. Sie zählen nicht zu den normalen Obergrenzen der Fremde, damit sie dort keinen Platz wegnehmen.
 
@@ -90,7 +90,7 @@ Teil 2e der Welle 2 ist umgesetzt: das System und der **Windreißer**. Die offen
 - **Tests:** 5 neue GameTests: Daten und Regeln; Flugzeit und Bodenzeit; der Bann gegen Attribut, Flugfähigkeit und Gleitflug; Stoß des Windreißers; eigene Obergrenze. Insgesamt 110 GameTests, alle grün.
 - **Vorschau:** `bilder/modelle/windreisser.png`
 - **Welle 3c:** Der **Wolkenrochen** ist im Mod. Der Flugbann-Spawner ruft ihn nur für Spieler, die hoch genug fliegen (Y 140 minus Bannfeld-Radius), höchstens einen zugleich, 28 bis 40 Blöcke voraus und mindestens auf Y 140. Sein Bannfeld gibt jeder halben Sekunde einen kurzen Bann von 3 Sekunden und 8 Sekunden Langsamen Fall. Es wird nur aufgefrischt, nie verlängert: Wer das Feld verlässt, kann bald wieder fliegen. Freie Orte schützen auch vor dem Feld. Ein Treffer vertreibt ihn. Der **Sturmfalke** (kein Himmelsjäger, normaler Spawner) trifft Fliegende in Nestnähe mit Flugbann. Festlegungen in [02-wesen.md](02-wesen.md). Testplan: [testplans/fremde-welle3c.md](testplans/fremde-welle3c.md).
-- **Welle 4c:** Die **Sturmschwinge** ist im Mod. Sie jagt nur Spieler, die fliegen (wie der Windreißer), und lässt nicht los: Hat sie ein Ziel, verfolgt sie es bis 160 Blöcke weit und auch über Ringgrenzen hinweg, im Sturzflug schneller als ein sprintender Kreativflieger. Ihr Stoß macht 10 Schaden, gibt 30 Sekunden Flugbann (statt 15) und 8 Sekunden Langsamen Fall und schleudert das Ziel gut 2 Blöcke pro Tick von ihr weg und etwas nach oben. Danach steigt sie 3 bis 5 Sekunden auf und kreist, bevor sie wieder herabstößt. Landet die Beute oder fliegt sie über einen freien Ort (Ring 0, bewohnte Orte), greift sie nicht an, sondern kreist 10 Sekunden darüber. Hebt die Beute in der Zeit wieder ab, geht die Jagd weiter, sonst zieht sie ab. Spieler am Boden greift sie nie an, auch nicht, wenn sie getroffen wird. 80 Leben, Rüstung 6, wenig Rückstoß. Drops: Sturmschwingenfeder (25 %, nur wenn ein Spieler sie tötet, Plünderung erhöht die Chance), 1 bis 3 Windfedern, 2 bis 5 Federn. Heimatring 4, Grenze 2, im Herbst Vorstoß +0,3, einzeln, Spawngewicht 8 (Windreißer 10). Elite: Donnerschwinge. Sie kommt wie die anderen Himmelsjäger über den Flugbann-Spawner und zählt zu dessen Obergrenze. Testplan: [testplans/fremde-welle4c.md](testplans/fremde-welle4c.md).
+- **Welle 4c:** Die **Sturmschwinge** ist im Mod. Sie jagt nur Spieler, die fliegen (wie der Windreißer), und lässt nicht los: Hat sie ein Ziel, verfolgt sie es bis 160 Blöcke weit und auch über Ringgrenzen hinweg, im Sturzflug schneller als ein sprintender Kreativflieger. Ihr Stoß macht 10 Schaden, gibt 30 Sekunden Flugbann (statt 15) und 8 Sekunden Langsamen Fall und schleudert das Ziel gut 2 Blöcke pro Tick von ihr weg und etwas nach oben. Danach steigt sie 3 bis 5 Sekunden auf und kreist, bevor sie wieder herabstößt. Landet die Beute oder fliegt sie über einen freien Ort (Ring 0, bewohnte Orte), greift sie nicht an, sondern kreist 10 Sekunden darüber. Hebt die Beute in der Zeit wieder ab, geht die Jagd weiter, sonst zieht sie ab. Spieler am Boden greift sie nie an, auch nicht, wenn sie getroffen wird. 80 Leben, Rüstung 6, wenig Rückstoß. Drops: Sturmschwingenfeder (25 %, nur wenn ein Spieler sie tötet, Plünderung erhöht die Chance), 1 bis 3 Windfedern, 2 bis 5 Federn. Heimatring 4, Grenze 2, im Herbst Vorstoß +0,3, einzeln, Spawngewicht 5 (Windreißer 10, bis 0.7.0 war es 8). Elite: Donnerschwinge. Sie kommt wie die anderen Himmelsjäger über den Flugbann-Spawner und zählt zu dessen Obergrenze. Testplan: [testplans/fremde-welle4c.md](testplans/fremde-welle4c.md).
 - **Welle 4d:** Der **Himmelssegen** des Sternenrochens ist die einzige Ausnahme vom Flugbann: Einen Spieltag lang beachten Himmelsjäger den Gesegneten nicht, Bannfelder wirken nicht auf ihn, und Stürze tun ihm nichts. Das bleibt so (User, 2026-12-19, [03-bestiarium.md](03-bestiarium.md), Abschnitt 5d.5). Testplan: [testplans/fremde-welle4d.md](testplans/fremde-welle4d.md).
 - **Nicht im Testserver prüfbar:** wie sich der Bann mit Apotheosis und NeoOrigins verträgt. Im Pack zu testen sind der Trank des Fliegens, ein Charm mit Fliegen und Sword Immortal mit Schwert in der Hand. Testplan: [testplans/fremde-flugbann.md](testplans/fremde-flugbann.md).
 
@@ -101,6 +101,11 @@ Alle Zahlen sind Startwerte.
 - **Seltener:** Flugzeit 60 statt 20 Sekunden, etwa ein Drittel der Chance je Versuch, höchstens 2 statt 3 Jäger, nach jeder Jagd 5 Minuten Pause. Die beiden geänderten Einstellungen haben neue Namen, weil vorhandene Config-Dateien sonst die alten Werte behalten.
 - **Höhlen sind sicher:** Wer unter der Erde fliegt, sammelt keine Flugzeit, ist keine Beute und wird von keinem Bannfeld getroffen. Als unter der Erde gilt ein Ort mit weniger als 8 Himmelslicht, unabhängig von der Tageszeit. Jäger, deren Beute in eine Höhle flieht, kreisen über der Oberfläche und ziehen dann ab.
 - **Sichere Landung:** Trifft ein Himmelsjäger oder ein echter Drache einen Fliegenden (auch auf dem eigenen Drachen), gilt bis zur Landung eine Aufsicht. Gerät er im Fallen unter die Erde oder in ein enges Loch ab 6 Blöcken Tiefe, steht er stattdessen daneben an der Oberfläche. Wer schon in der Höhle getroffen wurde oder selbst weiterfliegt, bleibt, wo er ist.
+- **Schwingdrache (0.10.0, Entscheidung des Users vom 2026-12-29):** Er packt und trägt weiterhin, solange niemand dabei in Höhlen rutscht. Dafür gilt:
+  - In Schluchten, Schächten und Höhleneingängen packt er nicht zu, dort sticht er nur.
+  - Die Aufsicht beginnt schon beim Zupacken und merkt sich den Ort des Griffs. Ist oben kein freier Platz, geht es dorthin zurück. Unter der Erde endet sie nicht mehr, nur weil jemand dort schon liegt, sondern versucht es bis zu einer Minute lang weiter.
+  - Wer sich im Griff oder im Fallen abmeldet, steht danach am Ort des Griffs.
+- **Lücke geschlossen (0.7.0, Rückmeldung vom 29.12.2026):** Packte der Schwingdrache jemanden am Boden und ließ ihn fallen, hielt der Server ihn noch für stehend, und die Aufsicht endete, bevor er fiel. Auch wer am Boden getroffen und in ein Loch gestoßen wurde, war nicht beaufsichtigt. Beides zählt jetzt. Außerdem gelten weite Schächte als Loch (ab 10 Blöcken Tiefe, ringsum Wände in 16 Blöcken), in die Himmelslicht bis zum Grund fällt. Wer nach dem Treffer eine Dreiviertelsekunde lang sicher steht, bestimmt seinen Weg wieder selbst.
 - **Absteigen vom eigenen Drachen:** Der Reiter wird nicht mehr in Gestein abgesetzt.
 
 ## 10. Greifenhorste (27.12.2026, Version 0.4.0)
@@ -108,7 +113,7 @@ Alle Zahlen sind Startwerte.
 Auftrag des Users: Die Vögel sollen Nester haben und sie verteidigen, dafür dürfen sie wieder öfter vorkommen. Dieser Abschnitt geht den Abschnitten 2, 4 und 7 vor. Alle Zahlen sind Startwerte.
 
 - **Nest statt Zufall:** Windreißer, Sturmschwinge und Schwingdrache erscheinen nicht mehr aus der Flugzeit. Aus ihr kommt nur noch der Wolkenrochen. Der Schwingdrache behält sein eigenes Nest.
-- **Entstehen:** Alle 10 Sekunden je Spieler ein Versuch mit 35 % Chance, am Rand der Front seltener. Der Horst entsteht 56 bis 112 Blöcke entfernt auf dem höchsten von 14 zufälligen Plätzen, auch auf Baumkronen. Nie im Heimatland, an bewohnten Orten oder näher als 48 Blöcke an einem Spieler. Höchstens 3 Horste in 128 Blöcken, untereinander mindestens 72 Blöcke Abstand.
+- **Entstehen:** Alle 10 Sekunden je Spieler ein Versuch mit 15 % Chance (bis 0.7.1 waren es 35 %), am Rand der Front seltener. Der Horst entsteht 56 bis 112 Blöcke entfernt auf dem höchsten von 14 zufälligen Plätzen, auch auf Baumkronen. Nie im Heimatland, an bewohnten Orten oder näher als 48 Blöcke an einem Spieler. Höchstens 3 Horste in 128 Blöcken, untereinander mindestens 72 Blöcke Abstand.
 
 | | Windreißer | Sturmschwinge |
 |---|---|---|
@@ -116,12 +121,25 @@ Auftrag des Users: Die Vögel sollen Nester haben und sie verteidigen, dafür d�
 | Revier gegen Fliegende | 40 Blöcke, auch nach oben | 60 Blöcke |
 | Revier gegen Fußgänger | 9 Blöcke | 14 Blöcke |
 
+- **Pause** (seit 0.8.0, User: weniger schnell nachspawnen): Stirbt ein Vogel oder wird ein Horst zerstört, entsteht 20 Minuten lang im Umkreis von 128 Blöcken kein neuer. Der Horst selbst bekommt nie neue Vögel. Ein Neustart des Servers hebt die Pause auf.
 - **Loslassen:** Sie setzen bis zum Eineinhalbfachen des Reviers nach und kehren dann zum Horst zurück.
-- **Zorn:** Wer das Nest abbaut oder einen Vogel angreift, wird 30 Sekunden lang verfolgt, höchstens 128 Blöcke vom Horst. An bewohnten Orten und unter der Erde ist man sicher.
+- **Zorn:** Wer das Nest abbaut, wird 30 Sekunden lang verfolgt, höchstens 128 Blöcke vom Horst. Wer einen Vogel angreift, ebenso. Seit 0.7.1 zählen die 30 Sekunden ab dem letzten Treffer. Unter der Erde ist man sicher, an bewohnten Orten seit 0.7.1 nur noch, wer nicht angegriffen hat.
 - **Beute des Nests:** 3 bis 6 Stöcke, 1 bis 3 Windfedern, bei der Sturmschwinge mit 25 % Chance eine Sturmschwingenfeder.
 - **Verlassene Nester** zerfallen, wenn niemand in der Nähe ist.
 - **Befehl:** `/fremde greifenhorst windreisser` oder `sturmschwinge`
-- **Config:** `flugbann.horstChance` (0,35), `flugbann.horsteProSpieler` (3)
+- **Config:** `flugbann.horstChanceJeVersuch` (0,15), `flugbann.horstPauseMinuten` (20), `flugbann.horsteProSpieler` (3)
+
+## 11. Abdrehen und Vergessen (29.12.2026, Version 0.7.1)
+
+Auftrag des Users: Die Jäger sollen nach einem Treffer abdrehen und den Spieler vergessen, wenn er nicht mehr fliegt. Dafür fällt der Langsame Fall weg. Es geht vor allem um die Sturmschwinge, der Windreißer verhält sich gleich. Dieser Abschnitt geht den Abschnitten 1, 4, 7 und 10 vor. Alle Zahlen sind Startwerte.
+
+- **Nach einem Treffer** ist die Jagd vorbei. Der Vogel kehrt zum Horst zurück und lässt den Getroffenen 30 Sekunden lang in Ruhe. Ohne Horst zieht er ganz ab.
+- **Wer landet,** ist sofort vergessen. Das Kreisen über dem Gelandeten (10 Sekunden) gibt es nicht mehr.
+- **Wer den Vogel angreift oder das Nest zerstört, hat einen Kampf** (User): Dann dreht er nicht ab, auch nicht nach einem Treffer oder wenn der Spieler landet. Der Kampf endet, wenn 30 Sekunden lang keiner den anderen trifft, der Spieler mehr als 128 Blöcke vom Horst entfernt ist oder unter der Erde steht. Bewohnte Orte und das Heimatland schützen den Angreifer nicht, alle anderen dort bleiben verschont. Ein Pfeil, dem der Windreißer ausweicht, zählt auch als Angriff.
+- **Seltener:** Spawngewicht der Sturmschwinge 5 statt 8 (Windreißer 10). Ihr Anteil an neuen Horsten sinkt von 44 % auf 33 %, wo beide vorkommen.
+- **Kein Langsamer Fall mehr** durch den Flugbann, bei keinem Wesen: Windreißer, Sturmschwinge, Schwingdrache, Sturmfalke, Bannfeld des Wolkenrochens, Fallwinde des Luftdrachen. Man stürzt und nimmt Fallschaden. Die Landungsaufsicht (Abschnitt 9) gilt weiter, niemand landet in einer Höhle.
+- **Unverändert:** Zu Fuß dicht am Horst (9 und 14 Blöcke) verteidigen sie ihn. Schwingdrache und Sturmfalke jagen wie bisher.
+- Testplan: [testplans/fremde-0.7.1.md](testplans/fremde-0.7.1.md).
 
 ## 8. Offene Fragen
 

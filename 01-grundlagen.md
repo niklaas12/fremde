@@ -66,7 +66,14 @@ Jeder Ring ist **3.000 Blöcke** breit (Startwert, einstellbar).
 
 - Config: `ringe.breite` setzt eine einheitliche Breite für alle Ringe. Optional überschreibt `ringe.grenzen` die vier Grenzen einzeln, etwa wenn die äußeren Ringe breiter sein sollen.
 - Der Ring wird intern als Kommazahl geführt (zum Beispiel 2,35 bei 7.050 Blöcken). Das erlaubt einen weichen Übergang an den Ringgrenzen und die Bruchteil-Regel aus Abschnitt 5.
-- **Ringbonus:** Jedes Wesen wird mit steigendem Ring etwas stärker. Startwert: +10 % Leben und Schaden je Ring am Spawnort, im Heimatland also +0 %, in Ring 4 +40 %. Ein Riese, der bis zum Spawn gewandert ist, bekommt dort keinen Bonus, ein Moosbock in Ring 4 dagegen schon. Der Bonus bleibt bewusst moderat, weil Apotheosis zusätzlich über die World Tiers skaliert (Abschnitt 11).
+- **Ringbonus:** Je weiter außen ein Wesen entsteht, desto stärker ist es, und nach außen immer schneller (seit 0.6.0, vorher +10 % je Ring). Die Werte steigen auch innerhalb eines Rings (Tabelle unten). Ein Riese, der bis zum Spawn gewandert ist, bekommt dort keinen Bonus, ein Moosbock in Ring 4 dagegen schon. Apotheosis skaliert zusätzlich über die World Tiers (Abschnitt 11).
+
+| Beginn von | Ring 1 | Ring 2 | Ring 3 | Ring 4 | Ende von Ring 4 |
+|---|---|---|---|---|---|
+| Leben | +10 % | +30 % | +65 % | +110 % | +160 % |
+| Schaden | +10 % | +25 % | +50 % | +80 % | +110 % |
+
+Wer weit außen zuhause ist, bringt seine Stärke schon mit und bekommt weniger davon: Heimat im Heimatland oder in Ring 1 den ganzen Bonus, Ring 2 80 %, Ring 3 65 %, Ring 4 die Hälfte. Bei seltenen Arten zählt ihr innerster Ring, bei echten Drachen Ring 4. Ein Drache hat an der Grenze zu Ring 4 also +55 % Leben und +40 % Schaden. Config: `ringe.bonusLeben`, `ringe.bonusSchaden`, `ringe.bonusAnteilHeimat`. Der alte Schalter verfällt.
 
 ## 5. Wanderung und Front
 
@@ -144,7 +151,7 @@ Umgebaut am 2026-12-25 (User): Unruhe entsteht durch **Taten**, nicht mehr durch
 - **Im Heimatland und an bewohnten Orten steigt die Unruhe nie** (Abschnitt 10a), auch nicht als Nachbar. Bauen und bloßes Dasein zählen nirgends.
 - **Ausnahme, Folgen eigener Taten:** Was sich ein Spieler selbst eingebrockt hat, folgt ihm nach Hause (Abschnitt 10a). Bei der Unruhe gilt das für den bestohlenen Drachen: Jagt er den Dieb an einem bewohnten Ort, steigt die Unruhe dort um 2 je Minute, höchstens 5 Minuten lang.
 - Ein Kill zählt nach denselben Regeln wie beim Zurückdrängen (Abschnitt 9): durch einen Spieler, auch mit Geschossen, nur wilde Wesen, aber in jedem Ring. Aberrationen, Jenseitige und Fremdfürsten zählen nicht. Fällt ein Fürst, wird seine Region still.
-- Die 8 Nachbarregionen bekommen je 25 % ab.
+- **Sie breitet sich aus** (seit 0.7.0): Die 8 Nachbarregionen bekommen je 50 % ab (vorher 25 %), die 16 dahinter je 20 % (vorher nichts). Bewohnte Orte und das Heimatland bleiben ausgenommen.
 - Die Unruhe gibt es nur in der Oberwelt.
 
 **Abklingen**
@@ -301,12 +308,12 @@ Wer lieber baut als jagt, soll das in Ruhe tun können. Die Fremde eskaliert tro
 | Summit | +120 % | +70 % |
 | Pinnacle | +250 % | +120 % |
 
-- Der Ringbonus (+10 % je Ring) bleibt zusätzlich bestehen. Die Zuschläge addieren sich: Ein Dornling (12 Leben) in Ring 4 auf Pinnacle hat 12 × (1 + 0,4 + 2,5) = 46,8 Leben.
+- Der Ringbonus (Abschnitt 4) bleibt zusätzlich bestehen. Die Zuschläge addieren sich: Ein Dornling (12 Leben) am Beginn von Ring 4 auf Pinnacle hat 12 × (1 + 1,1 + 2,5) = 55,2 Leben.
 - **Fremdfürsten** haben ein eigenes, viel härteres Profil: Vielfaches von Leben und Schaden, dazu zusätzlicher Rüstungs- und Schutzdurchschlag. Die Zahlen stehen in [02-wesen.md](02-wesen.md), Abschnitt „Fremdfürsten“.
 - Config unter `weltstufen` (`aktiv`, `lebenZuschlag`, `schadenZuschlag`, `fuerstLebenFaktor`, `fuerstSchadenFaktor`, `fuerstRuestungsdurchschlag`, `fuerstSchutzdurchschlag`), je eine Liste mit fünf Werten von Haven bis Pinnacle. Alle Zahlen sind **Startwerte**.
 - Ohne Apotheosis gibt es keine Welt-Stufen, und es bleibt bei den Grundwerten. Für Leben über 1024 braucht es Apothic Attributes (im Pack vorhanden), sonst deckelt Minecraft das Leben bei 1024.
 - Es gilt die Stufe des nächsten Spielers beim ersten Betreten der Welt, wie bei Apotheosis. Wesen, die vor dieser Änderung entstanden sind, werden beim nächsten Laden einmal nachskaliert.
-- Der eigene Ringbonus (Abschnitt 4) bleibt deshalb moderat. Er wird beim Spawn als Attribut-Modifikator gesetzt (+x % auf den Grundwert von Leben und Schaden), danach wird das Leben aufgefüllt.
+- Der eigene Ringbonus (Abschnitt 4) wird beim Spawn als Attribut-Modifikator gesetzt (+x % auf den Grundwert von Leben und Schaden), danach wird das Leben aufgefüllt.
 
 **Eliten**
 - Eliten sind **Apotheosis-Eliten**, es gibt also kein zweites, paralleles Elite-System. Elite-Wesen bekommen den Namen in Gold und die Werte aus ihrer Elite-Datei. Beim Tod geben sie die üblichen Apotheosis-Belohnungen.
@@ -389,7 +396,8 @@ Die Zivilisationsblöcke haben ein eigenes Format, siehe Abschnitt 8.
 | `unruhe.schonfristTage` | 1 |
 | `unruhe.abklingHalbwertszeitTage` | 3 |
 | `unruhe.stufen` | 10, 30, 55, 80 |
-| `unruhe.anteilNachbarn` | 0,25 |
+| `unruhe.anteilAngrenzend` | 0,5 (bis 0.6.0 `anteilNachbarn`, 0,25) |
+| `unruhe.anteilDahinter` | 0,2 |
 | `zivilisation.maxFrontBremse` | 1,5 |
 | `zivilisation.punkteFuerVoll` | 60 |
 | `zivilisation.kolonieBasis` | 0,5 |
@@ -399,7 +407,7 @@ Die Zivilisationsblöcke haben ein eigenes Format, siehe Abschnitt 8.
 | `ruhe.bewohntAb` | 0,3 |
 | `ruhe.feindAbschlagProGrad` | 1,5 |
 | `ruhe.feindMinimum` | 0,1 |
-| `ruhe.capFeindlichProSpieler` | 4 |
+| `ruhe.feindeJeSpieler` | 7 (bis 0.6.0 `feindeProSpieler`, 6) |
 | `rueckdraengen.halbwertszeitTage` | 30 |
 | `rueckdraengen.schwelleRudel` | 60 |
 | `rueckdraengen.schwelleEinzel` | 30 |
@@ -420,13 +428,22 @@ Die Zivilisationsblöcke haben ein eigenes Format, siehe Abschnitt 8.
 | `flugbann.jagdpauseSekunden` | 300 |
 | `flugbann.bodenzeitReset` | 30 |
 | `flugbann.hoechstensJaeger` | 2 |
+| `ruhe.lebensweise` | an (Alltag der Wesen, [02-wesen.md](02-wesen.md), Abschnitt 1.7) |
 | `bestiarium.fundAbstand` | 8 |
 | `bestiarium.fundDauerTicks` | 20 (1 Sekunde) |
-| `bestiarium.beobachtetAbFunden` | 5 |
+| `bestiarium.blickAbstand` | 24 |
+| `bestiarium.beobachtenNah` | 12 |
+| `bestiarium.beobachtenFernrohr` | 96 |
+| `bestiarium.beobachtetAbSekunden` | 10 |
+| `bestiarium.erforschtAbSekunden` | 60 |
+| `bestiarium.hoechstensSekundenJeWesen` | 30 |
+| `bestiarium.vertrautAbSekunden` | 600 |
+| `bestiarium.koerperbauAbErlegten` | 6 / 4 / 2 / 2 (Rudel, Einzelwesen, Großwesen, Kryptiden) |
 | `spawner.intervallSekunden` | 10 |
-| `spawner.wesenProSpieler` | 12 (bis 0.3.2 `capProSpieler`, 8) |
-| `spawner.wesenGlobal` | 100 (bis 0.3.2 `capGlobal`, 60) |
-| `spawner.chanceJeStufe` | 0,25 / 0,4 / 0,6 / 0,75 / 0,9 (bis 0.3.2 `chanceProStufe`, 0,15 / 0,25 / 0,4 / 0,55 / 0,75) |
+| `spawner.wesenJeSpieler` | 14 (bis 0.6.0 `wesenProSpieler`, 12) |
+| `spawner.faktorNachRing` | 1 / 1 / 1 / 1,2 / 1,7 (Ring 0 bis 4), auf Chance und Obergrenzen |
+| `spawner.wesenWeltweit` | 160 (bis 0.6.0 `wesenGlobal`, 100) |
+| `spawner.chanceNachUnruhe` | 0,35 / 0,5 / 0,7 / 0,85 / 1,0 (bis 0.6.0 `chanceJeStufe`, 0,25 / 0,4 / 0,6 / 0,75 / 0,9) |
 | `spawner.abstandMin` | 24 |
 | `spawner.abstandMax` | 48 |
 
@@ -507,3 +524,16 @@ Jede Welle ist ein eigenes Release. Abnahme pro Wesen: Es spawnt nach seinen Reg
 
 - **Spawnrate:** In der Wildnis je nach Unruhe 20 bis 67 % mehr Versuche, höchstens 12 statt 8 Wesen je Spieler, davon 6 statt 4 feindliche (`ruhe.feindeProSpieler`). An bewohnten Orten gilt das 0,6-Fache der Chance und weiter höchstens 4 feindliche, damit Bauende Ruhe haben. Geänderte Einstellungen haben neue Namen, weil vorhandene Config-Dateien sonst die alten Werte behalten.
 - **Schriftzug:** Wer 2 Sekunden in einem neuen Ring ist, sieht dessen Namen groß in der Bildschirmmitte, etwa 6 Sekunden lang. Derselbe Name erscheint frühestens nach einer Minute wieder, beim Einloggen gar nicht. Farbe je Ring. Abschaltbar mit `anzeige.ringSchriftzug`. Zum Ansehen: `/fremde schriftzug 0` bis `4`. Vorschau: `bilder/schriftzug.png` (`werkzeuge/schriftzug.py`).
+
+## Nachtrag 29.12.2026 (Version 0.7.0)
+
+Rückmeldung des Users, alle Zahlen sind Startwerte.
+
+- **Spawnrate:** überall in der Wildnis etwas höher, je nach Unruhe 11 bis 40 % mehr Versuche. **Im Unbekannten leben die Fremden am dichtesten:** Dort kommt das 1,7-Fache dazu, und um einen Spieler dürfen 24 Wesen sein (12 davon feindlich) statt 12 (6). In Ring 3 gilt das 1,2-Fache.
+
+| Ruhige Region | bis 0.6.0 | Ring 0 bis 2 | Ring 3 | Ring 4 |
+|---|---|---|---|---|
+| Versuche, die weitergehen, je Minute | 1,5 | 2,1 | 2,5 | 3,6 |
+
+- **An bewohnten Orten** ändert sich nichts: höchstens dieselbe Chance wie bisher, 12 Wesen, 4 davon feindlich.
+- **Unruhe:** Abschnitt 7. **Bestiarium:** [03-bestiarium.md](03-bestiarium.md), Abschnitt 1.4.

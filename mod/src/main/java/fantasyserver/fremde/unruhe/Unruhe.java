@@ -28,7 +28,7 @@ import java.util.function.LongPredicate;
  *     <li>Weiter aussen zaehlt jede Tat mehr. Im Heimatland und an bewohnten Orten steigt die Unruhe durch Kaempfen und Abbauen nie, auch
  *     nicht als Nachbar.</li>
  *     <li>Was ein Spieler sich selbst eingebrockt hat, folgt ihm auch nach Hause ({@link #folge}).</li>
- *     <li>Die 8 Nachbarregionen bekommen je einen Anteil.</li>
+ *     <li>Sie breitet sich aus: Die 8 Nachbarregionen bekommen je einen Anteil, die 16 dahinter einen kleineren.</li>
  *     <li>Nach der letzten Tat gilt eine Schonfrist, dann klingt die Unruhe ab, auch wenn noch jemand da ist.</li>
  * </ul>
  */
@@ -99,24 +99,20 @@ public final class Unruhe
     }
 
     /**
-     * Kern, ohne Weltzugriff (testbar): Punkte fuer die Region und der Anteil fuer die 8 Nachbarn.
+     * Kern, ohne Weltzugriff (testbar): Punkte fuer die Region und die Anteile fuer die beiden Kreise von Nachbarn darum.
      *
      * @param gesperrt Nachbarregionen, in denen die Unruhe nie steigt (Heimatland, bewohnt)
      */
     public static void anwenden(final UnruheDaten daten, final long region, final double punkte, final LongPredicate gesperrt, final long jetzt, final Regeln r)
     {
         daten.erhoehe(region, punkte, jetzt, r);
-        final double anteil = punkte * r.anteilNachbarn();
-        if (anteil <= 0)
+        for (int dx = -2; dx <= 2; dx++)
         {
-            return;
-        }
-        for (int dx = -1; dx <= 1; dx++)
-        {
-            for (int dz = -1; dz <= 1; dz++)
+            for (int dz = -2; dz <= 2; dz++)
             {
+                final double anteil = punkte * (Math.max(Math.abs(dx), Math.abs(dz)) < 2 ? r.anteilNachbarn() : r.anteilFern());
                 final long nachbar = UnruheDaten.region(UnruheDaten.regionX(region) + dx, UnruheDaten.regionZ(region) + dz);
-                if ((dx != 0 || dz != 0) && !gesperrt.test(nachbar))
+                if ((dx != 0 || dz != 0) && anteil > 0 && !gesperrt.test(nachbar))
                 {
                     daten.erhoehe(nachbar, anteil, jetzt, r);
                 }

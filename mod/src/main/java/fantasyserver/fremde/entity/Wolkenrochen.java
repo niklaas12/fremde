@@ -28,7 +28,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * Rochen, der wie eine Wolke ueber das Land segelt, nur in grosser Hoehe (ab Y {@link #MIN_HOEHE}).
  * <ul>
  *     <li>Er greift nie an. In seinem Bannfeld ({@code flugbann.bannfeldRadius}, Start 24 Bloecke) erlischt der Flug:
- *     Wer darin fliegt, bekommt Flugbann und sinkt mit Langsamem Fall. Der Bann im Feld wird nur aufgefrischt, nicht
+ *     Wer darin fliegt, bekommt Flugbann und stuerzt. Der Bann im Feld wird nur aufgefrischt, nicht
  *     verlaengert, und endet kurz nachdem man das Feld verlassen hat.</li>
  *     <li>Vertreiben: Wer ihn trifft, verscheucht ihn. Er steigt auf und zieht ab.</li>
  *     <li>Er erscheint nur ueber den Flugbann, vor einem hoch Fliegenden. Ohne Flieger in der Naehe zieht er nach
@@ -115,7 +115,7 @@ public class Wolkenrochen extends PathfinderMob implements GeoEntity, Himmelsjae
     }
 
     /**
-     * Bannfeld: Wer im Radius fliegt (und nicht ueber einem freien Ort), verliert den Flug und sinkt sanft.
+     * Bannfeld: Wer im Radius fliegt (und nicht ueber einem freien Ort), verliert den Flug.
      *
      * @return Anzahl gebannter Spieler
      */

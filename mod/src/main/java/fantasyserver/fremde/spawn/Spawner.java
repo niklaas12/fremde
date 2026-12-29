@@ -37,7 +37,7 @@ import java.util.Optional;
 /**
  * Eigener Spawner der Fremde (docs/fremde/01-grundlagen.md, Abschnitt 10).
  * <ul>
- *     <li>Alle {@code spawner.intervallSekunden} je Spieler ein Versuch, Chance nach Unruhe-Stufe.</li>
+ *     <li>Alle {@code spawner.intervallSekunden} je Spieler ein Versuch, Chance nach Unruhe-Stufe und Ring ({@link #ringFaktor}).</li>
  *     <li>Ring, Unruhe und Zivilisation gelten am Spieler, Biom, Licht und Tageszeit am Spawnort.</li>
  *     <li>Auswahl gewichtet nach Haeufigkeit (Vorkommen) mal Spawngewicht. Im Heimatland zaehlt die Haeufigkeit auch absolut:
  *     Was gerade erst einwandert, kommt dort wirklich selten.</li>
@@ -49,8 +49,9 @@ public final class Spawner
 {
     public static final double CAP_RADIUS = 128;
     private static final int VERSUCHE_ORT = 6;
-    /** An bewohnten Orten kommt so viel wie vor der Erhoehung vom 2026-12-27. */
-    private static final double BEWOHNT_CHANCE = 0.6;
+    /** An bewohnten Orten kommt hoechstens so viel wie vor den Erhoehungen vom 2026-12-27 und 2026-12-29. Je Unruhe-Stufe. */
+    private static final double[] BEWOHNT_CHANCE = {0.15, 0.24, 0.36, 0.45, 0.54};
+    private static final int BEWOHNT_GESAMT = 12;
     private static final int BEWOHNT_CAP = 4;
     private static int ticks;
 
@@ -254,6 +255,33 @@ public final class Spawner
         return c.size() == Stufe.values().length ? c.get(stufe.ordinal()) : 0.25;
     }
 
+    /** Je weiter aussen, desto dichter leben sie, am dichtesten im Unbekannten. */
+    public static double ringFaktor(final int ring)
+    {
+        final List<? extends Double> f = Config.SPAWNER_FAKTOR_RING.get();
+        return f.isEmpty() ? 1 : f.get(Math.min(ring, f.size() - 1));
+    }
+
+    /** Erwartete Spawnversuche je Takt, die weitergehen. Ueber 1: einer sicher, der Rest ist die Chance auf einen weiteren. */
+    public static double chance(final Stufe stufe, final int ring, final boolean bewohnt)
+    {
+        return bewohnt ? Math.min(chance(stufe), BEWOHNT_CHANCE[stufe.ordinal()]) : chance(stufe) * ringFaktor(ring);
+    }
+
+    /** Hoechstens so viele Wesen um einen Spieler. */
+    public static int obergrenze(final int ring, final boolean bewohnt)
+    {
+        final int cap = Config.SPAWNER_CAP_SPIELER.get();
+        return bewohnt ? Math.min(BEWOHNT_GESAMT, cap) : (int) Math.round(cap * ringFaktor(ring));
+    }
+
+    /** Hoechstens so viele davon feindlich. */
+    public static int obergrenzeFeindlich(final int ring, final boolean bewohnt)
+    {
+        final int cap = Config.RUHE_CAP_FEINDLICH.get();
+        return bewohnt ? Math.min(BEWOHNT_CAP, cap) : (int) Math.round(cap * ringFaktor(ring));
+    }
+
     /**
      * Gewichtete Auswahl. {@code null}, wenn kein Wesen in Frage kommt.
      */
@@ -292,7 +320,21 @@ public final class Spawner
             {
                 continue;
             }
-            global += versuche(level, p, global);
+            final BlockPos pos = p.blockPosition();
+            final Stufe stufe = Unruhe.stufe(server, pos);
+            final double zivil = Zivilisation.grad(level, pos);
+            double chance = chance(stufe, Ringe.ring(Ringe.ringWert(level, pos)), Ruhe.bewohnt(zivil));
+            if (stufe.ordinal() >= Stufe.AUFGEWUEHLT.ordinal() && !level.isDay())
+            {
+                chance *= 1.3;
+            }
+            for (; chance > 0; chance--)
+            {
+                if (level.getRandom().nextDouble() < chance)
+                {
+                    global += versuche(level, p, global, stufe, zivil);
+                }
+            }
         }
     }
 
@@ -341,28 +383,16 @@ public final class Spawner
     /**
      * @return Anzahl gespawnter Wesen
      */
-    private static int versuche(final ServerLevel level, final ServerPlayer spieler, final int global)
+    private static int versuche(final ServerLevel level, final ServerPlayer spieler, final int global, final Stufe stufe, final double zivil)
     {
         final RandomSource zufall = level.getRandom();
         final BlockPos ppos = spieler.blockPosition();
-        final int frei = Math.min(Config.SPAWNER_CAP_SPIELER.get() - anzahlNahe(level, ppos), Config.SPAWNER_CAP_GLOBAL.get() - global);
+        final int ringSpieler = Ringe.ring(Ringe.ringWert(level, ppos));
+        final int frei = Math.min(obergrenze(ringSpieler, Ruhe.bewohnt(zivil)) - anzahlNahe(level, ppos), Config.SPAWNER_CAP_GLOBAL.get() - global);
         if (frei <= 0)
         {
             return 0;
         }
-        final Stufe stufe = Unruhe.stufe(level.getServer(), ppos);
-        final double zivil = Zivilisation.grad(level, ppos);
-        // Ruhe fuer Bauende: Die hoehere Spawnrate gilt nur in der Wildnis
-        double chance = chance(stufe) * (Ruhe.bewohnt(zivil) ? BEWOHNT_CHANCE : 1);
-        if (stufe.ordinal() >= Stufe.AUFGEWUEHLT.ordinal() && !level.isDay())
-        {
-            chance = Math.min(1.0, chance * 1.3);
-        }
-        if (zufall.nextDouble() >= chance)
-        {
-            return 0;
-        }
-        final int ringSpieler = Ringe.ring(Ringe.ringWert(level, ppos));
         final String saison = Jahreszeit.aktuell(level);
         // Ein Wurf fuer alle Orte dieses Versuchs, sonst kaeme Seltenes durch die Wiederholungen oefter
         final double wurf = zufall.nextDouble();
@@ -393,8 +423,7 @@ public final class Spawner
             int platz = frei;
             if (Ruhe.feindlich(def))
             {
-                platz = Math.min(platz, (Ruhe.bewohnt(zivil) ? Math.min(BEWOHNT_CAP, Config.RUHE_CAP_FEINDLICH.get()) : Config.RUHE_CAP_FEINDLICH.get())
-                        - anzahlFeindlichNahe(level, ppos));
+                platz = Math.min(platz, obergrenzeFeindlich(ringSpieler, Ruhe.bewohnt(zivil)) - anzahlFeindlichNahe(level, ppos));
                 if (platz <= 0 || zufall.nextDouble() >= Ruhe.feindAnteil(zivil))
                 {
                     return 0;
@@ -723,7 +752,7 @@ public final class Spawner
         }
         mob.moveTo(x, y, z, level.getRandom().nextFloat() * 360f, 0f);
         EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(p), grund, null);
-        Staerke.ringBonusAnwenden(mob, Ringe.ring(Ringe.ringWert(level, p)));
+        Staerke.ringBonusAnwenden(mob, Ringe.ringWert(level, p));
         vorbereiten.accept(mob);
         level.addFreshEntityWithPassengers(mob);
         return mob;

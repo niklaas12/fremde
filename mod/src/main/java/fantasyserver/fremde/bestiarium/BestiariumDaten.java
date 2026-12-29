@@ -51,10 +51,18 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
      * @param seltenheit siehe {@link Art}
      * @param stufe      Wissensstufe 0 bis 3
      * @param funde      wie oft gefunden
-     * @param faehrte    Ringe und Jahreszeiten, nur bei vollstaendiger Familie (sonst {@link Faehrte#KEINE})
+     * @param erlegt     wie viele erlegt
+     * @param noetig     so viele braucht es, bis der Koerperbau bekannt ist
+     * @param anatomie   0, {@link BestiariumWissen#BEUTE} oder {@link BestiariumWissen#KOERPERBAU}
+     * @param beobachtet Prozent bis zur naechsten Stufe
+     * @param vertraut   Prozent der Vertrautheit, 100: alles bekannt
+     * @param beute      Uebersetzungsschluessel der Beute, nur wenn bekannt
+     * @param koerper    siehe {@link Anatomie#koerper}, nur wenn bekannt
+     * @param faehrte    Ringe und Jahreszeiten, nur bei vollstaendiger Familie oder vertrauter Art (sonst {@link Faehrte#KEINE})
      * @param farbschlaege Uebersetzungsschluessel der gesehenen Farbschlaege
      */
     public record Seite(ResourceLocation wesen, String name, ResourceLocation familie, int ring, int seltenheit, int stufe, int funde,
+                        int erlegt, int noetig, int anatomie, int beobachtet, int vertraut, List<String> beute, List<Integer> koerper,
                         Faehrte faehrte, List<String> farbschlaege)
     {
         public static final StreamCodec<ByteBuf, Seite> CODEC = StreamCodec.of((buf, s) -> {
@@ -65,11 +73,22 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
             ByteBufCodecs.VAR_INT.encode(buf, s.seltenheit());
             ByteBufCodecs.VAR_INT.encode(buf, s.stufe());
             ByteBufCodecs.VAR_INT.encode(buf, s.funde());
+            ByteBufCodecs.VAR_INT.encode(buf, s.erlegt());
+            ByteBufCodecs.VAR_INT.encode(buf, s.noetig());
+            ByteBufCodecs.VAR_INT.encode(buf, s.anatomie());
+            ByteBufCodecs.VAR_INT.encode(buf, s.beobachtet());
+            ByteBufCodecs.VAR_INT.encode(buf, s.vertraut());
+            ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).encode(buf, s.beute());
+            ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()).encode(buf, s.koerper());
             Faehrte.CODEC.encode(buf, s.faehrte());
             ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).encode(buf, s.farbschlaege());
         }, buf -> new Seite(ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
                 ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
-                ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), Faehrte.CODEC.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf),
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()).decode(buf), Faehrte.CODEC.decode(buf),
                 ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf)));
 
     }
@@ -87,6 +106,12 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
     public List<Seite> seiten(final ResourceLocation familie)
     {
         return seiten.stream().filter(s -> s.familie().equals(familie)).toList();
+    }
+
+    /** Familien, von denen mindestens ein Vertreter gefunden ist. Nur sie stehen im Buch. */
+    public List<Familie> gefundeneFamilien()
+    {
+        return familien.stream().filter(f -> seiten(f.id()).stream().anyMatch(s -> s.stufe() > BestiariumWissen.UNBEKANNT)).toList();
     }
 
     /** Alle Arten der Familie (ohne Formen) mindestens gesichtet. */

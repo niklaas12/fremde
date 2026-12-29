@@ -1,6 +1,6 @@
 # Testplan – Wesen der Fremde: Grundformen der Drachen (Stand 23.12.2026)
 
-**Vorbereitung:** Testwelt im Kreativmodus mit erlaubten Cheats, viel freier Platz. Je Spieler gibt es nur einen eigenen Drachen: Vor dem nächsten `/fremde drache vergessen` eingeben. Beim Erddrachen (Punkt 5) in den Überlebensmodus wechseln.
+**Vorbereitung:** Testwelt im Kreativmodus mit erlaubten Cheats, viel freier Platz. Beim Erddrachen (Punkt 5) in den Überlebensmodus wechseln.
 
 ### 1. Aussehen der sechs Drachen
 

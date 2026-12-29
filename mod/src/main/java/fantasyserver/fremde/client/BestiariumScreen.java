@@ -150,7 +150,7 @@ public class BestiariumScreen extends Screen
         seitenZiel.clear();
         doppelseiten.add(new Titel());
         inhaltSeiten();
-        for (final BestiariumDaten.Familie f : daten.familien())
+        for (final BestiariumDaten.Familie f : daten.gefundeneFamilien())
         {
             familienZiel.put(f.id(), doppelseiten.size());
             doppelseiten.add(new Familie(f));
@@ -175,7 +175,7 @@ public class BestiariumScreen extends Screen
     /** Inhaltsverzeichnis: erst rechts neben der Titelseite, der Rest auf eigenen Doppelseiten. */
     private void inhaltSeiten()
     {
-        final List<BestiariumDaten.Familie> alle = daten.familien();
+        final List<BestiariumDaten.Familie> alle = daten.gefundeneFamilien();
         inhaltTitel = alle.subList(0, Math.min(alle.size(), INHALT_TITEL));
         for (int i = INHALT_TITEL; i < alle.size(); i += 2 * INHALT_SEITE)
         {
@@ -413,7 +413,8 @@ public class BestiariumScreen extends Screen
 
         int y = y0 + OBEN + 4;
         g.drawString(font, Component.translatable("bestiarium.fremde.inhalt"), x0 + RECHTS_X, y, TINTE, false);
-        y = inhaltListe(g, mx, my, inhaltTitel, x0 + RECHTS_X, y + 16);
+        y = inhaltTitel.isEmpty() ? absatz(g, Component.translatable("bestiarium.fremde.inhalt.leer"), x0 + RECHTS_X, y + 16, BLASS)
+                : inhaltListe(g, mx, my, inhaltTitel, x0 + RECHTS_X, y + 16);
         if (chronikZiel < doppelseiten.size())
         {
             link(g, mx, my, Component.translatable("bestiarium.fremde.chronik"), x0 + RECHTS_X, y + 4, chronikZiel);
@@ -520,7 +521,9 @@ public class BestiariumScreen extends Screen
                 : Component.translatable("bestiarium.fremde.ring", s.ring());
         final Component familie = Component.translatable("familie." + s.familie().getNamespace() + "." + s.familie().getPath());
         // Kopfzeile: lange Familien- und Ortsnamen werden kleiner statt ueber den Rand zu laufen
-        final Component rest = Component.literal(" \u00b7 ").append(ort);
+        // Beim blossen Ansehen steht noch nicht da, wo es zuhause ist
+        final boolean ortBekannt = s.stufe() >= BestiariumWissen.BEOBACHTET || s.ring() >= 5;
+        final Component rest = ortBekannt ? Component.literal(" \u00b7 ").append(ort) : Component.empty();
         final float ks = Math.min(KLEIN, SEITE_B / (float) Math.max(1, font.width(familie) + font.width(rest)));
         kleinerLink(g, mx, my, familie, rx, y0 + 9, familienZiel.get(s.familie()), BLASS, ks);
         klein(g, rest, rx + (int) (font.width(familie) * ks), y0 + 9, BLASS, ks);
@@ -532,18 +535,19 @@ public class BestiariumScreen extends Screen
             return;
         }
         // Linke Seite: Zeichnung, darunter Art und Lebensraum. Bei langem Text wird die Zeichnung kleiner, dann die Schrift.
-        final Component stufe = Component.translatable("bestiarium.fremde.stufe." + s.stufe());
+        final Component stufe = Component.translatable("bestiarium.fremde.stufe." + (s.vertraut() >= 100 ? 4 : s.stufe()));
         final List<Stueck> links = new ArrayList<>();
         links.add(new Stueck(Component.translatable(basis + ".art").append(" \u00b7 ").append(stufe), ROT, 3));
         if (s.stufe() >= BestiariumWissen.BEOBACHTET)
         {
             links.add(new Stueck(Component.translatable("bestiarium.fremde.lebensraum"), TINTE, 1));
-            links.add(new Stueck(Component.translatable(basis + ".lebensraum"), TINTE, 0));
+            links.add(new Stueck(Component.translatable(basis + ".lebensraum"), TINTE, 3));
         }
         else
         {
-            links.add(new Stueck(Component.translatable("bestiarium.fremde.lebensraum.fehlt"), BLASS, 0));
+            links.add(new Stueck(Component.translatable("bestiarium.fremde.lebensraum.fehlt", s.beobachtet()), BLASS, 3));
         }
+        anatomie(links, s, basis);
         if (!s.farbschlaege().isEmpty())
         {
             final MutableComponent farben = Component.empty();
@@ -577,15 +581,27 @@ public class BestiariumScreen extends Screen
         g.pose().popPose();
         g.fill(rx, y0 + OBEN + 14, rx + (int) (font.width(name) * ns), y0 + OBEN + 15, BLASS);
         final List<Stueck> rechts = new ArrayList<>();
-        rechts.add(new Stueck(Component.translatable(basis + ".lore").withStyle(Style.EMPTY.withItalic(true)), TINTE, 6));
+        // Beim Ansehen nur der erste Eindruck, die ganze Notiz erst nach dem Beobachten
+        final String lore = I18n.get(basis + ".lore");
+        rechts.add(new Stueck(Component.literal(s.stufe() >= BestiariumWissen.BEOBACHTET ? lore : ersterSatz(lore)).withStyle(Style.EMPTY.withItalic(true)), TINTE, 6));
         if (s.stufe() >= BestiariumWissen.ERFORSCHT)
         {
-            rechts.add(new Stueck(Component.translatable("bestiarium.fremde.nutzen"), TINTE, 1));
-            rechts.add(new Stueck(Component.translatable(basis + ".nutzen"), TINTE, 0));
+            rechts.add(new Stueck(Component.translatable("bestiarium.fremde.umgang"), TINTE, 1));
+            rechts.add(new Stueck(Component.literal(ohneBeute(I18n.get(basis + ".nutzen"))), TINTE, 4));
         }
         else
         {
-            rechts.add(new Stueck(Component.translatable("bestiarium.fremde.nutzen.fehlt"), BLASS, 0));
+            rechts.add(new Stueck(s.stufe() >= BestiariumWissen.BEOBACHTET ? Component.translatable("bestiarium.fremde.umgang.fehlt", s.beobachtet())
+                    : Component.translatable("bestiarium.fremde.umgang.fern"), BLASS, 4));
+        }
+        if (s.vertraut() >= 100)
+        {
+            rechts.add(new Stueck(Component.translatable("bestiarium.fremde.vertraut"), GOLD, 1));
+            rechts.add(new Stueck(s.faehrte().text(), TINTE, 0));
+        }
+        else if (s.vertraut() > 0)
+        {
+            rechts.add(new Stueck(Component.translatable("bestiarium.fremde.vertrautheit", s.vertraut()), BLASS, 0));
         }
         final int rechtsY = y0 + OBEN + 22;
         setze(g, rechts, rx, rechtsY, SEITE_B, skala(rechts, SEITE_B, unten - 8 - rechtsY));
@@ -593,6 +609,65 @@ public class BestiariumScreen extends Screen
         {
             klein(g, Component.literal(basis), rx, y0 + UNTEN - 8, ROT);
         }
+    }
+
+    /** Beute und Koerperbau: was man vom Erlegen weiss. */
+    private static void anatomie(final List<Stueck> links, final BestiariumDaten.Seite s, final String basis)
+    {
+        if (s.anatomie() >= BestiariumWissen.BEUTE)
+        {
+            links.add(new Stueck(Component.translatable("bestiarium.fremde.anatomie"), TINTE, 1));
+            final String notiert = beute(I18n.get(basis + ".nutzen"));
+            final Component beute = !notiert.isEmpty() ? Component.literal(notiert) : s.beute().isEmpty() ? null
+                    : net.minecraft.network.chat.ComponentUtils.formatList(s.beute(), k -> Component.translatable(k));
+            if (beute != null)
+            {
+                links.add(new Stueck(Component.translatable("bestiarium.fremde.beute", beute), TINTE, 0));
+            }
+        }
+        if (s.koerper().size() == 4)
+        {
+            final MutableComponent k = Component.translatable("bestiarium.fremde.koerper.leben", s.koerper().get(0));
+            if (s.koerper().get(1) > 0)
+            {
+                k.append(", ").append(Component.translatable("bestiarium.fremde.koerper.ruestung", s.koerper().get(1)));
+            }
+            if (s.koerper().get(2) > 0)
+            {
+                k.append(", ").append(Component.translatable("bestiarium.fremde.koerper.angriff", s.koerper().get(2)));
+            }
+            if (s.koerper().get(3) > 0)
+            {
+                k.append(", ").append(Component.translatable("bestiarium.fremde.koerper.feuerfest"));
+            }
+            links.add(new Stueck(k, TINTE, 3));
+        }
+        else if (s.erlegt() > 0 && s.anatomie() < BestiariumWissen.KOERPERBAU)
+        {
+            links.add(new Stueck(Component.translatable("bestiarium.fremde.erlegt", s.erlegt(), s.noetig()), BLASS, 3));
+        }
+    }
+
+    private static final java.util.regex.Pattern SATZ = java.util.regex.Pattern.compile("^(.+?[.!?])\\s.+", java.util.regex.Pattern.DOTALL);
+    private static final java.util.regex.Pattern DROPS = java.util.regex.Pattern.compile("^(.*?)\\s*\\bDrops: (.+)$", java.util.regex.Pattern.DOTALL);
+
+    private static String ersterSatz(final String text)
+    {
+        final java.util.regex.Matcher m = SATZ.matcher(text);
+        return m.matches() ? m.group(1) + " \u2026" : text;
+    }
+
+    /** Viele Notizen enden mit "Drops: ...". Das gehoert zur Anatomie. */
+    private static String ohneBeute(final String nutzen)
+    {
+        final java.util.regex.Matcher m = DROPS.matcher(nutzen);
+        return m.matches() && !m.group(1).isBlank() ? m.group(1) : nutzen;
+    }
+
+    private static String beute(final String nutzen)
+    {
+        final java.util.regex.Matcher m = DROPS.matcher(nutzen);
+        return m.matches() ? m.group(2) : "";
     }
 
     private void ladeNotizen()

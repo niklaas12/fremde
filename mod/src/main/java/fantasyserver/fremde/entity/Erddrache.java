@@ -64,12 +64,6 @@ public class Erddrache extends EchterDrache
     }
 
     @Override
-    protected void odemBild(final ServerLevel level, final Vec3 p, final int i)
-    {
-        level.sendParticles(STEIN, p.x, p.y, p.z, 3 + i, i * 0.12, i * 0.1, i * 0.12, 0.1);
-    }
-
-    @Override
     protected boolean odemTrifft(final ServerLevel level, final LivingEntity e, final float schaden)
     {
         final boolean getroffen = e.hurt(level.damageSources().source(DamageTypes.MOB_PROJECTILE, this), schaden);

@@ -40,8 +40,8 @@ Eine höhere Stufe bringt nicht nur Zahlen, sondern jedes Mal eine neue Fähigke
 
 | Stufe | Neu im Kampf | Wo man ihn trifft |
 |---|---|---|
-| **Jung** | Biss, Schwanzhieb, kurzer Odem. Flieht unter einem Viertel Leben | Ring 3 und 4, streift umher, kein Hort |
-| **Erwachsen** | voller Odem, Flug, Sturzangriff, drei Phasen | Ring 4, eigener Hort mit Wächtern |
+| **Jung** | Biss, Schwanzhieb, kurzer Odem, Flug (seit 0.6.0). Flieht unter einem Viertel Leben | Ring 3 und 4, streift umher, kein Hort |
+| **Erwachsen** | voller Odem, drei Phasen | Ring 4, eigener Hort mit Wächtern |
 | **Alt** | Elementarfeld: prägt den Kampfplatz (Abschnitt 4) | Ring 4, reicherer Hort |
 | **Uralt** | Drachenruf: eine Schockwelle, vor der man in Deckung muss. Ruft einen jungen Drachen | Ring 4, höchstens einer je 1.024 Blöcke |
 | **Heilig** | Schuppen heilen, solange sein Siegel nicht gebrochen ist | an einem **Drachenheiligtum**, greift nicht von selbst an |
@@ -212,8 +212,8 @@ Der Hortdrache heißt jetzt **Feuerdrache**, neu ist der **Erddrache**. Beide bi
 
 | Stufe | Leben | Biss | Größe | Erfahrung | Fähigkeiten |
 |---|---|---|---|---|---|
-| **Jung** | 220 | 9 | 0,7 | 100 | Biss, Schwanzhieb, kurzer Odem (6 Blöcke). Flieht unter einem Viertel Leben und zieht nach 30 Sekunden ab |
-| **Erwachsen** | 300 | 12 | 1,2 | 200 | voller Odem (10 Blöcke), Flug und Sturz |
+| **Jung** | 220 | 9 | 0,7 | 100 | Biss, Schwanzhieb, kurzer Odem (6 Blöcke). Fliegt ab zwei Dritteln Leben (seit 0.6.0). Flieht unter einem Viertel Leben zu Fuß und zieht nach 30 Sekunden ab |
+| **Erwachsen** | 300 | 12 | 1,2 | 200 | voller Odem (10 Blöcke) |
 | **Alt** | 450 | 15 | 1,5 | 350 | dazu das Elementarfeld: 8 Blöcke Radius, 2 Sekunden Warnung, 10 Sekunden Wirkung |
 | **Uralt** | 675 | 19 | 1,85 | 600 | dazu der Drachenruf: 4 Sekunden Luftholen (seit 0.3.0, vorher 3), dann eine Druckwelle über 24 Blöcke. Deckung schützt. Einmal je Kampf kommt ein junger Drache |
 
@@ -240,10 +240,10 @@ Fähigkeiten verletzen im selben Verhältnis wie der Biss. Die Welt-Stufen wirke
 
 | Stufe | Schuppen | Drachenblut | Drachenherz | Ei seines Elements im Hort |
 |---|---|---|---|---|
-| Jung | 3 bis 6 | 0 bis 1 | – | – |
-| Erwachsen | 8 bis 16 | 1 bis 2 | 1 | 15 % |
-| Alt | 14 bis 24 | 2 bis 3 | 1 | 25 % |
-| Uralt | 22 bis 36 | 3 bis 5 | 1 | 40 % |
+| Jung | 2 bis 5 | 0 bis 1 | – | – |
+| Erwachsen | 6 bis 12 | 1 bis 2 | 1 | 15 % |
+| Alt | 11 bis 18 | 2 bis 3 | 1 | 25 % |
+| Uralt | 17 bis 27 | 3 bis 5 | 1 | 40 % |
 
 - Das Drachenherz merkt sich Element und Stufe. Eigene Drachen brauchen es zum Wachsen (Abschnitt 13).
 - **Erddrachenschuppe:** Der Schuppenälteste tauscht 6 davon gegen 4 Drachenschuppen. Mit Leder und Ketten wird daraus das Drachenzaumzeug. Eine eigene Rüstung gibt es seit 8e (Abschnitt 17.6).
@@ -278,7 +278,7 @@ Aus dem Jungdrachen der Welle 7c ist der **eigene Drache** geworden. Im Bestiari
 - **Festhalten:** Der Drache bäumt sich alle 2 Sekunden auf und kündigt es eine Sekunde vorher an. Wer dann springt, bleibt oben. Dauerhaft gedrückt halten hilft nicht. Wer abgeworfen wird, behält das Zaumzeug und darf es wieder versuchen. Während des Ritts können andere Spieler den Drachen nicht verletzen.
 - **Drachenzaumzeug:** 4 Leder, 2 Ketten, 2 Schuppen echter Drachen, gleich welchen Elements. Es wird beim Zähmen verbraucht.
 - **Nicht zähmbar** sind junge Drachen, die ein Uralter gerufen hat.
-- **Ein Drache je Spieler.** Ein Ei brütet nicht, wenn alle in der Nähe schon einen haben. Freilassen: zweimal schleichend mit dem Zaumzeug.
+- **Beliebig viele Drachen je Spieler** (seit 0.5.1, Wunsch des Users vom 29.12.2026), aus dem Ei und bezwungen. Vorher war es einer. Eine Grenze lässt sich in der Config setzen (`hoechstensJeSpieler`, 0 = keine). Ist sie erreicht, brütet kein Ei, und kein Wilder lässt sich zähmen. Freilassen: zweimal schleichend mit dem Zaumzeug.
 
 ### 13.2 Wachsen
 
@@ -293,25 +293,25 @@ Die Zeit zählt nur, solange er geladen ist. Das Zaumzeug zeigt seinen Stand.
 
 | Stufe | Leben | Biss | Sturz | Odem je Stoß |
 |---|---|---|---|---|
-| Schlüpfling | 20 | 3 | – | 1,5 |
-| Jung | 73 | 4,5 | – | 2,3 |
-| Erwachsen | 100 | 6 | 7 | 3 |
-| Alt | 150 | 7,5 | 8,8 | 3,8 |
-| Uralt | 225 | 9,5 | 11 | 4,8 |
+| Schlüpfling | 20 | 3 | – | 1,9 |
+| Jung | 73 | 4,5 | – | 2,8 |
+| Erwachsen | 100 | 6 | 7 | 3,8 |
+| Alt | 150 | 7,5 | 8,8 | 4,7 |
+| Uralt | 225 | 9,5 | 11 | 5,9 |
 
 Das sind ein Drittel des Lebens und die Hälfte des Schadens eines wilden Drachen. Mit der Welt-Stufe seines Besitzers wächst er wie ein Fremdfürst.
 
 ### 13.3 Reiten und Fliegen
 
-- **Aufsitzen:** ab Erwachsen, Rechtsklick mit leerer Hand. Ein Sattel ist nicht nötig. Schleichend setzt er sich hin.
+- **Aufsitzen:** ab Jung (seit 0.6.0, vorher ab Erwachsen), Rechtsklick mit leerer Hand. Ein Sattel ist nicht nötig. Schleichend setzt er sich hin.
 - **Lenken:** Vorwärts fliegt er in Blickrichtung, Springen hebt ihn an, ohne Taste steht er in der Luft.
 - **Tempo:** 14 bis 17 Blöcke je Sekunde. Erddrachen fliegen nicht (Abschnitt 16).
-- **Ausdauer:** 60, 90 oder 120 Sekunden. Sinken kostet nichts, am Boden kehrt sie dreimal so schnell zurück. Ein Balken über der Schnellleiste zeigt sie an.
+- **Ausdauer:** 40 Sekunden als junger, danach 60, 90 oder 120. Ein junger fliegt auch langsamer (etwa vier Fünftel eines erwachsenen). Sinken kostet nichts, am Boden kehrt sie dreimal so schnell zurück. Ein Balken über der Schnellleiste zeigt sie an.
 - **Flugbann oder erschöpft:** Er gleitet zu Boden. Fallschaden gibt es nicht.
 - **Himmelsjäger** jagen Drachenreiter, ab Stufe Alt nicht mehr. Bannfelder der Wolkenrochen wirken immer.
 - **Biss (linke Maustaste):** seit 0.1.2, siehe Abschnitt 20.
 - **Odem (Taste R)** alle 8 Sekunden, **Sturzangriff (Taste G)** alle 10 Sekunden, nur in der Luft. Die Tasten gelten nur im Sattel und lassen sich ändern. Beides trifft nur Gegner: nie Spieler, zahme Tiere, Dorfbewohner oder friedliches Vieh. Der Boden brennt nicht.
-- **Gabe:** Feuer schützt den Reiter vor Feuer und Lava. Erde nimmt ihm den Rückstoß, und der Drache trägt eine Truhe (Rechtsklick mit einer Truhe, öffnen: schleichend, wenn er sitzt).
+- **Gabe:** Feuer schützt den Reiter vor Feuer und Lava. Erde nimmt ihm den Rückstoß, und der Drache trägt ab Erwachsen eine Truhe (Rechtsklick mit einer Truhe, öffnen: schleichend, wenn er sitzt).
 
 ### 13.4 Tod und Rückkehr
 
@@ -319,7 +319,7 @@ Fällt er, ruht er 5 Spieltage. Danach erscheint er bei seinem Besitzer, sobald 
 
 ### 13.5 Schalter
 
-Config-Abschnitt `eigeneDrachen`: `jeSpieler`, `wildHoechstens`, `fliegen`, `lebenAnteil`, `schadenAnteil`, `ruheTage`. Testbefehle: `/fremde drache <feuer|erde|wasser|luft|licht|dunkelheit> <schluepfling|jung|erwachsen|alt|uralt> [wild]` und `/fremde drache vergessen`.
+Config-Abschnitt `eigeneDrachen`: `hoechstensJeSpieler`, `wildHoechstens`, `fliegen`, `lebenAnteil`, `schadenAnteil`, `ruheTage`. Testbefehle: `/fremde drache <feuer|erde|wasser|luft|licht|dunkelheit> <schluepfling|jung|erwachsen|alt|uralt> [wild]` und `/fremde drache vergessen`.
 
 ### 13.6 Abweichungen vom Konzept
 
@@ -347,7 +347,7 @@ Neu sind **Wasserdrache** und **Luftdrache**. Stufen, Schlaf, Hortfrevel, Wächt
 | Rüstung | 12 | 8, dafür der schnellste am Boden |
 | Odem | Druckstrahl, 30 % weiter als andere. Stößt weit zurück, löscht Feuer und spült je Treffer einen nützlichen Trankeffekt ab, den kürzesten zuerst. Dauerhafte Effekte und die von Leuchtfeuern bleiben | Sturmstoß, wirft in die Höhe. Der Fall danach tut weh. Standfestigkeit gegen Rückstoß hilft |
 | Luft | fliegt, zwei Stürze | fliegt schon ab zwei Dritteln Leben, drei Stürze, kürzere Pausen |
-| Elementarfeld (ab Alt) | **Nebel:** Darin geht die Luft aus, nach etwa vier Sekunden ertrinkt man. Wasseratmung schützt. Er selbst ist darin 30 % schneller | **Fallwinde:** Wer darüber oder darin fliegt, bekommt den Flugbann und sinkt sanft zu Boden. Alle 2,5 Sekunden kommt eine Böe, eine Sekunde vorher pfeift der Wind. Ducken hilft |
+| Elementarfeld (ab Alt) | **Nebel:** Darin geht die Luft aus, nach etwa vier Sekunden ertrinkt man. Wasseratmung schützt. Er selbst ist darin 30 % schneller | **Fallwinde:** Wer darüber oder darin fliegt, bekommt den Flugbann und stürzt (seit 0.7.1 ohne Langsamen Fall). Alle 2,5 Sekunden kommt eine Böe, eine Sekunde vorher pfeift der Wind. Ducken hilft |
 | Schwäche | 10 Sekunden nach dem letzten Wasser ist er trocken: 30 % langsamer, kein Nebel. Dann läuft er zum nächsten Wasser in 16 Blöcken. Regen hält ihn nass | Brennt er, stürzt er ab und fliegt 10 Sekunden nicht |
 
 ### 14.2 Vorkommen
@@ -517,7 +517,7 @@ Aufsitzen mit leerer Hand, schleichend anklicken lässt sie sitzen. Die Taste f�
 
 ### 17.4 Regeln
 
-- Sie zählen nicht für die Grenze „ein Drache je Spieler“, und es gibt keine eigene Grenze.
+- Sie zählen nicht für die Grenze der echten Drachen aus der Config, und es gibt keine eigene Grenze.
 - Gefallene zahme Tiere kehren nach 5 Spieltagen zurück wie echte Drachen, nach einem, wenn alle Erstgeborenen bezwungen sind (entschieden 26.12.2026). Ein Junges kehrt als Junges zurück.
 - Die Welt-Stufe macht wilde Wyrme stärker wie jedes andere Wesen.
 
@@ -561,7 +561,7 @@ Testplan: `testplans/fremde-welle8f.md`. Im Spiel noch nicht geprüft.
 |---|---|---|---|
 | 975 | 24 | 2,2 | 1.000 |
 
-- **Ringbonus:** Wie bei allen Wesen kommen je Ring 10 % Leben und Schaden dazu, in Ring 4 also 1.365 Leben. Über 1.024 Leben gehen nur mit Apothic Attributes oder AttributeFix, beide sind im Pack.
+- **Ringbonus:** Wie bei allen Wesen kommt der Bonus der Ringe dazu ([01-grundlagen.md](01-grundlagen.md), Abschnitt 4), an der Grenze zu Ring 4 also 1.511 Leben. Über 1.024 Leben gehen nur mit Apothic Attributes oder AttributeFix, beide sind im Pack.
 - **Er kann alles, was ein Uralter kann,** dazu schließen sich seine Wunden, solange ein Siegelstein steht.
 - **Er greift nicht von selbst an.** Er ruht wach an seinem Heiligtum und schaut, wer kommt. Lärm stört ihn nicht.
 - **Er wehrt sich nur gegen jene,** die ihn schlagen, etwas aus den Opfergaben nehmen oder ein Siegel brechen. Für ein zahmes Tier haftet sein Besitzer. Wer nur zusieht, wird weder angegriffen noch von Odem, Feld oder Ruf getroffen. Die Hortwächter und der junge Drache, die er im Kampf ruft, machen diesen Unterschied nicht.
@@ -588,7 +588,7 @@ Ein uralter Drache aus dem Ei wird heilig, wenn er 30 Spieltage gewartet hat und
 
 ### 18.5 Beute
 
-Das Drachenherz eines Heiligen, 32 bis 48 Schuppen seines Elements, 5 bis 7 Drachenblut. Das Herz braucht auch das Ritual der Erstgeborenen (Abschnitt 19).
+Das Drachenherz eines Heiligen, 24 bis 36 Schuppen seines Elements, 5 bis 7 Drachenblut. Das Herz braucht auch das Ritual der Erstgeborenen (Abschnitt 19).
 
 ### 18.6 Abweichungen vom Konzept
 
@@ -632,11 +632,11 @@ Rezept: zwei Goldblöcke und ein Drachenblut in der oberen Reihe, Tiefenschiefer
 
 - **Nachsetzen:** drei weiße Kreise kurz nacheinander, abwechselnd dort, wohin ein Spieler läuft, und dort, wo er steht. Knapp eine Sekunde Vorwarnung, 35 % seines Bisses.
 - **Gruppe:** je weiterem Mitkämpfer 67,5 % mehr Leben und 9 % mehr Schaden.
-- **Bossregeln:** 90 % der Werte aus `02-wesen.md`, Abschnitt 1.7. Auf Pinnacle hält sein Leben also mindestens 135 Sekunden, und ein voller Treffer nimmt mindestens 13,5 % des Lebens.
+- **Bossregeln:** 90 % der Werte aus `02-wesen.md`, Abschnitt 1.8. Auf Pinnacle hält sein Leben also mindestens 135 Sekunden, und ein voller Treffer nimmt mindestens 13,5 % des Lebens.
 - **Odem:** Sein Maul sitzt hoch. Bis 0.2.0 ging der Odem über jeden hinweg, der dicht vor ihm stand. Er trifft jetzt auch dort und dichter. Schutz vor Feuer hilft beim Feuerdrachen nur zur Hälfte.
 - **Gemessen** (Test `welle9a_druck`): Wer ständig ausweicht und dessen Rüstung fast alles schluckt, verliert 6 bis 10 % seines Lebens je Sekunde.
 
-- **Ringbonus:** Er kommt nur in Ring 4, hat dort also 3.122 Leben. Die Welt-Stufe von Apotheosis kommt wie bei allen Drachen dazu.
+- **Ringbonus:** Er kommt nur in Ring 4, hat an dessen Grenze also 3.456 Leben, weiter draußen mehr. Die Welt-Stufe von Apotheosis kommt wie bei allen Drachen dazu.
 - **Ein Treffer nimmt höchstens 2 % seines Lebens.** Es braucht also mindestens 50 Treffer, egal wie stark die Waffe ist.
 - **Aussehen:** fast schwarze Schuppen, Bauch und Flügelränder glühen in der Farbe des Elements, auch im Dunkeln. Der Himmel verdunkelt sich, solange man gegen ihn kämpft.
 - Eine Herkunft als Drache (NeoOrigins) schützt nicht vor ihm.
@@ -664,7 +664,7 @@ Rezept: zwei Goldblöcke und ein Drachenblut in der oberen Reihe, Tiefenschiefer
 
 - **4 bis 6 Urschuppen** seines Elements, also mindestens genug für eine ganze Rüstung
 - sein **Haupt als Trophäe**: ein Block, der bei Berührung brüllt
-- sein Drachenherz, 48 bis 64 Schuppen seines Elements, 8 bis 12 Drachenblut
+- sein Drachenherz, 36 bis 48 Schuppen seines Elements, 8 bis 12 Drachenblut
 
 **Wozu die Urschuppe dient:**
 
@@ -699,3 +699,15 @@ Rezept: zwei Goldblöcke und ein Drachenblut in der oberen Reihe, Tiefenschiefer
 - **Biss auf Befehl (linke Maustaste, gehalten beißt er weiter):** alle 0,8 Sekunden mit dem vollen Bissschaden der Stufe. Er trifft das Wesen, auf das der Reiter zeigt, und bis zu drei Gegner davor, 4 Blöcke über den Leib hinaus. Zeigt der Reiter auf friedliches Vieh, trifft er auch das. Spieler, Dorfbewohner und zahme Tiere nie. Gilt auch für Schwingdrache, Lindwurm und Wyrm. Der Reiter selbst schlägt im Sattel nicht mehr zu, Bogen und Armbrust gehen weiter.
 - **Odem:** trifft jetzt auch das Wesen, auf das der Reiter beim Auslösen zeigt, selbst wenn es kein Gegner ist.
 - **Hinweis:** Gut 3 Sekunden nach dem Aufsitzen nennt die Zeile über der Schnellleiste die Tasten.
+
+## 21. Odem, Nachkommen, junge Drachen (0.6.0, Startwerte)
+
+Rückmeldung des Users vom 29.12.2026. Testplan: `testplans/fremde-odem-0.6.0.md`. Im Spiel noch nicht geprüft.
+
+- **Odem, wilde Drachen:** 3 Sekunden statt 1,2 (jung 1,5 Sekunden), 7,5 statt 6 je Stoß, alle halbe Sekunde ein Stoß. Wer die ganze Zeit darin steht, bekommt etwa das Zweieinhalbfache ab. Dafür dreht sich der Drache beim Speien nur noch langsam mit (50 Grad je Sekunde): Wer seitlich läuft, kommt heraus.
+- **Odem, eigene Drachen:** kurzes Luftholen, dann 3 Sekunden (Schlüpfling 1,5), sechs Stöße statt drei. Im Sattel folgt er dem Blick. Ohne Reiter hört er auf, sobald sein Gegner tot ist. Die Pause von 8 Sekunden zählt ab dem Auslösen.
+- **Aussehen:** statt einer Linie aus Partikeln eine dichte Wolke, die aus dem Maul schießt, sich aufbläht, die Farbe wechselt, zerfällt und an Boden und Wänden auseinanderfließt. Feuer und Dunkelheit züngeln, Staub, Gischt und Wind wallen, Licht strahlt. Bilder: `werkzeuge/odem.py`, Verhalten: `client/OdemPartikel`. Der Server schickt nur Richtung und Weite, das Bild rechnet jeder Client.
+- **Nachkommen:** Ein Drache, der folgt, kommt in derselben Dimension überallhin nach, auch über einen Waystone. Die Welt merkt sich, wo er zuletzt war, lädt die Stelle kurz und holt ihn, sobald beim Besitzer Platz für ihn ist (bis etwa 11 Blöcke entfernt, je nach Größe). In einer Höhle oder in der Luft wartet er, bis es passt. Wer sitzt, angeleint ist oder jemanden trägt, bleibt. In andere Dimensionen folgt er nicht, holt aber auf, wenn der Besitzer zurückkommt.
+- **Grenze:** Einen Drachen, der vor 0.6.0 zurückblieb, kennt die Welt noch nicht. Man muss einmal zu ihm hin, danach geht es von selbst.
+- **Junge Drachen fliegen:** wilde im Kampf ab zwei Dritteln Leben. Unter einem Viertel landen sie und fliehen zu Fuß, sonst könnte man ihnen nie das Zaumzeug anlegen. Eigene tragen ihren Reiter schon jung, Schlüpflinge nicht. Ohne Reiter fliegt auch weiterhin kein eigener Drache.
+- **Schutzherzen:** [02-wesen.md](02-wesen.md), Abschnitt 1.8. **Schuppen:** etwa ein Viertel weniger (Abschnitt 12.4).

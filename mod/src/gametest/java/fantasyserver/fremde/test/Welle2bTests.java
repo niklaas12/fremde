@@ -177,26 +177,29 @@ public class Welle2bTests
     public static void steinschildSperrtAder(final GameTestHelper h)
     {
         final BlockPos p = plattform(h, 5, 1, Blocks.STONE, 4);
-        final BlockPos erz = p.offset(2, 0, 0);
-        h.assertTrue(Spawner.spawne(h.getLevel(), FremdeEntities.STEINSCHILD.get(), p, MobSpawnType.EVENT) == null, "ohne Erz kein Spawn");
-        h.getLevel().setBlock(erz, Blocks.IRON_ORE.defaultBlockState(), 3);
-        h.assertTrue(Steinschild.erzInDerNaehe(h.getLevel(), p, 6), "Erz in der Naehe");
-        final var mob = Spawner.spawne(h.getLevel(), FremdeEntities.STEINSCHILD.get(), p, MobSpawnType.EVENT);
-        h.assertTrue(mob instanceof Steinschild, "mit Erz spawnt er");
-        final Steinschild st = (Steinschild) mob;
-        st.setPersistenceRequired();
-        h.assertTrue(st.ruht() && Steinschild.gesperrt(h.getLevel(), erz), "ruht und sperrt die Ader");
-        final var spieler = FakePlayerFactory.getMinecraft(h.getLevel());
-        final BlockEvent.BreakEvent abbau = new BlockEvent.BreakEvent(h.getLevel(), erz, h.getLevel().getBlockState(erz), spieler);
-        NeoForge.EVENT_BUS.post(abbau);
-        h.assertTrue(abbau.isCanceled(), "Abbau des Erzes verhindert");
-        h.assertTrue(st.fuettern() && st.weitergezogen() && !Steinschild.gesperrt(h.getLevel(), erz), "gefuettert zieht er weiter");
-        final BlockEvent.BreakEvent nochmal = new BlockEvent.BreakEvent(h.getLevel(), erz, h.getLevel().getBlockState(erz), spieler);
-        NeoForge.EVENT_BUS.post(nochmal);
-        h.assertFalse(nochmal.isCanceled(), "Ader frei");
-        h.assertFalse(st.fuettern(), "nur einmal");
-        abbauen(h, p, 4);
-        h.succeed();
+        // Die Umkreissuche findet Wesen erst in geladenen Chunks
+        TestHilfe.sobaldGeladen(h, p, 6, () -> {
+            final BlockPos erz = p.offset(2, 0, 0);
+            h.assertTrue(Spawner.spawne(h.getLevel(), FremdeEntities.STEINSCHILD.get(), p, MobSpawnType.EVENT) == null, "ohne Erz kein Spawn");
+            h.getLevel().setBlock(erz, Blocks.IRON_ORE.defaultBlockState(), 3);
+            h.assertTrue(Steinschild.erzInDerNaehe(h.getLevel(), p, 6), "Erz in der Naehe");
+            final var mob = Spawner.spawne(h.getLevel(), FremdeEntities.STEINSCHILD.get(), p, MobSpawnType.EVENT);
+            h.assertTrue(mob instanceof Steinschild, "mit Erz spawnt er");
+            final Steinschild st = (Steinschild) mob;
+            st.setPersistenceRequired();
+            h.assertTrue(st.ruht() && Steinschild.gesperrt(h.getLevel(), erz), "ruht und sperrt die Ader");
+            final var spieler = FakePlayerFactory.getMinecraft(h.getLevel());
+            final BlockEvent.BreakEvent abbau = new BlockEvent.BreakEvent(h.getLevel(), erz, h.getLevel().getBlockState(erz), spieler);
+            NeoForge.EVENT_BUS.post(abbau);
+            h.assertTrue(abbau.isCanceled(), "Abbau des Erzes verhindert");
+            h.assertTrue(st.fuettern() && st.weitergezogen() && !Steinschild.gesperrt(h.getLevel(), erz), "gefuettert zieht er weiter");
+            final BlockEvent.BreakEvent nochmal = new BlockEvent.BreakEvent(h.getLevel(), erz, h.getLevel().getBlockState(erz), spieler);
+            NeoForge.EVENT_BUS.post(nochmal);
+            h.assertFalse(nochmal.isCanceled(), "Ader frei");
+            h.assertFalse(st.fuettern(), "nur einmal");
+            abbauen(h, p, 4);
+            h.succeed();
+        });
     }
 
     @GameTest(template = TEMPLATE)

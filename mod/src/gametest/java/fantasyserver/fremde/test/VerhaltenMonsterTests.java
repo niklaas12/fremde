@@ -452,7 +452,7 @@ public class VerhaltenMonsterTests
     // ---------------------------------------------------------------- Ruhe fuer Bauende
 
     /** Genug Werkbaenke, Faesser und Lagerfeuer fuer einen bewohnten Ort, alle im Chunk von {@code p}. */
-    private static List<BlockPos> siedlung(final GameTestHelper h, final BlockPos p)
+    static List<BlockPos> siedlung(final GameTestHelper h, final BlockPos p)
     {
         final List<BlockPos> orte = new ArrayList<>();
         for (int i = 0; i < 24; i++)

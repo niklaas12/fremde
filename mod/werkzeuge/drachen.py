@@ -14,7 +14,8 @@ ELEMENTE = {"feuer": ("feuerdrache", "fremde:drachenschuppe", "fremde:drachenei"
             "licht": ("lichtdrache", "fremde:lichtschuppe", "fremde:lichtdrachenei", "minecraft:diamond"),
             "dunkelheit": ("schattendrache", "fremde:schattenschuppe", "fremde:schattendrachenei", "minecraft:amethyst_shard")}
 # Stufe: (Schuppen, Blut), Hort: (zusaetzliche Wuerfe Gold, Edelsteine, Fundstuecke, Chance auf ein Ei). Jung hat weder Hort noch Herz.
-DROPS = {"jung": ((3, 6), (0, 1)), "erwachsen": ((8, 16), (1, 2)), "alt": ((14, 24), (2, 3)), "uralt": ((22, 36), (3, 5)), "heilig": ((32, 48), (5, 7)), "erstgeboren": ((48, 64), (8, 12))}
+# Schuppen seit 0.6.0 um ein Viertel verringert
+DROPS = {"jung": ((2, 5), (0, 1)), "erwachsen": ((6, 12), (1, 2)), "alt": ((11, 18), (2, 3)), "uralt": ((17, 27), (3, 5)), "heilig": ((24, 36), (5, 7)), "erstgeboren": ((36, 48), (8, 12))}
 HORT = {"erwachsen": (0, 0, 0, 0.15), "alt": (2, 1, 1, 0.25), "uralt": (4, 2, 2, 0.4), "heilig": (6, 3, 3, 0.6)}
 
 

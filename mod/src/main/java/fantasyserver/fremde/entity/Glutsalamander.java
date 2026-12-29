@@ -2,6 +2,7 @@ package fantasyserver.fremde.entity;
 
 import fantasyserver.fremde.inhalt.FremdeSounds;
 import fantasyserver.fremde.inhalt.GlutfeuerBlock;
+import fantasyserver.fremde.welt.Jahreszeit;
 import fantasyserver.fremde.zivil.Zivilisation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Snowball;
@@ -33,8 +35,11 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.RawAnimation;
@@ -45,7 +50,9 @@ import java.util.EnumSet;
 /**
  * Glutsalamander (Tiefe Fremde, neutral; docs/fremde/12-drachen.md, Abschnitt 4).
  * <ul>
- *     <li>Feuerfest. Schwimmt halb eingetaucht in Lava und kommt nur in deren Naehe vor ({@link #lavaInDerNaehe}).</li>
+ *     <li>Feuerfest. Lebt in der Lava, schwimmt darin halb eingetaucht und kommt nur in deren Naehe vor ({@link #lavaInDerNaehe}).</li>
+ *     <li>An Land geht er selten und nur kurz, im Sommer oefter, laenger und weiter ({@link #landgang}). Kleine Tiere, die ihm zu nahe
+ *     kommen, schnappt er sich (Tags {@code fremde:beute/glutsalamander}, {@code fremde:lebensweise/lauert}).</li>
  *     <li>An Land rollt er sich ein und schlaeft in einem kleinen Glutfeuer, das brennt, solange er schlaeft. Loescht es jemand, ist er
  *     auf den naechsten Spieler wuetend. Das Feuer entsteht nur auf freiem, unbebautem Boden.</li>
  *     <li>Wasser und Schneebaelle verletzen ihn, Regen nicht. Sein Biss setzt in Brand.</li>
@@ -63,12 +70,22 @@ public class Glutsalamander extends NeutralesWesen
     private static final RawAnimation SCHLAFEN = RawAnimation.begin().thenLoop("misc.schlafen");
     private static final EntityDataAccessor<Boolean> SCHLAEFT = SynchedEntityData.defineId(Glutsalamander.class, EntityDataSerializers.BOOLEAN);
 
+    /** So weit geht er an Land, im Sommer weiter. */
+    public static final int LANDGANG = 6;
+    public static final int LANDGANG_SOMMER = 18;
+    public static final int UFER_WEITE = 16;
+
     private BlockPos glutbett;
+    /** Zuletzt hier in der Lava. Dorthin kehrt er zurueck. */
+    private BlockPos see;
+    private int landgangBis;
+    private int naechsterLandgang;
 
     public Glutsalamander(final EntityType<? extends Glutsalamander> type, final Level level)
     {
         super(type, level);
         xpReward = 6;
+        naechsterLandgang = 1200 + random.nextInt(6000);
         setPathfindingMalus(PathType.LAVA, 0);
         setPathfindingMalus(PathType.DANGER_FIRE, 0);
         setPathfindingMalus(PathType.DAMAGE_FIRE, 0);
@@ -120,7 +137,7 @@ public class Glutsalamander extends NeutralesWesen
         goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.3, true));
         goalSelector.addGoal(2, new Schlaf(this));
         goalSelector.addGoal(3, new ZurLava(this));
-        goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0, 80));
+        goalSelector.addGoal(5, new Umherziehen(this));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8f));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -130,6 +147,53 @@ public class Glutsalamander extends NeutralesWesen
     protected PathNavigation createNavigation(final Level level)
     {
         return new LavaNavigation(this, level);
+    }
+
+    // ---------------------------------------------------------------- Landgang
+
+    private boolean sommer()
+    {
+        return "sommer".equals(Jahreszeit.aktuell(level()));
+    }
+
+    /** Ob er gerade an Land unterwegs ist und nicht gleich zurueckwill. */
+    public boolean landgang()
+    {
+        return tickCount < landgangBis;
+    }
+
+    public void geheAnLand()
+    {
+        landgangBis = tickCount + (sommer() ? 1200 + random.nextInt(1200) : 300 + random.nextInt(300));
+        naechsterLandgang = landgangBis + (sommer() ? 2400 + random.nextInt(2400) : 8000 + random.nextInt(8000));
+    }
+
+    /** Der Lavasee, aus dem er kommt, oder null. Ist die Lava fort, vergisst er ihn. */
+    public BlockPos see()
+    {
+        if (see != null && level().isLoaded(see) && !level().getFluidState(see).is(FluidTags.LAVA))
+        {
+            see = null;
+        }
+        return see;
+    }
+
+    @Override
+    protected void customServerAiStep()
+    {
+        super.customServerAiStep();
+        if (tickCount % 20 != 0 || !isInLava())
+        {
+            return;
+        }
+        if (level().getFluidState(blockPosition()).is(FluidTags.LAVA))
+        {
+            see = blockPosition();
+        }
+        if (tickCount >= naechsterLandgang && getTarget() == null)
+        {
+            geheAnLand();
+        }
     }
 
     // ---------------------------------------------------------------- Lava und Wasser
@@ -285,7 +349,8 @@ public class Glutsalamander extends NeutralesWesen
         @Override
         public boolean canUse()
         {
-            return tier.tickCount >= wachBis && tier.getTarget() == null && tier.onGround() && !tier.isInLava() && !tier.isInWater() && tier.random.nextInt(reducedTickDelay(200)) == 0;
+            // Auf dem Heimweg legt er sich nicht noch einmal hin
+            return tier.tickCount >= wachBis && (tier.landgang() || tier.see() == null) && tier.getTarget() == null && tier.onGround() && !tier.isInLava() && !tier.isInWater() && tier.random.nextInt(reducedTickDelay(200)) == 0;
         }
 
         @Override
@@ -324,6 +389,82 @@ public class Glutsalamander extends NeutralesWesen
         }
     }
 
+    /** In der Lava bleibt er in der Lava, beim Landgang in der Naehe seines Sees. */
+    private static class Umherziehen extends RandomStrollGoal
+    {
+        private final Glutsalamander tier;
+
+        Umherziehen(final Glutsalamander tier)
+        {
+            super(tier, 1.0, 80);
+            this.tier = tier;
+        }
+
+        /** Zum Landgang schwimmt er gleich los. */
+        @Override
+        public boolean canUse()
+        {
+            if (tier.landgang() && tier.isInLava() && tier.tickCount % 20 < 2)
+            {
+                trigger();
+            }
+            return super.canUse();
+        }
+
+        /** Das naechste Ufer, auch von der Mitte eines grossen Sees aus. Ohne Ufer in {@link #UFER_WEITE} faellt der Landgang aus. */
+        private Vec3 ufer()
+        {
+            final Level l = tier.level();
+            final Vec3 p = BlockPos.findClosestMatch(tier.blockPosition(), UFER_WEITE, 3, q -> l.getBlockState(q).isAir() && l.getBlockState(q.above()).isAir()
+                    && l.getBlockState(q.below()).isFaceSturdy(l, q.below(), net.minecraft.core.Direction.UP)).map(Vec3::atBottomCenterOf).orElse(null);
+            if (p == null)
+            {
+                tier.landgangBis = 0;
+            }
+            return p;
+        }
+
+        @Override
+        protected Vec3 getPosition()
+        {
+            if (tier.landgang() && tier.isInLava())
+            {
+                return ufer();
+            }
+            final BlockPos see = tier.see();
+            if (!tier.landgang() || see == null)
+            {
+                return tier.isInLava() ? inDerLava() : super.getPosition();
+            }
+            final int weit = tier.sommer() ? LANDGANG_SOMMER : LANDGANG;
+            for (int i = 0; i < 10; i++)
+            {
+                final Vec3 p = LandRandomPos.getPos(tier, 8, 4);
+                if (p != null && see.closerToCenterThan(p, weit) && !tier.level().getFluidState(BlockPos.containing(p)).is(FluidTags.LAVA))
+                {
+                    return p;
+                }
+            }
+            return null;
+        }
+
+        private Vec3 inDerLava()
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                final BlockPos p = tier.blockPosition().offset(tier.random.nextInt(17) - 8, 0, tier.random.nextInt(17) - 8);
+                for (final BlockPos q : new BlockPos[] {p, p.below()})
+                {
+                    if (tier.level().getFluidState(q).is(FluidTags.LAVA) && tier.level().getBlockState(q.above()).isAir())
+                    {
+                        return Vec3.atBottomCenterOf(q);
+                    }
+                }
+            }
+            return null;
+        }
+    }
+
     /** Zurueck in die Lava, wenn er eine Weile an Land war. */
     private static class ZurLava extends MoveToBlockGoal
     {
@@ -341,10 +482,38 @@ public class Glutsalamander extends NeutralesWesen
             return blockPos;
         }
 
+        /** Am Rand zu stehen genuegt nicht, er muss hinein. */
+        @Override
+        public double acceptedDistance()
+        {
+            return 0.2;
+        }
+
+        /** Den letzten Schritt vom Ufer in die Lava haelt die Wegfindung schon fuer getan. */
+        @Override
+        public void tick()
+        {
+            super.tick();
+            if (tier.getNavigation().isDone() && blockPos.closerToCenterThan(tier.position(), 2))
+            {
+                tier.getMoveControl().setWantedPosition(blockPos.getX() + 0.5, tier.getY(), blockPos.getZ() + 0.5, speedModifier);
+            }
+        }
+
         @Override
         public boolean canUse()
         {
-            return !tier.isInLava() && super.canUse();
+            if (tier.isInLava() || tier.landgang())
+            {
+                return false;
+            }
+            final BlockPos see = tier.see();
+            if (see != null && isValidTarget(tier.level(), see))
+            {
+                blockPos = see;
+                return true;
+            }
+            return super.canUse();
         }
 
         @Override
@@ -366,6 +535,25 @@ public class Glutsalamander extends NeutralesWesen
         LavaNavigation(final Glutsalamander tier, final Level level)
         {
             super(tier, level);
+        }
+
+        /**
+         * Vanilla rechnet den Boden unter einem Feld in der Lava ab dem Block darunter. In tiefer Lava laege das Ufer dann zu hoch, und er
+         * kaeme nie heraus. Er schwimmt aber oben.
+         */
+        @Override
+        protected PathFinder createPathFinder(final int weite)
+        {
+            nodeEvaluator = new WalkNodeEvaluator()
+            {
+                @Override
+                protected double getFloorLevel(final BlockPos pos)
+                {
+                    return currentContext.getBlockState(pos).getFluidState().is(FluidTags.LAVA) ? pos.getY() + 0.5 : super.getFloorLevel(pos);
+                }
+            };
+            nodeEvaluator.setCanPassDoors(true);
+            return new PathFinder(nodeEvaluator, weite);
         }
 
         @Override

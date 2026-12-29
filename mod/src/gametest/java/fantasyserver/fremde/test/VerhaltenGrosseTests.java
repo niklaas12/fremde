@@ -190,7 +190,8 @@ public class VerhaltenGrosseTests
     @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 300)
     public static void koenigKommtAuchNachHause(final GameTestHelper h)
     {
-        final BlockPos p = plattform(h, 36, Blocks.STONE, 4, 4, true);
+        // Eigene Hoehe: Sonst tritt er auf dem Dach eines Nachbartests auf und wird mit ihm abgeraeumt
+        final BlockPos p = plattform(h, 250, Blocks.STONE, 4, 4, true);
         sobaldGeladen(h, p, 28, () -> {
             final ServerPlayer s = ueberlebender(h, p);
             Vorhang.beginne(s);

@@ -158,7 +158,7 @@ public class VerhaltenRegelnTests
                         h.assertTrue(w.isAlive(), "aus der Ferne angesehen: bleibt");
                     })
                     .thenExecute(() -> s.setXRot(-90))
-                    .thenWaitUntil(() -> h.assertTrue(w.isRemoved(), "weit weg und unbeobachtet: verschwindet"))
+                    .thenWaitUntil(() -> h.assertTrue(w.isRemoved(), "weit weg und unbeobachtet: verschwindet. Es ist bei " + w.position() + ", Spieler: " + h.getLevel().players()))
                     .thenExecute(() -> {
                         weg(h, s);
                         abbauen(h, p, 12, 5);

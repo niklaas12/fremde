@@ -41,7 +41,7 @@
 - [ ] Das soll passieren: Unter dem ersten Falken entsteht ein Nest aus Zweigen mit einem gesprenkelten Ei. Der zweite Falke baut kein eigenes Nest, sondern kreist über demselben
 - [ ] Etwa 20 Blöcke weggehen und warten: Die Falken kreisen über dem Nest und lassen einen in Ruhe
 - [ ] Zu Fuß bis etwa 10 Blöcke an das Nest herangehen: Ein Falke stößt herab und greift an
-- [ ] Mit Kreativflug oder Elytra in etwa 20 Blöcken Entfernung am Nest vorbeifliegen: Ein Falke greift an, ein Treffer beendet den Flug (Flugbann-Symbol, Langsamer Fall)
+- [ ] Mit Kreativflug oder Elytra in etwa 20 Blöcken Entfernung am Nest vorbeifliegen: Ein Falke greift an, ein Treffer beendet den Flug (Flugbann-Symbol, seit 0.7.1 ohne Langsamen Fall)
 - [ ] Mehr als 24 Blöcke weglaufen: Der Falke lässt ab und kehrt zum Nest zurück
 - [ ] An der eigenen Basis oder in einem Dorf rufen: Dort entsteht kein Nest
 - [ ] Beim Tod fallen Federn
@@ -68,7 +68,7 @@
 **Wo:** über beliebigem Land, weit weg von der eigenen Basis — **Weg dorthin:** Kreativflug oder Elytra, auf über Y 140 steigen und etwa eine halbe Minute geradeaus fliegen (alternativ in der Luft `/fremde spawn fremde:wolkenrochen`)
 
 - [ ] Das soll passieren: Irgendwann taucht vor einem ein großer, heller Rochen auf und gleitet langsam umher
-- [ ] Auf etwa 20 Blöcke an ihn heranfliegen: Der Flug erlischt, man sinkt mit Langsamem Fall zu Boden. Der Rochen greift nicht an
+- [ ] Auf etwa 20 Blöcke an ihn heranfliegen: Der Flug erlischt, man stürzt, seit 0.7.1 ohne Langsamen Fall. Der Rochen greift nicht an
 - [ ] Unten aus dem Feld herauslaufen: Nach wenigen Sekunden kann man wieder fliegen
 - [ ] Auf Y 80 fliegen: Dort taucht kein Wolkenrochen auf
 - [ ] Mit Pfeil oder Schlag treffen: Er steigt auf und verschwindet

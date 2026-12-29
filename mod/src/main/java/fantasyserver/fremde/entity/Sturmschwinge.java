@@ -28,11 +28,12 @@ import java.util.Comparator;
 /**
  * Sturmschwinge (Das Unbekannte, Himmelsjaeger, docs/fremde/06-flugbann.md). Riesiger Greif der aeussersten Fremde.
  * <ul>
- *     <li>Jagt nur Fliegende ({@link Flugbann#beute}) und laesst sie nicht los: Sie verfolgt ihr Ziel ueber weite Strecken
+ *     <li>Jagt von sich aus nur Fliegende ({@link Flugbann#beute}) und laesst sie nicht los: Sie verfolgt ihr Ziel ueber weite Strecken
  *     ({@link #VERFOLGWEITE}) und auch ueber Ringgrenzen hinweg, schneller als ein Kreativflieger im Sprint.</li>
- *     <li>Landet die Beute oder fliegt sie ueber einen freien Ort, kreist sie noch {@link #WARTEN} Ticks darueber, ohne
- *     anzugreifen. Hebt die Beute wieder ab, geht die Jagd weiter, sonst zieht sie ab.</li>
- *     <li>Ihr Stoss gibt {@link #BANN_SEKUNDEN} Sekunden Flugbann und schleudert das Ziel zurueck.</li>
+ *     <li>Landet die Beute oder fliegt sie ueber einen freien Ort, vergisst sie sie sofort und zieht ab.</li>
+ *     <li>Ihr Stoss gibt {@link #BANN_SEKUNDEN} Sekunden Flugbann und schleudert das Ziel zurueck. Danach dreht sie
+ *     ab und laesst den Getroffenen {@link Horst#RUHE_TICKS} Ticks lang in Ruhe.</li>
+ *     <li>Wer sie angreift, hat einen Kampf ({@link Horst#zuernen}): Dann dreht sie nicht ab und verfolgt ihn auch zu Fuss.</li>
  *     <li>Hat sie einen Horst ({@link Horst}), bleibt sie dort und verteidigt ihn, dicht am Nest auch gegen Fussgaenger.</li>
  *     <li>Drops: Sturmschwingenfeder (selten), Windfedern, Federn.</li>
  * </ul>
@@ -45,7 +46,6 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
     public static final double SUCHWEITE = 96;
     public static final double VERFOLGWEITE = 160;
     public static final double STURZ_WEITE = 28;
-    public static final int WARTEN = 200;
     public static final int GEDULD = 400;
     public static final double RUECKSTOSS = 2.2;
     private static final double KREIS_RADIUS = 14;
@@ -73,7 +73,6 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
     }
 
     private int ohneZiel;
-    private int warten;
     private int stossPause = 30;
     private int abzug = -1;
     private double winkel;
@@ -135,10 +134,12 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
             setTarget(null);
             ziel = null;
         }
-        if (ziel instanceof Player p && horst.nest() != null && !horst.jagt(p))
+        if (ziel instanceof Player p && (horst.gelandet(p) || !horst.jagt(p)))
         {
+            // Gelandet, unter der Erde, ueber einem freien Ort oder ausserhalb des Reviers
             setTarget(null);
-            ziel = null;
+            abdrehen();
+            return;
         }
         if (ziel == null && tickCount % 10 == 0)
         {
@@ -151,15 +152,17 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
         }
         if (ziel == null && horst.nest() != null)
         {
-            warten = 0;
             ohneZiel = 0;
             anker = Vec3.atBottomCenterOf(horst.nest());
-            kreisen(anker, KREIS_RADIUS, KREIS_HOEHE, 0.8);
+            if (stossPause <= 0 && (horst.jagen() || horst.nachtruhe()))
+            {
+                return;
+            }
+            kreisen(anker, KREIS_RADIUS, KREIS_HOEHE, stossPause > 0 ? 1.5 : 0.8);
             return;
         }
         if (ziel == null)
         {
-            warten = 0;
             if (++ohneZiel > GEDULD && !isPersistenceRequired())
             {
                 abzug = 0;
@@ -170,22 +173,6 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
         }
         ohneZiel = 0;
         anker = Flugbann.kreismitte(ziel);
-        if (ziel instanceof Player p && !horst.jagt(p))
-        {
-            // Gelandet oder ueber einem freien Ort: darueber kreisen und warten, ob die Beute wieder abhebt
-            if (++warten > WARTEN)
-            {
-                setTarget(null);
-                if (!isPersistenceRequired())
-                {
-                    abzug = 0;
-                }
-                return;
-            }
-            kreisen(anker, KREIS_RADIUS, KREIS_HOEHE + 6, 1.0);
-            return;
-        }
-        warten = 0;
         final double abstand = Math.sqrt(distanceToSqr(ziel));
         if (stossPause > 0)
         {
@@ -203,6 +190,16 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
         if (inReichweite(ziel) && getSensing().hasLineOfSight(ziel))
         {
             stossen(ziel);
+        }
+    }
+
+    /** Die Jagd ist vorbei: Mit Horst kehrt sie dorthin zurueck, sonst zieht sie ab. */
+    private void abdrehen()
+    {
+        anker = position();
+        if (horst.nest() == null && !isPersistenceRequired())
+        {
+            abzug = 0;
         }
     }
 
@@ -235,8 +232,8 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
     }
 
     /**
-     * Ein Stoss: Schaden, {@link #BANN_SEKUNDEN} Sekunden Flugbann, und das Ziel wird zurueckgeschleudert. Danach steigt
-     * sie wieder auf und kreist, bevor sie erneut herabstoesst.
+     * Ein Stoss: Schaden, {@link #BANN_SEKUNDEN} Sekunden Flugbann, und das Ziel wird zurueckgeschleudert. Danach dreht sie ab, ausser der
+     * Getroffene hat sie angegriffen.
      *
      * @return ob getroffen
      */
@@ -251,11 +248,15 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
             Flugbann.bannen(ziel, BANN_SEKUNDEN);
             schleudern(ziel);
             setDeltaMovement(getDeltaMovement().scale(-0.3).add(0, 0.8, 0));
+            if (ziel instanceof Player p && horst.getroffen(p))
+            {
+                abdrehen();
+            }
         }
         return getroffen;
     }
 
-    /** Schleudert das Ziel von ihr weg und etwas nach oben (der Langsame Fall aus dem Bann faengt es auf). */
+    /** Schleudert das Ziel von ihr weg und etwas nach oben. */
     public void schleudern(final LivingEntity ziel)
     {
         Vec3 weg = new Vec3(ziel.getX() - getX(), 0, ziel.getZ() - getZ());
@@ -273,20 +274,18 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
         ziel.hurtMarked = true;
     }
 
-    /** Wird sie von einem Fliegenden getroffen, nimmt sie ihn sofort ins Ziel. Spieler am Boden greift sie nie an. */
+    /** Wer sie angreift, hat einen Kampf, in der Luft wie am Boden. */
     @Override
     public void setLastHurtByMob(final LivingEntity angreifer)
     {
         super.setLastHurtByMob(angreifer);
-        if (angreifer instanceof Player p && horst.nest() != null)
+        if (angreifer instanceof Player p)
         {
             horst.zuernen(p);
-            abzug = -1;
-        }
-        else if (angreifer instanceof Player p && Flugbann.beute(p))
-        {
-            setTarget(p);
-            abzug = -1;
+            if (getTarget() == p)
+            {
+                abzug = -1;
+            }
         }
     }
 
@@ -363,12 +362,6 @@ public class Sturmschwinge extends NeutralesWesen implements Himmelsjaeger, Hors
     public int stossPause()
     {
         return stossPause;
-    }
-
-    /** Ticks, die die Beute schon am Boden oder ueber einem freien Ort ist. */
-    public int warten()
-    {
-        return warten;
     }
 
     /** Ob sie abzieht. */

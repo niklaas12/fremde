@@ -107,16 +107,6 @@ public class Luftdrache extends EchterDrache
     // ---------------------------------------------------------------- Odem
 
     @Override
-    protected void odemBild(final ServerLevel level, final Vec3 p, final int i)
-    {
-        level.sendParticles(ParticleTypes.CLOUD, p.x, p.y, p.z, 2, i * 0.1, i * 0.08, i * 0.1, 0.05);
-        if (i % 4 == 0)
-        {
-            level.sendParticles(ParticleTypes.SMALL_GUST, p.x, p.y, p.z, 1, i * 0.08, i * 0.06, i * 0.08, 0);
-        }
-    }
-
-    @Override
     protected boolean odemTrifft(final ServerLevel level, final LivingEntity e, final float schaden)
     {
         final boolean getroffen = e.hurt(level.damageSources().source(DamageTypes.WIND_CHARGE, this), schaden);

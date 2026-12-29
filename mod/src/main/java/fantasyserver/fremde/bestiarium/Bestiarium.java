@@ -2,7 +2,10 @@ package fantasyserver.fremde.bestiarium;
 
 import fantasyserver.fremde.Config;
 import fantasyserver.fremde.Fremde;
+import fantasyserver.fremde.entity.Aschkraehe;
 import fantasyserver.fremde.entity.FremdWesen;
+import fantasyserver.fremde.entity.KryptidWesen;
+import fantasyserver.fremde.entity.Moosbock;
 import fantasyserver.fremde.entity.Varianten;
 import fantasyserver.fremde.familie.FamilienDefinition;
 import fantasyserver.fremde.familie.FamilienRegister;
@@ -23,6 +26,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -49,6 +53,7 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -59,10 +64,13 @@ import java.util.function.Supplier;
 /**
  * Bestiarium (docs/fremde/03-bestiarium.md, Abschnitt 1).
  * <ul>
- *     <li>Gefunden: ein Wesen hoechstens {@code bestiarium.fundAbstand} Bloecke entfernt, in Sichtlinie, mindestens
+ *     <li><b>Ansehen</b> bringt nur das Noetigste (gesichtet): ein Wesen in der Naehe, im Blick oder im Fernrohr, in Sichtlinie, mindestens
  *     {@code bestiarium.fundDauerTicks} lang. Jedes einzelne Wesen zaehlt pro Spieler nur einmal.</li>
- *     <li>Stufen: gesichtet (gefunden), beobachtet (5 Funde oder Interaktion), erforscht (erlegt, gezaehmt oder einen
- *     seiner Gegenstaende aufgehoben).</li>
+ *     <li><b>Beobachten</b> aus der Naehe oder durchs Fernrohr ({@link #beobachte}): erst Lebensraum und Notizen (beobachtet), dann der Umgang
+ *     mit der Art (erforscht). Ein einzelnes Wesen gibt nur begrenzt viel her. Eine Beruehrung zaehlt wie einige Sekunden.</li>
+ *     <li><b>Erlegen</b> verraet nur Anatomie: beim ersten die Beute, nach {@link #noetig} den Koerperbau. Aufgehobene Gegenstaende verraten die Beute.</li>
+ *     <li><b>Zaehmen</b> bringt am meisten: sofort den Umgang, und wer lange genug mit dem Tier zusammenlebt ({@link #zusammen}), ist mit der Art
+ *     vertraut und weiss alles, auch wo sie gerade lebt.</li>
  *     <li>Wesen aus Spawn-Ei, Befehl oder Spender zaehlen fuer nichts.</li>
  *     <li>Seltene, verborgene und legendaere Arten haben eigene Eintraege ({@link Art}).</li>
  *     <li>Beim ersten Fund bekommt der Spieler das Buch einmalig geschenkt.</li>
@@ -81,7 +89,7 @@ public final class Bestiarium
     public static final Supplier<AttachmentType<BestiariumWissen>> WISSEN = ATTACHMENTS.register("bestiarium",
             () -> AttachmentType.builder(BestiariumWissen::new).serialize(BestiariumWissen.CODEC).copyOnDeath().build());
 
-    /** Gegenstaende, deren Aufheben ein Wesen erforscht (Wert: ID des Eintrags). */
+    /** Gegenstaende, deren Aufheben die Beute eines Wesens verraet (Wert: ID des Eintrags). */
     private static final Map<Supplier<? extends Item>, String> GEGENSTAENDE = Map.ofEntries(
             Map.entry(FremdeItems.NAHTGARN, "stueckwerk"),
             Map.entry(FremdeItems.GLIEDERKNOCHEN, "gliederwurm"),
@@ -212,6 +220,17 @@ public final class Bestiarium
     private static final Map<UUID, Map<UUID, Long>> KANDIDATEN = new HashMap<>();
     /** Spieler → Wesen, die schon als Fund gezaehlt wurden. */
     private static final Map<UUID, LinkedHashSet<UUID>> GEZAEHLT = new HashMap<>();
+    /** Spieler → Wesen → Ticks, die er es schon beobachtet hat. */
+    private static final Map<UUID, LinkedHashMap<UUID, Integer>> BEOBACHTET = new HashMap<>();
+    /** Spieler → Wesen, die er schon beruehrt hat. */
+    private static final Map<UUID, LinkedHashSet<UUID>> BERUEHRT = new HashMap<>();
+    private static final int TAKT = 10;
+    /** So viel Beobachtung zaehlt die erste Beruehrung eines Wesens. */
+    private static final int BERUEHRUNG = 100;
+    /** Halber Blickwinkel in Grad, mit blossem Auge und durchs Fernrohr. */
+    private static final double WINKEL_AUGE = 20;
+    private static final double WINKEL_FERNROHR = 6;
+    private static final double ZUSAMMEN_WEITE = 16;
 
     private Bestiarium()
     {
@@ -220,7 +239,7 @@ public final class Bestiarium
     public static void register(final IEventBus modBus)
     {
         ATTACHMENTS.register(modBus);
-        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("3")
                 .playToClient(BestiariumDaten.TYP, BestiariumDaten.CODEC, (daten, ctx) -> ctx.enqueueWork(() -> {
                     if (FMLEnvironment.dist.isClient())
                     {
@@ -253,13 +272,14 @@ public final class Bestiarium
 
     public static void onServerTick(final MinecraftServer server)
     {
-        if (server.getTickCount() % 10 != 0)
+        if (server.getTickCount() % TAKT != 0)
         {
             return;
         }
         for (final ServerPlayer spieler : server.getPlayerList().getPlayers())
         {
             pruefe(spieler, server.getTickCount());
+            zusammen(spieler);
             kennerblick(spieler, server.getTickCount());
         }
     }
@@ -277,7 +297,7 @@ public final class Bestiarium
     }
 
     /**
-     * Kennerblick: Schaut der Spieler ein Wesen an, dessen Familie er vollstaendig kennt, steht ueber der Schnellleiste,
+     * Kennerblick: Schaut der Spieler ein Wesen an, dessen Familie er vollstaendig kennt oder mit dem er vertraut ist, steht ueber der Schnellleiste,
      * welche Art es ist. Getarnte Wesen bleiben verborgen, die Farbe des Irrlichts auch (sie ist keine eigene Art).
      *
      * @param jetzt aktueller Tick
@@ -312,7 +332,7 @@ public final class Bestiarium
             return null;
         }
         final Art art = Art.von(ziel);
-        return art != null && familieVollstaendig(spieler, art.familie()) ? art : null;
+        return art != null && (vertraut(spieler, art) || familieVollstaendig(spieler, art.familie())) ? art : null;
     }
 
     /**
@@ -339,7 +359,7 @@ public final class Bestiarium
     }
 
     /**
-     * Sucht Wesen in der Naehe des Spielers und traegt sie nach der Mindestdauer ein.
+     * Sucht Wesen, die der Spieler sieht, traegt sie nach der Mindestdauer ein und beobachtet das, worauf sein Blick liegt.
      *
      * @param jetzt aktueller Tick
      */
@@ -349,15 +369,40 @@ public final class Bestiarium
         {
             return;
         }
-        final double abstand = Config.BESTIARIUM_ABSTAND.get();
+        final boolean rohr = spieler.isScoping();
+        final double nah = Config.BESTIARIUM_ABSTAND.get();
+        final double blickweite = rohr ? Config.BESTIARIUM_FERNROHR.get() : Config.BESTIARIUM_BLICK.get();
+        final double beobachtungsweite = rohr ? blickweite : Config.BESTIARIUM_NAH.get();
+        final double winkelgrenze = rohr ? WINKEL_FERNROHR : WINKEL_AUGE;
+        final Vec3 auge = spieler.getEyePosition();
+        final Vec3 blick = spieler.getViewVector(1f);
+        AABB raum = new AABB(spieler.blockPosition()).inflate(Math.max(nah, rohr ? 0 : Math.max(blickweite, beobachtungsweite)));
+        if (rohr)
+        {
+            raum = raum.minmax(spieler.getBoundingBox().expandTowards(blick.scale(blickweite)).inflate(12));
+        }
         final Map<UUID, Long> kandidaten = KANDIDATEN.computeIfAbsent(spieler.getUUID(), k -> new HashMap<>());
         final Set<UUID> gezaehlt = GEZAEHLT.computeIfAbsent(spieler.getUUID(), k -> new LinkedHashSet<>());
         final Set<UUID> gesehen = new java.util.HashSet<>();
-        final List<Mob> nahe = spieler.level().getEntitiesOfClass(Mob.class, new AABB(spieler.blockPosition()).inflate(abstand),
-                m -> m instanceof FremdWesen fw && !fw.getarnt() && m.isAlive() && !kuenstlich(m) && m.distanceToSqr(spieler) <= abstand * abstand);
-        for (final Mob wesen : nahe)
+        Mob ziel = null;
+        double besterWinkel = Double.MAX_VALUE;
+        for (final Mob wesen : spieler.level().getEntitiesOfClass(Mob.class, raum, m -> m instanceof FremdWesen fw && !fw.getarnt() && m.isAlive() && !kuenstlich(m)))
         {
-            if (gezaehlt.contains(wesen.getUUID()) || !spieler.hasLineOfSight(wesen))
+            final double abstand = Math.sqrt(wesen.distanceToSqr(spieler));
+            final double winkel = winkel(auge, blick, wesen);
+            final boolean angeblickt = winkel <= winkelgrenze && !wesen.isInvisible();
+            final boolean neu = !gezaehlt.contains(wesen.getUUID()) && (abstand <= nah || angeblickt && abstand <= blickweite);
+            final boolean beobachtbar = angeblickt && abstand <= beobachtungsweite && winkel < besterWinkel;
+            if (!neu && !beobachtbar || !spieler.hasLineOfSight(wesen))
+            {
+                continue;
+            }
+            if (beobachtbar)
+            {
+                ziel = wesen;
+                besterWinkel = winkel;
+            }
+            if (!neu)
             {
                 continue;
             }
@@ -375,6 +420,157 @@ public final class Bestiarium
             }
         }
         kandidaten.keySet().retainAll(gesehen);
+        if (ziel != null)
+        {
+            beobachte(spieler, ziel, TAKT, rohr);
+        }
+    }
+
+    /** Winkel in Grad zwischen der Blickrichtung und dem Rand des Wesens, 0 oder weniger: Der Blick liegt darauf. */
+    private static double winkel(final Vec3 auge, final Vec3 blick, final Mob wesen)
+    {
+        final Vec3 hin = wesen.getBoundingBox().getCenter().subtract(auge);
+        final double weit = Math.max(0.1, hin.length());
+        final double mitte = Math.acos(Math.max(-1, Math.min(1, hin.dot(blick) / weit)));
+        return Math.toDegrees(mitte - Math.atan2(Math.max(wesen.getBbWidth(), wesen.getBbHeight()) / 2, weit));
+    }
+
+    // ---------------------------------------------------------------- Beobachten
+
+    /**
+     * Der Spieler beobachtet ein Wesen, das er schon gesichtet hat. Ein einzelnes gibt hoechstens {@code hoechstensSekundenJeWesen} her, ausser
+     * bei Arten, von denen eines genuegen muss ({@link #noetig}).
+     *
+     * @param zeigen Fortschritt ueber der Schnellleiste anzeigen (nur durchs Fernrohr, sonst stoert es)
+     */
+    public static void beobachte(final ServerPlayer spieler, final Entity wesen, final int ticks, final boolean zeigen)
+    {
+        final Art art = echteDefinition(wesen);
+        final BestiariumWissen w = wissen(spieler);
+        if (art == null || w.stufe(art.id()) == BestiariumWissen.UNBEKANNT || w.stufe(art.id()) >= BestiariumWissen.ERFORSCHT)
+        {
+            return;
+        }
+        final LinkedHashMap<UUID, Integer> gesehen = BEOBACHTET.computeIfAbsent(spieler.getUUID(), k -> new LinkedHashMap<>());
+        final int schon = gesehen.getOrDefault(wesen.getUUID(), 0);
+        final int plus = noetig(art) == 1 ? ticks : Math.min(ticks, Config.BESTIARIUM_JE_WESEN.get() * 20 - schon);
+        if (plus <= 0)
+        {
+            if (zeigen)
+            {
+                spieler.displayClientMessage(Component.translatable("bestiarium.fremde.beobachtung.genug", art.anzeigename()).withStyle(ChatFormatting.GRAY), true);
+            }
+            return;
+        }
+        gesehen.put(wesen.getUUID(), schon + plus);
+        if (gesehen.size() > GEMERKT_MAX)
+        {
+            final Iterator<UUID> it = gesehen.keySet().iterator();
+            it.next();
+            it.remove();
+        }
+        final BestiariumWissen.Eintrag alt = w.eintrag(art.id());
+        final int gesamt = alt.beobachtet() + plus;
+        final int stufe = Math.max(alt.stufe(), gesamt >= Config.BESTIARIUM_ERFORSCHT_AB.get() * 20 ? BestiariumWissen.ERFORSCHT
+                : gesamt >= Config.BESTIARIUM_BEOBACHTET_AB.get() * 20 ? BestiariumWissen.BEOBACHTET : BestiariumWissen.GESICHTET);
+        final BestiariumWissen.Eintrag jetzt = new BestiariumWissen.Eintrag(alt.funde(), stufe, alt.erlegt(), alt.anatomie(), gesamt, alt.vertraut());
+        w.setze(art.id(), jetzt);
+        melden(spieler, art, alt.stufe(), stufe);
+        if (zeigen && stufe == alt.stufe())
+        {
+            spieler.displayClientMessage(Component.translatable("bestiarium.fremde.beobachtung", art.anzeigename(), fortschritt(jetzt)).withStyle(ChatFormatting.GRAY), true);
+        }
+    }
+
+    /** Prozent bis zur naechsten Stufe. */
+    private static int fortschritt(final BestiariumWissen.Eintrag e)
+    {
+        return e.stufe() >= BestiariumWissen.ERFORSCHT ? 100
+                : prozent(e.beobachtet(), (e.stufe() >= BestiariumWissen.BEOBACHTET ? Config.BESTIARIUM_ERFORSCHT_AB : Config.BESTIARIUM_BEOBACHTET_AB).get() * 20);
+    }
+
+    private static int prozent(final int ist, final int ziel)
+    {
+        return ist >= ziel ? 100 : Math.min(99, (int) (100L * ist / ziel));
+    }
+
+    // ---------------------------------------------------------------- Zusammenleben
+
+    private static int vertrautAb()
+    {
+        return Config.BESTIARIUM_VERTRAUT_AB.get() * 20;
+    }
+
+    public static boolean vertraut(final ServerPlayer spieler, final Art art)
+    {
+        return wissen(spieler).eintrag(art.id()).vertraut() >= vertrautAb();
+    }
+
+    /** Eigene Wesen in der Naehe: Mit ihrer Art wird man vertraut. Mehrere derselben Art zaehlen nicht schneller. */
+    public static void zusammen(final ServerPlayer spieler)
+    {
+        if (spieler.isSpectator())
+        {
+            return;
+        }
+        final Map<ResourceLocation, Art> arten = new HashMap<>();
+        for (final Mob m : spieler.level().getEntitiesOfClass(Mob.class, spieler.getBoundingBox().inflate(ZUSAMMEN_WEITE), m -> m instanceof FremdWesen && m.isAlive()))
+        {
+            final Art art = echteDefinition(m);
+            if (art != null && eigenes(spieler, m, art))
+            {
+                arten.put(art.id(), art);
+            }
+        }
+        arten.values().forEach(art -> vertrauter(spieler, art, TAKT));
+    }
+
+    private static boolean eigenes(final ServerPlayer spieler, final Mob m, final Art art)
+    {
+        if (m instanceof OwnableEntity o)
+        {
+            return spieler.getUUID().equals(o.getOwnerUUID());
+        }
+        if (m instanceof Aschkraehe k)
+        {
+            return spieler.getUUID().equals(k.besitzer());
+        }
+        // Sie kennen keinen Besitzer: Es zaehlt fuer jeden, der schon eines gezaehmt hat
+        return (m instanceof Moosbock b && b.zahm() || m instanceof KryptidWesen k && k.zahm()) && wissen(spieler).eintrag(art.id()).vertraut() > 0;
+    }
+
+    private static boolean haltbar(final Entity m)
+    {
+        return m instanceof OwnableEntity || m instanceof Aschkraehe || m instanceof Moosbock || m instanceof KryptidWesen;
+    }
+
+    /** Die Vertrautheit waechst. Ist sie voll, weiss der Spieler alles ueber die Art. */
+    public static void vertrauter(final ServerPlayer spieler, final Art art, final int ticks)
+    {
+        final BestiariumWissen w = wissen(spieler);
+        final int ziel = vertrautAb();
+        if (vertraut(spieler, art))
+        {
+            return;
+        }
+        hebe(spieler, art, BestiariumWissen.ERFORSCHT);
+        final BestiariumWissen.Eintrag e = w.eintrag(art.id());
+        final int neu = Math.min(ziel, e.vertraut() + ticks);
+        w.setze(art.id(), new BestiariumWissen.Eintrag(e.funde(), e.stufe(), e.erlegt(), neu >= ziel ? BestiariumWissen.KOERPERBAU : e.anatomie(), e.beobachtet(), neu));
+        if (neu >= ziel)
+        {
+            spieler.sendSystemMessage(Component.translatable("bestiarium.fremde.vertraut_neu", art.anzeigename()).withStyle(ChatFormatting.GOLD));
+            spieler.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 0.8f);
+        }
+    }
+
+    /** Alles ueber die Art freischalten (Befehl). */
+    public static void alles(final ServerPlayer spieler, final Art art)
+    {
+        hebe(spieler, art, BestiariumWissen.ERFORSCHT);
+        final BestiariumWissen w = wissen(spieler);
+        final BestiariumWissen.Eintrag e = w.eintrag(art.id());
+        w.setze(art.id(), new BestiariumWissen.Eintrag(e.funde(), e.stufe(), e.erlegt(), BestiariumWissen.KOERPERBAU, e.beobachtet(), Math.max(e.vertraut(), vertrautAb())));
     }
 
     /** Farbschlag (Albino, Kohlgams ...): Vermerk bei der Grundform und einmalige Meldung, zaehlt fuer keine Familie. */
@@ -400,7 +596,7 @@ public final class Bestiarium
     }
 
     /**
-     * Ein Wesen dieser Art wurde gefunden: Fund zaehlen, Stufe anheben, beim ersten Fund das Buch schenken.
+     * Ein Wesen dieser Art wurde gefunden: Fund zaehlen, beim ersten Fund das Buch schenken.
      */
     public static void gefunden(final ServerPlayer spieler, final WesenDefinition def)
     {
@@ -411,13 +607,8 @@ public final class Bestiarium
     {
         final BestiariumWissen w = wissen(spieler);
         final BestiariumWissen.Eintrag alt = w.eintrag(def.id());
-        final int funde = alt.funde() + 1;
-        int stufe = Math.max(alt.stufe(), BestiariumWissen.GESICHTET);
-        if (funde >= Config.BESTIARIUM_BEOBACHTET_AB.get())
-        {
-            stufe = Math.max(stufe, BestiariumWissen.BEOBACHTET);
-        }
-        w.setze(def.id(), new BestiariumWissen.Eintrag(funde, stufe));
+        final int stufe = Math.max(alt.stufe(), BestiariumWissen.GESICHTET);
+        w.setze(def.id(), new BestiariumWissen.Eintrag(alt.funde() + 1, stufe, alt.erlegt(), alt.anatomie(), alt.beobachtet(), alt.vertraut()));
         melden(spieler, def, alt.stufe(), stufe);
         if (alt.stufe() == BestiariumWissen.UNBEKANNT && familieVollstaendig(spieler, def.familie()))
         {
@@ -471,7 +662,7 @@ public final class Bestiarium
         final BestiariumWissen.Eintrag jetzt = w.eintrag(def.id());
         if (jetzt.stufe() < stufe)
         {
-            w.setze(def.id(), new BestiariumWissen.Eintrag(jetzt.funde(), stufe));
+            w.setze(def.id(), jetzt.mitStufe(stufe));
             melden(spieler, def, jetzt.stufe(), stufe);
         }
     }
@@ -490,14 +681,14 @@ public final class Bestiarium
         spieler.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, alt == BestiariumWissen.UNBEKANNT ? 0.9f : 1.2f);
     }
 
-    // ---------------------------------------------------------------- Beobachten und Erforschen
+    // ---------------------------------------------------------------- Beruehren, Erlegen, Zaehmen
 
     private static Art echteDefinition(final Entity wesen)
     {
         return wesen instanceof FremdWesen && !kuenstlich(wesen) ? Art.von(wesen) : null;
     }
 
-    /** Scheren, Fuettern und jede andere Interaktion: beobachtet. */
+    /** Scheren, Fuettern und jede andere Beruehrung: zaehlt je Wesen einmal wie einige Sekunden Beobachtung. */
     public static void onInteract(final PlayerInteractEvent.EntityInteract event)
     {
         if (event.getEntity() instanceof ServerPlayer spieler)
@@ -505,13 +696,40 @@ public final class Bestiarium
             final Art def = echteDefinition(event.getTarget());
             if (def != null)
             {
-                hebe(spieler, def, BestiariumWissen.BEOBACHTET);
+                hebe(spieler, def, BestiariumWissen.GESICHTET);
+                final LinkedHashSet<UUID> beruehrt = BERUEHRT.computeIfAbsent(spieler.getUUID(), k -> new LinkedHashSet<>());
+                if (!beruehrt.contains(event.getTarget().getUUID()))
+                {
+                    merke(beruehrt, event.getTarget().getUUID());
+                    beobachte(spieler, event.getTarget(), BERUEHRUNG, false);
+                }
                 farbschlag(spieler, event.getTarget());
             }
         }
     }
 
-    /** Erlegt (auch ein Irrlicht durch Beruehren ausgeloescht): erforscht. */
+    /** So viele muss man erlegen, bis der Koerperbau bekannt ist. Seltene Arten, Fuersten und Wesen ausserhalb der Stufen: eines. */
+    public static int noetig(final Art art)
+    {
+        final WesenDefinition def = art.seltenheit() == Art.NORMAL && art.ring() < Art.RING_FUERST ? WesenRegister.get(art.id()) : null;
+        final List<? extends Integer> l = Config.BESTIARIUM_ERLEGT.get();
+        if (def == null || l.size() != 4)
+        {
+            return 1;
+        }
+        if (fantasyserver.fremde.kryptid.Kryptiden.kryptid(def))
+        {
+            return l.get(3);
+        }
+        return switch (def.daten().typ())
+        {
+            case "rudel" -> l.get(0);
+            case "einzel" -> l.get(1);
+            default -> l.get(2);
+        };
+    }
+
+    /** Erlegt (auch ein Irrlicht durch Beruehren ausgeloescht): beim ersten Mal die Beute, nach {@link #noetig} der Koerperbau. */
     public static void getoetet(final Entity wesen, final Entity verursacher)
     {
         if (verursacher instanceof ServerPlayer spieler)
@@ -519,10 +737,43 @@ public final class Bestiarium
             final Art def = echteDefinition(wesen);
             if (def != null)
             {
-                hebe(spieler, def, BestiariumWissen.ERFORSCHT);
+                erlegt(spieler, def);
                 farbschlag(spieler, wesen);
             }
         }
+    }
+
+    public static void erlegt(final ServerPlayer spieler, final Art def)
+    {
+        final BestiariumWissen w = wissen(spieler);
+        hebe(spieler, def, BestiariumWissen.GESICHTET);
+        final BestiariumWissen.Eintrag e = w.eintrag(def.id());
+        if (e.anatomie() >= BestiariumWissen.KOERPERBAU)
+        {
+            return;
+        }
+        final int noetig = noetig(def);
+        final int n = e.erlegt() + 1;
+        w.setze(def.id(), new BestiariumWissen.Eintrag(e.funde(), e.stufe(), n, e.anatomie(), e.beobachtet(), e.vertraut()));
+        if (!anatomie(spieler, def, n >= noetig ? BestiariumWissen.KOERPERBAU : BestiariumWissen.BEUTE))
+        {
+            spieler.displayClientMessage(Component.translatable("bestiarium.fremde.studie", def.anzeigename(), n, noetig).withStyle(ChatFormatting.YELLOW), true);
+        }
+    }
+
+    /** @return ob es neu war (dann ist es gemeldet) */
+    private static boolean anatomie(final ServerPlayer spieler, final Art def, final int neu)
+    {
+        final BestiariumWissen w = wissen(spieler);
+        final BestiariumWissen.Eintrag e = w.eintrag(def.id());
+        if (e.anatomie() >= neu)
+        {
+            return false;
+        }
+        w.setze(def.id(), e.mitAnatomie(neu));
+        spieler.displayClientMessage(Component.translatable("bestiarium.fremde.anatomie_neu." + neu, def.anzeigename()).withStyle(ChatFormatting.YELLOW), true);
+        spieler.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1.2f);
+        return true;
     }
 
     public static void onDeath(final LivingDeathEvent event)
@@ -533,13 +784,26 @@ public final class Bestiarium
         }
     }
 
-    /** Gezaehmt: erforscht. */
+    /**
+     * Gezaehmt: Der Umgang ist sofort bekannt, die Vertrautheit beginnt ({@link #zusammen}). Wesen, die sich beruehren oder fuettern, aber nicht
+     * behalten lassen, bringen jedes Mal ein Fuenftel davon, verborgene und legendaere gleich alles.
+     */
     public static void gezaehmt(final Entity wesen, final Entity spieler)
     {
-        getoetet(wesen, spieler);
+        if (spieler instanceof ServerPlayer sp)
+        {
+            final Art def = echteDefinition(wesen);
+            if (def != null)
+            {
+                hebe(sp, def, BestiariumWissen.ERFORSCHT);
+                final boolean einmalig = def.seltenheit() == Art.VERBORGEN || def.seltenheit() == Art.LEGENDAER;
+                vertrauter(sp, def, haltbar(wesen) ? TAKT : einmalig ? vertrautAb() : Math.max(1, vertrautAb() / 5));
+                farbschlag(sp, wesen);
+            }
+        }
     }
 
-    /** Einen Gegenstand des Wesens aufgehoben: erforscht, aber nur, wenn das Wesen schon gesichtet wurde. */
+    /** Einen Gegenstand des Wesens aufgehoben: Die Beute ist bekannt, aber nur, wenn das Wesen schon gesichtet wurde. */
     public static void onPickup(final ItemEntityPickupEvent.Post event)
     {
         if (event.getPlayer() instanceof ServerPlayer spieler)
@@ -557,7 +821,7 @@ public final class Bestiarium
                 final Art def = Art.get(Fremde.id(e.getValue()));
                 if (def != null && wissen(spieler).stufe(def.id()) >= BestiariumWissen.GESICHTET)
                 {
-                    hebe(spieler, def, BestiariumWissen.ERFORSCHT);
+                    anatomie(spieler, def, BestiariumWissen.BEUTE);
                 }
             }
         }
@@ -593,7 +857,7 @@ public final class Bestiarium
 
     /**
      * Inhalt des Buchs fuer diesen Spieler: alle Eintraege nach Familie, Ring und Name sortiert, dazu die Chronik.
-     * Arten vollstaendiger Familien bekommen ihre Faehrte.
+     * Arten vollstaendiger Familien und vertraute Arten bekommen ihre Faehrte.
      */
     public static BestiariumDaten daten(final ServerPlayer spieler)
     {
@@ -609,12 +873,15 @@ public final class Bestiarium
                 familien.add(new BestiariumDaten.Familie(f.id(), f.klasse(), f.fachname()));
             }
             final BestiariumWissen.Eintrag e = w.eintrag(a.id());
-            final Faehrte faehrte = vollstaendig.computeIfAbsent(f.id(), k -> familieVollstaendig(spieler, k))
+            final int vertraut = prozent(e.vertraut(), vertrautAb());
+            final Faehrte faehrte = vertraut == 100 || vollstaendig.computeIfAbsent(f.id(), k -> familieVollstaendig(spieler, k))
                     ? Faehrte.von(spieler.getServer(), a) : Faehrte.KEINE;
             final WesenDefinition def = WesenRegister.get(a.id());
             final List<String> farben = def == null ? List.of() : def.daten().varianten().stream().filter(WesenDefinition.Variante::farbschlag)
                     .map(v -> a.id().withPath(v.id())).filter(w::kenntFarbschlag).map(Varianten::nameSchluessel).toList();
-            seiten.add(new BestiariumDaten.Seite(a.id(), a.name(), f.id(), a.ring(), a.seltenheit(), e.stufe(), e.funde(), faehrte, farben));
+            seiten.add(new BestiariumDaten.Seite(a.id(), a.name(), f.id(), a.ring(), a.seltenheit(), e.stufe(), e.funde(), e.erlegt(), noetig(a), e.anatomie(),
+                    fortschritt(e), vertraut, e.anatomie() >= BestiariumWissen.BEUTE ? Anatomie.beute(spieler.getServer(), a) : List.of(),
+                    e.anatomie() >= BestiariumWissen.KOERPERBAU ? Anatomie.koerper(a) : List.of(), faehrte, farben));
         }
         final FremdeDaten fd = FremdeDaten.get(spieler.getServer());
         final List<ChronikEintrag> liste = fd.chronik();
@@ -637,6 +904,8 @@ public final class Bestiarium
     {
         KANDIDATEN.remove(spieler);
         GEZAEHLT.remove(spieler);
+        BEOBACHTET.remove(spieler);
+        BERUEHRT.remove(spieler);
         BLICK.remove(spieler);
     }
 
@@ -644,6 +913,8 @@ public final class Bestiarium
     {
         KANDIDATEN.clear();
         GEZAEHLT.clear();
+        BEOBACHTET.clear();
+        BERUEHRT.clear();
         BLICK.clear();
     }
 

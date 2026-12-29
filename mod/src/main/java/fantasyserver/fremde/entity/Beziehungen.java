@@ -49,9 +49,16 @@ public final class Beziehungen
     /** So nah laesst Beute einen Jaeger heran, der gerade nicht jagt. Jagt er, flieht sie von weiter weg. */
     private static final double SCHEU = 6;
     private static final double ALARM = 11;
+    private static final double HEIMLICH = 3.5;
     /** Eine Hetzjagd dauert hoechstens so lange (Ticks). */
     private static final int AUSDAUER = 220;
     private static final int SATT = 8000;
+    /** Lauerer ({@code fremde:lebensweise/lauert}) schnappen nur, was so nah kommt, hetzen kaum und werden schneller wieder hungrig. */
+    public static final double LAUERWEITE = 7;
+    private static final int LAUER_AUSDAUER = 60;
+    private static final int LAUER_SATT = 2400;
+    /** Pirschende ({@code fremde:lebensweise/pirscht}) schleichen sich bis auf diese Weite heran. */
+    private static final double SPRUNGWEITE = 6;
     /** Unter diesem Anteil seines Lebens gibt ein Rivale auf. */
     public static final float AUFGEBEN = 0.4f;
     /** Tiere aus Vanilla nur hier jagen: Darueber gehoeren sie vermutlich jemandem. */
@@ -60,6 +67,12 @@ public final class Beziehungen
 
     private Beziehungen()
     {
+    }
+
+    /** Steht dieses Wesen auf dem Speiseplan des Jaegers, und darf er es sich nehmen? */
+    public static boolean beute(final Mob jaeger, final Mob e)
+    {
+        return e.getType().is(tag("beute", jaeger.getType())) && e.isAlive() && vogelfrei(e);
     }
 
     private static TagKey<EntityType<?>> tag(final String art, final EntityType<?> typ)
@@ -100,7 +113,7 @@ public final class Beziehungen
     /** Ob {@code jaeger} gerade Jagd auf {@code opfer} macht. */
     public static boolean jagt(final Entity jaeger, final Entity opfer)
     {
-        return jaeger instanceof Mob m && m.goalSelector.getAvailableGoals().stream()
+        return jaeger instanceof fantasyserver.fremde.flug.Horst.Vogel v && v.horst().wild() == opfer && opfer != null || jaeger instanceof Mob m && m.goalSelector.getAvailableGoals().stream()
                 .anyMatch(g -> g.getGoal() instanceof Jagd j && j.jagd && j.opfer == opfer);
     }
 
@@ -119,7 +132,8 @@ public final class Beziehungen
             return;
         }
         m.goalSelector.addGoal(2, new Scheu(m));
-        if (gibtEs(tag("beute", m.getType())))
+        // Greife am Horst jagen im Flug (Horst.jagen)
+        if (gibtEs(tag("beute", m.getType())) && !(m instanceof fantasyserver.fremde.flug.Horst.Vogel))
         {
             m.goalSelector.addGoal(4, new Jagd(m, true));
         }
@@ -191,13 +205,18 @@ public final class Beziehungen
         private int dauer;
         private int schlag;
         private int frisst;
+        private final boolean lauert;
+        private final boolean pirscht;
+        private boolean schleicht;
 
         Jagd(final PathfinderMob mob, final boolean jagd)
         {
             this.mob = mob;
             this.jagd = jagd;
             wen = tag(jagd ? "beute" : "rivalen", mob.getType());
-            naechste = 600 + mob.getRandom().nextInt(jagd ? 5000 : 2000);
+            lauert = jagd && Lebensweise.hat(mob, "lauert");
+            pirscht = jagd && Lebensweise.hat(mob, "pirscht");
+            naechste = lauert ? 100 + mob.getRandom().nextInt(600) : 600 + mob.getRandom().nextInt(jagd ? 5000 : 2000);
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
@@ -210,7 +229,7 @@ public final class Beziehungen
         private boolean kann()
         {
             // Im Kataklysmus jagen nur noch die Getriebenen, und niemand streitet mehr um sein Revier
-            return mob.getTarget() == null && frei(mob) && !mob.isBaby() && (Aufruhr.kataklysmus(mob) == null || jagd && Aufruhr.getrieben(mob));
+            return mob.getTarget() == null && frei(mob) && !mob.isBaby() && !Lebensweise.schlaeft(mob) && (Aufruhr.kataklysmus(mob) == null || jagd && Aufruhr.getrieben(mob));
         }
 
         private boolean taugt(final Mob e)
@@ -232,7 +251,8 @@ public final class Beziehungen
                 return false;
             }
             naechste = mob.tickCount + 40 + mob.getRandom().nextInt(40);
-            opfer = mob.level().getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(WITTERUNG, 6, WITTERUNG), this::taugt).stream()
+            final double weit = lauert ? LAUERWEITE : WITTERUNG;
+            opfer = mob.level().getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(weit, lauert ? 3 : 6, weit), this::taugt).stream()
                     .filter(e -> mob.getSensing().hasLineOfSight(e)).min(Comparator.comparingDouble(mob::distanceToSqr)).orElse(null);
             if (opfer == null)
             {
@@ -257,7 +277,8 @@ public final class Beziehungen
             dauer = 0;
             schlag = 10;
             frisst = 0;
-            mob.setAggressive(true);
+            schleicht = pirscht && mob.distanceToSqr(opfer) > SPRUNGWEITE * SPRUNGWEITE;
+            mob.setAggressive(!schleicht);
         }
 
         @Override
@@ -273,7 +294,7 @@ public final class Beziehungen
             {
                 return false;
             }
-            return frisst > 0 || dauer < AUSDAUER && opfer.isAlive() && (jagd || !angeschlagen(opfer) && !angeschlagen(mob)) && mob.distanceToSqr(opfer) < 28 * 28;
+            return frisst > 0 || dauer < (lauert ? LAUER_AUSDAUER : schleicht ? 2 * AUSDAUER : AUSDAUER) && opfer.isAlive() && (jagd || !angeschlagen(opfer) && !angeschlagen(mob)) && mob.distanceToSqr(opfer) < 28 * 28;
         }
 
         @Override
@@ -282,6 +303,7 @@ public final class Beziehungen
             if (frisst > 0)
             {
                 frisst--;
+                Lebensweise.setze(mob, Lebensweise.Tun.FRISST);
                 if (frisst % 14 == 0)
                 {
                     mob.playSound(SoundEvents.GENERIC_EAT, 0.5f, 0.8f + mob.getRandom().nextFloat() * 0.3f);
@@ -290,11 +312,18 @@ public final class Beziehungen
             }
             dauer++;
             mob.getLookControl().setLookAt(opfer, 30, 30);
+            if (schleicht && (mob.distanceToSqr(opfer) < SPRUNGWEITE * SPRUNGWEITE || opfer.getNavigation().isInProgress() && ziel(opfer, Scheu.class) instanceof Scheu s && s.vor == mob))
+            {
+                // Nah genug, oder sie hat ihn bemerkt: Jetzt gilt es
+                schleicht = false;
+                dauer = 1;
+                mob.setAggressive(true);
+            }
             if (dauer % 5 == 1)
             {
-                mob.getNavigation().moveTo(opfer, jagd ? 1.35 : 1.15);
+                mob.getNavigation().moveTo(opfer, schleicht ? 0.7 : jagd ? 1.35 : 1.15);
             }
-            if (--schlag > 0 || !mob.isWithinMeleeAttackRange(opfer) || !mob.getSensing().hasLineOfSight(opfer))
+            if (--schlag > 0 || !reicht() || !mob.getSensing().hasLineOfSight(opfer))
             {
                 return;
             }
@@ -317,13 +346,22 @@ public final class Beziehungen
             }
         }
 
+        /** Im Wasser auch nach oben und unten: Sonst schwimmt ein Fisch dicht ueber seinem Jaeger unbehelligt davon. */
+        private boolean reicht()
+        {
+            return mob.isWithinMeleeAttackRange(opfer) || mob.isInWater() && opfer.isInWater() && mob.getBoundingBox().inflate(0.9).intersects(opfer.getBoundingBox());
+        }
+
         @Override
         public void stop()
         {
             mob.setAggressive(false);
             mob.getNavigation().stop();
+            schleicht = false;
+            Lebensweise.setze(mob, Lebensweise.Tun.NICHTS);
             final boolean erlegt = opfer != null && !opfer.isAlive();
-            naechste = mob.tickCount + (erlegt ? SATT : jagd ? 1200 : 3000) + mob.getRandom().nextInt(SATT / 2);
+            naechste = mob.tickCount + (lauert ? (erlegt ? LAUER_SATT : 200) + mob.getRandom().nextInt(LAUER_SATT / 4)
+                    : (erlegt ? SATT : jagd ? 1200 : 3000) + mob.getRandom().nextInt(SATT / 2));
             if (!jagd && opfer != null && opfer.getTarget() == mob && mob.getTarget() != opfer)
             {
                 Ziele.vergessen(opfer);
@@ -371,8 +409,18 @@ public final class Beziehungen
             {
                 return false;
             }
-            final double weit = jagt(j) ? ALARM : SCHEU;
+            // Einen schlafenden fuerchtet niemand, einen lauernden oder schleichenden bemerkt sie erst spaet
+            if (Lebensweise.schlaeft(j))
+            {
+                return false;
+            }
+            final double weit = schleicht(j) || Lebensweise.hat(j, "lauert") ? HEIMLICH : jagt(j) ? ALARM : SCHEU;
             return mob.distanceToSqr(j) < weit * weit && mob.getSensing().hasLineOfSight(j);
+        }
+
+        private static boolean schleicht(final Mob j)
+        {
+            return j.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.isRunning() && g.getGoal() instanceof Jagd x && x.schleicht);
         }
 
         private static boolean jagt(final Mob j)
@@ -447,7 +495,7 @@ public final class Beziehungen
 
         private boolean kann()
         {
-            return mob.getTarget() == null && !mob.isLeashed() && !mob.isPassenger() && !mob.isVehicle()
+            return mob.getTarget() == null && !mob.isLeashed() && !mob.isPassenger() && !mob.isVehicle() && !Lebensweise.schlaeft(mob)
                     && !(mob instanceof TamableAnimal t && t.isOrderedToSit());
         }
 
@@ -459,7 +507,7 @@ public final class Beziehungen
                 return false;
             }
             naechste = mob.tickCount + 100;
-            final Predicate<Mob> passt = e -> e != mob && e.isAlive() && e.getType().is(freunde) && e.getTarget() == null && !e.isInvisible();
+            final Predicate<Mob> passt = e -> e != mob && e.isAlive() && e.getType().is(freunde) && e.getTarget() == null && !e.isInvisible() && !Lebensweise.schlaeft(e);
             final List<Mob> nah = mob.level().getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(14, 5, 14), passt);
             if (nah.isEmpty())
             {

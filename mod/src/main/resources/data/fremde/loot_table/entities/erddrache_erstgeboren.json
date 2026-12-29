@@ -70,8 +70,8 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 48,
-                "max": 64
+                "min": 36,
+                "max": 48
               }
             },
             {

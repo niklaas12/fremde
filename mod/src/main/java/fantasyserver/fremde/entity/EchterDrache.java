@@ -67,7 +67,7 @@ import java.util.UUID;
  *     {@link #RUHE_BIS_SCHLAF} Ticks ohne Gegner schlaeft er wieder ein.</li>
  *     <li>Jung streift er umher, beachtet nur, wer ihm auf {@link #JUNG_WEITE} Bloecke nahe kommt, und flieht unter einem Viertel Leben.</li>
  *     <li>Kampf in drei Phasen: Biss und Schwanzhieb, ab zwei Dritteln Leben dazu der Odem, ab einem Drittel auch Flug und Sturzangriffe
- *     (ab Erwachsen). Alt kommt das Elementarfeld dazu ({@link #FELD_DAUER}), uralt der Drachenruf, vor dem nur Deckung schuetzt.</li>
+ *     (jung schon ab zwei Dritteln). Alt kommt das Elementarfeld dazu ({@link #FELD_DAUER}), uralt der Drachenruf, vor dem nur Deckung schuetzt.</li>
  *     <li>Erstgeboren kaempft er am Drachenaltar nach eigenen Regeln ({@link fantasyserver.fremde.drache.Urkampf}).</li>
  *     <li>Heilig ruht er wach an seinem {@link fantasyserver.fremde.drache.Heiligtum}. Laerm stoert ihn nicht, und er wehrt sich nur gegen
  *     jene, die ihn schlagen, bestehlen oder ein Siegel brechen. Solange ein Siegelstein steht, schliessen sich seine Wunden.</li>
@@ -91,7 +91,10 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     public static final double HEIMSUCHEN_UNRUHE = 2;
     public static final double ODEM_WEITE = 10;
     public static final double ODEM_WEITE_JUNG = 6;
-    public static final float ODEM_SCHADEN = 6f;
+    /** Je Stoss, alle {@link #ODEM_TAKT} Ticks. */
+    public static final float ODEM_SCHADEN = 7.5f;
+    public static final int ODEM_TAKT = 10;
+    public static final int ODEM_TAKT_ERST = 8;
     public static final int ODEM_PAUSE = 200;
     public static final float SCHWANZ_SCHADEN = 9f;
     public static final double SCHWANZ_WEITE = 5.5;
@@ -122,9 +125,12 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     /** So viele Ticks taumelt ein Heiliger, wenn ein Siegel bricht. */
     public static final int TAUMELN = 70;
     private static final int ODEM_AB = 18;
-    private static final int ODEM_BIS = 42;
-    private static final int ODEM_BIS_JUNG = 28;
-    private static final int ODEM_ENDE = 50;
+    /** Drei Sekunden, jung anderthalb. Die Animationen attack.feuer_lang und attack.feuer sind genauso lang. */
+    public static final int ODEM_DAUER = 60;
+    public static final int ODEM_DAUER_JUNG = 30;
+    private static final int ODEM_NACH = 8;
+    /** So viel Grad je Tick dreht er sich beim Speien hoechstens mit: Wer seitlich laeuft, kommt heraus. */
+    private static final float ODEM_DREHEN = 2.5f;
     private static final int SCHWANZ_TRIFFT = 12;
     private static final int STURZ_FRIST = 50;
     private static final double BETT_WEITE = 5;
@@ -132,11 +138,14 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
 
     private static final EntityDataAccessor<Boolean> SCHLAEFT = SynchedEntityData.defineId(EchterDrache.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> STUFE = SynchedEntityData.defineId(EchterDrache.class, EntityDataSerializers.INT);
+    /** Wohin er gerade speit, so lang wie die Weite, sonst null. Das Bild macht der Client ({@link fantasyserver.fremde.drache.Odem}). */
+    private static final EntityDataAccessor<org.joml.Vector3f> ODEM_STROM = SynchedEntityData.defineId(EchterDrache.class, EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Boolean> FLIEGT = SynchedEntityData.defineId(EchterDrache.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation SCHLAF = RawAnimation.begin().thenLoop("misc.schlafen");
     private static final RawAnimation RUFEN = RawAnimation.begin().thenPlay("misc.rufen");
     private static final RawAnimation SCHWANZ = RawAnimation.begin().thenPlay("attack.schwanz");
     private static final RawAnimation ODEM = RawAnimation.begin().thenPlay("attack.feuer");
+    private static final RawAnimation ODEM_LANG = RawAnimation.begin().thenPlay("attack.feuer_lang");
 
     private BlockPos hort;
     private BlockPos bett;
@@ -146,6 +155,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     private int ohneZiel;
     private int odem;
     private int odemPause = 60;
+    private int zuletztGespien;
     private int schwanz;
     private int schwanzPause;
     /** Rest beim Verkuerzen der Pausen */
@@ -187,9 +197,6 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     // ---------------------------------------------------------------- Eigenheiten der Elemente
 
     public abstract Drachenelement element();
-
-    /** Partikel des Odems an einer Stelle, i = 1 (Maul) bis 8 (Ende). */
-    protected abstract void odemBild(ServerLevel level, Vec3 p, int i);
 
     /** Der Odem trifft ein Wesen. @return ob er Schaden gemacht hat */
     protected abstract boolean odemTrifft(ServerLevel level, LivingEntity e, float schaden);
@@ -372,6 +379,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         builder.define(SCHLAEFT, false);
         builder.define(STUFE, Drachenstufe.ERWACHSEN.ordinal());
         builder.define(FLIEGT, false);
+        builder.define(ODEM_STROM, new org.joml.Vector3f());
     }
 
     @Override
@@ -641,6 +649,12 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
 
     // ---------------------------------------------------------------- Bossregeln
 
+    @Override
+    public boolean sperrtSchutz()
+    {
+        return true;
+    }
+
     /** Je Stufe mehr. Drachen, die einem Erstgeborenen helfen, zaehlen wie andere Erwachsene. */
     @Override
     public double gewicht()
@@ -670,6 +684,27 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     }
 
     // ---------------------------------------------------------------- Ablauf
+
+    /** Kommt gerade Odem aus seinem Maul? */
+    public boolean speit()
+    {
+        return entityData.get(ODEM_STROM).lengthSquared() > 0;
+    }
+
+    @Override
+    public void aiStep()
+    {
+        super.aiStep();
+        final org.joml.Vector3f strom = entityData.get(ODEM_STROM);
+        if (level().isClientSide())
+        {
+            fantasyserver.fremde.drache.Odem.zeige(level(), getRandom(), maul(), strom, element(), odemEnge());
+        }
+        else if (strom.lengthSquared() > 0 && tickCount > zuletztGespien + 1)
+        {
+            entityData.set(ODEM_STROM, new org.joml.Vector3f());
+        }
+    }
 
     @Override
     protected boolean ziehtWeiter()
@@ -924,14 +959,19 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         if (odem > 0)
         {
             getNavigation().stop();
-            getLookControl().setLookAt(ziel, 6f, 40f);
+            getLookControl().setLookAt(ziel, odem < ODEM_AB ? 6f : ODEM_DREHEN, 40f);
             odem++;
-            if (odem >= ODEM_AB && odem <= (stufe() == Drachenstufe.JUNG ? ODEM_BIS_JUNG : ODEM_BIS))
+            final int bis = ODEM_AB + (stufe() == Drachenstufe.JUNG ? ODEM_DAUER_JUNG : ODEM_DAUER);
+            if (odem >= ODEM_AB && odem < bis)
             {
                 // Der Odem eines Erstgeborenen ist dichter
-                speien(level, odem % (erstgeboren() ? 6 : 10) == 0);
+                speien(level, (odem - ODEM_AB) % (erstgeboren() ? ODEM_TAKT_ERST : ODEM_TAKT) == 2);
+                if ((odem - ODEM_AB) % 20 == 19)
+                {
+                    playSound(stimme("odem"), 2f, 0.9f);
+                }
             }
-            odem = odem >= ODEM_ENDE ? 0 : odem;
+            odem = odem >= bis + ODEM_NACH ? 0 : odem;
             return;
         }
         if (schwanz > 0)
@@ -956,7 +996,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         {
             odem = 1;
             odemPause = ODEM_PAUSE;
-            triggerAnim("ausloeser", "feuer");
+            triggerAnim("ausloeser", stufe() == Drachenstufe.JUNG ? "feuer" : "feuer_lang");
             playSound(stimme("odem"), 3f, 1f);
         }
         else if (schwanzPause <= 0 && abstand < schwanzWeite() && getRandom().nextInt(15) == 0)
@@ -965,8 +1005,8 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
             schwanzPause = SCHWANZ_PAUSE;
             triggerAnim("ausloeser", "schwanz");
         }
-        else if (stufe().ab(Drachenstufe.ERWACHSEN) && flugPause <= 0 && flugBereit()
-                && (erstgeboren() ? phase() >= 2 : phase() >= flugAbPhase() || abstand > 16) && hoehenluft() >= 3)
+        else if (flugPause <= 0 && flugBereit()
+                && (erstgeboren() || stufe() == Drachenstufe.JUNG ? phase() >= 2 : phase() >= flugAbPhase() || abstand > 16) && hoehenluft() >= 3)
         {
             abheben();
         }
@@ -990,6 +1030,11 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     {
         odem = 0;
         schwanz = 0;
+        if (fliegt())
+        {
+            // Schwer verletzt traegt es ihn nicht mehr: Sonst koennte man ihm nie das Zaumzeug anlegen
+            landen();
+        }
         if (++flucht > FLUCHT_DAUER)
         {
             rauchwolke(level);
@@ -1212,7 +1257,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
     /**
      * Ein Stoss des Odems in Blickrichtung.
      *
-     * @param trifft ob er in diesem Tick Schaden macht und am Boden wirkt, sonst nur Partikel
+     * @param trifft ob er in diesem Tick Schaden macht und am Boden wirkt, sonst nur das Bild
      * @return Anzahl der Getroffenen
      */
     public int speien(final ServerLevel level, final boolean trifft)
@@ -1225,10 +1270,8 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         final double steil = erstgeboren() ? 4 : 0.7;
         final double neigung = ziel == null ? -0.1 : Mth.clamp(zum.y / Math.max(1, zum.horizontalDistance()), -steil, steil);
         final Vec3 richtung = Vec3.directionFromRotation(0, yHeadRot).add(0, neigung, 0).normalize();
-        for (int i = 1; i <= 8; i++)
-        {
-            odemBild(level, von.add(richtung.scale(i * weite / 8)), i);
-        }
+        entityData.set(ODEM_STROM, richtung.scale(weite).toVector3f());
+        zuletztGespien = tickCount;
         if (!trifft)
         {
             return 0;
@@ -1514,7 +1557,7 @@ public abstract class EchterDrache extends Fremdfuerst implements Ereigniswesen
         controllers.add(Regung.von(this, () -> schlaeft() ? heilig() ? Regung.Lage.SITZT : Regung.Lage.KEINE
                 : fliegt() || swinging || isAggressive() || isInWater() ? Regung.Lage.KEINE : Regung.Lage.STEHT, hatFluegel()));
         controllers.add(Animationen.angriff(this, DefaultAnimations.ATTACK_BITE));
-        controllers.add(Animationen.ausloeser(this, "rufen", RUFEN).triggerableAnim("schwanz", SCHWANZ).triggerableAnim("feuer", ODEM));
+        controllers.add(Animationen.ausloeser(this, "rufen", RUFEN).triggerableAnim("schwanz", SCHWANZ).triggerableAnim("feuer", ODEM).triggerableAnim("feuer_lang", ODEM_LANG));
     }
 
     /** Im Schlaf, in der Luft, auf der Flucht, beim Speien und Rufen steuern keine anderen Goals. */

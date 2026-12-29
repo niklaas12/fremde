@@ -254,7 +254,7 @@ public class Welle3cTests
         // Beute wie beim Uferschlinger: nur im Wasser oder im Boot
         final Pig schwimmer = setze(h, EntityType.PIG, p.offset(1, 2, 0));
         final Pig anLand = setze(h, EntityType.PIG, p.offset(0, 6, 5));
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(Uferschlinger.beute(schwimmer), "Schwimmer ist Beute")).thenExecute(() -> {
+        h.startSequence().thenWaitUntil(() -> TestHilfe.lichtDa(h, Uferschlinger.beute(schwimmer), "Schwimmer ist Beute")).thenExecute(() -> {
             h.assertFalse(Uferschlinger.beute(anLand), "an Land sicher");
             abbauen(h, p, 4, 8);
             h.getLevel().getServer().getPlayerList().remove(opfer);
@@ -404,7 +404,7 @@ public class Welle3cTests
         {
             Flugbann.bannfeld(flieger);
             h.assertFalse(flieger.getAbilities().flying, "Flug erloschen");
-            h.assertTrue(flieger.hasEffect(FremdeEffekte.FLUGBANN) && flieger.hasEffect(MobEffects.SLOW_FALLING), "Bann und Langsamer Fall");
+            h.assertTrue(flieger.hasEffect(FremdeEffekte.FLUGBANN) && !flieger.hasEffect(MobEffects.SLOW_FALLING), "Bann ohne Langsamen Fall");
             h.assertTrue(flieger.getEffect(FremdeEffekte.FLUGBANN).getDuration() <= Flugbann.BANNFELD_TICKS, "kurzer Bann im Feld");
             flieger.getAbilities().flying = true;
             Flugbann.bannfeld(flieger);

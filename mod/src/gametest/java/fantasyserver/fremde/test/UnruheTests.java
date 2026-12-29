@@ -71,9 +71,10 @@ public class UnruheTests
         helper.assertTrue(Stufe.von(d.wert(A, 0, R), Stufe.STANDARD) == Stufe.AUFGEWUEHLT, "13 Einzelwesen: noch nicht erwacht");
         Unruhe.anwenden(d, A, 6, n -> false, 0, R);
         helper.assertTrue(Stufe.von(d.wert(A, 0, R), Stufe.STANDARD) == Stufe.ERWACHT, "14 Einzelwesen: erwacht");
-        // Nachbar bekommt 25 %, zwei Regionen weiter nichts
-        nah(helper, d.wert(UnruheDaten.region(1, 1), 0, R), 21, 1e-9, "Nachbarregion");
-        nah(helper, d.wert(UnruheDaten.region(2, 0), 0, R), 0, 0, "zwei Regionen weiter");
+        // Nachbar bekommt 50 %, die Region dahinter 20 %
+        nah(helper, d.wert(UnruheDaten.region(1, 1), 0, R), 42, 1e-9, "Nachbarregion");
+        nah(helper, d.wert(UnruheDaten.region(2, 0), 0, R), 16.8, 1e-9, "zwei Regionen weiter");
+        nah(helper, d.wert(UnruheDaten.region(3, 0), 0, R), 0, 0, "drei Regionen weiter nichts");
         for (int i = 0; i < 10; i++)
         {
             Unruhe.anwenden(d, A, 6, n -> false, 0, R);
@@ -89,7 +90,7 @@ public class UnruheTests
         final long heimat = UnruheDaten.region(-1, 0);
         Unruhe.anwenden(d, A, 40, n -> n == heimat, 0, R);
         nah(helper, d.wert(heimat, 0, R), 0, 0, "Heimatland oder bewohnt: kein Anteil");
-        nah(helper, d.wert(UnruheDaten.region(1, 0), 0, R), 10, 1e-9, "andere Nachbarn schon");
+        nah(helper, d.wert(UnruheDaten.region(1, 0), 0, R), 20, 1e-9, "andere Nachbarn schon");
         helper.succeed();
     }
 

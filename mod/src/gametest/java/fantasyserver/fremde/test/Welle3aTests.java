@@ -313,21 +313,29 @@ public class Welle3aTests
     @GameTest(template = TEMPLATE)
     public static void glutmadenTauchenGemeinsamAuf(final GameTestHelper h)
     {
-        final BlockPos p = plattform(h, 3, 3, Blocks.SAND, 4, false);
-        final Glutmade a = setze(h, FremdeEntities.GLUTMADE.get(), p);
-        final Glutmade b = setze(h, FremdeEntities.GLUTMADE.get(), p.east(3));
-        final Glutmade c = setze(h, FremdeEntities.GLUTMADE.get(), p.south(3));
-        h.assertTrue(a.grabbarerBoden(), "Sand ist heisser Boden");
-        a.eingraben();
-        b.eingraben();
-        c.eingraben();
-        h.assertTrue(a.eingegraben() && b.eingegraben() && c.eingegraben(), "alle eingegraben");
-        final var schwein = setze(h, EntityType.PIG, p.west(2));
-        a.auftauchen(schwein);
-        h.assertTrue(!a.eingegraben() && !b.eingegraben() && !c.eingegraben(), "die ganze Gruppe taucht auf");
-        h.assertTrue(b.getTarget() == schwein, "und greift dasselbe Ziel an");
-        h.assertTrue(a.fireImmune() && a.isSensitiveToWater(), "feuerfest, Wasser verbrennt sie");
-        abbauen(h, p, 4);
-        h.succeed();
+        // Fester Boden, der Sand kommt erst danach: Schwebender Sand faellt, bevor die Chunks geladen sind
+        final BlockPos p = plattform(h, 3, 3, Blocks.STONE, 4, false);
+        // Die Umkreissuche findet Wesen erst in geladenen Chunks
+        TestHilfe.sobaldGeladen(h, p, 6, () -> {
+            for (final BlockPos q : java.util.List.of(p, p.east(3), p.south(3)))
+            {
+                h.getLevel().setBlock(q.below(), Blocks.SAND.defaultBlockState(), 2);
+            }
+            final Glutmade a = setze(h, FremdeEntities.GLUTMADE.get(), p);
+            final Glutmade b = setze(h, FremdeEntities.GLUTMADE.get(), p.east(3));
+            final Glutmade c = setze(h, FremdeEntities.GLUTMADE.get(), p.south(3));
+            h.assertTrue(a.grabbarerBoden(), "Sand ist heisser Boden");
+            a.eingraben();
+            b.eingraben();
+            c.eingraben();
+            h.assertTrue(a.eingegraben() && b.eingegraben() && c.eingegraben(), "alle eingegraben");
+            final var schwein = setze(h, EntityType.PIG, p.west(2));
+            a.auftauchen(schwein);
+            h.assertTrue(!a.eingegraben() && !b.eingegraben() && !c.eingegraben(), "die ganze Gruppe taucht auf");
+            h.assertTrue(b.getTarget() == schwein, "und greift dasselbe Ziel an");
+            h.assertTrue(a.fireImmune() && a.isSensitiveToWater(), "feuerfest, Wasser verbrennt sie");
+            abbauen(h, p, 4);
+            h.succeed();
+        });
     }
 }

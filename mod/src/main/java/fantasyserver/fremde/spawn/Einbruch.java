@@ -220,7 +220,7 @@ public final class Einbruch
         }
         // Auf "Friedlich" verschwaende Feindliches sofort wieder und sperrte trotzdem die Region
         if (Ruhe.feindlich(def) && (level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL
-                || Spawner.anzahlFeindlichNahe(level, spieler) >= fantasyserver.fremde.Config.RUHE_CAP_FEINDLICH.get()))
+                || Spawner.anzahlFeindlichNahe(level, spieler) >= Spawner.obergrenzeFeindlich(u.ring(), Ruhe.bewohnt(u.zivilGrad()))))
         {
             return 0;
         }

@@ -183,7 +183,7 @@ public class Welle2eTests
         trank.getAbilities().flying = true;
         h.assertTrue(trank.mayFly() && Flugbann.fliegt(trank, false), "Mit Trank des Fliegens");
         Flugbann.bannen(trank, 15);
-        h.assertTrue(trank.hasEffect(FremdeEffekte.FLUGBANN) && trank.hasEffect(MobEffects.SLOW_FALLING), "Flugbann und Langsamer Fall");
+        h.assertTrue(trank.hasEffect(FremdeEffekte.FLUGBANN) && !trank.hasEffect(MobEffects.SLOW_FALLING), "Flugbann ohne Langsamen Fall");
         h.assertTrue(trank.getAttributeValue(NeoForgeMod.CREATIVE_FLIGHT) == 0, "Das Attribut ist abgeschaltet");
         h.assertFalse(trank.mayFly(), "Darf nicht mehr fliegen");
         h.assertFalse(trank.getAbilities().flying, "Fliegt nicht mehr");
@@ -232,7 +232,7 @@ public class Welle2eTests
         h.assertTrue(vogel.inReichweite(ziel), "Ziel in Reichweite");
         h.assertTrue(vogel.stossen(ziel), "Stoss trifft");
         h.assertTrue(ziel.hasEffect(FremdeEffekte.FLUGBANN), "Treffer gibt Flugbann");
-        h.assertTrue(ziel.hasEffect(MobEffects.SLOW_FALLING), "Langsamer Fall statt Absturz");
+        h.assertFalse(ziel.hasEffect(MobEffects.SLOW_FALLING), "Kein Langsamer Fall vom Windreisser");
         h.assertTrue(vogel.stossPause() > 0, "Nach dem Stoss steigt er wieder auf");
         ziel.discard();
 

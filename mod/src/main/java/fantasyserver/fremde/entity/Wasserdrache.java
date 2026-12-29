@@ -181,13 +181,6 @@ public class Wasserdrache extends EchterDrache
     }
 
     @Override
-    protected void odemBild(final ServerLevel level, final Vec3 p, final int i)
-    {
-        level.sendParticles(ParticleTypes.SPLASH, p.x, p.y, p.z, 8, i * 0.05, i * 0.05, i * 0.05, 0.1);
-        level.sendParticles(ParticleTypes.BUBBLE_POP, p.x, p.y, p.z, 2, i * 0.05, i * 0.05, i * 0.05, 0.02);
-    }
-
-    @Override
     protected boolean odemTrifft(final ServerLevel level, final LivingEntity e, final float schaden)
     {
         final boolean getroffen = e.hurt(level.damageSources().source(DamageTypes.MOB_PROJECTILE, this), schaden);

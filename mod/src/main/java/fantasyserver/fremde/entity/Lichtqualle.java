@@ -67,6 +67,13 @@ public class Lichtqualle extends WaterAnimal implements GeoEntity, FremdWesen, B
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 8).add(Attributes.MOVEMENT_SPEED, 0.2);
     }
 
+    /** Nachts treibt sie nach oben, tags in die Tiefe. */
+    private double hub()
+    {
+        final int weg = Lebensweise.hat(this, "steigt_nachts") && !fromBucket() ? Lebensweise.tiefe(this) - getBlockY() : 0;
+        return Math.abs(weg) < 4 ? 0 : 0.03 * Math.signum(weg);
+    }
+
     private int neueGeleeZeit()
     {
         return GELEE_MIN + getRandom().nextInt(GELEE_MAX - GELEE_MIN + 1);
@@ -183,7 +190,7 @@ public class Lichtqualle extends WaterAnimal implements GeoEntity, FremdWesen, B
             if (--driftZeit <= 0)
             {
                 driftZeit = 60 + getRandom().nextInt(60);
-                drift = new Vec3((getRandom().nextFloat() - 0.5) * 0.06, (getRandom().nextFloat() - 0.45) * 0.04,
+                drift = new Vec3((getRandom().nextFloat() - 0.5) * 0.06, (getRandom().nextFloat() - 0.45) * 0.04 + hub(),
                         (getRandom().nextFloat() - 0.5) * 0.06);
             }
             // Nicht aus dem Wasser treiben

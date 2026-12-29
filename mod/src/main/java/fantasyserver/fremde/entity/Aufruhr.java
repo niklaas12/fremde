@@ -12,7 +12,9 @@ import fantasyserver.fremde.wesen.WesenDefinition;
 import fantasyserver.fremde.wesen.Zurueckdraengen;
 import fantasyserver.fremde.zivil.Zivilisation;
 import java.util.EnumSet;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -110,7 +112,7 @@ public final class Aufruhr
         if (m.getNavigation() instanceof GroundPathNavigation)
         {
             m.goalSelector.addGoal(4, new Zug(m));
-            m.goalSelector.addGoal(4, new Unterschlupf(m));
+            m.goalSelector.addGoal(4, new Unterschlupf(m, x -> kataklysmus(x) != null && !getrieben(x)));
         }
         if ("neutral".equals(def.daten().verhalten()) && !def.daten().vorstoss().kataklysmus().isEmpty())
         {
@@ -253,44 +255,57 @@ public final class Aufruhr
     static final class Unterschlupf extends Goal
     {
         private final PathfinderMob mob;
+        private final Predicate<Mob> wann;
         private Vec3 dach;
         private int naechste;
 
-        Unterschlupf(final PathfinderMob mob)
+        Unterschlupf(final PathfinderMob mob, final Predicate<Mob> wann)
         {
             this.mob = mob;
+            this.wann = wann;
             naechste = 20 + mob.getRandom().nextInt(100);
             setFlags(EnumSet.of(Flag.MOVE));
         }
 
         private boolean will()
         {
-            return mob.getTarget() == null && Beziehungen.frei(mob) && kataklysmus(mob) != null && !getrieben(mob);
+            return mob.getTarget() == null && Beziehungen.frei(mob) && wann.test(mob);
         }
 
         @Override
         public boolean canUse()
         {
-            if (mob.tickCount < naechste || !will())
+            if (!will())
             {
                 return false;
             }
-            naechste = mob.tickCount + 80 + mob.getRandom().nextInt(80);
+            // Ohne Wartezeit: Wer beim Streifen zufaellig unter ein Dach geraet, bleibt auch dort
             if (gedeckt(mob.blockPosition()))
             {
                 dach = null;
                 return true;
             }
+            if (mob.tickCount < naechste)
+            {
+                return false;
+            }
+            naechste = mob.tickCount + 80 + mob.getRandom().nextInt(80);
             for (int i = 0; i < 12; i++)
             {
                 final Vec3 p = DefaultRandomPos.getPos(mob, 16, 6);
-                if (p != null && gedeckt(BlockPos.containing(p)) && mob.getNavigation().moveTo(p.x, p.y, p.z, 1.3))
+                if (p != null && (i < 8 ? mittenDrunter(BlockPos.containing(p)) : gedeckt(BlockPos.containing(p))) && mob.getNavigation().moveTo(p.x, p.y, p.z, 1.3))
                 {
                     dach = p;
                     return true;
                 }
             }
             return false;
+        }
+
+        /** Nicht an der Dachkante: Dort stuende es halb im Freien. */
+        private boolean mittenDrunter(final BlockPos p)
+        {
+            return gedeckt(p) && Direction.Plane.HORIZONTAL.stream().noneMatch(d -> mob.level().canSeeSky(p.relative(d)));
         }
 
         private boolean gedeckt(final BlockPos p)

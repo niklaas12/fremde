@@ -27,7 +27,7 @@
 - [ ] Sein Sturmstoß wirft einen in die Höhe
 - [ ] Er fliegt früher und öfter als der Feuerdrache
 - [ ] Fallwinde: Es pfeift, eine Sekunde später kommt eine Böe. Wer sich duckt, bleibt stehen, wer aufrecht steht, wird fortgeschleudert
-- [ ] Wer mit Elytren darüber fliegt, sinkt sanft zu Boden und kann kurz nicht fliegen
+- [ ] Wer mit Elytren darüber fliegt, stürzt (seit 0.7.1 ohne Langsamen Fall) und kann kurz nicht fliegen
 - [ ] Setzt man ihn in der Luft in Brand, zum Beispiel mit einem Flammenbogen, kommt er herunter und bleibt etwa 10 Sekunden am Boden
 
 ☐ OK  ☐ Nicht OK — Bemerkung: ______________________________

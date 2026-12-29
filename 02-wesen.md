@@ -112,7 +112,52 @@ Die Wesen lassen einander nicht mehr links liegen. Wer mit wem zu tun hat, steht
 - Fremdfürsten, ihr Gefolge und Abkömmlinge halten sich heraus. Ein Spieler als Ziel geht immer vor.
 - Moorbär, Moorschlinger, Riffschlinger, Höhlenaal und Ziegensauger behalten daneben ihre eigene Jagd.
 
-### 1.7 Bossregeln (2026-12-26, Startwerte)
+### 1.7 Alltag (0.9.0, 2026-12-29)
+
+Auftrag des Users: „Ich möchte gern, dass die fast natürliches Verhalten zeigen.“ Tiere leben jetzt auch, wenn kein Spieler sie stört. Wer was tut, steht in Tags, erzeugt aus der Tabelle in `mod/werkzeuge/tagewerk.py`. Alle Zahlen sind **Startwerte**. Abschalten: `lebensweise = false` in `fremde-common.toml`.
+
+| Verhalten | Regel | Arten |
+|---|---|---|
+| **Grasen** | 4 bis 11 Sekunden Kopf am Boden, ein paar Schritte, weiter. Danach eine Pause. Heilt 1, Jungtiere wachsen etwas schneller | siehe unten |
+| **Trinken** | etwa alle 4 bis 8 Minuten, Wasser oder voller Kessel in 14 Blöcken. Die Herde kommt mit | Moosbock, Sporenhirsch, Reifgams, Hornträger, Mondhirsch, Schneehermelin, Staubläufer, Riesenläufer, Moorläufer, Aschkrähe, Glanzelster, Sturmfalke, Aschbär, Moorbär, Firnbär, Höhlenbär, Frostwolf, Glutschakal, Grabwühler, Flugdrache |
+| **Schlafen, nachts** | legt sich hin, gern unter einen Baum | Moosbock, Sporenhirsch, Reifgams, Hornträger, Distelhase, Felsenmurmel, Schneehermelin, Staubläufer, Riesenläufer, Moorläufer, Strandläufer, Aschkrähe, Glanzelster, Sturmfalke, Aschbär, Moorbär, Firnbär, Knochensammler, Flugdrache, Schuppling, Riese |
+| **Schlafen, tags** | Nachttiere | Rasselbock, Wolpertinger, Nebeleule, Eiskauz, Ziegensauger, Grabwühler |
+| **Mittagsruhe** | Jäger dösen rund um den Mittag | Frostwolf, Glutschakal, Dünenfuchs |
+| **Herde** | wer sich mehr als 8 Blöcke entfernt, schließt wieder auf. Ab drei Tieren hält eines Wache | Moosbock, Sporenhirsch, Reifgams, Hornträger, Staubläufer, Riesenläufer, Moorläufer, Frostwolf, Glutschakal |
+| **Sonnen** | liegt am Morgen 20 bis 45 Sekunden in der Sonne | Felsenmurmel, Dünenfuchs, Tatzelwurm, Basilisk, Flugdrache |
+| **Regenscheu** | sucht bei Regen ein Dach | Rasselbock, Wolpertinger, Distelhase, Felsenmurmel, Schneehermelin, Dünenfuchs, Flugdrache |
+| **Lauern** | schnappt nur, was auf 7 Blöcke herankommt, hetzt höchstens 3 Sekunden, ist nach 2 Minuten wieder hungrig | Basilisk, Sandläufer, Grubenweberin, Nebelspinne, Eisweber, Glutsalamander, Nebelkröte |
+| **Anpirschen** | schleicht sich auf 6 Blöcke heran, dann der Sprung. Die Beute bemerkt es spät | Schneehermelin, Dünenfuchs, Ziegensauger, Tatzelwurm, Tiefenschleicher |
+| **Auf und ab im Meer** | nachts nahe der Oberfläche, tags in der Tiefe | Lichtqualle, Glimmaal, Tiefennautilus |
+
+**Was sie abweiden:** Moosbock, Hornträger, Distelhase, Aschkrähe (Gras, Moos, Blumen); Sporenhirsch, Mondhirsch, Rasselbock, Wolpertinger, Glanzelster (dazu Podsol, Pilze, Süßbeeren); Reifgams, Felsenmurmel, Firnbär (Gras, Schnee, Kies); Staubläufer, Riesenläufer (Sand, trockene Büsche); Moorläufer (Schlamm, Pilze, Gras); Strandläufer (Sand, Kies); Aschbär, Moorbär, Höhlenbär (Süßbeeren, Moos, Waldboden); Erzschnecke, Echoschnecke, Steinschild (Moos und Stein). Die Blöcke bleiben, wie sie sind (Abschnitt 1.2).
+
+- **Wecken:** Ein Spieler weckt auf 6 Blöcke, schleichend auf 2. Auch schlafende Jäger bemerken ihn erst dann. Wer eines angreift, weckt die ganze Gruppe.
+- **Vorrang:** Kampf, Flucht, Kataklysmen und Futter in der Hand gehen immer vor.
+- **Zahme:** Herden auf dem Hof und Reittiere grasen, trinken und schlafen auch. Begleiter, die ihrem Besitzer folgen, tun es nicht.
+- **Nicht dabei:** Geister, Aberrationen, Jenseitige, Fremdfürsten und Drachen. Sie sind keine Tiere.
+- **Neue Jäger:** Glutsalamander, Basilisk, Wyrm, Moorgänger, Nebelkröte, Glockenweberin, Tiefennautilus, Schuppling, Grabwühler jagen jetzt auch kleinere Tiere.
+- **Glutsalamander:** eigenes Verhalten, siehe [12-drachen.md](12-drachen.md), Abschnitt 10.1.
+- **Haltungen:** `misc.fressen` und `misc.ruhen` berechnet der Modellgenerator aus dem Körperbau.
+
+**Nachträge 0.10.0 (2026-12-29, Auftrag „Prüfe auch die anderen Mobs“, Startwerte):**
+
+| Gruppe | Verhalten | Arten |
+|---|---|---|
+| Übersehene Tiere | schlafen nachts, dazu grasen, trinken oder jagen, wie es passt | Flusskiesler (sonnt sich, fängt Fische), Bernsteinkäfer (frisst Sand und Gras, sonnt sich), Kristallhäuter (nagt an Stein und Amethyst), Tanggräber, Hainträger (grast, trinkt, schläft nicht), Unkenkönig (schnappt Silberfischchen und Endermiten, schläft nicht) |
+| **Fluginsekten rasten** | landen nachts und bei Regen, dann möglichst unter einem Blatt oder Dach. Wer auf 6 Blöcke herankommt, scheucht sie auf | Wabenhummel, Glutfalter |
+| **Pflanzen wurzeln** | stehen 15 bis 40 Sekunden still: am Morgen in der Sonne, im Regen und nachts. Sonne und Regen heilen. Das ist kein Schlaf: Sie bemerken alles wie sonst | Dornling, Rindenhüter, Weidenmutter |
+| **Pilze** | suchen am Tag den Schatten, bleiben im Regen stehen | Pilzling, Bovistling |
+| **Kleine Leute** | suchen bei Regen ein Dach | Holzweibel, Klagling, Buschgroßmutter |
+| **Greife am Horst** | jagen am Tag alle paar Minuten im Sturzflug Tiere bis 40 Blöcke um das Nest, danach 5 bis 10 Minuten satt. Nachts sitzen sie am Nest, bemerken Eindringlinge aber wie am Tag | Sturmschwinge (Schaf, Ziege, Kaninchen, Reifgams, Moosbock, Felsenmurmel), Windreißer (Kaninchen, Huhn, Distelhase, Felsenmurmel, Schneehermelin) |
+
+- **Schutz:** Tiere von Spielern sind auch vor den Greifen sicher (dauerhafte, benannte und alle bei Zivilisation ab der Grenze aus Abschnitt 1.6).
+- **Herde:** Auch Dornlinge und Pilzlinge halten jetzt zusammen.
+- **Geprüft und so gelassen:** Wolkenwesen (grasen, ziehen und spielen schon), Raubfische (jagen schon Fische), Hortdrachen (schlafen am Hort), Schuppenältester (Würdenträger, sein Stab steckte im Liegen im Boden). Geister, Vorboten, Aberrationen und Jenseitige sollen nicht natürlich wirken.
+
+**Offene Fragen:** Schlafen die Jäger zu lange oder zu kurz? Ist die Gegend nachts zu still? Fressen die Jäger zu viel weg?
+
+### 1.8 Bossregeln (2026-12-26, Startwerte)
 
 Gegen sehr starke Ausrüstung hilft mehr Leben allein nicht. Die Regeln stammen aus unserem Mod Kataklysmen und gelten für alle großen Gegner. Alle Werte stehen in der Config unter `bossregeln`.
 
@@ -123,6 +168,7 @@ Gegen sehr starke Ausrüstung hilft mehr Leben allein nicht. Die Regeln stammen 
 | **Wunde:** Vier Sekunden nach einem Treffer heilt man je Sekunde höchstens so viel, Schutzherzen eingeschlossen | ohne Grenze | 40 % | 15 % | 6 % | 3 % |
 | **Stehenbleiben:** Wer 3 Sekunden auf einem Fleck bleibt, bekommt dort nach einem roten Kreis einen Einschlag ab, jeder weitere ist um die Hälfte stärker | 10 % | 12 % | 15 % | 18 % | 20 % |
 
+- **Schutzherzen gesperrt** (seit 0.6.0, nur echte Drachen und Erstgeborene, wie bei den Bossen der Kataklysmen): Nach einem Treffer verfallen neue Schutzherzen eine Weile, danach wachsen sie nur langsam nach. Auch ein Treffer, den Schutzherzen ganz schlucken, reißt eine Wunde. Volle Werte je Welt-Stufe: 0, 6, 10, 15, 20 Sekunden Sperre, danach je Sekunde höchstens 100, 4, 2, 1 oder 0,5 % des Lebens. Vom Anteil unten hängt beides ab: Auf Pinnacle sperrt ein junger Drache 5 Sekunden, ein uralter 14, ein Erstgeborener 18. Fällt der Drache, endet es sofort.
 - **Hinrichten wirkt nicht:** Das Affix „Executing“ setzt das Leben auf 0, ohne zu treffen. Ein großer Gegner stirbt nur an einem Treffer.
 - **Ausgewichenes und Geblocktes** nimmt nichts.
 
@@ -391,7 +437,7 @@ Jeder Eintrag beschreibt das Verhalten, die **Herausforderung**, die **Möglichk
 > - **Glimmhaut:** leuchtet in der Hand mit Stufe 10, auch unter Wasser. Das geht nur mit LambDynamicLights (im Modpack), wie bei der Leuchtdrüse.
 > - **Sturmfalke:** Er spawnt als Paar. Der erste baut ein **Falkennest** mit Ei auf festem Boden (höchstens 3 Blöcke unter ihm), der zweite bezieht ein Nest im Umkreis von 12 Blöcken. An bewohnten Orten baut er kein Nest (Ruhe für Bauende). Er kreist über dem Nest und greift an, wer zu Fuß auf 12 oder fliegend auf 24 Blöcke herankommt. Weiter als 24 Blöcke verfolgt er niemanden. Er greift nur an, wen er sieht: Wer sich unter ein Dach oder in eine Höhle rettet, ist nach 2 Sekunden sicher (Startwert). Fliegende treffen seine Stöße mit Flugbann. Wer das Ei nimmt, das Nest abbaut oder einen Falken trifft, wird 30 Sekunden verfolgt. 16 Leben, 4 Schaden. Drops: 1 bis 3 Federn. Elite: Sturmfürst. Wilde Falken sind nicht zähmbar.
 > - **Falkenei:** Rechtsklick aufs Nest gibt das Ei. Gesetzt reift es nur, solange ein Spieler höchstens 16 Blöcke entfernt ist. Es knackt in zwei Stufen und schlüpft im Mittel nach etwa 10 Minuten. Das Küken gehört dem nächsten Spieler. Ein zahmer Falke kreist über seinem Besitzer (Rechtsklick lässt ihn sitzen), kämpft nicht und lässt ausgewachsen alle 2 Sekunden feindliche Wesen und Monster in 24 Blöcken 5 Sekunden lang leuchten. Mit Fleisch heilt man ihn um 4 Leben. Ist er weiter als 40 Blöcke weg, teleportiert er zum Besitzer. Keine Zucht.
-> - **Wolkenrochen:** Himmelsjäger, nur für Fliegende ab etwa Y 116 (Y 140 minus Radius). Er erscheint 28 bis 40 Blöcke vor dem Flieger in Blickrichtung, mindestens auf Y 140, und gleitet dort langsam umher. Alle halbe Sekunde prüft er sein Bannfeld (24 Blöcke, Config `flugbann.bannfeldRadius`): Fliegende verlieren den Flug, bekommen einen kurzen Bann (3 Sekunden, wird aufgefrischt, nicht verlängert) und 8 Sekunden Langsamen Fall. Freie Orte schützen auch hier. Ein Treffer vertreibt ihn: Er steigt auf und verschwindet. Ohne Flieger in 96 Blöcken zieht er nach einer Minute ab. 30 Leben, greift nie an. Drops: 1 bis 2 Wolkenhaut.
+> - **Wolkenrochen:** Himmelsjäger, nur für Fliegende ab etwa Y 116 (Y 140 minus Radius). Er erscheint 28 bis 40 Blöcke vor dem Flieger in Blickrichtung, mindestens auf Y 140, und gleitet dort langsam umher. Alle halbe Sekunde prüft er sein Bannfeld (24 Blöcke, Config `flugbann.bannfeldRadius`): Fliegende verlieren den Flug, bekommen einen kurzen Bann (3 Sekunden, wird aufgefrischt, nicht verlängert). Seit 0.7.1 ohne Langsamen Fall. Freie Orte schützen auch hier. Ein Treffer vertreibt ihn: Er steigt auf und verschwindet. Ohne Flieger in 96 Blöcken zieht er nach einer Minute ab. 30 Leben, greift nie an. Drops: 1 bis 2 Wolkenhaut.
 > - **Wolkenhaut:** Seltsamer Trank + Wolkenhaut ergibt einen Trank des Langsamen Falls.
 > - **Gezeitenperle:** Zutat für den Gezeitenhelm und den Quallenhelm ([07-ausruestung.md](07-ausruestung.md)).
 > - Neue Familie Himmelsrochen (*Aerobatidae*, Lurche und Fische). Neue Blöcke: Falkennest (ohne Item, entsteht nur durch Sturmfalken) und Falkenei.
@@ -463,7 +509,7 @@ Jeder Eintrag beschreibt das Verhalten, die **Herausforderung**, die **Möglichk
 > **Ausrüstung aus 4b:** Wandler-Rüstung (Tarnung), Frostseiden-Rüstung und Frostbogen, Schattenstein (kurzer Teleport) und Kristallsplitter als Schmuck- und Besatzmaterial, siehe [07-ausruestung.md](07-ausruestung.md).
 >
 > Festlegungen in 4c (Startwerte, im Spiel nachjustierbar):
-> - **Sturmschwinge:** Sie jagt nur Spieler, die fliegen (wie der Windreißer), und lässt nicht los: Hat sie ein Ziel, verfolgt sie es bis 160 Blöcke weit und auch über Ringgrenzen hinweg, im Sturzflug schneller als ein sprintender Kreativflieger. Ihr Stoß macht 10 Schaden, gibt 30 Sekunden Flugbann (statt 15) und 8 Sekunden Langsamen Fall und schleudert das Ziel gut 2 Blöcke pro Tick von ihr weg und etwas nach oben. Danach steigt sie 3 bis 5 Sekunden auf und kreist, bevor sie wieder herabstößt. Landet die Beute oder fliegt sie über einen freien Ort (Ring 0, bewohnte Orte), greift sie nicht an, sondern kreist 10 Sekunden darüber. Hebt die Beute in der Zeit wieder ab, geht die Jagd weiter, sonst zieht sie ab. Spieler am Boden greift sie nie an, auch nicht, wenn sie getroffen wird. 80 Leben, Rüstung 6, wenig Rückstoß. Drops: Sturmschwingenfeder (25 %, nur wenn ein Spieler sie tötet, Plünderung erhöht die Chance), 1 bis 3 Windfedern, 2 bis 5 Federn. Heimatring 4, Grenze 2, im Herbst Vorstoß +0,3, einzeln, Spawngewicht 8 (Windreißer 10). Elite: Donnerschwinge.
+> - **Sturmschwinge** (Jagd seit 0.7.1 geändert, siehe [06-flugbann.md](06-flugbann.md), Abschnitt 11)**:** Sie jagt nur Spieler, die fliegen (wie der Windreißer), und lässt nicht los: Hat sie ein Ziel, verfolgt sie es bis 160 Blöcke weit und auch über Ringgrenzen hinweg, im Sturzflug schneller als ein sprintender Kreativflieger. Ihr Stoß macht 10 Schaden, gibt 30 Sekunden Flugbann (statt 15) und 8 Sekunden Langsamen Fall und schleudert das Ziel gut 2 Blöcke pro Tick von ihr weg und etwas nach oben. Danach steigt sie 3 bis 5 Sekunden auf und kreist, bevor sie wieder herabstößt. Landet die Beute oder fliegt sie über einen freien Ort (Ring 0, bewohnte Orte), greift sie nicht an, sondern kreist 10 Sekunden darüber. Hebt die Beute in der Zeit wieder ab, geht die Jagd weiter, sonst zieht sie ab. Spieler am Boden greift sie nie an, auch nicht, wenn sie getroffen wird. 80 Leben, Rüstung 6, wenig Rückstoß. Drops: Sturmschwingenfeder (25 %, nur wenn ein Spieler sie tötet, Plünderung erhöht die Chance), 1 bis 3 Windfedern, 2 bis 5 Federn. Heimatring 4, Grenze 2, im Herbst Vorstoß +0,3, einzeln, Spawngewicht 5 (Windreißer 10). Elite: Donnerschwinge.
 > - Neuer Gegenstand: Sturmschwingenfeder (selten). Die Verwendung ist offen.
 >
 > Die Festlegungen zu 4e stehen im Abschnitt „Fremdfürsten“.

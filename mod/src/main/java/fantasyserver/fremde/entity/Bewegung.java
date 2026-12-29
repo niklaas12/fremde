@@ -62,7 +62,12 @@ public final class Bewegung<T extends LivingEntity & GeoAnimatable> extends Anim
     public Bewegung(final T wesen, final int uebergang, final AnimationStateHandler<T> zustand)
     {
         // Erst ohne Uebergang: Sonst biegt sich ein neu erscheinendes Wesen sichtbar aus der Grundstellung in seine Haltung
-        super(wesen, "bewegung", 0, zustand);
+        super(wesen, "bewegung", 0, state -> {
+            // Frisst oder schlaeft es, geht das im Stehen vor
+            final Lebensweise.Tun tun = Lebensweise.tun(wesen);
+            return tun != Lebensweise.Tun.NICHTS && !state.isMoving() && state.getController() instanceof Bewegung<?> b && b.kennt(tun)
+                    ? state.setAndContinue(tun.anim) : zustand.handle(state);
+        });
         this.uebergang = uebergang;
         eigenart = Mth.frac(wesen.getId() * 0.618);
     }
@@ -73,6 +78,12 @@ public final class Bewegung<T extends LivingEntity & GeoAnimatable> extends Anim
     {
         this.haltung = haltung;
         super.process(modell, state, knochen, haltung, zeit, streng);
+    }
+
+    /** Hat das Modell diese Haltung? Ueber Tags kann ein Datenpaket sie auch Arten geben, die keine haben. */
+    private boolean kennt(final Lebensweise.Tun tun)
+    {
+        return lastModel != null && lastModel.getAnimation(animatable, tun.name) != null;
     }
 
     @Override

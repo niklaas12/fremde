@@ -44,19 +44,45 @@ public class StaerkeTests
     @GameTest(template = TEMPLATE)
     public static void ringbonusWerte(final GameTestHelper h)
     {
-        nah(h, Staerke.ringBonus(0, 0.1), 0.0, "Ring 0");
-        nah(h, Staerke.ringBonus(1, 0.1), 0.1, "Ring 1");
-        nah(h, Staerke.ringBonus(4, 0.1), 0.4, "Ring 4");
+        final java.util.List<Double> liste = java.util.List.of(0.0, 0.1, 0.3, 0.65, 1.1, 1.6);
+        nah(h, Staerke.ringBonus(0.9, liste), 0.0, "Heimatland");
+        nah(h, Staerke.ringBonus(1, liste), 0.1, "Beginn von Ring 1");
+        nah(h, Staerke.ringBonus(1.5, liste), 0.2, "Mitte von Ring 1");
+        nah(h, Staerke.ringBonus(4, liste), 1.1, "Beginn von Ring 4");
+        nah(h, Staerke.ringBonus(4.5, liste), 1.35, "tief in Ring 4");
+        double vorher = 0;
+        double sprung = 0;
+        for (int i = 1; i <= 5; i++)
+        {
+            final double b = Staerke.ringBonus(Math.min(4.999, i), fantasyserver.fremde.Config.RINGE_LEBEN.get());
+            h.assertTrue(b - vorher >= sprung - 0.01, "nach aussen immer schneller, Ring " + i);
+            sprung = b - vorher;
+            vorher = b;
+        }
+        final Mob fern = h.spawn(FremdeEntities.GLUTWURM.get(), 2, 2, 4);
+        final double grund = fern.getMaxHealth();
+        Staerke.ringBonusAnwenden(fern, 4);
+        nah(h, fern.getMaxHealth() / grund, 1.55, "wer in Ring 4 zuhause ist, bekommt die Haelfte");
+        fern.discard();
+        final Mob drache = h.spawn(FremdeEntities.ERDDRACHE.get(), 2, 2, 4);
+        nah(h, Staerke.heimatAnteil(drache), 0.5, "echte Drachen sind in Ring 4 zuhause");
+        drache.discard();
+        final Mob schnecke = h.spawn(FremdeEntities.ECHOSCHNECKE.get(), 2, 2, 4);
+        nah(h, Staerke.heimatAnteil(schnecke), 0.5, "seltene Arten in ihrem innersten Ring");
+        schnecke.discard();
+        final Mob fuchs = h.spawn(FremdeEntities.DUENENFUCHS.get(), 2, 2, 4);
+        nah(h, Staerke.heimatAnteil(fuchs), 0.8, "auch weiter innen");
+        fuchs.discard();
         final Mob dorn = h.spawn(FremdeEntities.DORNLING.get(), 2, 2, 2);
         Staerke.ringBonusAnwenden(dorn, 3);
-        nah(h, dorn.getMaxHealth(), 12 * 1.3, "Dornling Ring 3: Leben");
+        nah(h, dorn.getMaxHealth(), 12 * 1.65, "Dornling Ring 3: Leben");
         nah(h, dorn.getHealth(), dorn.getMaxHealth(), "Leben aufgefuellt");
-        nah(h, dorn.getAttributeValue(Attributes.ATTACK_DAMAGE), 3 * 1.3, "Dornling Ring 3: Schaden");
+        nah(h, dorn.getAttributeValue(Attributes.ATTACK_DAMAGE), 3 * 1.5, "Dornling Ring 3: Schaden");
         Staerke.ringBonusAnwenden(dorn, 3);
-        nah(h, dorn.getMaxHealth(), 12 * 1.3, "zweimal anwenden stapelt nicht");
+        nah(h, dorn.getMaxHealth(), 12 * 1.65, "zweimal anwenden stapelt nicht");
         final Mob bock = h.spawn(FremdeEntities.MOOSBOCK.get(), 4, 2, 2);
         Staerke.ringBonusAnwenden(bock, 2);
-        nah(h, bock.getMaxHealth(), 14 * 1.2, "Moosbock ohne Angriffswert: nur Leben");
+        nah(h, bock.getMaxHealth(), 14 * 1.3, "Moosbock ohne Angriffswert: nur Leben");
         h.succeed();
     }
 

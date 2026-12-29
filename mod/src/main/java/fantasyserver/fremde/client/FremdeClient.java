@@ -268,6 +268,14 @@ public final class FremdeClient
         }, fantasyserver.fremde.drache.Erstgeborene.URSCHUPPE.get());
     }
 
+    @SubscribeEvent
+    public static void teilchen(final net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event)
+    {
+        event.registerSpriteSet(fantasyserver.fremde.drache.Odem.FLAMME.get(), OdemPartikel.Macher::new);
+        event.registerSpriteSet(fantasyserver.fremde.drache.Odem.WOLKE.get(), OdemPartikel.Macher::new);
+        event.registerSpriteSet(fantasyserver.fremde.drache.Odem.GLANZ.get(), OdemPartikel.Macher::new);
+    }
+
     /** Blickfeld zoomt beim Ziehen wie beim Vanilla-Bogen. */
     @SubscribeEvent
     public static void blickfeld(final net.neoforged.neoforge.client.event.ComputeFovModifierEvent event)

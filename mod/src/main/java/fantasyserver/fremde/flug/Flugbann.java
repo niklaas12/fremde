@@ -23,7 +23,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -55,8 +54,7 @@ import java.util.UUID;
  *     <li><b>Himmelsjaeger</b> sind Wesen mit {@code "orte": ["himmel"]}: Der normale Spawner laesst sie aus, hier gelten
  *     Wanderung, Biom und Jahreszeit wie bei allen Wesen. Eigene Obergrenze {@code capSpieler}.</li>
  *     <li><b>Der Bann</b> (Effekt {@link FremdeEffekte#FLUGBANN}) schaltet das Flug-Attribut ab, beendet jeden Tick den
- *     Flug ({@link #durchsetzen}) und gibt beim Treffer Langsamen Fall: Der Bann holt herunter, er toetet nicht. Wer nach dem Langsamen
- *     Fall noch hoch in der Luft ist, sinkt deshalb sanft weiter ({@link #sanftWeiter}).</li>
+ *     Flug ({@link #durchsetzen}). Nichts bremst den Sturz (User, 2026-12-29).</li>
  *     <li>Greifvoegel jagen nicht mehr aus dem Nichts: Sie haben einen Horst und verteidigen ihn ({@link Horste}). Aus der Flugzeit
  *     kommt nur noch der Wolkenrochen.</li>
  *     <li>Nach einer Jagd ist {@code jagdpauseSekunden} lang Ruhe.</li>
@@ -68,16 +66,10 @@ public final class Flugbann
 {
     /** Abstand zwischen zwei Jagdversuchen, sobald genug Flugzeit gesammelt ist. */
     public static final int VERSUCH_TICKS = 100;
-    /** Langsamer Fall nach einem Treffer. */
-    public static final int LANGSAMER_FALL_TICKS = 160;
     public static final String ORT_HIMMEL = "himmel";
     /** Bann im Bannfeld des Wolkenrochens: wird aufgefrischt, solange man im Feld fliegt, und endet kurz danach. */
     public static final int BANNFELD_TICKS = 60;
     private static final int PRUEF_TICKS = 20;
-    /** So viele Ticks vor dem Ende des Langsamen Falls wird geprueft, ob er weiter noetig ist. */
-    private static final int FALL_REST = 20;
-    /** Aus dieser Hoehe tut ein Sturz noch nichts. */
-    private static final int STURZ_FREI = 3;
     /** Ab diesem Himmelslicht gilt ein Ort als im Freien. Hoehleneingaenge, Baeume und Vordaecher zaehlen noch dazu. */
     private static final int LICHT_FREI = 8;
 
@@ -278,6 +270,7 @@ public final class Flugbann
     public static void zuruecksetzen()
     {
         ZUSTAND.clear();
+        Horste.zuruecksetzen();
         ticks = 0;
     }
 
@@ -462,7 +455,7 @@ public final class Flugbann
     // ---------------------------------------------------------------- Der Bann
 
     /**
-     * Trifft einen Spieler mit dem Flugbann: verlaengert einen laufenden Bann, gibt Langsamen Fall und beendet den Flug sofort.
+     * Trifft einen Spieler mit dem Flugbann: verlaengert einen laufenden Bann und beendet den Flug sofort.
      */
     public static void bannen(final LivingEntity ziel, final int sekunden)
     {
@@ -470,7 +463,6 @@ public final class Flugbann
         final int dauer = neueDauer(alt == null ? 0 : alt.getDuration(), sekunden * 20);
         // Eine laengere Dauer ersetzt die laufende (MobEffectInstance.update)
         ziel.addEffect(new MobEffectInstance(FremdeEffekte.FLUGBANN, dauer, 0, false, false, true));
-        ziel.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, LANGSAMER_FALL_TICKS, 0, false, false, true));
         if (ziel instanceof Player spieler)
         {
             if (spieler instanceof ServerPlayer p)
@@ -510,7 +502,7 @@ public final class Flugbann
     }
 
     /**
-     * Bann im Bannfeld: frischt Flugbann und Langsamen Fall auf {@link #BANNFELD_TICKS} auf (ohne sie zu verlaengern)
+     * Bann im Bannfeld: frischt den Flugbann auf {@link #BANNFELD_TICKS} auf (ohne ihn zu verlaengern)
      * und beendet den Flug.
      */
     public static void bannfeld(final Player spieler)
@@ -519,11 +511,6 @@ public final class Flugbann
         if (bann == null || bann.getDuration() < BANNFELD_TICKS)
         {
             spieler.addEffect(new MobEffectInstance(FremdeEffekte.FLUGBANN, BANNFELD_TICKS, 0, false, false, true));
-        }
-        final MobEffectInstance fall = spieler.getEffect(MobEffects.SLOW_FALLING);
-        if (fall == null || fall.getDuration() < LANGSAMER_FALL_TICKS)
-        {
-            spieler.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, LANGSAMER_FALL_TICKS, 0, false, false, true));
         }
         if (spieler instanceof ServerPlayer p)
         {
@@ -556,26 +543,6 @@ public final class Flugbann
             spieler.stopFallFlying();
             beendet = true;
         }
-        sanftWeiter(spieler);
         return beendet;
-    }
-
-    /**
-     * Der Langsame Fall nach einem Treffer reicht fuer gut 50 Bloecke. Wer hoeher getroffen wurde, stuerzte danach zu Tode, noch waehrend
-     * der Bann wirkt. Deshalb laeuft er weiter, solange der Gebannte noch hoch in der Luft ist.
-     */
-    private static void sanftWeiter(final Player spieler)
-    {
-        final MobEffectInstance fall = spieler.getEffect(MobEffects.SLOW_FALLING);
-        if (fall == null || fall.isInfiniteDuration() || fall.getDuration() > FALL_REST || spieler.onGround() || spieler.isInWater()
-                || !spieler.hasEffect(FremdeEffekte.FLUGBANN))
-        {
-            return;
-        }
-        final int boden = spieler.level().getHeight(Heightmap.Types.MOTION_BLOCKING, spieler.getBlockX(), spieler.getBlockZ());
-        if (spieler.getY() - boden > STURZ_FREI)
-        {
-            spieler.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, BANNFELD_TICKS, 0, false, false, true));
-        }
     }
 }

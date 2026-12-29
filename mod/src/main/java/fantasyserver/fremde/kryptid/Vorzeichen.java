@@ -276,7 +276,8 @@ public final class Vorzeichen
             final BlockPos p = new BlockPos(block.getX(), WilderJaeger.boden(level, start.x, start.z), block.getZ());
             if (!(Spawner.spawne(level, FremdeEntities.WILDER_JAEGER.get(), p, MobSpawnType.EVENT) instanceof WilderJaeger j))
             {
-                return null;
+                // Verbaut: naeher heran versuchen
+                continue;
             }
             j.setPos(start.x, p.getY(), start.z);
             j.reite(richtung, vor + WilderJaeger.STRECKE / 2);

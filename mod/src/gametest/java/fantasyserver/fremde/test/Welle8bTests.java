@@ -10,6 +10,7 @@ import fantasyserver.fremde.drache.Drachenherz;
 import fantasyserver.fremde.drache.Drachenstufe;
 import fantasyserver.fremde.drache.EigeneDrachen;
 import fantasyserver.fremde.drache.Zureiten;
+import fantasyserver.fremde.entity.EchterDrache;
 import fantasyserver.fremde.entity.Erddrache;
 import fantasyserver.fremde.entity.FremdeEntities;
 import fantasyserver.fremde.entity.Jungdrache;
@@ -38,6 +39,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BiConsumer;
 
 import static fantasyserver.fremde.test.TestHilfe.abbauen;
@@ -191,7 +194,7 @@ public class Welle8bTests
             final Jungdrache mein = l.getEntitiesOfClass(Jungdrache.class, new AABB(p).inflate(R)).getFirst();
             h.assertTrue(mein.isOwnedBy(s) && mein.element() == Drachenelement.ERDE && !mein.ausEi() && !mein.schluepfling() && mein.stufe() == Drachenstufe.JUNG, "der eigene");
             h.assertFalse(s.getInventory().contains(new ItemStack(FremdeItems.DRACHENZAUMZEUG.get())), "Zaumzeug verbraucht");
-            h.assertFalse(EigeneDrachen.platz(s), "kein zweiter");
+            h.assertTrue(EigeneDrachen.platz(s), "ein zweiter ist moeglich");
             fertig(h, p, s);
         });
     }
@@ -208,7 +211,16 @@ public class Welle8bTests
             h.assertTrue(d.schluepfling() && d.element() == Drachenelement.ERDE && d.isOwnedBy(s), "Erdschluepfling");
             l.setBlock(p, FremdeItems.DRACHENEI.get().defaultBlockState(), 2);
             l.setBlock(p.east(), Blocks.CAMPFIRE.defaultBlockState(), 2);
-            h.assertFalse(DracheneiBlock.brueten(l, p, l.getBlockState(p)), "wer schon einen hat, brueten nicht");
+            Config.DRACHE_JE_SPIELER.set(1);
+            try
+            {
+                h.assertFalse(DracheneiBlock.brueten(l, p, l.getBlockState(p)), "mit Grenze 1 bruetet kein zweites");
+            }
+            finally
+            {
+                Config.DRACHE_JE_SPIELER.set(0);
+            }
+            h.assertTrue(DracheneiBlock.brueten(l, p, l.getBlockState(p)), "ohne Grenze bruetet auch das zweite");
             final Schuppenaeltester alt = starr(h, FremdeEntities.SCHUPPENAELTESTER.get(), p.south(4));
             final var angebot = alt.getOffers().stream().filter(o -> o.getResult().is(FremdeItems.ERDDRACHENEI_ITEM.get())).findFirst().orElseThrow();
             h.assertTrue(angebot.satisfiedBy(herz(Drachenelement.ERDE, Drachenstufe.ALT), ItemStack.EMPTY), "Herz eines alten Erddrachen");
@@ -312,6 +324,51 @@ public class Welle8bTests
         });
     }
 
+    /** Beliebig viele, aus dem Ei und bezwungen. Sie tun einander nichts, und eine Grenze in der Config gilt fuer beide Wege. */
+    @GameTest(template = TEMPLATE, batch = "welle8b_viele", timeoutTicks = 300)
+    public static void beliebigVieleDrachen(final GameTestHelper h)
+    {
+        mitSpieler(h, (p, s) -> {
+            final ServerLevel l = h.getLevel();
+            final EigeneDrachen alle = EigeneDrachen.get(l.getServer());
+            alle.vergiss(s.getUUID());
+            h.assertTrue(Config.DRACHE_JE_SPIELER.getDefault() == 0, "ab Werk keine Grenze");
+            final List<Jungdrache> meine = new ArrayList<>();
+            for (int i = 0; i < 3; i++)
+            {
+                l.setBlock(p, FremdeItems.DRACHENEI.get().defaultBlockState(), 2);
+                meine.add(DracheneiBlock.schluepfen(l, p, s, Drachenelement.FEUER));
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                final EchterDrache wild = starr(h, FremdeEntities.ERDDRACHE.get(), p);
+                wild.setzeStufe(Drachenstufe.JUNG);
+                wild.setHealth(wild.getMaxHealth() * 0.2f);
+                Config.DRACHE_JE_SPIELER.set(3 + i);
+                try
+                {
+                    h.assertTrue("drache.fremde.voll".equals(Zureiten.hindernis(wild, s)), "Grenze " + (3 + i) + " erreicht");
+                }
+                finally
+                {
+                    Config.DRACHE_JE_SPIELER.set(0);
+                }
+                final Zureiten ritt = Zureiten.beginne(wild, s);
+                h.assertTrue(ritt != null, "auch der naechste laesst sich zaehmen");
+                meine.add(ritt.gewonnen(l));
+            }
+            h.assertTrue(alle.anzahl(s.getUUID()) == 5 && meine.stream().allMatch(d -> d.isAlive() && d.isOwnedBy(s)), "fuenf eigene: " + alle.anzahl(s.getUUID()));
+            for (final Jungdrache a : meine)
+            {
+                h.assertTrue(meine.stream().noneMatch(b -> a.trifft(b) || a.wantsToAttack(b, s)), "sie tun einander nichts");
+            }
+            alle.streiche(meine.getFirst().getUUID());
+            h.assertTrue(alle.anzahl(s.getUUID()) == 4, "einen freilassen laesst die anderen");
+            meine.forEach(Jungdrache::discard);
+            fertig(h, p, s);
+        });
+    }
+
     /** Er faellt, ruht und kehrt mit Stufe und Gepaeck zurueck. */
     @GameTest(template = TEMPLATE, batch = "welle8b_tod", timeoutTicks = 400)
     public static void kehrtZurueck(final GameTestHelper h)
@@ -326,7 +383,7 @@ public class Welle8bTests
             final EigeneDrachen alle = EigeneDrachen.get(l.getServer());
             final long heute = FremdeDaten.get(l.getServer()).spieltag();
             d.kill();
-            h.assertTrue(d.isDeadOrDying() && alle.ruht(d.getUUID()) && !EigeneDrachen.platz(s), "ruht und zaehlt weiter");
+            h.assertTrue(d.isDeadOrDying() && alle.ruht(d.getUUID()) && alle.anzahl(s.getUUID()) == 1, "ruht und zaehlt weiter");
             d.discard();
             s.setOnGround(true);
             h.startSequence().thenWaitUntil(() -> TestHilfe.lichtDa(h, l.canSeeSky(s.blockPosition()), "noch kein Himmel")).thenExecute(() -> {

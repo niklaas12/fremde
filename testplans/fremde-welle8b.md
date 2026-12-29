@@ -4,7 +4,7 @@
 
 **Vorbereitung:** Testwelt mit OP-Rechten, nicht der Live-Server, Schwierigkeit „Normal“. Die Mod-Datei `fremde-1.21.1-0.1.0.jar` liegt im Ordner `mods`. Alle Tests im **Überlebensmodus** (`/gamemode survival`), weit weg von Dörfern und eigenen Bauten: `/tp @s 5000 100 0`.
 
-**Abkürzung:** `/fremde drache feuer erwachsen` gibt einem einen fertigen Drachen. Man darf nur einen haben. Vor jedem neuen Weg zum Drachen deshalb `/fremde drache vergessen` eingeben.
+**Abkürzung:** `/fremde drache feuer erwachsen` gibt einem einen fertigen Drachen. Seit 0.5.1 darf man beliebig viele haben.
 
 ## Tests
 
@@ -26,7 +26,7 @@
 
 - [ ] Das Ei bekommt Risse, dann schlüpft ein kleiner Drache des passenden Elements und folgt einem
 - [ ] Das Feuerei ohne Feuer und das Erdei an der Oberfläche brüten nicht
-- [ ] Hat man schon einen Drachen, brütet kein weiteres Ei
+- [ ] Hat man schon einen Drachen, brütet auch ein weiteres Ei
 - [ ] Danach zurückstellen: `/gamerule randomTickSpeed 3`
 
 ☐ OK  ☐ Nicht OK — Bemerkung: ______________________________

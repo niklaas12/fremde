@@ -29,9 +29,11 @@ import java.util.Comparator;
 /**
  * Windreisser (Wildnis, Himmelsjaeger, docs/fremde/06-flugbann.md). Schlanker grauweisser Falke mit sichelfoermigen Schwingen.
  * <ul>
- *     <li>Jagt nur Fliegende ({@link Flugbann#beute}). Kreist ueber dem Ziel und stoesst herab; jeder Treffer gibt Flugbann.</li>
- *     <li>Am Boden greift er nie an. Ohne Beute kreist er noch {@link #GEDULD} Ticks (so lange, wie ein Bann dauert) und
- *     zieht dann nach oben ab.</li>
+ *     <li>Jagt nur Fliegende ({@link Flugbann#beute}). Kreist ueber dem Ziel und stoesst herab; ein Treffer gibt
+ *     Flugbann. Danach dreht er ab und laesst den Getroffenen {@link Horst#RUHE_TICKS} Ticks lang in Ruhe.</li>
+ *     <li>Am Boden greift er von sich aus nie an: Wer landet, ist vergessen, und er zieht nach oben ab. Findet er gar keine Beute, kreist er vorher noch
+ *     {@link #GEDULD} Ticks.</li>
+ *     <li>Wer ihn angreift, hat einen Kampf ({@link Horst#zuernen}): Dann dreht er nicht ab und verfolgt ihn auch zu Fuss.</li>
  *     <li>Hat er einen Horst ({@link Horst}), bleibt er dort und verteidigt ihn, dicht am Nest auch gegen Fussgaenger.</li>
  *     <li>Wenig Leben, aber schnell und schwer zu treffen: Geschossen weicht er mit {@link #AUSWEICHEN} aus.</li>
  *     <li>Drops: Windfedern.</li>
@@ -118,7 +120,13 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Horst.
             stossPause--;
         }
         LivingEntity ziel = getTarget();
-        if (ziel instanceof Player p && !horst.jagt(p) || ziel != null && !ziel.isAlive())
+        if (ziel instanceof Player p && (horst.gelandet(p) || !horst.jagt(p)))
+        {
+            setTarget(null);
+            abdrehen();
+            ziel = null;
+        }
+        else if (ziel != null && !ziel.isAlive())
         {
             setTarget(null);
             ziel = null;
@@ -135,7 +143,11 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Horst.
         if (ziel == null && horst.nest() != null)
         {
             anker = Vec3.atBottomCenterOf(horst.nest());
-            kreisen(anker, KREIS_RADIUS, KREIS_HOEHE + 2, 0.7);
+            if (stossPause <= 0 && (horst.jagen() || horst.nachtruhe()))
+            {
+                return;
+            }
+            kreisen(anker, KREIS_RADIUS, KREIS_HOEHE + 2, stossPause > 0 ? 1.3 : 0.7);
             return;
         }
         if (ziel == null)
@@ -169,6 +181,13 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Horst.
         }
     }
 
+    /** Die Jagd ist vorbei: Mit Horst kehrt er dorthin zurueck, sonst zieht er gleich ab. */
+    private void abdrehen()
+    {
+        anker = position();
+        ohneZiel = GEDULD;
+    }
+
     private void kreisen(final Vec3 mitte, final double radius, final double hoehe, final double tempo)
     {
         winkel += 0.07;
@@ -188,7 +207,8 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Horst.
     }
 
     /**
-     * Ein Stoss: Schaden, und Fliegende verlieren mit dem Flugbann den Flug. Danach steigt er wieder auf.
+     * Ein Stoss: Schaden, und Fliegende verlieren mit dem Flugbann den Flug. Danach dreht er ab, ausser der
+     * Getroffene hat ihn angegriffen.
      *
      * @return ob getroffen
      */
@@ -202,6 +222,10 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Horst.
         {
             Flugbann.bannen(ziel);
             setDeltaMovement(getDeltaMovement().scale(-0.4).add(0, 0.6, 0));
+            if (ziel instanceof Player p && horst.getroffen(p))
+            {
+                abdrehen();
+            }
         }
         return getroffen;
     }
@@ -214,23 +238,24 @@ public class Windreisser extends NeutralesWesen implements Himmelsjaeger, Horst.
             // Weicht mit einem Schwenk zur Seite aus
             final Vec3 seite = getLookAngle().cross(new Vec3(0, 1, 0)).normalize().scale(getRandom().nextBoolean() ? 0.8 : -0.8);
             setDeltaMovement(getDeltaMovement().add(seite));
+            // Auch ein Schuss, dem er ausweicht, ist ein Angriff
+            if (quelle.getEntity() instanceof Player p)
+            {
+                horst.zuernen(p);
+            }
             return false;
         }
         return super.hurt(quelle, menge);
     }
 
-    /** Wird er von einem Fliegenden getroffen, nimmt er ihn sofort ins Ziel. Spieler am Boden greift er nie an. */
+    /** Wer ihn angreift, hat einen Kampf, in der Luft wie am Boden. */
     @Override
     public void setLastHurtByMob(final LivingEntity angreifer)
     {
         super.setLastHurtByMob(angreifer);
-        if (angreifer instanceof Player p && horst.nest() != null)
+        if (angreifer instanceof Player p)
         {
             horst.zuernen(p);
-        }
-        else if (angreifer instanceof Player p && Flugbann.beute(p))
-        {
-            setTarget(p);
         }
     }
 

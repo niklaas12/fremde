@@ -9,9 +9,9 @@ import net.minecraft.util.StringRepresentable;
  */
 public enum Drachenstufe implements StringRepresentable
 {
-    /** Streift umher, kurzer Odem, kein Flug, flieht schwer verletzt. */
+    /** Streift umher, kurzer Odem, fliegt im Kampf, flieht schwer verletzt zu Fuss. */
     JUNG(220, 9, 0.7, 100),
-    /** Hort, voller Odem, Flug und Sturzangriff. */
+    /** Hort, voller Odem. */
     ERWACHSEN(300, 12, 1.2, 200),
     /** Dazu das Elementarfeld. */
     ALT(450, 15, 1.5, 350),

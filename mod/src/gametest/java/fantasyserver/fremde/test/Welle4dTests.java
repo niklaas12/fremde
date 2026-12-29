@@ -323,7 +323,7 @@ public class Welle4dTests
         final Sternling zweiter = setze(h, FremdeEntities.STERNLING.get(), p);
         zweiter.setCustomName(Component.literal("Zweiter Teststern"));
         fantasyserver.fremde.bestiarium.Art.alle().forEach(a -> Bestiarium.wissen(s).setze(a.id(),
-                new BestiariumWissen.Eintrag(1, BestiariumWissen.GESICHTET)));
+                new BestiariumWissen.Eintrag(1, BestiariumWissen.GESICHTET, 0)));
         s.getInventory().clearContent();
         h.assertTrue(zweiter.wuensche(s), "zweiter Wunsch");
         zweiter.discard();

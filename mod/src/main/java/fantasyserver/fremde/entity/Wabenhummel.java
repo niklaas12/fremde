@@ -21,6 +21,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
@@ -31,18 +32,25 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.constant.DefaultAnimations;
 
 import java.util.EnumSet;
+import java.util.UUID;
 
 /**
  * Wabenhummel (Wildnis, neutral, Schwarm). Grosse, pelzige Hummeln, die Blumen anfliegen. Gereizt sticht der ganze
  * Schwarm (kurz Gift).
  * <ul>
+ *     <li>Wer eine schlaegt, hat alle im Umkreis von {@link #SCHWARM_WEITE} Bloecken gegen sich, auch wenn die erste sofort stirbt. Sie
+ *     zuernen {@link #ZORN_TICKS} Ticks, jeder weitere Schlag beginnt die Zeit neu.</li>
  *     <li>Mit Dornenbluete gefuettert, laesst eine Hummel Fremdhonig fallen. Danach ist sie eine Weile satt.</li>
  * </ul>
  */
 public class Wabenhummel extends NeutralesWesen
 {
     public static final int SATT_TICKS = 2400;
+    public static final double SCHWARM_WEITE = 32;
+    public static final int ZORN_TICKS = 600;
     private int satt;
+    private int zorn;
+    private UUID gegen;
 
     public Wabenhummel(final EntityType<? extends Wabenhummel> type, final Level level)
     {
@@ -71,6 +79,8 @@ public class Wabenhummel extends NeutralesWesen
     protected void registerGoals()
     {
         super.registerGoals();
+        // Zornig schneller, als ein Spieler rennt
+        goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.7, true));
         goalSelector.addGoal(4, new BlumenGoal());
         goalSelector.addGoal(6, new Vogelflug.Umherflattern(this, 60));
     }
@@ -127,6 +137,54 @@ public class Wabenhummel extends NeutralesWesen
         if (satt > 0)
         {
             satt--;
+        }
+        if (zorn > 0)
+        {
+            zuernen((ServerLevel) level());
+        }
+    }
+
+    // ---------------------------------------------------------------- Schwarm
+
+    /** Der Ruf des Schwarms haengt am Treffer, nicht am Ziel-Goal: Das laeuft nicht mehr, wenn die erste Hummel an ihm stirbt. */
+    @Override
+    public boolean hurt(final DamageSource quelle, final float menge)
+    {
+        final boolean getroffen = super.hurt(quelle, menge);
+        if (getroffen && level() instanceof ServerLevel sl && quelle.getEntity() instanceof LivingEntity wer && !(wer instanceof Wabenhummel))
+        {
+            sl.getEntitiesOfClass(Wabenhummel.class, getBoundingBox().inflate(SCHWARM_WEITE, SCHWARM_WEITE / 2, SCHWARM_WEITE), Wabenhummel::isAlive).forEach(h -> h.reize(wer));
+        }
+        return getroffen;
+    }
+
+    private void reize(final LivingEntity wer)
+    {
+        if (canAttack(wer))
+        {
+            zorn = ZORN_TICKS;
+            gegen = wer.getUUID();
+            setTarget(wer);
+        }
+    }
+
+    public boolean zornig()
+    {
+        return zorn > 0;
+    }
+
+    /** Verliert sie ihn kurz, sucht sie ihn wieder. Nach dem Zorn ist alles vergessen. */
+    private void zuernen(final ServerLevel level)
+    {
+        final LivingEntity wer = level.getEntity(gegen) instanceof LivingEntity l ? l : null;
+        if (--zorn == 0 || wer == null || !wer.isAlive())
+        {
+            zorn = 0;
+            Ziele.vergessen(this);
+        }
+        else if (getTarget() == null && zorn % 10 == 0 && distanceTo(wer) < SCHWARM_WEITE && canAttack(wer))
+        {
+            setTarget(wer);
         }
     }
 

@@ -238,8 +238,11 @@ public class Welle6bTests
             }).thenWaitUntil(() -> h.assertTrue(!j[0].isAlive(), "zweiter Ritt endet")).thenExecute(() -> {
                 h.assertTrue(!s.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && s.getHealth() == s.getMaxHealth(), "am Kreuzstumpf sicher: " + s.getHealth() + " " + s.getActiveEffects());
                 h.assertTrue(zweites[0].isAlive(), "Holzweibel am Kreuzstumpf sicher");
-                final WilderJaeger k = Vorzeichen.reite(l, Vec3.atBottomCenterOf(p), new Vec3(0, 0, 1));
-                h.assertTrue(k != null && k.reitet() && k.getZ() < p.getZ() - 30, "Ereignis beginnt vor dem Spieler");
+                // Der Beginn liegt ausserhalb der Plattform: Je nach Lage im Testfeld steht dort die Kiste eines anderen Tests
+                final Vec3 mitte = Vec3.atBottomCenterOf(p);
+                final WilderJaeger k = java.util.stream.Stream.of(new Vec3(0, 0, 1), new Vec3(1, 0, 0), new Vec3(0, 0, -1), new Vec3(-1, 0, 0), new Vec3(0.8, 0, 0.6), new Vec3(0.6, 0, -0.8))
+                        .map(r -> Vorzeichen.reite(l, mitte, r)).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+                h.assertTrue(k != null && k.reitet() && k.position().subtract(mitte).horizontalDistance() > 30, "Ereignis beginnt vor dem Spieler: " + (k == null ? null : k.position().subtract(mitte)));
                 k.ende();
                 weg(h, s);
                 abbauen(h, p, 12, 6);

@@ -95,13 +95,12 @@ public class Welle4cTests
             h.assertTrue(g == 0, "Normaler Spawner nimmt die Sturmschwinge nicht (" + lage + ")");
         }
 
-        // Spieler am Boden nimmt sie nie ins Ziel, auch nicht, wenn er sie trifft
+        // Spieler am Boden jagt sie von sich aus nie
         final Sturmschwinge s = setze(h, FremdeEntities.STURMSCHWINGE.get(), h.absolutePos(new BlockPos(1, 360, 1)));
         h.assertTrue(s instanceof Himmelsjaeger, "Zaehlt zu den Himmelsjaegern (eigene Obergrenze)");
         final FakePlayer boden = flieger(h, "sturmtest_boden");
         boden.getAbilities().flying = false;
-        s.setLastHurtByMob(boden);
-        h.assertTrue(s.getTarget() == null, "Am Boden kein Ziel");
+        h.assertFalse(s.horst().jagt(boden), "Am Boden kein Ziel");
         s.discard();
         abmelden(boden);
         h.succeed();
@@ -119,7 +118,7 @@ public class Welle4cTests
         final var bann = ziel.getEffect(FremdeEffekte.FLUGBANN);
         h.assertTrue(bann != null && bann.getDuration() >= (Sturmschwinge.BANN_SEKUNDEN - 1) * 20,
                 "30 Sekunden Flugbann: " + (bann == null ? 0 : bann.getDuration()));
-        h.assertTrue(ziel.hasEffect(MobEffects.SLOW_FALLING), "Langsamer Fall statt Absturz");
+        h.assertFalse(ziel.hasEffect(MobEffects.SLOW_FALLING), "Kein Langsamer Fall");
         final Vec3 v = ziel.getDeltaMovement();
         h.assertTrue(v.z > 1.0 && v.y > 0, "Zurueckgeschleudert, weg von ihr: " + v);
         h.assertTrue(s.stossPause() > 0, "Nach dem Stoss steigt sie wieder auf");
@@ -128,7 +127,7 @@ public class Welle4cTests
         h.succeed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 320)
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void verfolgtBisZurLandung(final GameTestHelper h)
     {
         final BlockPos p = h.absolutePos(new BlockPos(1, 368, 1));
@@ -157,25 +156,15 @@ public class Welle4cTests
             beute.moveTo(p.getX() + 10.5, p.getY(), p.getZ() + 0.5);
             beute.getAbilities().flying = false;
         });
-        h.runAfterDelay(30, () -> {
-            h.assertTrue(s.getTarget() == beute && s.warten() > 0, "Gelandet: Sie wartet und kreist (" + s.warten() + ")");
+        h.runAfterDelay(13, () -> {
+            h.assertTrue(s.getTarget() == null, "Gelandet: Sie vergisst ihn sofort");
+            h.assertFalse(s.ziehtAb(), "Eine mit Namensschild bleibt");
             h.assertFalse(beute.hasEffect(FremdeEffekte.FLUGBANN), "Wer am Boden ist, wird nicht angegriffen");
-            // Wieder abheben: Die Jagd geht weiter
-            beute.getAbilities().flying = true;
-        });
-        h.runAfterDelay(33, () -> {
-            h.assertTrue(s.getTarget() == beute && s.warten() == 0, "Hebt die Beute wieder ab, jagt sie weiter");
-            beute.removeAllEffects();
-            beute.getAbilities().flying = false;
-        });
-        h.runAfterDelay(33 + Sturmschwinge.WARTEN + 10, () -> {
-            h.assertTrue(s.getTarget() == null, "Nach der Wartezeit laesst sie ab. Stand: ziel=" + s.getTarget() + " beute=" + (s.getTarget() == beute) + " warten=" + s.warten() + " fliegt=" + beute.getAbilities().flying + " mayfly=" + beute.getAbilities().mayfly + " istBeute=" + Flugbann.beute(beute));
-            h.assertFalse(beute.hasEffect(FremdeEffekte.FLUGBANN), "Kein Angriff am Boden");
             s.setTarget(beute);
             beute.moveTo(p.getX() + Sturmschwinge.VERFOLGWEITE + 60, p.getY(), p.getZ());
             beute.getAbilities().flying = true;
         });
-        h.runAfterDelay(33 + Sturmschwinge.WARTEN + 13, () -> {
+        h.runAfterDelay(16, () -> {
             h.assertTrue(s.getTarget() == null, "Ausser Verfolgweite laesst sie ab");
             s.discard();
             abmelden(beute);

@@ -23,7 +23,7 @@
 **Wo:** Ring 4, in der Luft — **Weg dorthin:** abheben, in der Luft `/fremde spawn fremde:sturmschwinge`, dann etwa 30 Blöcke wegfliegen
 
 - [ ] Sie kreist kurz und stößt dann herab
-- [ ] Nach einem Treffer endet der Flug, man wird ein gutes Stück weggeschleudert und sinkt dann langsam zu Boden (Langsamer Fall), ohne Fallschaden
+- [ ] Nach einem Treffer endet der Flug, man wird ein gutes Stück weggeschleudert und stürzt dann zu Boden, seit 0.7.1 ohne Langsamen Fall
 - [ ] Der Effekt „Flugbann“ läuft etwa 30 Sekunden (doppelt so lange wie nach einem Windreißer)
 - [ ] Der Treffer tut weh (etwa 5 Herzen ohne Rüstung)
 

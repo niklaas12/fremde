@@ -1,5 +1,9 @@
 package fantasyserver.fremde.flug;
 
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.minecraft.world.level.Level;
+import net.minecraft.resources.ResourceKey;
+import java.util.ArrayList;
 import fantasyserver.fremde.Config;
 import fantasyserver.fremde.entity.FremdeEntities;
 import fantasyserver.fremde.inhalt.FremdeItems;
@@ -42,6 +46,14 @@ public final class Horste
     private static final int HORST_ABSTAND = 72;
     private static final int PROBEN = 14;
     private static final double SPIELER_RUHE = 48;
+    /** So weit um einen gestoerten Horst entsteht eine Weile kein neuer ({@code flugbann.horstPauseMinuten}). */
+    public static final int PAUSE_WEITE = 128;
+
+    private record Pause(ResourceKey<Level> welt, BlockPos ort, long bis)
+    {
+    }
+
+    private static final List<Pause> PAUSEN = new ArrayList<>();
 
     private Horste()
     {
@@ -111,12 +123,40 @@ public final class Horste
                 continue;
             }
             final BlockPos p = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, new BlockPos(x, 0, z));
-            if ((bester == null || p.getY() > bester.getY()) && geeignet(level, p) && andere.stream().noneMatch(n -> n.closerThan(p, HORST_ABSTAND)))
+            if ((bester == null || p.getY() > bester.getY()) && geeignet(level, p) && andere.stream().noneMatch(n -> n.closerThan(p, HORST_ABSTAND)) && !pausiert(level, p))
             {
                 bester = p;
             }
         }
         return bester;
+    }
+
+    /** Ein Vogel wurde getoetet oder sein Horst zerstoert: Hier zieht so bald keiner mehr ein. */
+    public static void pausiere(final ServerLevel level, final BlockPos ort)
+    {
+        final long jetzt = level.getGameTime();
+        PAUSEN.removeIf(p -> p.bis() <= jetzt && p.welt() == level.dimension() || p.welt() == level.dimension() && p.ort().equals(ort));
+        PAUSEN.add(new Pause(level.dimension(), ort.immutable(), jetzt + Config.HORST_PAUSE.get() * 1200L));
+    }
+
+    public static boolean pausiert(final ServerLevel level, final BlockPos p)
+    {
+        final long jetzt = level.getGameTime();
+        return PAUSEN.stream().anyMatch(q -> q.welt() == level.dimension() && q.bis() > jetzt
+                && q.ort().atY(0).closerThan(p.atY(0), PAUSE_WEITE));
+    }
+
+    public static void onDeath(final LivingDeathEvent event)
+    {
+        if (!event.isCanceled() && event.getEntity() instanceof Horst.Vogel v && v.horst().nest() != null && event.getEntity().level() instanceof ServerLevel level)
+        {
+            pausiere(level, v.horst().nest());
+        }
+    }
+
+    public static void zuruecksetzen()
+    {
+        PAUSEN.clear();
     }
 
     /** Freier Himmel, fester Grund oder eine Baumkrone, kein Wasser, nicht im Heimatland, nicht bewohnt, kein Spieler in der Naehe. */
@@ -166,6 +206,7 @@ public final class Horste
     {
         final List<Mob> voegel = bewohner(level, nest);
         voegel.forEach(v -> ((Horst.Vogel) v).horst().zuernen(wer));
+        pausiere(level, nest);
         return voegel.size();
     }
 }

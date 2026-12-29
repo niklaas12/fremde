@@ -184,40 +184,43 @@ public class Welle2Tests
         // Mock-Spieler sind im Kreativmodus; Kreative erzuernen den Rindenhueter nicht
         final ServerPlayer spieler = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
         final BlockPos p = hoch(h, 7, 7);
-        for (int x = -7; x <= 7; x++)
-        {
-            for (int z = -7; z <= 7; z++)
+        // Die Umkreissuche findet Wesen erst in geladenen Chunks
+        TestHilfe.sobaldGeladen(h, p, 9, () -> {
+            for (int x = -7; x <= 7; x++)
             {
-                h.getLevel().setBlock(p.offset(x, -1, z), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+                for (int z = -7; z <= 7; z++)
+                {
+                    h.getLevel().setBlock(p.offset(x, -1, z), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+                }
             }
-        }
-        final Rindenhueter r = FremdeEntities.RINDENHUETER.get().create(h.getLevel());
-        r.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
-        r.setPersistenceRequired();
-        h.getLevel().addFreshEntity(r);
-        Rindenhueter.baumGefaellt(h.getLevel(), p.offset(3, 0, 0), spieler);
-        h.assertTrue(r.getTarget() == spieler, "Baumfaellen in der Naehe macht ihn zornig");
-        r.besaenftigen();
-        h.assertTrue(r.getTarget() == null && r.besaenftigt(), "Knochenmehl besaenftigt");
-        Rindenhueter.baumGefaellt(h.getLevel(), p.offset(3, 0, 0), spieler);
-        h.assertTrue(r.getTarget() == null, "besaenftigt nimmt er das Faellen hin");
-        BlockPos setzling = null;
-        for (int i = 0; i < 10 && setzling == null; i++)
-        {
-            setzling = r.pflanze(h.getLevel());
-        }
-        h.assertTrue(setzling != null && h.getLevel().getBlockState(setzling).is(net.minecraft.tags.BlockTags.SAPLINGS), "pflanzt einen Setzling auf Gras");
-        h.assertFalse(r.removeWhenFarAway(200), "besaenftigt bleibt er");
-        for (int x = -7; x <= 7; x++)
-        {
-            for (int z = -7; z <= 7; z++)
+            final Rindenhueter r = FremdeEntities.RINDENHUETER.get().create(h.getLevel());
+            r.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+            r.setPersistenceRequired();
+            h.getLevel().addFreshEntity(r);
+            Rindenhueter.baumGefaellt(h.getLevel(), p.offset(3, 0, 0), spieler);
+            h.assertTrue(r.getTarget() == spieler, "Baumfaellen in der Naehe macht ihn zornig");
+            r.besaenftigen();
+            h.assertTrue(r.getTarget() == null && r.besaenftigt(), "Knochenmehl besaenftigt");
+            Rindenhueter.baumGefaellt(h.getLevel(), p.offset(3, 0, 0), spieler);
+            h.assertTrue(r.getTarget() == null, "besaenftigt nimmt er das Faellen hin");
+            BlockPos setzling = null;
+            for (int i = 0; i < 10 && setzling == null; i++)
             {
-                h.getLevel().setBlock(p.offset(x, -1, z), Blocks.AIR.defaultBlockState(), 3);
-                h.getLevel().setBlock(p.offset(x, 0, z), Blocks.AIR.defaultBlockState(), 3);
+                setzling = r.pflanze(h.getLevel());
             }
-        }
-        aufraeumen(h, p, null);
-        h.succeed();
+            h.assertTrue(setzling != null && h.getLevel().getBlockState(setzling).is(net.minecraft.tags.BlockTags.SAPLINGS), "pflanzt einen Setzling auf Gras");
+            h.assertFalse(r.removeWhenFarAway(200), "besaenftigt bleibt er");
+            for (int x = -7; x <= 7; x++)
+            {
+                for (int z = -7; z <= 7; z++)
+                {
+                    h.getLevel().setBlock(p.offset(x, -1, z), Blocks.AIR.defaultBlockState(), 3);
+                    h.getLevel().setBlock(p.offset(x, 0, z), Blocks.AIR.defaultBlockState(), 3);
+                }
+            }
+            aufraeumen(h, p, null);
+            h.succeed();
+        });
     }
 
     @GameTest(template = TEMPLATE)

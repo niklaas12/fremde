@@ -13,7 +13,9 @@ public final class Config
 
     public static final ModConfigSpec.IntValue RINGE_BREITE;
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> RINGE_GRENZEN;
-    public static final ModConfigSpec.DoubleValue RINGE_BONUS;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_LEBEN;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_SCHADEN;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_HEIMAT;
     public static final ModConfigSpec.DoubleValue HAEUFIGKEIT_ABFALL;
     public static final ModConfigSpec.DoubleValue RAND_HAEUFIGKEIT;
 
@@ -28,6 +30,7 @@ public final class Config
     public static final ModConfigSpec.DoubleValue UNRUHE_HALBWERTSZEIT;
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> UNRUHE_STUFEN;
     public static final ModConfigSpec.DoubleValue UNRUHE_ANTEIL_NACHBARN;
+    public static final ModConfigSpec.DoubleValue UNRUHE_ANTEIL_FERN;
 
     public static final ModConfigSpec.DoubleValue ZIVIL_MAX_FRONT;
     public static final ModConfigSpec.DoubleValue ZIVIL_PUNKTE_VOLL;
@@ -38,6 +41,7 @@ public final class Config
     public static final ModConfigSpec.IntValue SPAWNER_CAP_SPIELER;
     public static final ModConfigSpec.IntValue SPAWNER_CAP_GLOBAL;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> SPAWNER_CHANCEN;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> SPAWNER_FAKTOR_RING;
     public static final ModConfigSpec.IntValue SPAWNER_ABSTAND_MIN;
     public static final ModConfigSpec.IntValue SPAWNER_ABSTAND_MAX;
 
@@ -61,10 +65,13 @@ public final class Config
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> BOSS_MINDEST_SEK;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> BOSS_MINDEST_TREFFER;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> BOSS_WUNDE;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> DRACHE_SCHUTZ_SPERRE;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> DRACHE_SCHUTZ_NACHWUCHS;
     public static final ModConfigSpec.DoubleValue BOSS_STEHEN_SEK;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> BOSS_STEHEN_SCHADEN;
 
     public static final ModConfigSpec.BooleanValue BEZIEHUNGEN;
+    public static final ModConfigSpec.BooleanValue LEBENSWEISE;
     public static final ModConfigSpec.BooleanValue AUFRUHR;
     public static final ModConfigSpec.DoubleValue RUHE_SCHWELLE;
     public static final ModConfigSpec.DoubleValue RUHE_FEIND_PRO_GRAD;
@@ -122,11 +129,19 @@ public final class Config
     public static final ModConfigSpec.IntValue FLUGBANN_BANNFELD;
     public static final ModConfigSpec.DoubleValue HORST_CHANCE;
     public static final ModConfigSpec.IntValue HORST_CAP;
+    public static final ModConfigSpec.IntValue HORST_PAUSE;
     public static final ModConfigSpec.BooleanValue RING_SCHRIFTZUG;
 
     public static final ModConfigSpec.DoubleValue BESTIARIUM_ABSTAND;
     public static final ModConfigSpec.IntValue BESTIARIUM_DAUER;
+    public static final ModConfigSpec.DoubleValue BESTIARIUM_BLICK;
+    public static final ModConfigSpec.DoubleValue BESTIARIUM_NAH;
+    public static final ModConfigSpec.DoubleValue BESTIARIUM_FERNROHR;
     public static final ModConfigSpec.IntValue BESTIARIUM_BEOBACHTET_AB;
+    public static final ModConfigSpec.IntValue BESTIARIUM_ERFORSCHT_AB;
+    public static final ModConfigSpec.IntValue BESTIARIUM_JE_WESEN;
+    public static final ModConfigSpec.IntValue BESTIARIUM_VERTRAUT_AB;
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> BESTIARIUM_ERLEGT;
 
     static
     {
@@ -137,9 +152,16 @@ public final class Config
         RINGE_GRENZEN = BUILDER
                 .comment("Optional: vier aufsteigende Grenzen (Beginn von Ring 1, 2, 3, 4). Leer = 'breite' gilt.")
                 .defineListAllowEmpty("grenzen", List.of(), () -> 3000, o -> o instanceof Integer i && i > 0);
-        RINGE_BONUS = BUILDER
-                .comment("Ringbonus: Leben und Schaden je Ring am Spawnort (0,1 = +10 % je Ring, Ring 4 also +40 %)")
-                .defineInRange("bonusProRing", 0.10, 0.0, 2.0);
+        // Bis 0.5.0 ein fester Wert je Ring (bonusProRing)
+        RINGE_LEBEN = BUILDER
+                .comment("Ringbonus auf das Leben am Spawnort (0,5 = +50 %): Beginn von Ring 0, 1, 2, 3, 4 und eine Ringbreite nach Beginn von Ring 4. Dazwischen steigt er gleichmaessig, im Heimatland gilt immer der erste Wert")
+                .defineList("bonusLeben", List.of(0.0, 0.1, 0.3, 0.65, 1.1, 1.6), () -> 0.0, o -> o instanceof Double d && d >= 0 && d <= 100);
+        RINGE_SCHADEN = BUILDER
+                .comment("Ringbonus auf den Schaden, gleiche Reihenfolge")
+                .defineList("bonusSchaden", List.of(0.0, 0.1, 0.25, 0.5, 0.8, 1.1), () -> 0.0, o -> o instanceof Double d && d >= 0 && d <= 100);
+        RINGE_HEIMAT = BUILDER
+                .comment("Welchen Anteil des Ringbonus ein Wesen bekommt, nach seinem Heimatring 0 bis 4: Wer von Haus aus weit draussen lebt, ist schon stark")
+                .defineList("bonusAnteilHeimat", List.of(1.0, 1.0, 0.8, 0.65, 0.5), () -> 1.0, o -> o instanceof Double d && d >= 0 && d <= 1);
         BUILDER.pop();
 
         BUILDER.comment("Verbreitung der Wesen").push("wanderung");
@@ -186,7 +208,10 @@ public final class Config
                 .defineList("stufen", List.of(10, 30, 55, 80), () -> 50, o -> o instanceof Integer i && i > 0 && i <= 100);
         UNRUHE_ANTEIL_NACHBARN = BUILDER
                 .comment("Anteil des Anstiegs, den jede der 8 Nachbarregionen abbekommt")
-                .defineInRange("anteilNachbarn", 0.25, 0.0, 1.0);
+                .defineInRange("anteilAngrenzend", 0.5, 0.0, 1.0);
+        UNRUHE_ANTEIL_FERN = BUILDER
+                .comment("Anteil des Anstiegs, den jede der 16 Regionen dahinter abbekommt")
+                .defineInRange("anteilDahinter", 0.2, 0.0, 1.0);
         BUILDER.pop();
 
         BUILDER.comment("Zivilisation (Bloecke aus data/*/fremde/zivilisation, MineColonies-Kolonien)").push("zivilisation");
@@ -209,14 +234,18 @@ public final class Config
                 .comment("Sekunden zwischen zwei Spawnversuchen je Spieler")
                 .defineInRange("intervallSekunden", 10, 1, 600);
         SPAWNER_CAP_SPIELER = BUILDER
-                .comment("Hoechstens so viele Wesen im Umkreis von 128 Bloecken um einen Spieler")
-                .defineInRange("wesenProSpieler", 12, 0, 100);
+                .comment("Hoechstens so viele Wesen im Umkreis von 128 Bloecken um einen Spieler, mal faktorNachRing. An bewohnten Orten hoechstens 12")
+                .defineInRange("wesenJeSpieler", 14, 0, 100);
         SPAWNER_CAP_GLOBAL = BUILDER
                 .comment("Hoechstens so viele geladene Wesen in der Oberwelt")
-                .defineInRange("wesenGlobal", 100, 0, 1000);
+                .defineInRange("wesenWeltweit", 160, 0, 1000);
         SPAWNER_CHANCEN = BUILDER
-                .comment("Chance je Versuch nach Unruhe-Stufe: Still, Wachsam, Unruhig, Aufgewuehlt, Erwacht")
-                .defineList("chanceJeStufe", List.of(0.25, 0.4, 0.6, 0.75, 0.9), () -> 0.5, o -> o instanceof Double d && d >= 0 && d <= 1);
+                .comment("Chance je Versuch nach Unruhe-Stufe: Still, Wachsam, Unruhig, Aufgewuehlt, Erwacht. An bewohnten Orten hoechstens 0,15 bis 0,54")
+                .defineList("chanceNachUnruhe", List.of(0.35, 0.5, 0.7, 0.85, 1.0), () -> 0.5, o -> o instanceof Double d && d >= 0 && d <= 1);
+        SPAWNER_FAKTOR_RING = BUILDER
+                .comment("Faktor auf Chance und Obergrenzen in Ring 0, 1, 2, 3 und 4: Die Fremden leben dort am dichtesten, wo sie zuhause sind. "
+                        + "Ueber 100 % Chance gibt es weitere Versuche. Gilt nicht an bewohnten Orten")
+                .defineList("faktorNachRing", List.of(1.0, 1.0, 1.0, 1.2, 1.7), () -> 1.0, o -> o instanceof Double d && d >= 0 && d <= 10);
         SPAWNER_ABSTAND_MIN = BUILDER
                 .comment("Mindestabstand zum naechsten Spieler beim Spawnen")
                 .defineInRange("abstandMin", 24, 8, 128);
@@ -297,6 +326,12 @@ public final class Config
         BOSS_WUNDE = BUILDER
                 .comment("Wunde: Vier Sekunden nach einem Treffer kommt je Sekunde hoechstens dieser Anteil am Leben zurueck, Schutzherzen eingeschlossen. 1 = ohne Grenze")
                 .defineList("wundHeilung", List.of(1.0, 0.4, 0.15, 0.06, 0.03), () -> 1.0, o -> o instanceof Double d && d >= 0 && d <= 1);
+        DRACHE_SCHUTZ_SPERRE = BUILDER
+                .comment("Nur wilde Drachen: So viele Sekunden kommen nach jedem ihrer Treffer gar keine Schutzherzen dazu. Was noch da ist, bleibt. Mal dem Anteil der Drachenstufe (jung 25 %, erstgeboren 90 %)")
+                .defineList("drachenSchutzherzenSperreSek", List.of(0.0, 6.0, 10.0, 15.0, 20.0), () -> 0.0, o -> o instanceof Double d && d >= 0 && d <= 600);
+        DRACHE_SCHUTZ_NACHWUCHS = BUILDER
+                .comment("Nur wilde Drachen: Danach wachsen Schutzherzen bis zum Ende des Kampfs hoechstens so schnell nach, als Anteil am Leben je Sekunde, geteilt durch den Anteil der Drachenstufe. 1 = ohne Grenze")
+                .defineList("drachenSchutzherzenNachwuchs", List.of(1.0, 0.04, 0.02, 0.01, 0.005), () -> 1.0, o -> o instanceof Double d && d >= 0 && d <= 1);
         BOSS_STEHEN_SEK = BUILDER
                 .comment("Wer im Kampf so viele Sekunden auf einem Fleck bleibt, bekommt dort einen Einschlag ab (roter Kreis, gut eine Sekunde vorher). 0 = nie")
                 .defineInRange("stehenSekunden", 3.0, 0.0, 60.0);
@@ -309,6 +344,9 @@ public final class Config
         BEZIEHUNGEN = BUILDER
                 .comment("Die Wesen der Fremde jagen, bekaempfen und besuchen einander (Entity-Tags fremde:beute/..., rivalen/..., freunde/...)")
                 .define("beziehungen", true);
+        LEBENSWEISE = BUILDER
+                .comment("Die Wesen haben einen Alltag: Sie grasen, trinken, schlafen, liegen in der Sonne und bleiben bei ihrer Herde (Tags fremde:lebensweise/..., fremde:futter/von/...)")
+                .define("lebensweise", true);
         AUFRUHR = BUILDER
                 .comment("Im Ausbruch eines Kataklysmus verhalten sich die Wesen anders: Die passenden werden schneller, angriffslustig und ziehen zum Spawn, die uebrigen verkriechen sich")
                 .define("aufruhrImKataklysmus", true);
@@ -322,8 +360,8 @@ public final class Config
                 .comment("Mindestanteil feindlicher Spawns in voller Zivilisation")
                 .defineInRange("feindMinimum", 0.1, 0.0, 1.0);
         RUHE_CAP_FEINDLICH = BUILDER
-                .comment("Hoechstens so viele feindliche Wesen im Umkreis von 128 Bloecken um einen Spieler (Teil von wesenProSpieler), an bewohnten Orten hoechstens 4")
-                .defineInRange("feindeProSpieler", 6, 0, 100);
+                .comment("Hoechstens so viele feindliche Wesen im Umkreis von 128 Bloecken um einen Spieler (Teil von wesenJeSpieler), mal faktorNachRing, an bewohnten Orten hoechstens 4")
+                .defineInRange("feindeJeSpieler", 7, 0, 100);
         BUILDER.pop();
 
         BUILDER.comment("Zurueckdraengen: Kills im vordersten Ring schieben die Front eines Wesens nach aussen").push("rueckdraengen");
@@ -398,10 +436,13 @@ public final class Config
                 .defineInRange("bannfeldRadius", 24, 1, 64);
         HORST_CHANCE = BUILDER
                 .comment("Chance je Versuch (alle 10 Sekunden je Spieler, ausserhalb des Heimatlands), dass in der Umgebung ein Greifenhorst entsteht")
-                .defineInRange("horstChance", 0.35, 0.0, 1.0);
+                .defineInRange("horstChanceJeVersuch", 0.15, 0.0, 1.0);
         HORST_CAP = BUILDER
                 .comment("Hoechstens so viele Greifenhorste im Umkreis von 128 Bloecken um einen Spieler")
                 .defineInRange("horsteProSpieler", 3, 0, 20);
+        HORST_PAUSE = BUILDER
+                .comment("So viele Minuten entsteht im Umkreis von 128 Bloecken kein neuer Greifenhorst, nachdem dort ein Vogel getoetet oder ein Horst zerstoert wurde")
+                .defineInRange("horstPauseMinuten", 20, 0, 1440);
         BUILDER.pop();
 
         BUILDER.comment("Fremdfuersten: Minibosse in erwachten Regionen von Ring 4").push("fuersten");
@@ -434,8 +475,9 @@ public final class Config
 
         BUILDER.comment("Eigene Drachen: aus dem Ei oder bezwungen (docs/fremde/13-echte-drachen.md)").push("eigeneDrachen");
         DRACHE_JE_SPIELER = BUILDER
-                .comment("So viele echte Drachen darf ein Spieler zugleich haben, ruhende eingeschlossen")
-                .defineInRange("jeSpieler", 1, 0, 100);
+                .comment("So viele echte Drachen darf ein Spieler zugleich haben, ruhende eingeschlossen. 0 = beliebig viele")
+                // Bis 0.5.0 hiess der Wert jeSpieler und stand auf 1. Der neue Name laesst die alte 1 in bestehenden Dateien verfallen
+                .defineInRange("hoechstensJeSpieler", 0, 0, 1000);
         DRACHE_WILD = BUILDER
                 .comment("Hoechste Stufe eines bezwungenen Drachen. Drachen aus dem Ei haben diese Grenze nicht")
                 .defineEnum("wildHoechstens", WildHoechstens.ALT);
@@ -453,16 +495,37 @@ public final class Config
                 .defineInRange("ruheTage", 5, 0, 1000);
         BUILDER.pop();
 
-        BUILDER.comment("Bestiarium: wann ein Wesen als gefunden gilt").push("bestiarium");
+        BUILDER.comment("Bestiarium: was Ansehen, Beobachten, Erlegen und Zaehmen verraten").push("bestiarium");
         BESTIARIUM_ABSTAND = BUILDER
                 .comment("Hoechstens so viele Bloecke darf das Wesen entfernt sein (Sichtlinie noetig)")
                 .defineInRange("fundAbstand", 8.0, 1.0, 64.0);
         BESTIARIUM_DAUER = BUILDER
                 .comment("So viele Ticks muss das Wesen ununterbrochen in der Naehe sein (20 = 1 Sekunde)")
                 .defineInRange("fundDauerTicks", 20, 0, 1200);
+        BESTIARIUM_BLICK = BUILDER
+                .comment("So weit weg genuegt es auch, das Wesen anzusehen, um es zu sichten")
+                .defineInRange("blickAbstand", 24.0, 1.0, 64.0);
+        BESTIARIUM_NAH = BUILDER
+                .comment("Beobachten aus der Naehe: hoechstens so viele Bloecke entfernt, den Blick auf dem Wesen")
+                .defineInRange("beobachtenNah", 12.0, 1.0, 64.0);
+        BESTIARIUM_FERNROHR = BUILDER
+                .comment("Sichten und Beobachten durchs Fernrohr: hoechstens so viele Bloecke entfernt")
+                .defineInRange("beobachtenFernrohr", 96.0, 1.0, 128.0);
         BESTIARIUM_BEOBACHTET_AB = BUILDER
-                .comment("Ab so vielen Funden verschiedener Wesen einer Art gilt sie als beobachtet")
-                .defineInRange("beobachtetAbFunden", 5, 1, 1000);
+                .comment("So viele Sekunden muss man eine Art insgesamt beobachten, bis Lebensraum und Notizen bekannt sind")
+                .defineInRange("beobachtetAbSekunden", 10, 1, 3600);
+        BESTIARIUM_ERFORSCHT_AB = BUILDER
+                .comment("So viele Sekunden, bis auch bekannt ist, wie man mit ihr umgeht")
+                .defineInRange("erforschtAbSekunden", 60, 1, 36000);
+        BESTIARIUM_JE_WESEN = BUILDER
+                .comment("Ein einzelnes Wesen bringt hoechstens so viele Sekunden, dann braucht es ein anderes. Gilt nicht fuer seltene Arten, Fuersten und Wesen ausserhalb der Stufen")
+                .defineInRange("hoechstensSekundenJeWesen", 30, 1, 36000);
+        BESTIARIUM_VERTRAUT_AB = BUILDER
+                .comment("So viele Sekunden muss ein eigenes, gezaehmtes Wesen in der Naehe sein, bis man mit der Art vertraut ist und alles ueber sie weiss")
+                .defineInRange("vertrautAbSekunden", 600, 1, 360000);
+        BESTIARIUM_ERLEGT = BUILDER
+                .comment("So viele muss man erlegen, bis der Koerperbau bekannt ist: Rudelwesen, Einzelwesen, Grosswesen, Kryptiden. Bei seltenen Arten, Fuersten und Wesen ausserhalb der Stufen reicht eines")
+                .defineList("koerperbauAbErlegten", List.of(6, 4, 2, 2), () -> 1, o -> o instanceof Integer i && i >= 1 && i <= 1000);
         BUILDER.pop();
     }
 

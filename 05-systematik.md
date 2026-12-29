@@ -122,7 +122,7 @@ Die neuen Arten füllen die Familien auf und schließen Lücken, vor allem bei d
 - Möglichkeit: ein **Nutztier**. Zahm und gezüchtet legt er Eier, aus denen große Eier zum Kochen werden (gebraten ergibt ein Ei ein Großes Spiegelei).
 
 **Wabenhummel** (Kerfe)
-- Große, pelzige Hummeln, die Blumen anfliegen. Gereizt stechen sie im Schwarm.
+- Große, pelzige Hummeln, die Blumen anfliegen. Wer eine schlägt, hat alle in 32 Blöcken gegen sich, auch wenn sie sofort stirbt (seit 0.6.0). Nach 30 Sekunden ohne neuen Schlag ist Ruhe.
 - Möglichkeit: Füttert man sie mit **Dornenblüte** (vom Blütendornling), lassen sie **Fremdhonig** fallen, der kurz Regeneration gibt.
 
 **Erzschnecke** (Tiefenwesen)

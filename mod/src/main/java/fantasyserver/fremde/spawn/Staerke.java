@@ -26,7 +26,8 @@ import java.util.List;
 /**
  * Staerke der Wesen (docs/fremde/01-grundlagen.md, Abschnitte 4 und 11).
  * <ul>
- *     <li>Ringbonus: +Leben und +Schaden je Ring am Spawnort, als Attribut-Modifikator (Multiplikator auf den Grundwert).</li>
+ *     <li>Ringbonus: Leben und Schaden steigen mit der Entfernung des Spawnorts, nach aussen immer schneller, als Attribut-Modifikator
+ *         (Multiplikator auf den Grundwert). Je weiter draussen eine Art zuhause ist, desto weniger davon bekommt sie.</li>
  *     <li>Eliten: ab "Unruhig" und nur ausserhalb bewohnter Orte. Umgesetzt mit Apotheosis-Eliten aus dem Datapack
  *         (data/fremde/apothic_elites). Der Mod markiert das Wesen vor dem Hinzufuegen zur Welt mit den Schluesseln, die
  *         Apotheosis selbst nutzt; Apotheosis verwandelt es beim Betreten der Welt. Ohne Apotheosis gibt es keine Eliten.</li>
@@ -42,33 +43,47 @@ public final class Staerke
     {
     }
 
-    public static double ringBonus(final int ring, final double proRing)
+    /** Bonus an diesem Ringwert (Kommazahl), zwischen den Werten der Liste gleichmaessig steigend. Im Heimatland immer der erste. */
+    public static double ringBonus(final double ringWert, final List<? extends Double> liste)
     {
-        return Math.max(0, ring) * proRing;
+        if (ringWert < 1)
+        {
+            return stufenWert(liste, 0, 0);
+        }
+        final int ring = (int) ringWert;
+        final double von = stufenWert(liste, ring, 0);
+        return von + (stufenWert(liste, ring + 1, 0) - von) * (ringWert - ring);
+    }
+
+    /**
+     * Welchen Anteil des Ringbonus dieses Wesen bekommt. Seltene Arten sind in ihrem innersten Ring zuhause, echte Drachen in Ring 4: Dort liegen
+     * ihre Horte. Wer keine Definition hat (Brut und Glieder anderer Wesen), bekommt ihn ganz.
+     */
+    public static double heimatAnteil(final Mob mob)
+    {
+        if (mob instanceof fantasyserver.fremde.entity.EchterDrache)
+        {
+            return stufenWert(Config.RINGE_HEIMAT.get(), 4, 1);
+        }
+        final WesenDefinition def = Zurueckdraengen.definition(mob.getType());
+        if (def != null)
+        {
+            return stufenWert(Config.RINGE_HEIMAT.get(), def.heimatring(), 1);
+        }
+        final ResourceLocation art = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        return fantasyserver.fremde.selten.SeltenRegister.alle().stream().filter(s -> s.entity().equals(art)).flatMap(s -> s.daten().ringe().stream())
+                .min(Integer::compare).map(r -> stufenWert(Config.RINGE_HEIMAT.get(), r, 1)).orElse(1.0);
     }
 
     /**
      * Setzt den Ringbonus auf Leben und Schaden (falls vorhanden) und fuellt das Leben auf.
      */
-    public static void ringBonusAnwenden(final Mob mob, final int ring)
+    public static void ringBonusAnwenden(final Mob mob, final double ringWert)
     {
-        final double bonus = ringBonus(ring, Config.RINGE_BONUS.get());
-        if (bonus <= 0)
-        {
-            return;
-        }
-        modifikator(mob, Attributes.MAX_HEALTH, bonus);
-        modifikator(mob, Attributes.ATTACK_DAMAGE, bonus);
+        final double anteil = heimatAnteil(mob);
+        modifikator(mob, Attributes.MAX_HEALTH, RINGBONUS, ringBonus(ringWert, Config.RINGE_LEBEN.get()) * anteil);
+        modifikator(mob, Attributes.ATTACK_DAMAGE, RINGBONUS, ringBonus(ringWert, Config.RINGE_SCHADEN.get()) * anteil);
         mob.setHealth(mob.getMaxHealth());
-    }
-
-    private static void modifikator(final Mob mob, final Holder<Attribute> attribut, final double wert)
-    {
-        final AttributeInstance a = mob.getAttribute(attribut);
-        if (a != null)
-        {
-            a.addOrReplacePermanentModifier(new AttributeModifier(RINGBONUS, wert, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-        }
     }
 
     // ------------------------------------------------------------ Apotheosis World Tiers

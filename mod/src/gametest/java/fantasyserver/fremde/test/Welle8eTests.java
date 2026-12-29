@@ -324,7 +324,8 @@ public class Welle8eTests
             l.setDayTime(6000);
             l.setBlock(p.below(), Blocks.SAND.defaultBlockState(), 2);
             l.setBlock(p, FremdeItems.WYRMEI.get().defaultBlockState(), 2);
-            h.startSequence().thenWaitUntil(() -> lichtDa(h, l.isDay() && l.canSeeSky(p.above()), "noch kein Tag")).thenExecute(() -> {
+            h.startSequence().thenWaitUntil(() -> lichtDa(h, l.isDay() && l.canSeeSky(p.above()),
+                    "Tag: " + l.isDay() + ", Himmel: " + l.canSeeSky(p.above()) + ", Dunkel: " + l.getSkyDarken() + ", Zeit: " + l.getDayTime() + ", Donner: " + l.isThundering())).thenExecute(() -> {
                 h.assertTrue(WyrmeiBlock.ortPasst(l, p), "Sand, Tag und Himmel");
                 l.setBlock(p.below(), Blocks.DIRT.defaultBlockState(), 2);
                 h.assertFalse(WyrmeiBlock.brueten(l, p, l.getBlockState(p)), "nicht auf Erde");

@@ -206,8 +206,10 @@ public class HoehleKuesteTests
     @GameTest(template = TEMPLATE, batch = "hoehlekueste", timeoutTicks = 200)
     public static void tanggraeberGraebtImSand(final GameTestHelper h)
     {
-        final BlockPos p = plattform(h, 120, Blocks.SAND, 4, 3, true);
+        // Fester Boden, der Sand kommt erst danach: Schwebender Sand faellt, bevor die Chunks geladen sind
+        final BlockPos p = plattform(h, 120, Blocks.STONE, 4, 3, true);
         sobaldGeladen(h, p, 6, () -> {
+            h.getLevel().setBlock(p.below(), Blocks.SAND.defaultBlockState(), 2);
             final Tanggraeber t = starr(h, FremdeEntities.TANGGRAEBER.get(), p);
             h.assertTrue(t.grabgrund() && t.grabenBeginnen() && t.graebt(), "graebt im Sand");
             h.assertTrue(!t.grabenBeginnen(), "nicht zweimal zugleich");

@@ -74,12 +74,6 @@ public class Schattendrache extends EchterDrache
     // ---------------------------------------------------------------- Odem
 
     @Override
-    protected void odemBild(final ServerLevel level, final Vec3 p, final int i)
-    {
-        level.sendParticles(ParticleTypes.SQUID_INK, p.x, p.y, p.z, 2 + i / 2, i * 0.12, i * 0.1, i * 0.12, 0.01);
-    }
-
-    @Override
     protected boolean odemTrifft(final ServerLevel level, final LivingEntity e, final float schaden)
     {
         final boolean getroffen = zehre(level, e, schaden);

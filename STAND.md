@@ -1,15 +1,66 @@
-# Wesen der Fremde – Stand 28.12.2026
+# Wesen der Fremde – Stand 29.12.2026
 
 | | |
 |---|---|
-| Version | 0.5.0, Mod-ID `fremde` |
+| Version | 0.10.0, Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
 | Freiwillig angebunden | Iron's Spellbooks ab 3.16 (fünf eigene Zauber), Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
 | Umfang | 161 Arten in 39 Familien |
-| Letzte Änderung am Mod | 28.12.2026 |
-| Automatische Tests | alle grün: voller Lauf mit 565 Tests, mit den echten Mod-Jars 582 und 17 Tests |
+| Letzte Änderung am Mod | 29.12.2026 |
+| Automatische Tests | alle grün: voller Lauf mit 589 Tests, mit den echten Mod-Jars 606 und 17 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
+
+## Neu in 0.10.0 (Auftrag vom 29.12.2026)
+
+- **Alltag für weitere Arten:** Insekten rasten, Pflanzen wurzeln, Pilze suchen Schatten, Greife jagen vom Horst aus und sitzen nachts darin, dazu sechs übersehene Tiere (`02`, Abschnitt 1.7, Nachträge).
+- **Jagd im Wasser:** Jäger erwischen jetzt auch Fische dicht über oder unter sich.
+- **Wilde Jagd:** Ist die Stelle verbaut, an der sie beginnen soll, beginnt sie näher am Spieler, statt auszufallen.
+- **Schwingdrache** packt weiter, aber nicht mehr in Schluchten und Höhleneingängen. Die Aufsicht bis zur Landung hat keine bekannten Lücken mehr (`06`, Abschnitt 9).
+- Testplan: `testplans/fremde-0.10.0.md`.
+
+## Neu in 0.9.0 (Auftrag vom 29.12.2026)
+
+- **Alltag der Wesen:** grasen, trinken, schlafen, Herde, Sonnenbad, Regenschutz, lauern und anpirschen (`02`, Abschnitt 1.7).
+- **Glutsalamander** lebt in der Lava, kommt selten heraus, im Sommer öfter und weiter, und schnappt kleine Tiere (`12`, Abschnitt 10.1). Aus tiefer Lava kam er vorher gar nicht ans Ufer.
+- Testplan: `testplans/fremde-0.9.0.md`.
+
+## Neu in 0.8.0 (vierte Rückmeldung vom 29.12.2026)
+
+- **Bestiarium umgebaut:** Ansehen bringt wenig, Beobachten (Nähe oder Fernrohr) mehr, Erlegen nur Anatomie, Zähmen und Zusammenleben am Ende alles (`03`, Abschnitt 1.4).
+- **Familien** stehen erst im Buch, wenn ein Vertreter gefunden ist.
+- **Greifenhorste** entstehen langsamer neu, nach einem getöteten Vogel 20 Minuten lang gar nicht (`06`, Abschnitt 10).
+- **Kataklysmen:** Wesen, die im Ausbruch zufällig unter ein Dach geraten, bleiben jetzt dort. Vorher liefen sie manchmal wieder hinaus.
+- Testplan: `testplans/fremde-0.8.0.md`.
+
+## Neu in 0.7.1 (dritte Rückmeldung vom 29.12.2026)
+
+- **Sturmschwinge und Windreißer** drehen nach einem Treffer ab und vergessen, wer landet. Wer sie angreift, hat einen Kampf, auch zuhause (`06`, Abschnitt 11). Sturmschwingen sind etwas seltener.
+- **Der Flugbann gibt keinen Langsamen Fall mehr,** bei keinem Wesen.
+- Testplan: `testplans/fremde-0.7.1.md`.
+
+## Neu in 0.7.0 (zweite Rückmeldung vom 29.12.2026)
+
+- **Drachen werfen niemanden mehr in Höhlen,** auch nicht nach dem Griff des Schwingdrachen oder einem Stoß am Boden (`06`, Abschnitt 9).
+- **Mehr Wesen,** vor allem im Unbekannten. An bewohnten Orten bleibt es ruhig (`01`, Nachtrag).
+- **Unruhe breitet sich aus:** 50 % auf die Nachbarregionen, 20 % auf die dahinter (`01`, Abschnitt 7).
+- **Bestiarium:** Eine Art ist erst nach mehreren erlegten erforscht (`03`, Abschnitt 1.4).
+- Testplan: `testplans/fremde-0.7.0.md`.
+
+## Neu in 0.6.0 (Rückmeldung vom 29.12.2026)
+
+- **Stärker nach außen:** Der Ringbonus steigt bis +160 % Leben und +110 % Schaden. Wer weit außen zuhause ist, bekommt weniger davon (`01`, Abschnitt 4).
+- **Wabenhummeln** greifen als ganzer Schwarm an.
+- **Eigene Drachen kommen nach,** auch über einen Waystone, in derselben Dimension.
+- **Drachen sperren Schutzherzen,** junge kürzer als alte (`02`, Abschnitt 1.8).
+- **Junge Drachen fliegen,** wilde im Kampf, eigene mit Reiter.
+- **Odem** stärker, länger und mit neuem Aussehen (`13`, Abschnitt 21). Etwa ein Viertel weniger Schuppen.
+- Testplan: `testplans/fremde-odem-0.6.0.md`.
+
+## Neu in 0.5.1 (beliebig viele Drachen)
+
+- Ein Spieler darf **beliebig viele eigene Drachen** haben, aus dem Ei und bezwungen. Bisher war es einer (`13`, Abschnitt 13.1). Die Config-Einstellung heißt jetzt `hoechstensJeSpieler` (0 = keine Grenze), die alte `jeSpieler` verfällt.
+- Testplan: `testplans/fremde-viele-drachen-0.5.1.md`.
 
 ## Neu in 0.5.0 (Zauber und Deko)
 
@@ -38,7 +89,7 @@
 
 ## Neu in 0.3.0 (Bossregeln, stärkere Erstgeborene)
 
-- **Bossregeln gegen sehr starke Ausrüstung**, übernommen aus Kataklysmen: Mindestdauer, Schutz vor „Executing“, Mindesttreffer, Wunde, Einschlag beim Stehenbleiben. Gelten für alle großen Gegner, je nach Stärke anteilig (`02-wesen.md`, Abschnitt 1.7).
+- **Bossregeln gegen sehr starke Ausrüstung**, übernommen aus Kataklysmen: Mindestdauer, Schutz vor „Executing“, Mindesttreffer, Wunde, Einschlag beim Stehenbleiben. Gelten für alle großen Gegner, je nach Stärke anteilig (`02-wesen.md`, Abschnitt 1.8).
 - **Erstgeborene auf 90 % der Kataklysmen-Bosse:** mehr Leben und Schaden auf Haven, Nachsetzen, kürzere Pausen, Wachstum mit der Zahl der Gegner. Ihr Odem trifft jetzt auch den, der dicht vor ihnen steht (`13`, Abschnitt 19.2).
 - **Drachenruf und letzter Atem sagen, was zu tun ist:** große Schrift, dazu bis zuletzt die Anzeige, ob die Deckung reicht. Der Drachenruf lässt 4 statt 3 Sekunden Zeit (`13`, Abschnitt 19.3).
 - **Zahme Drachenverwandte** kehren nach einigen Spieltagen zurück, statt endgültig zu sterben (`13`, Abschnitt 17.4).

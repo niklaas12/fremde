@@ -20,7 +20,7 @@ Ein kleines Notizbuch, in dem jeder Spieler die Wesen festhält, die er in der F
 
 ### 1.2 Wann ein Wesen als gefunden gilt
 
-Ein Wesen gilt als gefunden, wenn der Spieler ihm nahe genug kommt:
+Ein Wesen gilt als gefunden, wenn der Spieler ihm nahe genug kommt. Seit 0.8.0 reicht es auch, es bis 24 Blöcke weit oder durchs Fernrohr anzusehen (Abschnitt 1.4). Aus der Nähe gilt:
 - **Abstand:** höchstens 8 Blöcke (Config `bestiarium.fundAbstand`)
 - **Sichtlinie:** Der Spieler muss das Wesen sehen können, durch Wände zählt es nicht.
 - **Dauer:** mindestens 1 Sekunde in dieser Nähe, damit ein kurzes Vorbeirennen am Rand nicht reicht.
@@ -52,13 +52,36 @@ Das Buch öffnet sich als Doppelseite, ähnlich wie ein Vanilla-Buch, aber klein
 
 ### 1.4 Inhalt einer Wesen-Seite
 
-Die Seite füllt sich in drei Stufen. So lohnt es sich, ein Wesen nicht nur zu sehen, sondern auch zu erforschen (**Vorschlag**).
+**Seit 0.8.0** (Auftrag des Users vom 29.12.2026) bringt jeder Weg anderes Wissen. Vorher führten alle Wege dieselbe Leiter hinauf, und Töten war der schnellste. Alle Zahlen sind Startwerte (Config `bestiarium`).
 
-| Stufe | Auslöser | Was dazukommt |
+| Weg | Wie | Was dazukommt |
 |---|---|---|
-| Gesichtet | Wesen gefunden (Abschnitt 1.2) | Zeichnung, Name, Lore-Text, Verhalten (friedlich, scheu, wehrhaft, angriffslustig) |
-| Beobachtet | 5 Mal gefunden oder einmal mit ihm interagiert (geschoren, gefüttert, gezähmt) | Lebensraum: Ring, Jahreszeiten, Biome, Tageszeit |
-| Erforscht | Erlegt, gezähmt oder einen seiner Gegenstände aufgehoben | Nutzen: Drops, wofür man sie braucht, ob es sich zähmen lässt |
+| **Ansehen** (gesichtet) | 1 Sekunde in 8 Blöcken Nähe, oder im Blick bis 24 Blöcke, oder im Fernrohr bis 96 | Nur das Nötigste: Zeichnung, Name, Verhalten, der erste Satz der Notiz |
+| **Beobachten** (beobachtet) | insgesamt 10 Sekunden den Blick auf der Art, aus höchstens 12 Blöcken oder durchs Fernrohr bis 96 | Lebensraum, Heimatring, die ganze Notiz, Randnotiz |
+| **Länger beobachten** (erforscht) | insgesamt 60 Sekunden | Umgang: wie es kämpft, was es mag, wozu es taugt, ob es sich zähmen lässt |
+| **Erlegen** (Anatomie) | das erste; mehrere (Tabelle unten) | beim ersten nur die Beute; danach der Körperbau: Leben, Rüstung, Angriff, feuerfest |
+| **Zähmen** | eines zähmen | sofort der Umgang |
+| **Zusammenleben** (vertraut) | 10 Minuten mit einem eigenen Tier in 16 Blöcken Nähe | alles: Anatomie, ohne eines zu töten, dazu die Fährte (wo die Art zurzeit lebt, auch ohne vollständige Familie), und der Kennerblick erkennt sie |
+
+- **Ein einzelnes Wesen** bringt höchstens 30 Sekunden Beobachtung, dann braucht es ein anderes. Das gilt nicht für seltene Arten, Fremdfürsten, Aberrationen und Jenseitige.
+- **Durchs Fernrohr** steht der Fortschritt über der Schnellleiste, aus der Nähe nicht, das würde im Kampf stören. Im Buch steht er immer.
+- **Berühren** (scheren, füttern, Rechtsklick) zählt je Wesen einmal wie 5 Sekunden Beobachtung.
+- **Aufgehobene Gegenstände** einer schon gesichteten Art verraten ihre Beute, sonst nichts.
+- **Wesen, die man füttern oder berühren, aber nicht behalten kann,** bringen jedes Mal ein Fünftel der Vertrautheit, verborgene und legendäre gleich alles.
+- **Moosbock und zahme Kryptiden** merken sich keinen Besitzer. Sie zählen für jeden, der schon eines gezähmt hat.
+- **Eigene Wege der Kryptiden** (3 Sekunden Fernrohr, besondere Begegnungen) gelten weiter.
+- **Alte Bücher** behalten alles: Was erforscht war, bleibt es, mitsamt der Anatomie.
+
+| Art | So viele erlegen bis zum Körperbau |
+|---|---|
+| Rudelwesen | 6 |
+| Einzelwesen | 4 |
+| Großwesen, Kryptiden | 2 |
+| Seltene, verborgene und legendäre Arten, Fremdfürsten, Aberrationen und Jenseitige | 1 |
+
+Die Werte beim Körperbau sind Grundwerte, weiter außen sind die Wesen stärker ([01-grundlagen.md](01-grundlagen.md), Abschnitt 4).
+
+**Familien** stehen erst im Buch, wenn mindestens ein Vertreter gefunden ist (User, 29.12.2026). Ihre übrigen Arten stehen dann als „? ? ?“ darin.
 
 Die Angaben zum Lebensraum zeigen die **Heimat** des Wesens, nicht die aktuelle Front. Dass Wesen wandern, sollen Spieler selbst bemerken. Die Chronik hält es fest.
 
@@ -413,7 +436,7 @@ Umgesetzt mit den Vorschlägen aus Abschnitt 1:
   - Die Randnotizen an den Zeichnungen (Abschnitt 1.3) sind seit 2026-12-17 umgesetzt, siehe Abschnitt 6.6.
 - **Lore:** für die 7 Grenzland-Wesen auf Deutsch und Englisch, in den Sprachdateien unter `bestiarium.fremde.<wesen>.{art,lore,lebensraum,nutzen}`.
 - **Befehle:** `/fremde bestiarium` für alle, dazu für Admins `/fremde bestiarium freischalten <spieler> <wesen|alle>` (setzt auf „erforscht“) und `/fremde bestiarium zuruecksetzen <spieler>`.
-- **Config:** `bestiarium.fundAbstand`, `bestiarium.fundDauerTicks`, `bestiarium.beobachtetAbFunden`.
+- **Config:** `bestiarium.fundAbstand`, `bestiarium.fundDauerTicks`; seit 0.8.0 dazu die Werte aus Abschnitt 1.4 (Liste in [01-grundlagen.md](01-grundlagen.md)).
 - **Tests:** 5 neue GameTests:
   - Fund nach 1 Sekunde, zu weit weg zählt nicht
   - Spawn-Ei und Befehl zählen nicht

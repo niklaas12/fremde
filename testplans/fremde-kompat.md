@@ -110,7 +110,7 @@
 
 **Wo:** Ring 4, Berg — **Weg dorthin:** Elytra in den eigenen Slot (Elytra Slot), Feuerwerk. `/fremde spawn fremde:windreisser`
 
-- [ ] Gleiten und vom Windreißer treffen lassen: Die Elytra klappt zu, man fällt langsam (Langsamer Fall)
+- [ ] Gleiten und vom Windreißer treffen lassen: Die Elytra klappt zu, man stürzt ab, seit 0.7.1 ohne Langsamen Fall
 - [ ] Während der Bann wirkt, lässt sich die Elytra nicht wieder öffnen
 
 ☐ OK  ☐ Nicht OK — Bemerkung: ______________________________

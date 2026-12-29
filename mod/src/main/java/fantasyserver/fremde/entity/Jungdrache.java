@@ -80,8 +80,9 @@ import java.util.UUID;
  *     hoechstens {@code drachen.wildHoechstens}.</li>
  *     <li><b>Wachsen:</b> bis Erwachsen mit der Zeit, der Schluepfling nur satt. Danach frisst er das Drachenherz eines aelteren Drachen
  *     seines Elements.</li>
- *     <li><b>Reiten</b> ab Erwachsen, auch in der Luft. Steigen und Geradeausfliegen kosten Ausdauer, Sinken nicht. Unter Flugbann oder
+ *     <li><b>Reiten</b> ab Jung, auch in der Luft, jung langsamer und nicht so lange. Steigen und Geradeausfliegen kosten Ausdauer, Sinken nicht. Unter Flugbann oder
  *     erschoepft gleitet er zu Boden.</li>
+ *     <li><b>Folgen:</b> Er kommt nach, wohin sein Besitzer in dieser Welt auch reist, sobald dort Platz fuer ihn ist ({@link EigeneDrachen}).</li>
  *     <li><b>Tod:</b> Er zieht sich zurueck und kehrt nach einigen Spieltagen wieder ({@link EigeneDrachen}).</li>
  * </ul>
  */
@@ -103,8 +104,13 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
     private static final double SPRUNG_HOCH = 0.95;
     private static final double SPRUNG_WEIT = 1.3;
     public static final int ODEM_PAUSE = 160;
-    public static final int ODEM_DAUER = 30;
-    public static final float ODEM_SCHADEN = 6f;
+    /** Drei Sekunden, als Schluepfling anderthalb, nach {@link #ODEM_AUFTAKT} Ticks Luftholen. */
+    public static final int ODEM_DAUER = 60;
+    public static final int ODEM_DAUER_KLEIN = 30;
+    public static final int ODEM_AUFTAKT = 7;
+    /** Je Stoss, alle 10 Ticks. */
+    public static final float ODEM_SCHADEN = 7.5f;
+    private static final double ODEM_ENGE = 0.8;
     public static final int STURZ_PAUSE = 200;
     public static final int STURZ_DAUER = 24;
     public static final double STURZ_TEMPO = 1.5;
@@ -120,7 +126,9 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
     /** Traegt er das Aussehen eines Erstgeborenen? */
     private static final EntityDataAccessor<Boolean> URKLEID = SynchedEntityData.defineId(Jungdrache.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> ODEM_BEREIT = SynchedEntityData.defineId(Jungdrache.class, EntityDataSerializers.BOOLEAN);
-    private static final RawAnimation SPEIEN = RawAnimation.begin().thenPlay("attack.feuer");
+    private static final EntityDataAccessor<org.joml.Vector3f> ODEM_STROM = SynchedEntityData.defineId(Jungdrache.class, EntityDataSerializers.VECTOR3);
+    private static final RawAnimation SPEIEN = RawAnimation.begin().thenPlay("attack.feuer_reiter");
+    private static final RawAnimation SPEIEN_KLEIN = RawAnimation.begin().thenPlay("attack.feuer_klein");
     private static final ParticleOptions STEIN = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState());
 
     private boolean ausEi = true;
@@ -131,6 +139,8 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
     private int luft;
     private int odem;
     private int odemPause;
+    private int zuletztGespien;
+    private int nachgeholt;
     private int sturzPause;
     private int bissPause;
     /** Worauf der Reiter beim Odem zeigte: Es wird auch getroffen, wenn es kein Gegner ist. */
@@ -170,6 +180,7 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         builder.define(AUSDAUER, 0);
         builder.define(STURZ, 0);
         builder.define(ODEM_BEREIT, true);
+        builder.define(ODEM_STROM, new org.joml.Vector3f());
     }
 
     @Override
@@ -422,6 +433,10 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
             EigeneDrachen.get(level.getServer()).melde(getOwnerUUID(), getUUID());
             staerken();
         }
+        if (tickCount % 20 == 3)
+        {
+            EigeneDrachen.get(level.getServer()).merkeOrt(this);
+        }
         if (tickCount % 40 == 0 && getTarget() == null && getHealth() < getMaxHealth())
         {
             heal(getMaxHealth() * 0.01f);
@@ -438,8 +453,20 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         }
         if (odem > 0)
         {
-            odem--;
-            speien(level, odem % 10 == 5);
+            odem++;
+            final int t = odem - ODEM_AUFTAKT;
+            if (t > (schluepfling() ? ODEM_DAUER_KLEIN : ODEM_DAUER) || reiter() == null && (ziel == null || !ziel.isAlive()))
+            {
+                odem = 0;
+            }
+            else if (t > 0)
+            {
+                speien(level, t % 10 == 3);
+                if (t % 20 == 19)
+                {
+                    playSound(fantasyserver.fremde.drache.Drachenhort.klang(element(), "odem"), 0.6f, schluepfling() ? 1.8f : 1.1f);
+                }
+            }
         }
         if (stuerzt())
         {
@@ -489,11 +516,22 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         }
         anvisiert = reiter() != null && level() instanceof ServerLevel s
                 ? fantasyserver.fremde.drache.Reiterbiss.anvisiert(s, this, reiter(), fantasyserver.fremde.drache.Reiterbiss.ZIEL_WEITE).orElse(null) : null;
-        odem = ODEM_DAUER;
+        odem = 1;
         odemPause = ODEM_PAUSE;
-        triggerAnim("ausloeser", "feuer");
+        triggerAnim("ausloeser", schluepfling() ? "feuer_klein" : "feuer");
         playSound(fantasyserver.fremde.drache.Drachenhort.klang(element(), "odem"), 0.8f, schluepfling() ? 1.8f : 1.2f);
         return true;
+    }
+
+    /** Kommt gerade Odem aus seinem Maul? */
+    public boolean speit()
+    {
+        return entityData.get(ODEM_STROM).lengthSquared() > 0;
+    }
+
+    private Vec3 maul()
+    {
+        return position().add(0, getBbHeight() * 0.75, 0).add(Vec3.directionFromRotation(0, getYRot()).scale(getBbWidth() * 0.6));
     }
 
     /** Ein Stoss des Odems in Blickrichtung. Der Boden bleibt, wie er ist. @return Anzahl der Getroffenen */
@@ -502,7 +540,7 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         final double weite = odemWeite();
         final Vec3 blick;
         final LivingEntity ziel = getTarget();
-        final Vec3 von = position().add(0, getBbHeight() * 0.75, 0).add(Vec3.directionFromRotation(0, getYRot()).scale(getBbWidth() * 0.6));
+        final Vec3 von = maul();
         if (getControllingPassenger() instanceof Player p)
         {
             blick = p.getLookAngle();
@@ -511,18 +549,15 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         {
             blick = ziel == null ? Vec3.directionFromRotation(0, yHeadRot) : ziel.getBoundingBox().getCenter().subtract(von).normalize();
         }
-        for (int i = 1; i <= 8; i++)
-        {
-            final Vec3 p = von.add(blick.scale(i * weite / 8));
-            level.sendParticles(element().teilchen(), p.x, p.y, p.z, 2, i * 0.08, i * 0.07, i * 0.08, 0.02);
-        }
+        entityData.set(ODEM_STROM, blick.scale(weite).toVector3f());
+        zuletztGespien = tickCount;
         int n = 0;
         if (trifft)
         {
             for (final LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(weite), this::trifft))
             {
                 final Vec3 hin = e.getBoundingBox().getCenter().subtract(von);
-                if (hin.length() <= weite + 1 && (hin.length() < 2 || hin.normalize().dot(blick) > 0.8) && hasLineOfSight(e) && odemTrifft(level, e))
+                if (hin.length() <= weite + 1 && (hin.length() < 2 || hin.normalize().dot(blick) > ODEM_ENGE) && hasLineOfSight(e) && odemTrifft(level, e))
                 {
                     n++;
                 }
@@ -609,6 +644,57 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         return n;
     }
 
+    // ---------------------------------------------------------------- Folgen
+
+    /** Kommt er von selbst nach? Nicht, wenn er sitzen soll, angeleint ist oder jemanden traegt. */
+    public boolean folgt()
+    {
+        // Nicht isAlive: Das ist schon falsch, waehrend sein Gebiet entladen wird
+        return isTame() && !isDeadOrDying() && !isOrderedToSit() && !isPassenger() && !isVehicle() && !mayBeLeashed();
+    }
+
+    /** Vanilla probiert zehn zufaellige Stellen dicht am Besitzer. Ein grosser Drache passt dort selten hin: Er sucht rundum und weiter weg. */
+    @Override
+    public void tryToTeleportToOwner()
+    {
+        if (getOwner() instanceof net.minecraft.server.level.ServerPlayer p && p.level() == level() && folgt() && tickCount >= nachgeholt)
+        {
+            nachgeholt = tickCount + 20;
+            final net.minecraft.core.BlockPos platz = fantasyserver.fremde.drache.EigeneDrachen.platzBei(p, getBbWidth(), getBbHeight());
+            if (platz != null)
+            {
+                komme(platz);
+            }
+        }
+    }
+
+    public void komme(final net.minecraft.core.BlockPos platz)
+    {
+        Ziele.vergessen(this);
+        getNavigation().stop();
+        setDeltaMovement(Vec3.ZERO);
+        fallDistance = 0;
+        moveTo(platz.getX() + 0.5, platz.getY(), platz.getZ() + 0.5, getYRot(), getXRot());
+    }
+
+    /** Sein Gebiet wird entladen: Hier findet ihn {@link EigeneDrachen} wieder. */
+    @Override
+    public void onRemovedFromLevel()
+    {
+        super.onRemovedFromLevel();
+        if (level() instanceof ServerLevel sl)
+        {
+            if (getRemovalReason() == null || getRemovalReason() == RemovalReason.UNLOADED_TO_CHUNK)
+            {
+                EigeneDrachen.get(sl.getServer()).merkeOrt(this);
+            }
+            else
+            {
+                EigeneDrachen.get(sl.getServer()).vergissOrt(getUUID());
+            }
+        }
+    }
+
     // ---------------------------------------------------------------- Zaehmen, Fuettern, Aufsitzen
 
     @Override
@@ -654,12 +740,12 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
 
     public boolean reitbar()
     {
-        return !schluepfling() && stufe().ab(Drachenstufe.ERWACHSEN);
+        return !schluepfling();
     }
 
     /**
      * Fleisch heilt und saettigt, ein Drachenherz laesst ihn altern, das Zaumzeug zeigt seinen Stand und laesst ihn schleichend frei.
-     * Leere Hand: ab Erwachsen aufsitzen, schleichend hinsetzen. Ein Erddrache traegt eine Truhe, sie oeffnet sich, wenn er sitzt.
+     * Leere Hand: ab Jung aufsitzen, schleichend hinsetzen. Ein Erddrache traegt eine Truhe, sie oeffnet sich, wenn er sitzt.
      */
     @Override
     public InteractionResult mobInteract(final Player spieler, final InteractionHand hand)
@@ -721,7 +807,7 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
             }
             return InteractionResult.sidedSuccess(client);
         }
-        if (stack.is(Items.CHEST) && element() == Drachenelement.ERDE && reitbar() && !truhe)
+        if (stack.is(Items.CHEST) && element() == Drachenelement.ERDE && reitbar() && stufe().ab(Drachenstufe.ERWACHSEN) && !truhe)
         {
             if (!client)
             {
@@ -919,7 +1005,7 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
     /** Bloecke je Tick im Kraftflug. */
     public double tempo()
     {
-        return stufe() == Drachenstufe.HEILIG ? 1.1 : stufe() == Drachenstufe.URALT ? 1.0 : stufe() == Drachenstufe.ALT ? 0.9 : 0.8;
+        return stufe() == Drachenstufe.HEILIG ? 1.1 : stufe() == Drachenstufe.URALT ? 1.0 : stufe() == Drachenstufe.ALT ? 0.9 : stufe() == Drachenstufe.ERWACHSEN ? 0.8 : 0.65;
     }
 
     /** Der naechste Schwung im Kraftflug: vorwaerts in Blickrichtung, die Sprungtaste hebt, ohne Taste steht er in der Luft. */
@@ -970,10 +1056,10 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         return !schluepfling() && stufe().ab(Drachenstufe.ALT);
     }
 
-    /** 60, 90, 120 oder 150 Sekunden, Luftdrachen das Doppelte. Fuer Erddrachen zaehlt jeder Sprung {@link #SPRUNG_KOSTEN}. */
+    /** 40, 60, 90, 120 oder 150 Sekunden, Luftdrachen das Doppelte. Fuer Erddrachen zaehlt jeder Sprung {@link #SPRUNG_KOSTEN}. */
     public int ausdauerMax()
     {
-        final int s = stufe() == Drachenstufe.HEILIG ? 150 : stufe() == Drachenstufe.URALT ? 120 : stufe() == Drachenstufe.ALT ? 90 : 60;
+        final int s = stufe() == Drachenstufe.HEILIG ? 150 : stufe() == Drachenstufe.URALT ? 120 : stufe() == Drachenstufe.ALT ? 90 : stufe() == Drachenstufe.ERWACHSEN ? 60 : 40;
         return s * switch (element())
         {
             case ERDE -> 10;
@@ -1070,6 +1156,21 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         final boolean frei = !onGround() && !isInWater() && !isInLava() && level().noCollision(this, getBoundingBox().move(0, -0.8, 0));
         luft = frei ? luft + 1 : 0;
         super.aiStep();
+        final org.joml.Vector3f strom = entityData.get(ODEM_STROM);
+        if (strom.lengthSquared() == 0)
+        {
+            return;
+        }
+        if (level().isClientSide())
+        {
+            // Im Sattel folgt das Bild dem Blick ohne den Umweg ueber den Server
+            fantasyserver.fremde.drache.Odem.zeige(level(), getRandom(), maul(),
+                    reiter() == null ? strom : reiter().getLookAngle().scale(strom.length()).toVector3f(), element(), ODEM_ENGE);
+        }
+        else if (tickCount > zuletztGespien + 1)
+        {
+            entityData.set(ODEM_STROM, new org.joml.Vector3f());
+        }
     }
 
     @Override
@@ -1204,6 +1305,6 @@ public class Jungdrache extends Begleiter implements fantasyserver.fremde.drache
         controllers.add(Regung.von(this, () -> getTarget() != null || swinging || luft > 0 || isInWater() ? Regung.Lage.KEINE
                 : isInSittingPose() ? Regung.Lage.SITZT : Regung.Lage.STEHT, hatFluegel()));
         controllers.add(Animationen.angriff(this, DefaultAnimations.ATTACK_BITE));
-        controllers.add(Animationen.ausloeser(this, "feuer", SPEIEN));
+        controllers.add(Animationen.ausloeser(this, "feuer", SPEIEN).triggerableAnim("feuer_klein", SPEIEN_KLEIN));
     }
 }

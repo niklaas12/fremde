@@ -187,6 +187,7 @@ public class Welle8gTests
             {
                 h.assertTrue(d.urkampf().tick(l) && !d.isRemoved(), "noch wartet er: " + i);
             }
+            h.assertTrue(d.urkampf().gegner(l).isEmpty(), "Spieler eines anderen Tests in der Naehe: " + d.urkampf().gegner(l));
             h.assertTrue(!d.urkampf().tick(l) && d.isRemoved() && !UrDaten.get(l).lebt(l, Drachenelement.ERDE), "dann ist er fort");
             h.assertTrue(a.herzen().get(0).isEmpty() && a.herzen().get(1).isEmpty() && a.blut() == 1, "zwei Herzen und das meiste Blut sind verloren");
             h.assertTrue(new Drachenherz.Herkunft(Drachenelement.ERDE, Drachenstufe.HEILIG).equals(a.herzen().get(2).get(Drachenherz.HERKUNFT)), "das Herz des Heiligen bleibt");

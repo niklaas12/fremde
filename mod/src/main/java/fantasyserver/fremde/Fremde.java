@@ -63,11 +63,13 @@ public class Fremde
         FremdeEntities.register(modBus);
         fantasyserver.fremde.ausruestung.Ausruestung.register(modBus);
         fantasyserver.fremde.drache.Erstgeborene.register(modBus);
+        fantasyserver.fremde.drache.Odem.register(modBus);
         fantasyserver.fremde.inhalt.FremdeItems.register(modBus);
         fantasyserver.fremde.inhalt.FremdeTab.register(modBus);
         fantasyserver.fremde.inhalt.FremdeSounds.register(modBus);
         fantasyserver.fremde.drache.Drachenbefehl.register(modBus);
         Bestiarium.register(modBus);
+        fantasyserver.fremde.entity.Lebensweise.register(modBus);
         fantasyserver.fremde.inhalt.FremdeEffekte.register(modBus);
         fantasyserver.fremde.koenig.Koenig.register(modBus);
         fantasyserver.fremde.koenig.StueckLeser.register(modBus);
@@ -111,6 +113,7 @@ public class Fremde
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, fantasyserver.fremde.kompat.Riesentoeter::onSchaden);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Bestiarium::onFinalizeSpawn);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Bestiarium::onDeath);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, fantasyserver.fremde.flug.Horste::onDeath);
         NeoForge.EVENT_BUS.addListener(Bestiarium::onInteract);
         NeoForge.EVENT_BUS.addListener(Bestiarium::onPickup);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
@@ -159,6 +162,8 @@ public class Fremde
         });
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Ziele::onZiel);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Beziehungen::onJoin);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Lebensweise::onJoin);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Lebensweise::onZiel);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Ziele::onJoin);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Beziehungen::onDrops);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Aufruhr::onJoin);

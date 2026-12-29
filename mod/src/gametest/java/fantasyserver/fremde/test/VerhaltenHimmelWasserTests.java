@@ -14,7 +14,6 @@ import fantasyserver.fremde.entity.Sturmfalke;
 import fantasyserver.fremde.entity.Uferschlinger;
 import fantasyserver.fremde.entity.Windreisser;
 import fantasyserver.fremde.flug.Flugbann;
-import fantasyserver.fremde.inhalt.FremdeEffekte;
 import fantasyserver.fremde.inhalt.FremdeItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -375,34 +374,5 @@ public class VerhaltenHimmelWasserTests
         h.assertTrue(vogel.getDeltaMovement().y < 0 && vogel.getYRot() == 90f, "senkrecht hinab, ohne sich zu drehen: " + vogel.getYRot());
         vogel.discard();
         h.succeed();
-    }
-
-    /** Der hoechste Test: Ueber ihm darf nichts stehen, sonst misst die Hoehenkarte falsch. */
-    @GameTest(template = TEMPLATE, batch = BATCH)
-    public static void bannLaesstNiemandenAbstuerzen(final GameTestHelper h)
-    {
-        final BlockPos p = h.absolutePos(new BlockPos(1, 350, 1));
-        TestChunks.laden(h, p, 4);
-        final ServerPlayer s = ueberlebender(h, p);
-        s.setOnGround(false);
-        h.assertTrue(fallNachBann(s, false) <= 10, "ohne Bann bleibt der Langsame Fall, wie er ist");
-        h.assertTrue(fallNachBann(s, true) > 20, "noch hoch in der Luft: sinkt sanft weiter");
-        s.setOnGround(true);
-        h.assertTrue(fallNachBann(s, true) <= 10, "am Boden laeuft er aus");
-        weg(h, s);
-        h.succeed();
-    }
-
-    /** Restdauer des Langsamen Falls nach einem Schritt, wenn er vorher noch 10 Ticks hatte. */
-    private static int fallNachBann(final ServerPlayer s, final boolean bann)
-    {
-        s.removeAllEffects();
-        if (bann)
-        {
-            s.addEffect(new MobEffectInstance(FremdeEffekte.FLUGBANN, 200));
-        }
-        s.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10));
-        Flugbann.durchsetzen(s);
-        return s.getEffect(MobEffects.SLOW_FALLING).getDuration();
     }
 }

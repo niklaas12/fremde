@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Lagerfeuer, Erde unter Y {@link #TIEFE} ohne Himmel. Und nur, solange ein
  * Spieler naeher als {@link #NAEHE} Bloecke ist. Jeder zufaellige Block-Tick (im Mittel alle 68 Sekunden) bringt es mit Chance 1 zu
  * {@link #CHANCE} eine von drei Stufen weiter, zusammen etwa drei Spieltage. Der Schluepfling gehoert dem naechsten Spieler,
- * der noch keinen Drachen hat.
+ * der noch einen Drachen haben darf ({@link EigeneDrachen#platz}, ab Werk jeder).
  */
 public class DracheneiBlock extends Block
 {

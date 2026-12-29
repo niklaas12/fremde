@@ -293,14 +293,14 @@ public final class FremdeBefehl
         }
         final Stufe stufe = Unruhe.stufe(server, pos);
         zeile(src, String.format(Locale.GERMAN, "Spawner: %d von %d Wesen im Umkreis, %d von %d in der Oberwelt, Chance je Versuch %.0f %%",
-                Spawner.anzahlNahe(level, pos), Config.SPAWNER_CAP_SPIELER.get(), Spawner.anzahl(level), Config.SPAWNER_CAP_GLOBAL.get(),
-                Spawner.chance(stufe) * 100), ChatFormatting.YELLOW);
+                Spawner.anzahlNahe(level, pos), Spawner.obergrenze(ring, Ruhe.bewohnt(zivilGrad)), Spawner.anzahl(level), Config.SPAWNER_CAP_GLOBAL.get(),
+                Spawner.chance(stufe, ring, Ruhe.bewohnt(zivilGrad)) * 100), ChatFormatting.YELLOW);
         final double eliteMax = Config.ELITE_CHANCEN.get().size() == Stufe.values().length && stufe.ordinal() >= Stufe.UNRUHIG.ordinal()
                 && !Ruhe.bewohnt(zivilGrad) ? Config.ELITE_CHANCEN.get().get(stufe.ordinal()) * (ring == 0 ? Config.ELITE_FAKTOR_RING0.get() : 1) : 0;
-        zeile(src, String.format(Locale.GERMAN, "Ruhe: %s, feindliche Spawns %.0f %%, feindlich %d von %d im Umkreis. Ringbonus +%.0f %%, Elite-Chance %.1f %%%s",
+        zeile(src, String.format(Locale.GERMAN, "Ruhe: %s, feindliche Spawns %.0f %%, feindlich %d von %d im Umkreis. Ringbonus bis +%.0f %% Leben und +%.0f %% Schaden, Elite-Chance %.1f %%%s",
                 Ruhe.bewohnt(zivilGrad) ? "bewohnt" : "nicht bewohnt", Ruhe.feindAnteil(zivilGrad) * 100,
-                Spawner.anzahlFeindlichNahe(level, pos), Config.RUHE_CAP_FEINDLICH.get(),
-                Staerke.ringBonus(ring, Config.RINGE_BONUS.get()) * 100, eliteMax * 100,
+                Spawner.anzahlFeindlichNahe(level, pos), Spawner.obergrenzeFeindlich(ring, Ruhe.bewohnt(zivilGrad)),
+                Staerke.ringBonus(Ringe.ringWert(level, pos), Config.RINGE_LEBEN.get()) * 100, Staerke.ringBonus(Ringe.ringWert(level, pos), Config.RINGE_SCHADEN.get()) * 100, eliteMax * 100,
                 Staerke.apotheosisDa() ? "" : " (ohne Apotheosis keine Eliten)"), ChatFormatting.YELLOW);
         zeile(src, "Häufigkeit vor Licht und Tageszeit. Die Unruhe-Stufe wirkt auf Chance und Rudelgröße.", ChatFormatting.DARK_GRAY);
         return 1;
@@ -598,7 +598,7 @@ public final class FremdeBefehl
         final List<fantasyserver.fremde.bestiarium.Art> liste = id == null ? fantasyserver.fremde.bestiarium.Art.alle() : List.of(artOderFehler(id));
         for (final fantasyserver.fremde.bestiarium.Art art : liste)
         {
-            Bestiarium.hebe(spieler, art, BestiariumWissen.ERFORSCHT);
+            Bestiarium.alles(spieler, art);
         }
         ctx.getSource().sendSuccess(() -> Component.literal(liste.size() + " Einträge für " + spieler.getGameProfile().getName() + " freigeschaltet"), true);
         return liste.size();

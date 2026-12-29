@@ -143,8 +143,12 @@ public class Welle7aTests
             {
                 stamm(h.getLevel(), s, 7);
             }
+            // Nachts schlaeft er
+            final long zeit = h.getLevel().getDayTime();
+            h.getLevel().setDayTime(6000);
             final Flugdrache f = setze(h, FremdeEntities.FLUGDRACHE.get(), p);
             h.startSequence().thenWaitUntil(() -> h.assertTrue(f.haltung() == Flugdrache.HAFTET && f.getY() > p.getY() + 3, "oben am Stamm")).thenExecute(() -> {
+                h.getLevel().setDayTime(zeit);
                 abbauen(h, p, 8, 9);
                 h.succeed();
             });

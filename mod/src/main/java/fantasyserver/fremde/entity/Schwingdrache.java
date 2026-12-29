@@ -216,7 +216,7 @@ public class Schwingdrache extends NeutralesWesen implements Himmelsjaeger, Enem
         if (isVehicle() && getFirstPassenger() instanceof Player)
         {
             // Nach dem Laden der Welt weiss er nicht mehr, wen er trug
-            ejectPassengers();
+            loslassen();
         }
         if (abzug >= 0)
         {
@@ -448,6 +448,11 @@ public class Schwingdrache extends NeutralesWesen implements Himmelsjaeger, Enem
         {
             return false;
         }
+        // Nie in Schluchten, Schaechten und Hoehleneingaengen: Dort kann niemand dafuer sorgen, dass er sicher landet
+        if (!(p instanceof net.minecraft.server.level.ServerPlayer sp) || !fantasyserver.fremde.flug.Landung.sicher(sp))
+        {
+            return false;
+        }
         // Er fasst von oben zu: Steht dort etwas im Weg, sticht er lieber
         final Vec3 ueber = new Vec3(p.getX(), p.getY() + HAENGT, p.getZ());
         if (!level().noCollision(this, getDimensions(getPose()).makeBoundingBox(ueber)))
@@ -455,12 +460,14 @@ public class Schwingdrache extends NeutralesWesen implements Himmelsjaeger, Enem
             return false;
         }
         gepackt = p.getUUID();
+        final Vec3 stand = p.position();
         if (!p.startRiding(this, true))
         {
             gepackt = null;
             return false;
         }
-        startHoehe = p.getY();
+        fantasyserver.fremde.flug.Landung.gepackt(sp, stand);
+        startHoehe = stand.y;
         setPos(ueber);
         setDeltaMovement(Vec3.ZERO);
         griff = GRIFF_DAUER;

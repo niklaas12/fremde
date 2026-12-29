@@ -1,9 +1,14 @@
 package fantasyserver.fremde.test;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.effect.MobEffects;
+import fantasyserver.fremde.inhalt.FremdeEffekte;
+import fantasyserver.fremde.entity.Sturmschwinge;
 import fantasyserver.fremde.Fremde;
 import fantasyserver.fremde.entity.FremdeEntities;
 import fantasyserver.fremde.entity.Windreisser;
 import fantasyserver.fremde.flug.Flugbann;
+import fantasyserver.fremde.flug.Horst;
 import fantasyserver.fremde.flug.Horste;
 import fantasyserver.fremde.inhalt.FremdeItems;
 import fantasyserver.fremde.wesen.WesenRegister;
@@ -86,6 +91,166 @@ public class HorstTests
             h.assertTrue(zornig == n && verfolgt, "Zorn: " + zornig);
             h.succeed();
         });
+    }
+
+    /** Rueckmeldung vom 2026-12-29: Nach einem Treffer dreht sie ab, wer landet, ist vergessen, und der Langsame Fall entfaellt. Wer angreift, hat einen Kampf. */
+    @GameTest(template = TEMPLATE, batch = "horst_abdrehen", timeoutTicks = 500)
+    public static void sturmschwingeDrehtAbUndVergisst(final GameTestHelper h)
+    {
+        final BlockPos p = plattform(h, 200, Blocks.STONE, 4, 12, false);
+        sobaldGeladen(h, p, 7, () -> {
+            final ServerPlayer s = ueberlebender(h, p.offset(3, 0, 0));
+            s.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(400);
+            // Neue Spieler sind 60 Ticks lang unverwundbar
+            h.runAfterDelay(80, () -> {
+                unbewohnt(h, p);
+                Horste.baue(h.getLevel(), WesenRegister.get(Fremde.id("sturmschwinge")), p, h.getLevel().getRandom());
+                final List<Mob> voegel = Horste.bewohner(h.getLevel(), p);
+                voegel.forEach(v -> v.setNoAi(true));
+                final Sturmschwinge vogel = (Sturmschwinge) voegel.get(0);
+                final Vec3 fern = p.offset(30, 5, 0).getCenter();
+                s.setHealth(400);
+                s.moveTo(fern);
+                fliegen(h, s, true);
+
+                // Treffer: Bann ohne Langsamen Fall, danach ist die Jagd vorbei, auch wenn er gleich wieder fliegt
+                final boolean jagt = vogel.horst().jagt(s);
+                vogel.setTarget(s);
+                final boolean trifft = vogel.stossen(s);
+                final boolean bann = s.hasEffect(FremdeEffekte.FLUGBANN) && !s.hasEffect(MobEffects.SLOW_FALLING);
+                final boolean dreht = vogel.getTarget() == null && !vogel.ziehtAb();
+                s.removeAllEffects();
+                fliegen(h, s, true);
+                final boolean ruhe = !vogel.horst().jagt(s);
+
+                // Ohne Angriff: Wer landet, ist vergessen
+                s.moveTo(fern);
+                vogel.horst().gelandet(s);
+                fliegen(h, s, false);
+                final boolean vergessen = vogel.horst().gelandet(s) && !vogel.horst().jagt(s);
+
+                // Er greift sie an, vom Boden aus: Es kommt zum Kampf, trotz der Ruhe
+                vogel.setLastHurtByMob(s);
+                final boolean kampf = vogel.getTarget() == s;
+                // Weder ein Treffer noch das Landen beendet ihn
+                fliegen(h, s, true);
+                final boolean fliegend = !vogel.horst().gelandet(s) && vogel.horst().jagt(s);
+                s.invulnerableTime = 0;
+                final boolean trifftWieder = vogel.stossen(s) && vogel.getTarget() == s;
+                s.removeAllEffects();
+                fliegen(h, s, false);
+                final boolean bleibtDran = !vogel.horst().gelandet(s) && vogel.horst().jagt(s) && !vogel.ziehtAb();
+                // Bis lange niemand mehr trifft
+                for (int i = 0; i < Horst.ZORN_TICKS; i++)
+                {
+                    vogel.horst().tick();
+                }
+                final boolean ende = !vogel.horst().zornig(s) && !vogel.horst().jagt(s);
+
+                // Ohne Horst zieht sie nach dem Treffer ganz ab
+                final Sturmschwinge frei = FremdeEntities.STURMSCHWINGE.get().create(h.getLevel());
+                frei.setNoAi(true);
+                frei.moveTo(s.getX(), s.getY() + 1, s.getZ() + 2);
+                h.getLevel().addFreshEntity(frei);
+                fliegen(h, s, true);
+                s.invulnerableTime = 0;
+                frei.setTarget(s);
+                final boolean ziehtAb = frei.stossen(s) && frei.getTarget() == null && frei.ziehtAb();
+
+                frei.discard();
+                voegel.forEach(Entity::discard);
+                weg(h, s);
+                Flugbann.abgemeldet(s.getUUID());
+                abbauen(h, p, 4, 12);
+                h.assertTrue(jagt && trifft, "jagt und trifft: " + jagt + ", " + trifft);
+                h.assertTrue(bann, "Flugbann ohne Langsamen Fall");
+                h.assertTrue(dreht && ruhe, "dreht ab: " + dreht + ", laesst ihn in Ruhe: " + ruhe);
+                h.assertTrue(vergessen, "gelandet: vergessen");
+                h.assertTrue(kampf && fliegend && trifftWieder && bleibtDran, "Kampf: " + kampf + ", " + fliegend + ", " + trifftWieder + ", " + bleibtDran);
+                h.assertTrue(ende, "der Kampf endet irgendwann");
+                h.assertTrue(ziehtAb, "ohne Horst zieht sie ab");
+                h.succeed();
+            });
+        });
+    }
+
+    /** Rueckmeldung vom 2026-12-29: Wer auf sie schiesst, wird angegriffen. Echter Pfeil, echter Flug, der Schuetze steht ausserhalb des Reviers. */
+    @GameTest(template = TEMPLATE, batch = "horst_schuss", timeoutTicks = 900)
+    public static void werSchiesstWirdAngegriffen(final GameTestHelper h)
+    {
+        final BlockPos p = plattform(h, 210, Blocks.STONE, 26, 3, false);
+        sobaldGeladen(h, p, 27, () -> {
+            final ServerPlayer s = ueberlebender(h, p.offset(22, 0, 0));
+            // Neue Spieler sind 60 Ticks lang unverwundbar
+            h.runAfterDelay(80, () -> {
+                unbewohnt(h, p);
+                Horste.baue(h.getLevel(), WesenRegister.get(Fremde.id("sturmschwinge")), p, h.getLevel().getRandom());
+                final Sturmschwinge vogel = (Sturmschwinge) Horste.bewohner(h.getLevel(), p).get(0);
+                h.startSequence().thenIdle(20).thenExecute(() -> {
+                    h.assertTrue(vogel.getTarget() == null, "zu Fuss ausserhalb des Reviers in Ruhe");
+                    final net.minecraft.world.entity.projectile.Arrow pfeil = new net.minecraft.world.entity.projectile.Arrow(h.getLevel(), s,
+                            new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOW));
+                    pfeil.moveTo(vogel.getX(), vogel.getY() + 3, vogel.getZ());
+                    pfeil.shoot(0, -1, 0, 2f, 0f);
+                    h.getLevel().addFreshEntity(pfeil);
+                }).thenWaitUntil(() -> h.assertTrue(vogel.getHealth() < vogel.getMaxHealth(), "Pfeil trifft nicht"))
+                        .thenExecute(() -> h.assertTrue(vogel.getTarget() == s, "nimmt den Schuetzen nicht ins Ziel"))
+                        .thenWaitUntil(() -> h.assertTrue(s.getLastDamageSource() != null && s.getLastDamageSource().getEntity() == vogel,
+                                "greift nicht an, Abstand " + vogel.distanceTo(s)))
+                        .thenExecute(() -> {
+                            h.assertTrue(vogel.getTarget() == s && vogel.horst().zornig(s), "bleibt nach dem Treffer dran: Ziel " + vogel.getTarget() + ", zornig "
+                                    + vogel.horst().zornig(s) + ", Leben " + s.getHealth() + ", Abstand " + vogel.distanceTo(s));
+                            // Ein bewohnter Ort schuetzt den Schuetzen nicht, jeden anderen schon, sogar dicht am Nest
+                            final List<BlockPos> lager = VerhaltenMonsterTests.siedlung(h, p.above(2));
+                            // Dieselbe Region wie die Siedlung
+                            s.moveTo(p.above().getCenter());
+                            final boolean bewohnt = fantasyserver.fremde.spawn.Ruhe.bewohnt(fantasyserver.fremde.zivil.Zivilisation.grad(h.getLevel(), s.blockPosition()));
+                            final boolean schuetze = vogel.horst().jagt(s);
+                            for (int i = 0; i < Horst.ZORN_TICKS; i++)
+                            {
+                                vogel.horst().tick();
+                            }
+                            final boolean anderer = vogel.horst().jagt(s);
+                            for (final BlockPos q : lager)
+                            {
+                                h.getLevel().setBlock(q, Blocks.AIR.defaultBlockState(), 2);
+                                fantasyserver.fremde.zivil.Zivilisation.geaendert(h.getLevel(), q);
+                            }
+                            h.assertTrue(bewohnt && schuetze && !anderer, "bewohnt: " + bewohnt + ", Schuetze: " + schuetze + ", anderer: " + anderer);
+                            weg(h, s);
+                            Flugbann.abgemeldet(s.getUUID());
+                            abbauen(h, p, 26, 3);
+                            vogel.discard();
+                        }).thenSucceed();
+            });
+        });
+    }
+
+    /** Rueckmeldung vom 2026-12-29: Nach einem getoeteten Vogel zieht nicht gleich der naechste ein. */
+    @GameTest(template = TEMPLATE, batch = "horst_pause", timeoutTicks = 400)
+    public static void nachDemTodEineWeileKeinNeuerHorst(final GameTestHelper h)
+    {
+        final BlockPos p = plattform(h, 180, Blocks.STONE, 4, 12, false);
+        sobaldGeladen(h, p, 7, () -> {
+            final boolean vorher = Horste.pausiert(h.getLevel(), p);
+            Horste.baue(h.getLevel(), WesenRegister.get(Fremde.id("sturmschwinge")), p, h.getLevel().getRandom());
+            final Mob vogel = Horste.bewohner(h.getLevel(), p).get(0);
+            vogel.setNoAi(true);
+            vogel.hurt(h.getLevel().damageSources().genericKill(), Float.MAX_VALUE);
+            final boolean nah = Horste.pausiert(h.getLevel(), p.east(100));
+            final boolean fern = Horste.pausiert(h.getLevel(), p.east(200));
+            Horste.zuruecksetzen();
+            abbauen(h, p, 4, 12);
+            h.assertTrue(!vorher && nah && !fern, "vorher " + vorher + ", nah " + nah + ", fern " + fern);
+            h.succeed();
+        });
+    }
+
+    private static void fliegen(final GameTestHelper h, final ServerPlayer s, final boolean fliegt)
+    {
+        s.getAbilities().mayfly = fliegt;
+        s.getAbilities().flying = fliegt;
+        Flugbann.pruefe(h.getLevel(), s, 20);
     }
 
     @GameTest(template = TEMPLATE, batch = BATCH)

@@ -22,10 +22,10 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Sichere Landung (docs/fremde/06-flugbann.md, Abschnitt 9): Wen ein Himmelsjaeger oder ein Drache aus der Luft holt, der landet an der
- * Oberflaeche und nicht in einer Hoehle oder Schlucht. Vom Treffer bis zur Landung merkt sie sich den letzten Ort im Freien. Geraet der
- * Fallende unter die Erde, setzt sie ihn daneben auf den Boden. Wer schon in einer Hoehle getroffen wurde oder selbst weiterfliegt, bleibt,
- * wo er ist.
+ * Sichere Landung (docs/fremde/06-flugbann.md, Abschnitt 9): Wen ein Himmelsjaeger oder ein Drache aus der Luft holt, fallen laesst
+ * oder am Boden wegstoesst, der landet an der Oberflaeche und nicht in einer Hoehle oder Schlucht. Vom Treffer bis zur Landung merkt sie sich
+ * den letzten Ort im Freien. Geraet der Fallende unter die Erde, setzt sie ihn daneben auf den Boden. Wer schon in einer Hoehle getroffen wurde
+ * oder selbst weiterfliegt, bleibt, wo er ist.
  */
 public final class Landung
 {
@@ -34,7 +34,15 @@ public final class Landung
     /** So tief muss ein Loch sein, damit es als Schlucht zaehlt. */
     private static final int LOCH_TIEFE = 6;
     private static final int LOCH_WEITE = 5;
-    private static final int SUCHWEITE = 24;
+    /** Weite Schaechte und Dolinen: Himmelslicht faellt bis zum Grund, das Licht allein verraet sie nicht. */
+    private static final int SCHACHT_TIEFE = 10;
+    private static final int[] SCHACHT_WEITEN = {5, 10, 16};
+    private static final int SUCHWEITE = 40;
+    /**
+     * So lange nach einem Treffer beendet Bodenberuehrung die Aufsicht noch nicht: Der Rueckstoss hebt erst ab, und bei einem, der getragen
+     * wurde, stimmt der Bodenkontakt auf dem Server nicht, bis sein Client sich wieder meldet.
+     */
+    public static final int STOSS_TICKS = 15;
     /** Spaetestens dann endet die Aufsicht. */
     private static final int FRIST = 1200;
     /** Wer nach dem Treffer so lange selbst weiterfliegt, bestimmt seinen Weg wieder allein. */
@@ -45,8 +53,11 @@ public final class Landung
     private static final class Fall
     {
         private Vec3 frei;
+        /** Wo er zuletzt sicher am Boden stand, bevor es ihn erwischte, oder null. */
+        private Vec3 boden;
         private int ticks;
         private int fliegt;
+        private int unten;
     }
 
     private Landung()
@@ -62,7 +73,12 @@ public final class Landung
                 pruefe(p);
             }
         });
-        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> FAELLE.remove(e.getEntity().getUUID()));
+        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p)
+            {
+                abgemeldet(p);
+            }
+        });
         bus.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> FAELLE.remove(e.getEntity().getUUID()));
         bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> FAELLE.remove(e.getEntity().getUUID()));
     }
@@ -87,10 +103,10 @@ public final class Landung
         }
     }
 
-    /** Ab jetzt bis zur Landung. Am Boden, im Wasser oder unter der Erde passiert nichts. */
+    /** Ab jetzt bis zur Landung, auch wenn er gerade noch steht: Der Stoss kann ihn in ein Loch werfen. Im Wasser oder unter der Erde passiert nichts. */
     public static void beginne(final ServerPlayer p)
     {
-        if (p.isCreative() || p.isSpectator() || p.getRootVehicle().onGround() || p.isInWater() || !p.level().dimensionType().hasSkyLight())
+        if (p.isCreative() || p.isSpectator() || p.isInWater() || !p.level().dimensionType().hasSkyLight())
         {
             return;
         }
@@ -99,12 +115,46 @@ public final class Landung
         {
             alt.ticks = 0;
             alt.fliegt = 0;
+            if (p.onGround() && !p.isPassenger() && oben(p.serverLevel(), p.blockPosition()))
+            {
+                alt.boden = p.position();
+            }
         }
         else if (oben(p.serverLevel(), p.blockPosition()))
         {
             final Fall f = new Fall();
             f.frei = p.position();
+            f.boden = p.onGround() && !p.isPassenger() ? p.position() : null;
             FAELLE.put(p.getUUID(), f);
+        }
+    }
+
+    /** Darf ein Schwingdrache ihn hier packen? Nur, wo die Aufsicht greift: nicht in Schluchten, Schaechten oder Hoehleneingaengen. */
+    public static boolean sicher(final ServerPlayer p)
+    {
+        return p.level().dimensionType().hasSkyLight() && oben(p.serverLevel(), p.blockPosition());
+    }
+
+    /** Ein Schwingdrache packt ihn: Aufsicht vom Boden an, auch aus flachem Wasser und ohne Schaden. */
+    public static void gepackt(final ServerPlayer p, final Vec3 stand)
+    {
+        final Fall f = new Fall();
+        f.frei = stand;
+        f.boden = stand;
+        FAELLE.put(p.getUUID(), f);
+    }
+
+    /** Meldet er sich im Griff oder im Fallen ab, steht er beim naechsten Mal dort, wo es ihn erwischt hat. */
+    private static void abgemeldet(final ServerPlayer p)
+    {
+        if (p.getVehicle() instanceof Schwingdrache d && d.haelt(p))
+        {
+            d.loslassen();
+        }
+        final Fall f = FAELLE.remove(p.getUUID());
+        if (f != null && p.isAlive() && !(f.boden != null && zurueck(p, f.boden)) && !oben(p.serverLevel(), p.blockPosition()))
+        {
+            setzeAb(p, f.frei);
         }
     }
 
@@ -133,17 +183,48 @@ public final class Landung
         }
         else if (f.fliegt == 0 && !p.isPassenger())
         {
-            FAELLE.remove(p.getUUID());
-            return setzeAb(p, f.frei);
+            // Oben kein Platz: dorthin, wo er vorher stand. Geht auch das nicht, bald noch einmal, auch wenn er unten schon liegt
+            f.unten++;
+            if (f.unten % 10 == 1 && (setzeAb(p, f.frei) || f.boden != null && zurueck(p, f.boden)))
+            {
+                FAELLE.remove(p.getUUID());
+                return true;
+            }
+            return false;
         }
-        if (p.getRootVehicle().onGround() || p.isInWater())
+        if (p.getVehicle() instanceof Schwingdrache d && d.haelt(p))
+        {
+            return false;
+        }
+        if (f.ticks > STOSS_TICKS && p.getRootVehicle().onGround() || p.isInWater())
         {
             FAELLE.remove(p.getUUID());
+            // Flach unter der Oberflaeche zaehlt noch als oben: Wer unter dem Ort des Griffs im Dunkeln landet, ist durch den Boden gerutscht
+            return f.boden != null && !p.isPassenger() && f.fliegt == 0 && p.getY() < f.boden.y - 1 && !Flugbann.imFreien(p)
+                    && p.position().subtract(f.boden).horizontalDistance() < 8 && zurueck(p, f.boden);
         }
         return false;
     }
 
-    /** Weder unter der Erde noch in einem engen, tiefen Loch. */
+    private static boolean zurueck(final ServerPlayer p, final Vec3 v)
+    {
+        if (!p.level().noCollision(p, p.getDimensions(p.getPose()).makeBoundingBox(v)))
+        {
+            return false;
+        }
+        stelle(p, v);
+        return true;
+    }
+
+    private static void stelle(final ServerPlayer p, final Vec3 v)
+    {
+        p.teleportTo(v.x, v.y, v.z);
+        p.setDeltaMovement(Vec3.ZERO);
+        p.hurtMarked = true;
+        p.resetFallDistance();
+    }
+
+    /** Weder unter der Erde noch in einem Loch oder Schacht. Ein Tal, das nach zwei Seiten offen ist, zaehlt als oben. */
     public static boolean oben(final ServerLevel level, final BlockPos pos)
     {
         if (!Flugbann.imFreien(level, pos) && pos.getY() < hoehe(level, pos.getX(), pos.getZ()) - TIEFE)
@@ -151,6 +232,7 @@ public final class Landung
             return false;
         }
         int waende = 0;
+        int schacht = 0;
         for (int i = 0; i < 8; i++)
         {
             final double w = Math.PI / 4 * i;
@@ -160,8 +242,16 @@ public final class Landung
             {
                 waende++;
             }
+            for (final int weit : SCHACHT_WEITEN)
+            {
+                if (hoehe(level, pos.getX() + (int) Math.round(Math.cos(w) * weit), pos.getZ() + (int) Math.round(Math.sin(w) * weit)) > pos.getY() + SCHACHT_TIEFE)
+                {
+                    schacht++;
+                    break;
+                }
+            }
         }
-        return waende < 6;
+        return waende < 6 && schacht < 7;
     }
 
     private static int hoehe(final ServerLevel level, final int x, final int z)
@@ -189,10 +279,7 @@ public final class Landung
                 final Vec3 v = Vec3.atBottomCenterOf(ziel);
                 if (level.noCollision(p, p.getDimensions(p.getPose()).makeBoundingBox(v)))
                 {
-                    p.teleportTo(v.x, v.y, v.z);
-                    p.setDeltaMovement(Vec3.ZERO);
-                    p.hurtMarked = true;
-                    p.resetFallDistance();
+                    stelle(p, v);
                     return true;
                 }
             }

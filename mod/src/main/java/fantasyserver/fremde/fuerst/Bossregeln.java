@@ -23,8 +23,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.joml.Vector3f;
 
 import java.util.HashMap;
@@ -41,6 +43,7 @@ import java.util.function.BooleanSupplier;
  *     <li><b>Hinrichten:</b> Was ihn ohne Treffer toeten will (Affix "Executing" setzt das Leben auf 0), wirkt nicht ({@link #wehrtAb}).</li>
  *     <li><b>Mindesttreffer:</b> Kommt sein Treffer durch, merkt man ihn, egal wie gut die Ruestung ist.</li>
  *     <li><b>Wunde:</b> Kurz nach seinem Treffer heilt man nur langsam, auch Schutzherzen.</li>
+ *     <li><b>Schutzherzen</b> (nur Drachen): Nach ihrem Treffer kommen eine Weile gar keine dazu, danach bis zum Ende des Kampfs nur langsam.</li>
  *     <li><b>Stehenbleiben:</b> Wer auf einem Fleck bleibt, bekommt dort nach einer Warnung einen Einschlag ab.</li>
  * </ul>
  * Alles waechst mit der Welt-Stufe und mit {@link Boss#gewicht()}. Schaden als Anteil am Leben begrenzt schon
@@ -63,6 +66,12 @@ public final class Bossregeln
         default boolean stehenZaehlt()
         {
             return true;
+        }
+
+        /** Sperren seine Treffer Schutzherzen wie die der Bosse aus Kataklysmen? Dann reisst auch ein Treffer eine Wunde, den sie ganz schlucken. */
+        default boolean sperrtSchutz()
+        {
+            return false;
         }
 
         /** So viel schneller geht es, solange er wehrlos ist. */
@@ -92,6 +101,23 @@ public final class Bossregeln
         float schutz;
     }
 
+    /** Schutzherzen seit dem ersten Treffer: so viele sind uebrig, bis dahin kommt keins dazu, so viele duerfen gerade nachwachsen. */
+    private static final class Schutz
+    {
+        Bossregeln von;
+        float da;
+        long sperreBis;
+        double nachwuchs;
+        double frei;
+
+        /** Der Kampf ist vorbei: Der Gegner ist fort, oder die Sperre lief ab und er hat von ihm abgelassen. */
+        boolean vorbei(final Player p, final long jetzt)
+        {
+            return !von.boss.isAlive() || von.boss.isRemoved() || jetzt >= sperreBis
+                    && (von.boss.getTarget() == null || von.boss.level() != p.level() || von.boss.distanceTo(p) > WEITE);
+        }
+    }
+
     private static final class Stand
     {
         Vec3 ort;
@@ -109,6 +135,7 @@ public final class Bossregeln
     }
 
     private static final Map<UUID, Wunde> WUNDEN = new HashMap<>();
+    private static final Map<UUID, Schutz> SCHUTZ = new HashMap<>();
 
     private final Mob boss;
     private final Boss wer;
@@ -131,6 +158,13 @@ public final class Bossregeln
         bus.addListener(EventPriority.LOWEST, Bossregeln::vorSchaden);
         bus.addListener(Bossregeln::nachSchaden);
         bus.addListener(EventPriority.LOWEST, Bossregeln::beimHeilen);
+        // Was seit dem letzten Tick an Schutzherzen nachwuchs, darf den naechsten Treffer nicht mehr abfangen
+        bus.addListener(EventPriority.HIGHEST, (LivingIncomingDamageEvent e) -> {
+            if (!SCHUTZ.isEmpty() && e.getEntity() instanceof ServerPlayer p)
+            {
+                schutzHalten(p);
+            }
+        });
     }
 
     // ---------------------------------------------------------------- Werte
@@ -161,6 +195,18 @@ public final class Bossregeln
     public double wundHeilung()
     {
         return Math.min(1, Staerke.stufenWert(Config.BOSS_WUNDE.get(), stufe(), 1) / wer.gewicht());
+    }
+
+    /** So viele Ticks kommen nach seinem Treffer keine Schutzherzen dazu. */
+    public long schutzSperre()
+    {
+        return Math.round(Staerke.stufenWert(Config.DRACHE_SCHUTZ_SPERRE.get(), stufe(), 0) * 20 * wer.gewicht());
+    }
+
+    /** So viel des Lebens an Schutzherzen waechst danach je Sekunde hoechstens nach, 1 = ohne Grenze. */
+    public double schutzNachwuchs()
+    {
+        return Math.min(1, Staerke.stufenWert(Config.DRACHE_SCHUTZ_NACHWUCHS.get(), stufe(), 1) / wer.gewicht());
     }
 
     public double stehenSchaden()
@@ -267,7 +313,8 @@ public final class Bossregeln
 
     private static void nachSchaden(final LivingDamageEvent.Post e)
     {
-        if (e.getNewDamage() > 0 && e.getEntity() instanceof ServerPlayer p && e.getSource().getEntity() instanceof Boss b)
+        if (e.getEntity() instanceof ServerPlayer p && e.getSource().getEntity() instanceof Boss b
+                && (e.getNewDamage() > 0 || b.sperrtSchutz() && e.getReduction(DamageContainer.Reduction.ABSORPTION) > 0))
         {
             b.regeln().verwunde(p);
         }
@@ -275,6 +322,10 @@ public final class Bossregeln
 
     public void verwunde(final ServerPlayer p)
     {
+        if (gilt() && wer.sperrtSchutz())
+        {
+            sperreSchutz(p);
+        }
         if (!gilt() || wundHeilung() >= 1)
         {
             return;
@@ -285,6 +336,66 @@ public final class Bossregeln
         w.schutz = alt != null ? Math.min(alt.schutz, p.getAbsorptionAmount()) : p.getAbsorptionAmount();
         w.bis = p.server.overworld().getGameTime() + WUNDE_TICKS;
         WUNDEN.put(p.getUUID(), w);
+    }
+
+    private void sperreSchutz(final ServerPlayer p)
+    {
+        if (schutzNachwuchs() >= 1)
+        {
+            return;
+        }
+        final Schutz alt = SCHUTZ.get(p.getUUID());
+        final Schutz s = alt != null ? alt : new Schutz();
+        final long bis = p.server.overworld().getGameTime() + schutzSperre();
+        s.da = alt != null ? Math.min(alt.da, p.getAbsorptionAmount()) : p.getAbsorptionAmount();
+        // Kaempfen mehrere gegen ihn, gilt die strengste Regel
+        s.nachwuchs = alt != null ? Math.min(alt.nachwuchs, schutzNachwuchs()) : schutzNachwuchs();
+        s.von = alt != null && !alt.vorbei(p, p.server.overworld().getGameTime()) && alt.von.wer.gewicht() > wer.gewicht() ? alt.von : this;
+        s.sperreBis = Math.max(s.sperreBis, bis);
+        s.frei = 0;
+        SCHUTZ.put(p.getUUID(), s);
+    }
+
+    /** Schutzherzen, die schneller nachwuchsen als erlaubt, verfallen. Was noch da war, bleibt. */
+    private static void schutzHalten(final ServerPlayer p)
+    {
+        final Schutz s = SCHUTZ.get(p.getUUID());
+        if (s == null)
+        {
+            return;
+        }
+        final float darf = s.da + (p.server.overworld().getGameTime() < s.sperreBis ? 0 : (float) s.frei);
+        if (p.getAbsorptionAmount() > darf)
+        {
+            p.setAbsorptionAmount(darf);
+        }
+        s.frei = Math.max(0, s.frei - Math.max(0, p.getAbsorptionAmount() - s.da));
+        s.da = p.getAbsorptionAmount();
+    }
+
+    /** Sind seine Schutzherzen gerade gesperrt oder gebremst? */
+    public static boolean schutzGesperrt(final Player p)
+    {
+        return SCHUTZ.containsKey(p.getUUID());
+    }
+
+    private static void schutzTick(final MinecraftServer server, final long jetzt)
+    {
+        SCHUTZ.entrySet().removeIf(e -> {
+            final Schutz s = e.getValue();
+            final ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            if (p == null || !p.isAlive() || s.vorbei(p, jetzt))
+            {
+                return true;
+            }
+            if (jetzt >= s.sperreBis)
+            {
+                final double je = p.getMaxHealth() * s.nachwuchs;
+                s.frei = Math.min(je, s.frei + je / 20);
+            }
+            schutzHalten(p);
+            return false;
+        });
     }
 
     public static boolean verwundet(final Player p)
@@ -316,11 +427,12 @@ public final class Bossregeln
     /** Fuellt auf, was heilen darf (hoechstens eine Sekunde voraus). Neue Schutzherzen zaehlen als Heilung. */
     public static void onServerTick(final MinecraftServer server)
     {
+        final long jetzt = server.overworld().getGameTime();
+        schutzTick(server, jetzt);
         if (WUNDEN.isEmpty())
         {
             return;
         }
-        final long jetzt = server.overworld().getGameTime();
         WUNDEN.entrySet().removeIf(e -> {
             final Wunde w = e.getValue();
             final ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
@@ -328,7 +440,7 @@ public final class Bossregeln
             {
                 return true;
             }
-            if (p.getAbsorptionAmount() > w.schutz)
+            if (p.getAbsorptionAmount() > w.schutz && !SCHUTZ.containsKey(p.getUUID()))
             {
                 p.setAbsorptionAmount(w.schutz + freigeben(p, p.getAbsorptionAmount() - w.schutz, Float.MAX_VALUE));
             }
@@ -342,6 +454,7 @@ public final class Bossregeln
     public static void vergessen()
     {
         WUNDEN.clear();
+        SCHUTZ.clear();
     }
 
     // ---------------------------------------------------------------- Takt
