@@ -99,6 +99,11 @@ Der Flugbann gilt auch für die Sternenschwingen und die Lederschwingen.
 | **Tauschband** | Tauschhaut in 4 Fäden | Schleichen und Rechtsklick auf ein eigenes zahmes Tier tauscht den Platz mit ihm. Alle 5 Sekunden (Welle 5a) |
 | **Traumfänger** | Traumkern, 3 Fäden (oben, links, rechts), 2 Federn unten | Entrückung hält halb so lange und vergeht im Licht doppelt so schnell. Nebenhand oder Talisman-Slot (Welle 5c) |
 | **Bußstein** | Fund im Büßermal, kein Rezept | Kettenhunde jagen den Träger nicht, wenn er rennt, bis er einen schlägt. Nebenhand oder Talisman-Slot (Welle 10a) |
+| **Säulenherz** | Basaltkern unter 2 Ketten | Wer am Boden schleicht, wird nicht zurückgestoßen. Nebenhand oder Talisman-Slot (Welle 10b) |
+| **Glutsalbe** | Gluthaut, Magmacreme und Schüssel übereinander | 3 Minuten Feuerschutz ohne Braustand, die Schüssel bleibt (Welle 10b) |
+| **Rettungsanker** | Kettenglied zwischen 2 Eisenbarren, ein weiteres darüber, Schwarzglut darunter | Zieht einmal aus der Lava auf den letzten festen Boden zurück, danach 5 Sekunden Feuerschutz. Liegt nur im Inventar, wird verbraucht (Welle 10b) |
+| **Stimmenglas** | Geliehene Stimme, Glasflasche | Rechtsklick auf ein Wesen merkt sich seinen Ruf. Aufgestellt gibt es ihn auf Klick oder Redstone wieder (Welle 10b) |
+| **Seelenbalsam** (2) | Bußstein, Pechfeder, Honigflasche, Glowstonestaub | Erlöst einen Verfluchten des Nethers, der höchstens noch die Hälfte seines Lebens hat ([16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 4) |
 | **Wurzelpfeife** | Klagewurzel über 2 Stöcken | Ruft bis 16 Blöcke entfernt, dort, wohin man blickt. Feindliche in 16 Blöcken gehen 6 Sekunden lang hin, Bosse nicht. Alle 30 Sekunden, 96-mal (Welle 10a) |
 | **Kettenleine** | Leine + 4 Kettenglieder | Leine, die nicht reißt (Welle 10a) |
 | **Falterlaterne** | Laterne + 2 Rauchstaub | Laterne, die flackert, wenn etwas Feindliches in 16 Blöcken ist (Welle 10a) |

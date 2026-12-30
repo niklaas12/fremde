@@ -63,12 +63,12 @@ Legende: **fett** = schon im Mod, *neu* = neue Art aus diesem Dokument (Details 
 | Aberrationen | **Fehlformen** | *Malformidae* | **Brutsack** (A), **Lotverderber** (A), **Zehrling** (A) |
 | Jenseitige | **Hof von Karkosa** | *Carcosidae* | **Fahler Gast** (A), **König in Gelb** (nur durch das Stück) |
 | Jenseitige | **Himmelsfremde** | *Aliastridae* | **Horizontgänger** (A), **Tiefenchor** (A), **Dunkelgestirn** (A), **Traumschläfer** (A) |
-| Verfluchte | **Gefallene Tiere** | *Bestiae lapsae* | **Rußbock** 1, **Schlackenkröte** 1, **Kettenhund** 2 (Ringe des Nethers) |
+| Verfluchte | **Gefallene Tiere** | *Bestiae lapsae* | **Rußbock** 1, **Schlackenkröte** 1, **Kettenhund** 2, **Glutrochen** 3, **Säulengänger** 3 (Ringe des Nethers) |
 | Verfluchte | **Rußgefieder** | *Alata fuliginosa* | **Pechkrähe** 1, **Rauchfalter** 2 (Ringe des Nethers) |
-| Verfluchte | **Schuldträger** | *Onerati* | **Büßer** 2 (Ring des Nethers) |
+| Verfluchte | **Schuldträger** | *Onerati* | **Büßer** 2, **Versunkener** 4, **Namenloser** 4 (Ringe des Nethers) |
 | Verfluchte | **Wurzelwerk der Tiefe** | *Radices querulae* | **Klagewurz** 2 (Ring des Nethers) |
 
-Mit den Verfluchten aus dem Nether (0.11.0) sind es **13 Klassen, 43 Familien, 168 Arten**. Davor: **12 Klassen, 39 Familien, 160 Arten** (Stand 2026-12-23, mit den Wellen 7a bis 8d der Drachen und dem Basilisken, [12-drachen.md](12-drachen.md)). Aufteilung vor Höhle und Küste, Sumpf, Feenvolk und Drachen, bei 121 Arten: 52 gewöhnliche Arten, 23 seltene, 11 verborgene und 4 legendäre Arten, 4 Fremdfürsten, 6 Aberrationen (Welle 5a), 6 Jenseitige (Wellen 5b bis 5d) und 15 Kryptiden (Wellen 6a bis 6d, [10-kryptiden.md](10-kryptiden.md); Bergmönch und Rübezahl sind ebenfalls legendär). Alle sind im Mod. Die Beschreibungen der Familien stehen in den Sprachdateien (`familie.fremde.<familie>.lore`), zum Beispiel beim Hufwild: „Grasende Huftiere der Fremde. Auf Fell und Geweih wächst, was ihr Land hergibt: Moos, Sporen, Silber, Mondlicht.“
+Mit den Verfluchten aus dem Nether (0.11.0) sind es **13 Klassen, 43 Familien, 168 Arten**, mit denen aus 0.12.0 172. Davor: **12 Klassen, 39 Familien, 160 Arten** (Stand 2026-12-23, mit den Wellen 7a bis 8d der Drachen und dem Basilisken, [12-drachen.md](12-drachen.md)). Aufteilung vor Höhle und Küste, Sumpf, Feenvolk und Drachen, bei 121 Arten: 52 gewöhnliche Arten, 23 seltene, 11 verborgene und 4 legendäre Arten, 4 Fremdfürsten, 6 Aberrationen (Welle 5a), 6 Jenseitige (Wellen 5b bis 5d) und 15 Kryptiden (Wellen 6a bis 6d, [10-kryptiden.md](10-kryptiden.md); Bergmönch und Rübezahl sind ebenfalls legendär). Alle sind im Mod. Die Beschreibungen der Familien stehen in den Sprachdateien (`familie.fremde.<familie>.lore`), zum Beispiel beim Hufwild: „Grasende Huftiere der Fremde. Auf Fell und Geweih wächst, was ihr Land hergibt: Moos, Sporen, Silber, Mondlicht.“
 
 **Schärfungen am Katalog**, damit die Einordnung stimmt. Verhalten und Werte bleiben gleich, nur das Aussehen wird festgelegt, bevor die Wesen modelliert werden:
 - **Sandläufer:** skorpionartig (Panzer, Scheren, Stachel). Er gehört deshalb zu den Spinnentieren.

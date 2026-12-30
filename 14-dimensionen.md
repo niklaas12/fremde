@@ -74,7 +74,7 @@ Der Fluch lässt sich lösen, wie bei den Dorfbewohnern, die zu Zombies wurden: 
 
 ### 3.4 Boss: der Sündenbock
 
-Nach dem alten Bild vom Bock, dem man alle Schuld auflädt und den man dann fortjagt. Er steht in der Verdammnis angekettet in einem eingestürzten Rund mit mehreren Ebenen und ist nur ein Ziel, wenn man ihn weckt.
+Nach dem alten Bild vom Bock, dem man alle Schuld auflädt und den man dann fortjagt. Er steht in der Verdammnis angekettet in einem eingestürzten, eckigen Bruch mit mehreren Ebenen und ist nur ein Ziel, wenn man ihn weckt.
 
 - Er trägt **fünf Lasten**. Jede gibt ihm eine Fähigkeit, und solange er alle trägt, ist er kaum zu verletzen.
 - **Ein Spieler kann ihm eine Last abnehmen.** Der Bock verliert die Fähigkeit, und der Spieler trägt stattdessen einen Nachteil, zum Beispiel nicht rennen oder keine Heilung. Die Gruppe entscheidet also, wer was trägt.

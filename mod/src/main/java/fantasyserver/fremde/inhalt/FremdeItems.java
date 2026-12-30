@@ -295,6 +295,15 @@ public final class FremdeItems
                     .lightLevel(FalterlaterneBlock::licht).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     public static final DeferredItem<BlockItem> FALTERLATERNE_ITEM = ITEMS.registerSimpleBlockItem(FALTERLATERNE);
 
+    /** Geliehene Stimme: merkt sich einen Ruf und gibt ihn wieder. */
+    public static final DeferredBlock<StimmenglasBlock> STIMMENGLAS = BLOCKS.register("stimmenglas",
+            () -> new StimmenglasBlock(BlockBehaviour.Properties.of().strength(0.3f).sound(SoundType.GLASS).noLootTable().noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StimmenglasBlockEntity>> STIMMENGLAS_BE =
+            BLOCK_ENTITIES.register("stimmenglas", () -> BlockEntityType.Builder.of(StimmenglasBlockEntity::new, STIMMENGLAS.get()).build(null));
+    public static final DeferredItem<BlockItem> STIMMENGLAS_ITEM = ITEMS.registerSimpleBlockItem(STIMMENGLAS, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+
     /** Hainbluete (Haintraeger, gepflueckt): laesst Feldfruechte und Setzlinge in der Naehe schneller wachsen. */
     public static final DeferredBlock<HainbluetenBlock> HAINBLUETE = BLOCKS.register("hainbluete",
             () -> new HainbluetenBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().randomTicks()
@@ -473,6 +482,10 @@ public final class FremdeItems
     public static final DeferredItem<Item> RAUCHSTAUB = ITEMS.registerSimpleItem("rauchstaub", new Item.Properties().rarity(Rarity.COMMON));
     public static final DeferredItem<Item> KLAGEWURZEL = ITEMS.registerSimpleItem("klagewurzel", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> BUSSSTEIN = ITEMS.register("bussstein", () -> new Talisman(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> GLUTHAUT = ITEMS.registerSimpleItem("gluthaut", new Item.Properties().fireResistant().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> BASALTKERN = ITEMS.registerSimpleItem("basaltkern", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> SCHWARZGLUT = ITEMS.registerSimpleItem("schwarzglut", new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> GELIEHENE_STIMME = ITEMS.registerSimpleItem("geliehene_stimme", new Item.Properties().rarity(Rarity.RARE));
     // neu.py: Gegenstaende
 
     public static void register(final IEventBus modBus)
@@ -481,6 +494,8 @@ public final class FremdeItems
         fantasyserver.fremde.drache.Drachenherz.register(modBus);
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        Stimme.register(modBus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Stimme::onInteract);
         POI.register(modBus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Moorherz::onPlayerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Weidenherz::onPlayerTick);
@@ -553,6 +568,10 @@ public final class FremdeItems
                 event.accept(RAUCHSTAUB);
                 event.accept(KLAGEWURZEL);
                 event.accept(BUSSSTEIN);
+                event.accept(GLUTHAUT);
+                event.accept(BASALTKERN);
+                event.accept(SCHWARZGLUT);
+                event.accept(GELIEHENE_STIMME);
                 // neu.py: INGREDIENTS
             }
             else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS)
@@ -614,6 +633,7 @@ public final class FremdeItems
                 event.accept(LICHTGELEE_ITEM);
                 event.accept(REIFLATERNE_ITEM);
                 event.accept(FALTERLATERNE_ITEM);
+                event.accept(STIMMENGLAS_ITEM);
                 event.accept(HAINBLUETE_ITEM);
                 event.accept(LICHTNISCHE_ITEM);
                 event.accept(KREUZSTUMPF_ITEM);

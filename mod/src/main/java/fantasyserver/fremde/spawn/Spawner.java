@@ -60,11 +60,11 @@ public final class Spawner
     /**
      * Lage eines Spawnorts. WASSER ist Wasser an der Oberflaeche in Meer, Fluss oder Strand, SEE stehendes Wasser an Land
      * (alle anderen Biome, auch Sumpf), HOEHLENSEE Wasser unter Tage mit Hoehlenluft darueber. NETHERBODEN ist natuerlicher Boden im
-     * Nether, LAVAUFER derselbe dicht an der Lava.
+     * Nether, LAVAUFER derselbe dicht an der Lava, LAVASEE die offene Oberflaeche eines Lavasees.
      */
     public enum Lage
     {
-        OBERFLAECHE, UNTERGRUND, TIEFER_UNTERGRUND, WASSER, SEE, HOEHLENSEE, NETHERBODEN, LAVAUFER
+        OBERFLAECHE, UNTERGRUND, TIEFER_UNTERGRUND, WASSER, SEE, HOEHLENSEE, NETHERBODEN, LAVAUFER, LAVASEE
     }
 
     /** Ort "see": nur stehendes Wasser an Land (Lage {@link Lage#SEE}). */
@@ -78,6 +78,8 @@ public final class Spawner
     public static final String ORT_HOEHLE = "hoehle";
     /** Ort "lavaufer": nur dicht an der Lava im Nether (Lage {@link Lage#LAVAUFER}). */
     public static final String ORT_LAVAUFER = "lavaufer";
+    /** Ort "lavasee": nur in der Lava eines offenen Sees (Lage {@link Lage#LAVASEE}). */
+    public static final String ORT_LAVASEE = "lavasee";
     /** Biome, deren Wasser kein See ist. */
     private static final List<String> KEIN_SEE = List.of("#fremde:ozean", "#fremde:tiefsee", "#fremde:fluss", "#fremde:strand");
 
@@ -184,8 +186,9 @@ public final class Spawner
             case UNTERGRUND -> orte.contains("untergrund") || orte.contains(ORT_HOEHLE) && !orte.contains("tiefer_untergrund");
             case TIEFER_UNTERGRUND -> orte.contains("untergrund") || orte.contains("tiefer_untergrund") || orte.contains(ORT_HOEHLE);
             case WASSER, SEE, HOEHLENSEE -> false;
-            case NETHERBODEN -> grund == Vorkommen.Grund.JA && !orte.contains(ORT_LAVAUFER);
+            case NETHERBODEN -> grund == Vorkommen.Grund.JA && !orte.contains(ORT_LAVAUFER) && !orte.contains(ORT_LAVASEE);
             case LAVAUFER -> grund == Vorkommen.Grund.JA && orte.contains(ORT_LAVAUFER);
+            case LAVASEE -> grund == Vorkommen.Grund.JA && orte.contains(ORT_LAVASEE);
         };
     }
 
@@ -671,7 +674,7 @@ public final class Spawner
         {
             return p;
         }
-        if (lage == Lage.NETHERBODEN || lage == Lage.LAVAUFER)
+        if (lage == Lage.NETHERBODEN || lage == Lage.LAVAUFER || lage == Lage.LAVASEE)
         {
             return Netherboden.nebenan(level, p, lage);
         }
@@ -759,7 +762,7 @@ public final class Spawner
         final double z = p.getZ() + 0.5;
         final double y = p.getY() + (typ == fantasyserver.fremde.entity.FremdeEntities.IRRLICHT.get() ? 1.0
                 : typ == fantasyserver.fremde.entity.FremdeEntities.SCHWINGDRACHE.get() && grund == MobSpawnType.EVENT ? fantasyserver.fremde.entity.Schwingdrache.SPAWN_HOEHE : 0.0);
-        if (!level.noCollision(typ.getSpawnAABB(x, y, z)) || level.getFluidState(p).is(FluidTags.LAVA))
+        if (!level.noCollision(typ.getSpawnAABB(x, y, z)) || level.getFluidState(p).is(FluidTags.LAVA) && typ != fantasyserver.fremde.entity.FremdeEntities.GLUTROCHEN.get())
         {
             return null;
         }

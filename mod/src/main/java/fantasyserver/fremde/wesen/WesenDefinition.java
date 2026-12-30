@@ -28,7 +28,7 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
     public static final List<String> SAISONS = List.of("fruehling", "sommer", "herbst", "winter");
     /** Ids der Kataklysmen (Mod Kataklysmen), Schluessel fuer {@code vorstoss.kataklysmus}. */
     public static final List<String> KATAKLYSMEN = List.of("ewiger_winter", "aschesommer", "sturmfront", "wucherung", "ewige_nacht");
-    public static final Set<String> ORTE = Set.of("untergrund", "tiefer_untergrund", "wasser", "see", "hoehlensee", "hoehle", "himmel", "wolken", "ereignis", "lavaufer");
+    public static final Set<String> ORTE = Set.of("untergrund", "tiefer_untergrund", "wasser", "see", "hoehlensee", "hoehle", "himmel", "wolken", "ereignis", "lavaufer", "lavasee");
     /** In {@code orte_saison}, und in {@code orte} nur neben "himmel" (Schwingdrache): Oberflaeche. Sonst gilt sie bei {@code orte} immer ueber die Biome. */
     public static final String OBERFLAECHE = "oberflaeche";
     public static final Set<String> LICHT = Set.of("dunkel", "hell", "egal");

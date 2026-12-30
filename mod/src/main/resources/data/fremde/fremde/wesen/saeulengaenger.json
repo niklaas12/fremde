@@ -1,0 +1,21 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:gefallene_tiere",
+  "welt": "nether",
+  "herkunft": "fremde:steinschild",
+  "heimatring": 3,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:basalt_deltas"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  }
+}

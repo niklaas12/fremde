@@ -2,18 +2,26 @@
 
 | | |
 |---|---|
-| Version | 0.11.0 (gebaut, nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
+| Version | 0.12.0 in Arbeit (0.11.0 committet, beide nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
 | Freiwillig angebunden | Iron's Spellbooks ab 3.16 (fünf eigene Zauber), Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
-| Umfang | 168 Arten in 43 Familien |
+| Umfang | 170 Arten in 43 Familien |
 | Letzte Änderung am Mod | 30.12.2026 |
-| Automatische Tests | alle grün: voller Lauf mit 627 Tests, mit den echten Mod-Jars 644 und 17 Tests |
+| Automatische Tests | alle grün: voller Lauf mit 642 Tests, mit den echten Mod-Jars 659 und 17 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
 
 ## Geplant
 
-- **Nether (Rest), End, Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Als Nächstes Welle 10b: Tiefe Glut und Verdammnis.
+- **Nether (Rest), End, Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Welle 10b läuft (`16-welle10b-nether.md`): Tiefe Glut ist gebaut, es fehlt nur noch der Sündenbock, dazu gibt es drei Fragen (`16`, Abschnitt 8).
+
+## Neu in 0.12.0 (Welle 10b, in Arbeit)
+
+- **Tiefe Glut:** Glutrochen (trägt Reiter durch den Lavasee) und Säulengänger (steht als Basaltsäule), dazu Glutsalbe und Säulenherz (`16`, Abschnitte 2 und 3).
+- **Verdammnis:** Versunkener (verlässt natürlichen Boden nie) und Namenloser (kommt nur, wenn man wegsieht), die Eliten Versunkener Hüne und Vielstimmiger, dazu Rettungsanker und Stimmenglas.
+- **Erlösen:** Mit Seelenbalsam werden aus fünf Verfluchten wieder zahme Tiere mit Rußspur, die anderen sechs gehen in Frieden (`16`, Abschnitt 4).
+- **Alle Tiere:** Wer schlendert und dabei einem Spieler nachsieht, läuft nicht mehr mit zurückgedrehtem Kopf.
+- Testplan: `testplans/fremde-welle10b.md`.
 
 ## Neu in 0.11.0 (Welle 10a, Auftrag vom 30.12.2026)
 

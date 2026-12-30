@@ -85,6 +85,7 @@ minecraft:block fremde:schwingennest
 minecraft:block fremde:siegelstein
 minecraft:block fremde:spur
 minecraft:block fremde:stachelfalle
+minecraft:block fremde:stimmenglas
 minecraft:block fremde:strohwaechterkopf
 minecraft:block fremde:trophaee_dunkelheit
 minecraft:block fremde:trophaee_erde
@@ -105,10 +106,12 @@ minecraft:block_entity_type fremde:drachenhort
 minecraft:block_entity_type fremde:knochenhort
 minecraft:block_entity_type fremde:lichtnische
 minecraft:block_entity_type fremde:spur
+minecraft:block_entity_type fremde:stimmenglas
 minecraft:creative_mode_tab fremde:fremde
 minecraft:damage_type fremde:bedraengt
 minecraft:damage_type fremde:drachenschrei
 minecraft:data_component_type fremde:drachenherz
+minecraft:data_component_type fremde:stimme
 minecraft:data_component_type fremde:urkraft
 minecraft:data_component_type fremde:urschuppe
 minecraft:entity_type fremde:aschbaer
@@ -159,6 +162,7 @@ minecraft:entity_type fremde:glimmaal
 minecraft:entity_type fremde:glockenweberin
 minecraft:entity_type fremde:glutfalter
 minecraft:entity_type fremde:glutmade
+minecraft:entity_type fremde:glutrochen
 minecraft:entity_type fremde:glutsalamander
 minecraft:entity_type fremde:glutschakal
 minecraft:entity_type fremde:glutwurm
@@ -203,6 +207,7 @@ minecraft:entity_type fremde:moorlaeufer
 minecraft:entity_type fremde:moorschlinger
 minecraft:entity_type fremde:moosbock
 minecraft:entity_type fremde:moosmorchel
+minecraft:entity_type fremde:namenloser
 minecraft:entity_type fremde:nebeleule
 minecraft:entity_type fremde:nebelkroete
 minecraft:entity_type fremde:nebelspinne
@@ -220,6 +225,7 @@ minecraft:entity_type fremde:rindenhueter
 minecraft:entity_type fremde:rotauge
 minecraft:entity_type fremde:ruebezahl
 minecraft:entity_type fremde:russbock
+minecraft:entity_type fremde:saeulengaenger
 minecraft:entity_type fremde:sandlaeufer
 minecraft:entity_type fremde:schaefchenwolke
 minecraft:entity_type fremde:schattendrache
@@ -252,6 +258,7 @@ minecraft:entity_type fremde:tiefenschleicher
 minecraft:entity_type fremde:traumschlaefer
 minecraft:entity_type fremde:uferschlinger
 minecraft:entity_type fremde:unkenkoenig
+minecraft:entity_type fremde:versunkener
 minecraft:entity_type fremde:verwandter
 minecraft:entity_type fremde:wabenhummel
 minecraft:entity_type fremde:waldschrat
@@ -280,6 +287,7 @@ minecraft:item fremde:baerenfell_brust
 minecraft:item fremde:baerenfell_helm
 minecraft:item fremde:baerenfell_stiefel
 minecraft:item fremde:baerenteppich
+minecraft:item fremde:basaltkern
 minecraft:item fremde:basilisk_spawn_egg
 minecraft:item fremde:basiliskenauge
 minecraft:item fremde:bergmoench_spawn_egg
@@ -382,6 +390,7 @@ minecraft:item fremde:frostwolf_spawn_egg
 minecraft:item fremde:gelbes_tuch
 minecraft:item fremde:gelbes_zeichen
 minecraft:item fremde:gelee_royale
+minecraft:item fremde:geliehene_stimme
 minecraft:item fremde:geweih
 minecraft:item fremde:geweihaxt
 minecraft:item fremde:geweihhacke
@@ -409,9 +418,12 @@ minecraft:item fremde:glutfell_brust
 minecraft:item fremde:glutfell_helm
 minecraft:item fremde:glutfell_stiefel
 minecraft:item fremde:glutglas
+minecraft:item fremde:gluthaut
 minecraft:item fremde:glutkern
 minecraft:item fremde:glutmade_spawn_egg
+minecraft:item fremde:glutrochen_spawn_egg
 minecraft:item fremde:glutsalamander_spawn_egg
+minecraft:item fremde:glutsalbe
 minecraft:item fremde:glutschakal_spawn_egg
 minecraft:item fremde:glutschleim
 minecraft:item fremde:glutstaub
@@ -516,6 +528,7 @@ minecraft:item fremde:moosfell_stiefel
 minecraft:item fremde:moosmorchel_spawn_egg
 minecraft:item fremde:morchelsporen
 minecraft:item fremde:nahtgarn
+minecraft:item fremde:namenloser_spawn_egg
 minecraft:item fremde:nebeldruese
 minecraft:item fremde:nebeleule_spawn_egg
 minecraft:item fremde:nebelkroete_spawn_egg
@@ -548,6 +561,7 @@ minecraft:item fremde:rauchstaub
 minecraft:item fremde:reifgams_spawn_egg
 minecraft:item fremde:reiflaterne
 minecraft:item fremde:reifstaub
+minecraft:item fremde:rettungsanker
 minecraft:item fremde:riese_spawn_egg
 minecraft:item fremde:riesenhammer
 minecraft:item fremde:riesenkeule
@@ -561,6 +575,8 @@ minecraft:item fremde:ruebezahl_spawn_egg
 minecraft:item fremde:ruebezahls_laub
 minecraft:item fremde:russbock_spawn_egg
 minecraft:item fremde:russfell
+minecraft:item fremde:saeulengaenger_spawn_egg
+minecraft:item fremde:saeulenherz
 minecraft:item fremde:salamanderhaut
 minecraft:item fremde:salamanderstiefel
 minecraft:item fremde:sandlaeufer_spawn_egg
@@ -593,10 +609,12 @@ minecraft:item fremde:schuppenaeltester_spawn_egg
 minecraft:item fremde:schuppentotem
 minecraft:item fremde:schuppling_spawn_egg
 minecraft:item fremde:schwarzer_hund_spawn_egg
+minecraft:item fremde:schwarzglut
 minecraft:item fremde:schwerekern
 minecraft:item fremde:schwingdrache_spawn_egg
 minecraft:item fremde:schwingenleder
 minecraft:item fremde:seehals_spawn_egg
+minecraft:item fremde:seelenbalsam
 minecraft:item fremde:segelhaut
 minecraft:item fremde:silbermoos
 minecraft:item fremde:spiegelei
@@ -620,6 +638,7 @@ minecraft:item fremde:sternenschuppe
 minecraft:item fremde:sternenschwingen
 minecraft:item fremde:sternling_spawn_egg
 minecraft:item fremde:sternstaub
+minecraft:item fremde:stimmenglas
 minecraft:item fremde:strandlaeufer_spawn_egg
 minecraft:item fremde:strohwaechter_spawn_egg
 minecraft:item fremde:strohwaechterkopf
@@ -652,6 +671,7 @@ minecraft:item fremde:unkenkrone
 minecraft:item fremde:uralter_harnisch
 minecraft:item fremde:uraltpanzer
 minecraft:item fremde:urschuppe
+minecraft:item fremde:versunkener_spawn_egg
 minecraft:item fremde:vogelscheuche
 minecraft:item fremde:wabenhummel_spawn_egg
 minecraft:item fremde:waldschrat_spawn_egg
@@ -879,6 +899,11 @@ minecraft:sound_event fremde:entity.glutmade.ambient
 minecraft:sound_event fremde:entity.glutmade.auftauchen
 minecraft:sound_event fremde:entity.glutmade.death
 minecraft:sound_event fremde:entity.glutmade.hurt
+minecraft:sound_event fremde:entity.glutrochen.ambient
+minecraft:sound_event fremde:entity.glutrochen.death
+minecraft:sound_event fremde:entity.glutrochen.haeuten
+minecraft:sound_event fremde:entity.glutrochen.hurt
+minecraft:sound_event fremde:entity.glutrochen.springen
 minecraft:sound_event fremde:entity.glutsalamander.ambient
 minecraft:sound_event fremde:entity.glutsalamander.death
 minecraft:sound_event fremde:entity.glutsalamander.hurt
@@ -1029,6 +1054,11 @@ minecraft:sound_event fremde:entity.moosmorchel.ambient
 minecraft:sound_event fremde:entity.moosmorchel.death
 minecraft:sound_event fremde:entity.moosmorchel.hurt
 minecraft:sound_event fremde:entity.moosmorchel.verstecken
+minecraft:sound_event fremde:entity.namenloser.ambient
+minecraft:sound_event fremde:entity.namenloser.death
+minecraft:sound_event fremde:entity.namenloser.erinnern
+minecraft:sound_event fremde:entity.namenloser.griff
+minecraft:sound_event fremde:entity.namenloser.hurt
 minecraft:sound_event fremde:entity.nebeleule.death
 minecraft:sound_event fremde:entity.nebeleule.hurt
 minecraft:sound_event fremde:entity.nebeleule.ruf
@@ -1088,6 +1118,12 @@ minecraft:sound_event fremde:entity.russbock.ambient
 minecraft:sound_event fremde:entity.russbock.death
 minecraft:sound_event fremde:entity.russbock.hurt
 minecraft:sound_event fremde:entity.russbock.russ
+minecraft:sound_event fremde:entity.saeulengaenger.ambient
+minecraft:sound_event fremde:entity.saeulengaenger.death
+minecraft:sound_event fremde:entity.saeulengaenger.erheben
+minecraft:sound_event fremde:entity.saeulengaenger.hurt
+minecraft:sound_event fremde:entity.saeulengaenger.knirschen
+minecraft:sound_event fremde:entity.saeulengaenger.stampfen
 minecraft:sound_event fremde:entity.sandlaeufer.ambient
 minecraft:sound_event fremde:entity.sandlaeufer.auftauchen
 minecraft:sound_event fremde:entity.sandlaeufer.death
@@ -1210,6 +1246,12 @@ minecraft:sound_event fremde:entity.uferschlinger.rammen
 minecraft:sound_event fremde:entity.unkenkoenig.ambient
 minecraft:sound_event fremde:entity.unkenkoenig.death
 minecraft:sound_event fremde:entity.unkenkoenig.hurt
+minecraft:sound_event fremde:entity.versunkener.ambient
+minecraft:sound_event fremde:entity.versunkener.auftauchen
+minecraft:sound_event fremde:entity.versunkener.death
+minecraft:sound_event fremde:entity.versunkener.einschlag
+minecraft:sound_event fremde:entity.versunkener.hieb
+minecraft:sound_event fremde:entity.versunkener.hurt
 minecraft:sound_event fremde:entity.wabenhummel.ambient
 minecraft:sound_event fremde:entity.wabenhummel.death
 minecraft:sound_event fremde:entity.wabenhummel.hurt

@@ -508,6 +508,74 @@ SYMBOLE = {
         "s...............",
         "................",
         "................"]),
+    "glutsalbe": (dict(b="#6a4a2c", h="#8a6640", d="#4a3220", g="#ff7a2a", l="#ffc060", r="#c84a1a", s="#4d4341"), "#231a12", [
+        "................",
+        "................",
+        "................",
+        "................",
+        ".....gglgg......",
+        "...gglllglrg....",
+        "..rgllgglsggrr..",
+        ".hhrrgsggggrrhh.",
+        ".bhhhrrrrrrhhhd.",
+        ".bbbhhhhhhhhbbd.",
+        "..bbbbbbbbbbdd..",
+        "..dbbbbbbbbddd..",
+        "...ddbbbbbddd...",
+        ".....dddddd.....",
+        "................",
+        "................"]),
+    "saeulenherz": (dict(k="#6c6562", n="#4a4442", s="#525158", h="#68676d", d="#3a393e", g="#ff7a2a", l="#ffc060"), "#1c1b1f", [
+        "...kk......kk...",
+        "..k..n....n..k..",
+        "..k...n..n...k..",
+        "...n..k..k..n...",
+        "....nnkhhknn....",
+        ".....hhhhhs.....",
+        ".....hsssss.....",
+        ".....dggggd.....",
+        ".....dgllgd.....",
+        ".....dgllgd.....",
+        ".....dggggd.....",
+        ".....ssssss.....",
+        ".....ssdsds.....",
+        ".....dsddsd.....",
+        "......dddd......",
+        "................"]),
+    "rettungsanker": (dict(k="#6c6562", h="#5a5258", s="#3e383e", d="#2a2226", g="#ff7a2a", r="#a83a16", l="#ffc060"), "#120e10", [
+        "......kkkk......",
+        ".....k....k.....",
+        ".....k....k.....",
+        "......kkkk......",
+        ".......hs.......",
+        "....hhhhssss....",
+        "....dddhsddd....",
+        ".......hs.......",
+        ".......hs.......",
+        "..h....hs....s..",
+        ".hhs...hs...hss.",
+        ".hs....gr....ss.",
+        ".hss..gllg..sss.",
+        "..hssgglrggsss..",
+        "...ddsgrrgsdd...",
+        ".....dddddd....."]),
+    "seelenbalsam": (dict(k="#8a6640", K="#5e4428", g="#b8a878", l="#e8c868", w="#fff4c8", s="#6ac8c0", d="#8a7a50"), "#3a2a1c", [
+        "................",
+        ".....kkkkkk.....",
+        ".....kKKKKk.....",
+        "......gggg......",
+        ".....glllld.....",
+        "....gllwlllg....",
+        "...gllwwlslld...",
+        "...glwwllsslg...",
+        "...gllllssslg...",
+        "...glsllsslld...",
+        "...glssllllsd...",
+        "...gllsslllsd...",
+        "....gllllllg....",
+        ".....dddddd.....",
+        "................",
+        "................"]),
     "schattenstein": (dict(d="#1a1424", b="#2e2440", h="#4a3a66", v="#8a5cd8", w="#d0b4ff"), "#0a0810", [
         "................",
         "................",
@@ -1071,6 +1139,11 @@ def rezepte():
     geformt("kettenleine", [" K ", "KLK", " K "], {"K": "kettenglied", "L": "minecraft:lead"})
     geformt("wurzelpfeife", ["W", "S", "S"], {"W": "klagewurzel", "S": "#c:rods/wooden"})
     geformt("falterlaterne", ["R", "L", "R"], {"R": "rauchstaub", "L": "minecraft:lantern"}, art="misc")
+    geformt("glutsalbe", ["H", "M", "B"], {"H": "gluthaut", "M": "minecraft:magma_cream", "B": "minecraft:bowl"}, art="misc")
+    geformt("rettungsanker", [" K ", "IKI", " S "], {"K": "kettenglied", "I": "minecraft:iron_ingot", "S": "schwarzglut"})
+    formlos("seelenbalsam", ["bussstein", "pechfeder", "minecraft:honey_bottle", "minecraft:glowstone_dust"], 2)
+    formlos("stimmenglas", ["geliehene_stimme", "minecraft:glass_bottle"])
+    geformt("saeulenherz", ["K K", " B "], {"K": "minecraft:chain", "B": "basaltkern"})
     geformt("fahler_schleier", ["TNT", "T T"], {"T": "gelbes_tuch", "N": "nahtgarn"})
     geformt("gezeitenhelm", ["SPS", "SGS"], {"S": "schlingerschuppe", "P": "gezeitenperle", "G": "minecraft:iron_helmet"})
     # Wer die Neumondqualle erlegt, bekommt keine Tiefenperle, deshalb die Gezeitenperle
@@ -1154,7 +1227,7 @@ def tags():
     ergaenze_tag(*it, "trim_materials", werte=v(*[z for z, _, _ in BESATZ.values()]))
     ergaenze_tag("c", "tags", "item", "tools", "bow", werte=v("frostbogen"))
     ergaenze_tag("minecraft", "tags", "entity_type", "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil"))
-    ergaenze_tag("curios", "tags", "item", "charm", werte=v("mondamulett", "sternenamulett", "tauschband", "traumfaenger", "blasse_maske", "gelbes_zeichen", "drachenherz", "bussstein"))
+    ergaenze_tag("curios", "tags", "item", "charm", werte=v("mondamulett", "sternenamulett", "tauschband", "traumfaenger", "blasse_maske", "gelbes_zeichen", "drachenherz", "bussstein", "saeulenherz"))
     ergaenze_tag("minecraft", "tags", "block", "mineable", "pickaxe", werte=v("bernsteinblock", "drachenaltar"))
     # Ecliptic Seasons: Glutfellkapuze und Hitzeschutz verhindern den Hitzschlag (ohne die Mod wirkungslos)
     ergaenze_tag("eclipticseasons", "tags", "item", "heat_protective_helmets", werte=v("glutfell_helm"))

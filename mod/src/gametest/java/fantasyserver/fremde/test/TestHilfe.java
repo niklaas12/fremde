@@ -5,6 +5,9 @@ import fantasyserver.fremde.bestiarium.Bestiarium;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
@@ -141,6 +144,7 @@ final class TestHilfe
         new EmbeddedChannel(verbindung);
         NetworkRegistry.configureMockConnection(verbindung);
         h.getLevel().getServer().getPlayerList().placeNewPlayer(verbindung, s, keks);
+        nachFehlschlagWeg(h, s);
         // Andere Mods schenken beim ersten Betreten etwas (Tide legt das Angeljournal in die Hand). Tests erwarten eine leere Hand.
         // Geschenke von fremde (Bestiarium) bleiben.
         for (int i = 0; i < s.getInventory().getContainerSize(); i++)
@@ -151,6 +155,41 @@ final class TestHilfe
                 s.getInventory().setItem(i, net.minecraft.world.item.ItemStack.EMPTY);
             }
         }
+    }
+
+    /**
+     * Scheitert der Test, meldet sich sein Spieler trotzdem ab. Bliebe er stehen, risse er andere Tests mit: Wesen ohne Spieler in 128 Bloecken
+     * verschwinden, sobald irgendwo in der Welt einer ist, und Angreifer finden ihn.
+     */
+    private static void nachFehlschlagWeg(final GameTestHelper h, final ServerPlayer s)
+    {
+        final GameTestInfo info = net.neoforged.fml.util.ObfuscationReflectionHelper.getPrivateValue(GameTestHelper.class, h, "testInfo");
+        info.addListener(new GameTestListener()
+        {
+            @Override
+            public void testStructureLoaded(final GameTestInfo test)
+            {
+            }
+
+            @Override
+            public void testPassed(final GameTestInfo test, final GameTestRunner runner)
+            {
+            }
+
+            @Override
+            public void testFailed(final GameTestInfo test, final GameTestRunner runner)
+            {
+                if (h.getLevel().getServer().getPlayerList().getPlayer(s.getUUID()) == s)
+                {
+                    weg(h, s);
+                }
+            }
+
+            @Override
+            public void testAddedForRerun(final GameTestInfo alt, final GameTestInfo neu, final GameTestRunner runner)
+            {
+            }
+        });
     }
 
     /** Zahl der Datendateien im Ordner {@code data/fremde/fremde/<ordner>}: So braucht ein neues Wesen keine neuen Zahlen in den Tests. */
@@ -165,6 +204,15 @@ final class TestHilfe
     {
         net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE.getHolder(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("apothic_attributes", "crit_chance"))
                 .map(angreifer::getAttribute).ifPresent(krit -> krit.setBaseValue(0));
+    }
+
+    /** Liegende Erfahrung. Gleiche Kugeln fasst Minecraft zusammen: Wert mal Anzahl, und die Anzahl steht nur im Speicherstand. */
+    static int erfahrung(final GameTestHelper h, final BlockPos p, final int r)
+    {
+        return h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, new AABB(p).inflate(r)).stream().mapToInt(o -> {
+            final net.minecraft.nbt.CompoundTag tag = o.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            return tag.getInt("Value") * tag.getInt("Count");
+        }).sum();
     }
 
     static void weg(final GameTestHelper h, final ServerPlayer s)

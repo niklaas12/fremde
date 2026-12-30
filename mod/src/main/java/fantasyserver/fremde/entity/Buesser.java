@@ -151,6 +151,12 @@ public class Buesser extends NeutralesWesen
         steinWieder = da ? 0 : STEIN_WIEDER;
     }
 
+    /** Beim Erloesen, wenn er selbst nicht mehr handelt. */
+    public void knie()
+    {
+        entityData.set(KNIEND, true);
+    }
+
     public boolean kniet()
     {
         return entityData.get(KNIEND);

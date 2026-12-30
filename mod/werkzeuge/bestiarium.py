@@ -176,6 +176,10 @@ WESEN = {
     "rauchfalter": (modelle.rauchfalter, 60),
     "klagewurz": (modelle.klagewurz, 48),
     "buesser": (modelle.buesser, 40),
+    "glutrochen": (modelle.glutrochen, 35),
+    "saeulengaenger": (modelle.saeulengaenger, 25),
+    "versunkener": (modelle.versunkener, 35),
+    "namenloser": (modelle.namenloser, 42),
 }
 
 # Seltene Varianten: Grundmodell, umgefaerbt wie in modelle.VARIANTEN
@@ -291,6 +295,10 @@ NOTIZEN = {
     "rauchfalter": "body",
     "klagewurz": "head",
     "buesser": "body",
+    "glutrochen": "body",
+    "saeulengaenger": "head",
+    "versunkener": "arm_r",
+    "namenloser": "head",
 }
 
 

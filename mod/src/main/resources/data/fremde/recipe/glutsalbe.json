@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H",
+    "M",
+    "B"
+  ],
+  "key": {
+    "H": {
+      "item": "fremde:gluthaut"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    },
+    "B": {
+      "item": "minecraft:bowl"
+    }
+  },
+  "result": {
+    "id": "fremde:glutsalbe",
+    "count": 1
+  }
+}

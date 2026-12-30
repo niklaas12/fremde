@@ -197,6 +197,18 @@ public final class Ausruestung
     /** Klagewurzel: lockt Feindliche an die Stelle, auf die man blickt. */
     public static final DeferredItem<Wurzelpfeife> WURZELPFEIFE = merke(WERKZEUG, FremdeItems.ITEMS.register("wurzelpfeife",
             () -> new Wurzelpfeife(new Item.Properties().durability(96).rarity(Rarity.UNCOMMON))));
+    /** Gluthaut: Feuerschutz ohne Braustand. */
+    public static final DeferredItem<Glutsalbe> GLUTSALBE = merke(WERKZEUG, FremdeItems.ITEMS.register("glutsalbe",
+            () -> new Glutsalbe(new Item.Properties().stacksTo(16).fireResistant().rarity(Rarity.UNCOMMON))));
+    /** Basaltkern: Wer schleicht, steht fest (Talisman oder Nebenhand, {@link AusruestungEreignisse}). */
+    public static final DeferredItem<Item> SAEULENHERZ = merke(WERKZEUG, FremdeItems.ITEMS.register("saeulenherz",
+            () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE))));
+    /** Bussstein und Pechfeder: erloest einen geschwaechten Verfluchten ({@link fantasyserver.fremde.fluch.Erloesung}). */
+    public static final DeferredItem<Item> SEELENBALSAM = merke(WERKZEUG, FremdeItems.ITEMS.register("seelenbalsam",
+            () -> new Item(new Item.Properties().stacksTo(16).fireResistant().rarity(Rarity.RARE))));
+    /** Schwarzglut: zieht einmal aus der Lava ({@link Rettungsanker}). */
+    public static final DeferredItem<Item> RETTUNGSANKER = merke(WERKZEUG, FremdeItems.ITEMS.register("rettungsanker",
+            () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE))));
     /** Schattenessenz: kurzer Sprung in Blickrichtung. */
     public static final DeferredItem<Schattenstein> SCHATTENSTEIN = merke(WERKZEUG, FremdeItems.ITEMS.register("schattenstein",
             () -> new Schattenstein(new Item.Properties().durability(128).rarity(Rarity.RARE))));

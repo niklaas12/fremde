@@ -2266,6 +2266,42 @@ ITEMS["fee_im_glas"] = ({"o": "#9ab8c8", "d": "#8a6a3e", "y": "#f8e070", "a": "#
     ".....oooooo.....",
     "................"])
 
+# Stimmenglas: ein Bild fuer alle Teile. Links Wand (6 x 9) und Boden (6 x 6), rechts Hals, Korken (4 x 2 und 4 x 4) und die Stimme (4 x 7)
+BLOECKE["stimmenglas"] = ({"o": "#9ab8c8", "w": "#eef8fc", "g": "#b4ccd8", "k": "#8a6a3e", "K": "#6e5230", "s": "#d8d0e4", ".": None}, [
+    "oooooo..gggg....",
+    "ow...o..........",
+    "ow...o..kkkk....",
+    "o....o..kKkk....",
+    "o....o..KkkK....",
+    "o....o..kkkk....",
+    "o...wo..kkKk....",
+    "o...wo..kkkk....",
+    "oooooo...ss.....",
+    "........s..s....",
+    "oooooo.....s....",
+    "o....o....ss....",
+    "o....o...s......",
+    "o....o...ss.....",
+    "o....o....s.....",
+    "oooooo.........."])
+ITEMS["stimmenglas"] = ({"o": "#9ab8c8", "w": "#eef8fc", "g": "#b4ccd8", "k": "#8a6a3e", "K": "#6e5230", "s": "#d8d0e4"}, [
+    "................",
+    "......kkkk......",
+    "......KkkK......",
+    ".......oo.......",
+    "......o..o......",
+    ".....o....o.....",
+    "....o..ss..o....",
+    "...ow.s..s..o...",
+    "...ow....s..o...",
+    "...o....ss..o...",
+    "...o...s....o...",
+    "...o...ss..wo...",
+    "...o....s..wo...",
+    "....o......o....",
+    ".....oooooo.....",
+    "................"])
+
 ITEMS["huehnergott"] = ({"o": "#3a3a40", "g": "#6a6a72", "h": "#8a8a92", "s": "#d8d0b8"}, [
     "................",
     "......ss........",
@@ -2733,6 +2769,78 @@ ITEMS["bussstein"] = ({"o": "#17151b", "b": "#3c3844", "h": "#5c5668", "d": "#2a
     "...oodddddoo....",
     ".....ooooo......",
     "................"])
+
+ITEMS["gluthaut"] = ({"o": "#1f1716", "s": "#4d4341", "h": "#6a5d58", "d": "#33292a", "g": "#ff7a2a", "l": "#ffb050"}, [
+    "................",
+    "................",
+    "....ooooo.......",
+    "...ohhhhsoo.....",
+    "..ohhssgssdoo...",
+    "..ohssglgsssdo..",
+    ".ohssgssgssssdo.",
+    ".osssgssslgssdo.",
+    ".ossglsssssgsdo.",
+    ".odsgsssgssgsdo.",
+    "..odssglssglsdo.",
+    "..oddsssgssgdo..",
+    "...ooddssssdo...",
+    ".....ooddddo....",
+    ".......oooo.....",
+    "................"])
+
+ITEMS["basaltkern"] = ({"o": "#222126", "s": "#525158", "h": "#68676d", "d": "#3a393e", "g": "#ff7a2a", "l": "#ffc060"}, [
+    "................",
+    "................",
+    ".....oooooo.....",
+    "....ohhhhhso....",
+    "...ohhhsssssdo..",
+    "...osssssssddo..",
+    "...oddgggggddo..",
+    "...odgllllgddo..",
+    "...odgllllgddo..",
+    "...oddgggggddo..",
+    "...osssssssddo..",
+    "...ossdssdssdo..",
+    "...osddsddsddo..",
+    "....oddddddoo...",
+    ".....oooooo.....",
+    "................"])
+
+ITEMS["schwarzglut"] = ({"o": "#120e10", "b": "#2a2226", "h": "#443a40", "d": "#1c1619", "g": "#ff7a2a", "r": "#a83a16", "l": "#ffc060"}, [
+    "................",
+    "................",
+    ".......oo.......",
+    "......ohho......",
+    ".....ohhbbo.....",
+    "....ohhbbbdo....",
+    "...ohbbrgbbdo...",
+    "...obbrglgrbdo..",
+    "..ohbbrgllgrdo..",
+    "..obbbbrglgrdo..",
+    "..obdbbbrgrbdo..",
+    "...odbbbbrbddo..",
+    "...oddbbbbddo...",
+    "....ooddddoo....",
+    "......oooo......",
+    "................"])
+
+ITEMS["geliehene_stimme"] = ({"o": "#3a3440", "w": "#f0ecf4", "h": "#d8d0e4", "m": "#b0a4c4", "d": "#80749a"}, [
+    "................",
+    "................",
+    ".......ooo......",
+    ".....oowwwoo....",
+    "....owwhhhhmo...",
+    "...owhmmmmhmdo..",
+    "...owhmooomhdo..",
+    "...ohmo..owhdo..",
+    "...ohmo.owhmdo..",
+    "....omdoohmdo...",
+    "....oomdddmo....",
+    "......oooomdo...",
+    "...oo....omdo...",
+    "....ommoomdo....",
+    ".....odddoo.....",
+    "......ooo......."])
 
 # neu.py: Gegenstaende
 
@@ -3317,6 +3425,20 @@ def main():
                                 for r, w in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}}, f, indent=2)
     with open(os.path.join(mod_item, "lichtnische.json"), "w", encoding="utf-8") as f:
         json.dump({"parent": "fremde:block/lichtnische"}, f, indent=2)
+    def glasteil(von, bis, seite, oben=None, **mehr):
+        flaechen = {s: {"texture": "#glas", "uv": seite} for s in ("north", "south", "east", "west")}
+        if oben:
+            flaechen.update({s: {"texture": "#glas", "uv": oben} for s in ("up", "down")})
+        return {"from": von, "to": bis, "faces": flaechen, **mehr}
+    stimme = [{"from": von, "to": bis, "shade": False, "rotation": {"origin": [8, 1, 8], "axis": "y", "angle": 45},
+               "faces": {s: {"texture": "#glas", "uv": [8, 8, 12, 15]} for s in seiten}}
+              for von, bis, seiten in (([6, 1, 8], [10, 8, 8], ("north", "south")), ([8, 1, 6], [8, 8, 10], ("east", "west")))]
+    with open(os.path.join(mod_block, "stimmenglas.json"), "w", encoding="utf-8") as f:
+        json.dump({"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"particle": "fremde:block/stimmenglas", "glas": "fremde:block/stimmenglas"},
+                   "elements": [glasteil([5, 0, 5], [11, 9, 11], [0, 0, 6, 9], [0, 10, 6, 16]), glasteil([6, 9, 6], [10, 10, 10], [8, 0, 12, 1]),
+                                glasteil([6, 10, 6], [10, 12, 10], [8, 2, 12, 4], [8, 4, 12, 8]), *stimme]}, f, indent=2)
+    with open(os.path.join(ASSETS, "blockstates", "stimmenglas.json"), "w", encoding="utf-8") as f:
+        json.dump({"variants": {"": {"model": "fremde:block/stimmenglas"}}}, f, indent=2)
     with open(os.path.join(mod_block, "kreuzstumpf.json"), "w", encoding="utf-8") as f:
         json.dump({"parent": "minecraft:block/cube_column", "textures": {"end": "fremde:block/kreuzstumpf_oben", "side": "minecraft:block/oak_log"}},
                   f, indent=2)

@@ -10,7 +10,7 @@ Ersetzt das Nachlesen im Code. Nur den nötigen Abschnitt lesen: `python werkzeu
 | `heimatring`, `wanderzeit` | 0 bis 4 · Spieltage, 0 = wandert nicht. Pflicht |
 | `grenze` | innerster Ring (0) |
 | `familie` | `fremde:<familie>` |
-| `welt` | oberwelt, nether (oberwelt). Im Nether: `heimatring` mindestens 1, `wanderzeit` 0, kein `vorstoss`, keine Jahres- und Tageszeiten, kein `einbruch`. `orte` kennt dort `lavaufer` |
+| `welt` | oberwelt, nether (oberwelt). Im Nether: `heimatring` mindestens 1, `wanderzeit` 0, kein `vorstoss`, keine Jahres- und Tageszeiten, kein `einbruch`. `orte` kennt dort `lavaufer` und `lavasee` (in der Lava) |
 | `herkunft` | Art der Oberwelt, von der es abstammt: `fremde:moosbock` (keine) |
 | `biome` | `{"basis": ["#fremde:wald"], "saison": {"winter": [...]}}` |
 | `orte`, `orte_saison` | untergrund (auch Oberfläche), tiefer_untergrund, hoehle (nie Oberfläche), wasser (Meer, Fluss, See), see (nur stehendes Wasser an Land), hoehlensee (Wasser unter Tage), himmel, wolken, ereignis (nur über `kryptid/Vorzeichen`, Schnittstelle `Ereigniswesen`). `orte_saison` ersetzt alles und kennt auch `oberflaeche`. In `orte` steht `oberflaeche` nur neben `himmel`: Himmelsjäger, der auch über den normalen Spawner kommt (Schwingdrache) |

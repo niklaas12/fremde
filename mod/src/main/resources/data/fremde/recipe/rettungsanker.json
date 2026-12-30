@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " K ",
+    "IKI",
+    " S "
+  ],
+  "key": {
+    "K": {
+      "item": "fremde:kettenglied"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "fremde:schwarzglut"
+    }
+  },
+  "result": {
+    "id": "fremde:rettungsanker",
+    "count": 1
+  }
+}

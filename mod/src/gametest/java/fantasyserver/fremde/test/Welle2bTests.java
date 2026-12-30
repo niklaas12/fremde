@@ -224,19 +224,21 @@ public class Welle2bTests
     public static void staublaeuferLegtEier(final GameTestHelper h)
     {
         final BlockPos p = plattform(h, 9, 1, Blocks.SAND, 2);
-        final ServerPlayer spieler = kreativer(h);
-        final Staublaeufer s = setze(h, FremdeEntities.STAUBLAEUFER.get(), p);
-        h.assertFalse(s.eiLegen(), "wild legt er keine Eier");
-        h.assertFalse(s.isFood(new ItemStack(Items.WHEAT_SEEDS)), "wild nicht zuechtbar");
-        s.zaehmversuch(spieler, true);
-        h.assertTrue(s.isTame() && !s.wild(), "mit Samen gezaehmt");
-        h.assertTrue(s.isFood(new ItemStack(Items.WHEAT_SEEDS)), "zahm mit Samen zuechtbar");
-        h.assertTrue(s.eiLegen(), "zahm legt er ein Ei");
-        h.assertTrue(!h.getLevel().getEntitiesOfClass(ItemEntity.class, s.getBoundingBox().inflate(3),
-                i -> i.getItem().is(FremdeItems.STAUBLAEUFER_EI.get())).isEmpty(), "Ei liegt am Boden");
-        abbauen(h, p, 2);
-        h.getLevel().getServer().getPlayerList().remove(spieler);
-        h.succeed();
+        sobaldGeladen(h, p, 2, () -> {
+            final ServerPlayer spieler = kreativer(h);
+            final Staublaeufer s = setze(h, FremdeEntities.STAUBLAEUFER.get(), p);
+            h.assertFalse(s.eiLegen(), "wild legt er keine Eier");
+            h.assertFalse(s.isFood(new ItemStack(Items.WHEAT_SEEDS)), "wild nicht zuechtbar");
+            s.zaehmversuch(spieler, true);
+            h.assertTrue(s.isTame() && !s.wild(), "mit Samen gezaehmt");
+            h.assertTrue(s.isFood(new ItemStack(Items.WHEAT_SEEDS)), "zahm mit Samen zuechtbar");
+            h.assertTrue(s.eiLegen(), "zahm legt er ein Ei");
+            h.assertTrue(!h.getLevel().getEntitiesOfClass(ItemEntity.class, s.getBoundingBox().inflate(3),
+                    i -> i.getItem().is(FremdeItems.STAUBLAEUFER_EI.get())).isEmpty(), "Ei liegt am Boden");
+            abbauen(h, p, 2);
+            h.getLevel().getServer().getPlayerList().remove(spieler);
+            h.succeed();
+        });
     }
 
     @GameTest(template = TEMPLATE)

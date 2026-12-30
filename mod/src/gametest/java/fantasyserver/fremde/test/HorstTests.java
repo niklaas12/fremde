@@ -181,6 +181,9 @@ public class HorstTests
         final BlockPos p = plattform(h, 210, Blocks.STONE, 26, 3, false);
         sobaldGeladen(h, p, 27, () -> {
             final ServerPlayer s = ueberlebender(h, p.offset(22, 0, 0));
+            // Ein kritischer Treffer (Apothic Attributes) soll ihn nicht toeten, sonst ist das Ziel weg
+            s.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);
+            s.setHealth(200);
             // Neue Spieler sind 60 Ticks lang unverwundbar
             h.runAfterDelay(80, () -> {
                 unbewohnt(h, p);

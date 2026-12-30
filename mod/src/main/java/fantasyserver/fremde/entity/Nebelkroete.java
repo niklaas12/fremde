@@ -67,10 +67,17 @@ public class Nebelkroete extends PathfinderMob implements GeoEntity, SeltenesWes
     @Override
     protected void registerGoals()
     {
-        goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, (float) SCHEU, 1.2, 1.6, Nebelkroete::scheutVor));
+        goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, (float) SCHEU, 1.2, 1.6, p -> !zahm() && scheutVor(p)));
         goalSelector.addGoal(4, new RandomStrollGoal(this, 0.8));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6f));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+    }
+
+    /** Erloest ({@link fantasyserver.fremde.fluch.Erloesung}): flieht nicht, nebelt niemanden ein und zieht nicht weiter. */
+    @Override
+    public boolean zahm()
+    {
+        return fantasyserver.fremde.fluch.Erloesung.erloest(this);
     }
 
     /**
@@ -107,11 +114,11 @@ public class Nebelkroete extends PathfinderMob implements GeoEntity, SeltenesWes
             quaken = 200 + getRandom().nextInt(200);
             quake((ServerLevel) level());
         }
-        if (isInWater() && level().getNearestPlayer(getX(), getY(), getZ(), SCHEU, e -> e instanceof Player p && scheutVor(p)) != null)
+        if (!zahm() && isInWater() && level().getNearestPlayer(getX(), getY(), getZ(), SCHEU, e -> e instanceof Player p && scheutVor(p)) != null)
         {
             setDeltaMovement(getDeltaMovement().add(0, -0.04, 0));
         }
-        if (verweilen.tick(this))
+        if (!zahm() && verweilen.tick(this))
         {
             SeltenesWesen.weiterziehen(this);
         }
@@ -125,7 +132,7 @@ public class Nebelkroete extends PathfinderMob implements GeoEntity, SeltenesWes
     public List<Player> quake(final ServerLevel level)
     {
         final List<Player> betroffen = level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(NEBEL_RADIUS),
-                p -> scheutVor(p) && hasLineOfSight(p));
+                p -> !zahm() && scheutVor(p) && hasLineOfSight(p));
         for (final Player p : betroffen)
         {
             p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0), this);

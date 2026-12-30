@@ -738,7 +738,7 @@ Flugdrache (Ring 1), Schuppling und Schuppenältester (Ring 2) und Glutsalamande
 
 ### Nether (0.11.0, 2026-12-30)
 
-Rußbock, Schlackenkröte und Pechkrähe (Vorhölle), Kettenhund, Büßer, Klagewurz und Rauchfalter (Aschenland) stehen mit allen Werten in [15-welle10a-nether.md](15-welle10a-nether.md), Abschnitt 5.
+Rußbock, Schlackenkröte und Pechkrähe (Vorhölle), Kettenhund, Büßer, Klagewurz und Rauchfalter (Aschenland) stehen mit allen Werten in [15-welle10a-nether.md](15-welle10a-nether.md), Abschnitt 5. Glutrochen und Säulengänger (Tiefe Glut, 0.12.0), Versunkener und Namenloser (Verdammnis, 0.12.0) stehen in [16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 2.
 
 ## 4. Neue Gegenstände (Überblick)
 
@@ -787,6 +787,10 @@ Alle Rezepte und die Verwendung der übrigen Materialien stehen in [07-ausruestu
 | Klagewurzel | Klagewurz | Wurzelpfeife |
 | Rauchstaub | Rauchfalter | Falterlaterne |
 | Bußstein | Büßermal | Talisman: Kettenhunde jagen den Träger nicht |
+| Gluthaut | Glutrochen (Füttern) | Glutsalbe |
+| Basaltkern | Säulengänger | Säulenherz |
+| Schwarzglut | Versunkener | Rettungsanker |
+| Geliehene Stimme | Namenloser | Stimmenglas |
 | Dornenkrone, Glutkern, Krähenauge, Leitwolfzahn | Fremdfürsten | Talisman (Curios) oder Nebenhand: Schutz und Achtung der Verwandten (Startwerte, siehe „Fremdfürsten“) |
 
 ## 5. Zähmbare Wesen (Überblick)
@@ -794,6 +798,7 @@ Alle Rezepte und die Verwendung der übrigen Materialien stehen in [07-ausruestu
 | Wesen | Wie | Nutzen |
 |---|---|---|
 | Moosbock | Moos füttern | Scheren (Moosfell), Zucht |
+| Verfluchte des Nethers | Seelenbalsam, wenn sie geschwächt sind | Werden wieder zu dem Tier, das sie waren ([16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 4) |
 | Aschkrähe | Samen | Bringt Kleinkram |
 | Frostwolf | Welpe aus der Höhle | Begleiter, immun gegen Unterkühlung |
 | Sporenhirsch | Beeren | Reittier im Wald |

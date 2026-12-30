@@ -77,6 +77,13 @@ public class Glutfalter extends NeutralesWesen
         goalSelector.addGoal(6, new Vogelflug.Umherflattern(this, 30));
     }
 
+    /** Wen man erloest hat, der zaehlt nicht mehr als wild ({@link fantasyserver.fremde.fluch.Erloesung}). */
+    @Override
+    public boolean wild()
+    {
+        return !fantasyserver.fremde.fluch.Erloesung.erloest(this);
+    }
+
     @Override
     public boolean fireImmune()
     {

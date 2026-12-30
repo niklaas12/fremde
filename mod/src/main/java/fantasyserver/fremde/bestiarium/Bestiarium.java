@@ -148,6 +148,10 @@ public final class Bestiarium
             Map.entry(FremdeItems.RAUCHSTAUB, "rauchfalter"),
             Map.entry(FremdeItems.KLAGEWURZEL, "klagewurz"),
             Map.entry(FremdeItems.BUSSSTEIN, "buesser"),
+            Map.entry(FremdeItems.GLUTHAUT, "glutrochen"),
+            Map.entry(FremdeItems.BASALTKERN, "saeulengaenger"),
+            Map.entry(FremdeItems.SCHWARZGLUT, "versunkener"),
+            Map.entry(FremdeItems.GELIEHENE_STIMME, "namenloser"),
             // neu.py: Fundstuecke
             Map.entry(FremdeItems.MOOSFELL, "moosbock"),
             Map.entry(FremdeItems.DORNENFASER, "dornling"),

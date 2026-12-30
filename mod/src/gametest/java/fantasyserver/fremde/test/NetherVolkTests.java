@@ -127,13 +127,15 @@ public final class NetherVolkTests
             ohneKrit(k);
             final ServerPlayer s = ueberlebender(h, p.east(6));
             h.startSequence().thenExecuteAfter(20, () -> h.assertFalse(k.offen(), "Augen zu, solange niemand nah ist"))
-                    .thenExecute(() -> s.setPos(k.getX() + 2, p.getY(), k.getZ()))
+                    .thenExecute(() -> s.setPos(k.getX() + (k.getX() > p.getX() + 0.5 ? -2 : 2), p.getY(), k.getZ()))
                     .thenWaitUntil(() -> h.assertTrue(k.offen(), "oeffnet die Augen"))
                     .thenExecuteFor(100, () -> h.assertTrue(k.getTarget() == null && s.getHealth() == s.getMaxHealth(), "greift an, obwohl man nur daneben steht"))
                     .thenExecute(() -> s.setPos(k.getX() + 0.3, k.getY() + 0.3, k.getZ()))
                     .thenWaitUntil(() -> h.assertTrue(k.getTarget() == s, "getreten"))
-                    .thenExecute(() -> s.setPos(k.getX() + 3, p.getY(), k.getZ()))
-                    .thenWaitUntil(() -> h.assertTrue(s.getHealth() < s.getMaxHealth() && s.isOnFire(), "springt und zuendet an"))
+                    // Zur Mitte hin: Sie schlendert, und an der Wand stuende er sonst darin
+                    .thenExecute(() -> s.setPos(k.getX() + (k.getX() > p.getX() + 0.5 ? -3 : 3), p.getY(), k.getZ()))
+                    .thenWaitUntil(() -> h.assertTrue(s.getHealth() < s.getMaxHealth() && s.isOnFire(), "springt und zuendet an: Leben " + s.getHealth() + ", brennt " + s.isOnFire() + ", Ziel " + k.getTarget() + ", Abstand " + k.position().subtract(s.position())
+                            + ", Mitte " + k.position().subtract(p.getCenter()) + ", Kruste " + k.kruste()))
                     .thenExecute(() -> {
                         weg(h, s);
                         abbauen(h, p, 7, HOCH);

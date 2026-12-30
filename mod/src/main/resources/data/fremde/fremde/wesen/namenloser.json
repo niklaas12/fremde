@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:schuldtraeger",
+  "welt": "nether",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:soul_sand_valley",
+      "minecraft:crimson_forest",
+      "minecraft:warped_forest",
+      "minecraft:basalt_deltas"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 5
+  },
+  "elite": "fremde:namenloser"
+}

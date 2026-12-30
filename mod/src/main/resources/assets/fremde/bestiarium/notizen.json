@@ -224,6 +224,11 @@
   "x": 0.733,
   "y": 0.556
  },
+ "glutrochen": {
+  "ecke": "or",
+  "x": 0.521,
+  "y": 0.486
+ },
  "glutsalamander": {
   "ecke": "ol",
   "x": 0.34,
@@ -479,6 +484,11 @@
   "x": 0.438,
   "y": 0.438
  },
+ "namenloser": {
+  "ecke": "ol",
+  "x": 0.507,
+  "y": 0.208
+ },
  "nebeleule": {
   "ecke": "ul",
   "x": 0.712,
@@ -578,6 +588,11 @@
   "ecke": "ol",
   "x": 0.372,
   "y": 0.438
+ },
+ "saeulengaenger": {
+  "ecke": "or",
+  "x": 0.49,
+  "y": 0.219
  },
  "sandlaeufer": {
   "ecke": "or",
@@ -753,6 +768,11 @@
   "ecke": "or",
   "x": 0.722,
   "y": 0.486
+ },
+ "versunkener": {
+  "ecke": "ol",
+  "x": 0.212,
+  "y": 0.451
  },
  "wabenhummel": {
   "ecke": "ol",

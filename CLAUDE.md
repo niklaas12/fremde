@@ -25,7 +25,7 @@ Generatoren: `modelle` (Modell, Animation, Textur, Vorschau; nimmt Namen an), `b
 
 ## Aufbau
 
-- `entity/` Wesen · `wesen/` Datapack-Definition, Front, Zurückdrängen · `selten/` seltene Arten · `spawn/` Spawner, Ruhe, Stärke · `unruhe/` · `zivil/` · `welt/` Spielzeit, Ringe, Jahreszeit, gespeicherte Daten · `flug/` Flugbann · `fuerst/` Fremdfürsten · `koenig/` König in Gelb: Stück, Vorhang, Einladungen · `kryptid/` Kryptiden: Spuren, Fernrohr, Erdstall, Lichtnische, Kreuzstumpf, Kadaver, Pfennigbrot (`Bergbrot`), Vorzeichen (Ereignisse: Rotauge, Brockengespenst, Wilde Jagd) · `drache/` Drachen: Schulterbegleiter, Lager und Schuppentotem, Griff, Drachenhort (`Drachenhort`, `HortDaten`), Drachenei, Drachenblut und Drachenherz, zahme Verwandte (`Reitdrache`, `Graben`, Wyrmei, Nest), `Heiligtum` mit Siegelsteinen, Erstgeborene (`DrachenaltarBlockEntity` Ritual, `Urkampf` Kampf, `Erstgeborene` Gegenstände) · `bestiarium/`, `familie/` · `ausruestung/` · `inhalt/` Gegenstände, Blöcke, Effekte, Sounds · `befehl/` · `client/`
+- `entity/` Wesen · `wesen/` Datapack-Definition, Front, Zurückdrängen · `selten/` seltene Arten · `spawn/` Spawner, Ruhe, Stärke · `unruhe/` · `zivil/` · `welt/` Spielzeit, Ringe, Jahreszeit, gespeicherte Daten · `flug/` Flugbann · `fuerst/` Fremdfürsten · `koenig/` König in Gelb: Stück, Vorhang, Einladungen · `kryptid/` Kryptiden: Spuren, Fernrohr, Erdstall, Lichtnische, Kreuzstumpf, Kadaver, Pfennigbrot (`Bergbrot`), Vorzeichen (Ereignisse: Rotauge, Brockengespenst, Wilde Jagd) · `drache/` Drachen: Schulterbegleiter, Lager und Schuppentotem, Griff, Drachenhort (`Drachenhort`, `HortDaten`), Drachenei, Drachenblut und Drachenherz, zahme Verwandte (`Reitdrache`, `Graben`, Wyrmei, Nest), `Heiligtum` mit Siegelsteinen, Erstgeborene (`DrachenaltarBlockEntity` Ritual, `Urkampf` Kampf, `Erstgeborene` Gegenstände) · `fluch/` Verfluchte des Nethers erlösen (`Erloesung`: Tabelle, wer wozu wird) · `bestiarium/`, `familie/` · `ausruestung/` · `inhalt/` Gegenstände, Blöcke, Effekte, Sounds · `befehl/` · `client/`
 - `src/zauberdeko/` Zauber für Iron's Spellbooks und Deko, eigener Einstieg `ZauberDeko`. Ressourcen dort nie von Hand ändern: `python werkzeuge/zauberdeko/inhalt.py`.
 - Daten: `data/fremde/fremde/{wesen,selten,familien,zivilisation}/*.json`, `loot_table/entities`, `recipe`.
 
@@ -58,6 +58,6 @@ Die Einfügestellen im Code sind mit `// neu.py: ...` markiert. Nicht entfernen.
 - Neue Klasse mit eigenem `batch`. Innerhalb eines Batches liegen Tests nur wenige Blöcke auseinander: über die Höhe trennen, Abstand mindestens zweimal (Höhe + 2).
 - Nie feste Wartezeiten für Licht, Wasser oder Laden. Stattdessen `startSequence().thenWaitUntil(...)`.
 - Mock-Spieler sind immer kreativ, für Überleben `ueberlebender` nehmen. Statt `h.makeMockServerPlayerInLevel()` immer `kreativer(h)`: Dessen Verbindung kennt alle Kanäle, sonst stürzt `test.sh kompat` ab.
-- Ein roter Test kann ein echter Fehler sein: Ursache klären, nicht nur neu starten.
+- Ein roter Test kann ein echter Fehler sein: Ursache klären, nicht nur neu starten. Wackelt einer, mit einem vorübergehenden `@GameTestGenerator` 24-mal wiederholen (`attempts` am `@GameTest` wirkt nicht).
 
 Weitere Stolperfallen und der Verlauf der Wellen: `mod/NOTIZEN.md` (nur bei Bedarf, mit Suche).

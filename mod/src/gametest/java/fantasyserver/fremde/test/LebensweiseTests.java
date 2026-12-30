@@ -324,8 +324,14 @@ public class LebensweiseTests
             final Mob hase = EntityType.RABBIT.create(l);
             hase.moveTo(p.getX() + 10.5, p.getY(), p.getZ() + 0.5, 0, 0);
             l.addFreshEntity(hase);
-            vogel.horst().hungrig();
-            h.startSequence().thenWaitUntil(() -> h.assertTrue(hase.isDeadOrDying(), "der Hase lebt noch, entfernt " + vogel.distanceTo(hase)))
+            // Er jagt nur unter freiem Himmel, und das Licht rechnet Minecraft in einem eigenen Thread
+            h.startSequence().thenWaitUntil(() -> TestHilfe.lichtDa(h, l.canSeeSky(hase.blockPosition()), "noch kein Himmelslicht"))
+                    .thenExecute(() -> vogel.horst().hungrig())
+                    .thenWaitUntil(() -> h.assertTrue(hase.isDeadOrDying(), "der Hase lebt noch, entfernt " + vogel.distanceTo(hase) + ", fort " + hase.getRemovalReason()
+                            + ", Himmel " + l.canSeeSky(hase.blockPosition()) + ", jagt " + vogel.horst().wild() + ", Ziel " + vogel.getTarget()
+                            + ", Beute " + fantasyserver.fremde.entity.Beziehungen.beute(vogel, hase) + ", Zivilisation " + fantasyserver.fremde.zivil.Zivilisation.grad(l, hase.blockPosition())
+                            + ", Kataklysmus " + fantasyserver.fremde.entity.Aufruhr.kataklysmus(vogel) + ", Zeit " + l.getDayTime() + ", Nest " + vogel.horst().nest() + ", Vogel " + vogel.position().subtract(p.getCenter())
+                            + ", Hase " + hase.position().subtract(p.getCenter())))
                     .thenExecute(() -> {
                         h.assertTrue(vogel.horst().wild() == null && vogel.getTarget() == null, "satt");
                         l.setDayTime(16000);

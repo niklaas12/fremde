@@ -12233,5 +12233,515 @@
         "volume": 0.9
       }
     ]
+  },
+  "entity.glutrochen.ambient": {
+    "subtitle": "subtitles.fremde.entity.glutrochen.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/idle_air1",
+        "pitch": 0.4,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/breeze/idle_air2",
+        "pitch": 0.4,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/breeze/idle_air3",
+        "pitch": 0.4,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/breeze/idle_air4",
+        "pitch": 0.4,
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.glutrochen.hurt": {
+    "subtitle": "subtitles.fremde.entity.glutrochen.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/hurt1",
+        "pitch": 0.4,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/hurt2",
+        "pitch": 0.4,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/hurt3",
+        "pitch": 0.4,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.glutrochen.death": {
+    "subtitle": "subtitles.fremde.entity.glutrochen.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/death1",
+        "pitch": 0.4,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/death2",
+        "pitch": 0.4,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.glutrochen.springen": {
+    "subtitle": "subtitles.fremde.entity.glutrochen.springen",
+    "sounds": [
+      {
+        "name": "minecraft:mob/magmacube/jump1",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/magmacube/jump2",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/magmacube/jump3",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/magmacube/jump4",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.glutrochen.haeuten": {
+    "subtitle": "subtitles.fremde.entity.glutrochen.haeuten",
+    "sounds": [
+      {
+        "name": "minecraft:block/netherrack/break1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/netherrack/break2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/netherrack/break3",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/netherrack/break4",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/netherrack/break5",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/netherrack/break6",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.saeulengaenger.ambient": {
+    "subtitle": "subtitles.fremde.entity.saeulengaenger.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block/basalt/step1",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/step2",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/step3",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/step4",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/step5",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/step6",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.saeulengaenger.hurt": {
+    "subtitle": "subtitles.fremde.entity.saeulengaenger.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block/basalt/break1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/break2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/break3",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/break4",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/basalt/break5",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.saeulengaenger.death": {
+    "subtitle": "subtitles.fremde.entity.saeulengaenger.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/death",
+        "pitch": 0.5,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.saeulengaenger.knirschen": {
+    "subtitle": "subtitles.fremde.entity.saeulengaenger.knirschen",
+    "sounds": [
+      {
+        "name": "minecraft:block/deepslate/step1",
+        "pitch": 0.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/deepslate/step2",
+        "pitch": 0.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/deepslate/step3",
+        "pitch": 0.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/deepslate/step4",
+        "pitch": 0.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/deepslate/step5",
+        "pitch": 0.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/deepslate/step6",
+        "pitch": 0.5,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.saeulengaenger.erheben": {
+    "subtitle": "subtitles.fremde.entity.saeulengaenger.erheben",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/stun1",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/stun2",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/stun3",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.saeulengaenger.stampfen": {
+    "subtitle": "subtitles.fremde.entity.saeulengaenger.stampfen",
+    "sounds": [
+      {
+        "name": "minecraft:block/deepslate/break1",
+        "pitch": 0.5,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:block/deepslate/break2",
+        "pitch": 0.5,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:block/deepslate/break3",
+        "pitch": 0.5,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:block/deepslate/break4",
+        "pitch": 0.5,
+        "volume": 1.6
+      }
+    ]
+  },
+  "entity.versunkener.ambient": {
+    "subtitle": "subtitles.fremde.entity.versunkener.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/idle1",
+        "pitch": 0.45,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:mob/ravager/idle2",
+        "pitch": 0.45,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:mob/ravager/idle3",
+        "pitch": 0.45,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:mob/ravager/idle4",
+        "pitch": 0.45,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.versunkener.hurt": {
+    "subtitle": "subtitles.fremde.entity.versunkener.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/hit1",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit2",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit3",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit4",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.versunkener.death": {
+    "subtitle": "subtitles.fremde.entity.versunkener.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/death1",
+        "pitch": 0.5,
+        "volume": 1.3
+      },
+      {
+        "name": "minecraft:mob/ravager/death2",
+        "pitch": 0.5,
+        "volume": 1.3
+      }
+    ]
+  },
+  "entity.versunkener.auftauchen": {
+    "subtitle": "subtitles.fremde.entity.versunkener.auftauchen",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "pitch": 0.5,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "pitch": 0.5,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "pitch": 0.5,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "pitch": 0.5,
+        "volume": 1.4
+      }
+    ]
+  },
+  "entity.versunkener.hieb": {
+    "subtitle": "subtitles.fremde.entity.versunkener.hieb",
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/throw",
+        "pitch": 0.5,
+        "volume": 1.4
+      }
+    ]
+  },
+  "entity.versunkener.einschlag": {
+    "subtitle": "subtitles.fremde.entity.versunkener.einschlag",
+    "sounds": [
+      {
+        "name": "minecraft:block/deepslate/break1",
+        "pitch": 0.4,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:block/deepslate/break2",
+        "pitch": 0.4,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:block/deepslate/break3",
+        "pitch": 0.4,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:block/deepslate/break4",
+        "pitch": 0.4,
+        "volume": 1.6
+      }
+    ]
+  },
+  "entity.namenloser.ambient": {
+    "subtitle": "subtitles.fremde.entity.namenloser.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/whisper1",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/whisper2",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/whisper3",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/whisper4",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/whisper5",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/whisper6",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/whisper7",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:ambient/nether/soulsand_valley/whisper8",
+        "pitch": 0.6,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.namenloser.hurt": {
+    "subtitle": "subtitles.fremde.entity.namenloser.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/evocation_illager/hurt1",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/evocation_illager/hurt2",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.namenloser.death": {
+    "subtitle": "subtitles.fremde.entity.namenloser.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/evocation_illager/death1",
+        "pitch": 0.5,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/evocation_illager/death2",
+        "pitch": 0.5,
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.namenloser.griff": {
+    "subtitle": "subtitles.fremde.entity.namenloser.griff",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/swoop1",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop2",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop3",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop4",
+        "pitch": 0.6,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.namenloser.erinnern": {
+    "subtitle": "subtitles.fremde.entity.namenloser.erinnern",
+    "sounds": [
+      {
+        "name": "minecraft:block/bell/resonate",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
   }
 }

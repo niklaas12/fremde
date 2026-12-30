@@ -83,6 +83,7 @@ public final class AusruestungEreignisse
         bus.addListener(AusruestungEreignisse::onSpielerTick);
         bus.addListener(Tauschband::onInteract);
         bus.addListener(Krustenschild::onBlock);
+        bus.addListener(AusruestungEreignisse::onRueckstoss);
         bus.addListener(Kettenleine::onInteract);
         bus.addListener(Kettenleine::onTick);
         bus.addListener(Kettenleine::onLeine);
@@ -90,6 +91,8 @@ public final class AusruestungEreignisse
         bus.addListener(Wurzelpfeife::onZiel);
         bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Wurzelpfeife.zuruecksetzen());
         bus.addListener(Lederschwingen::onRakete);
+        bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Rettungsanker.zuruecksetzen());
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> Rettungsanker.vergiss(e.getEntity().getUUID()));
         bus.addListener((ItemTooltipEvent e) -> {
             final Component hinweis = Ausruestung.hinweis(e.getItemStack().getItem());
             if (hinweis != null)
@@ -101,6 +104,15 @@ public final class AusruestungEreignisse
                 e.getToolTip().addAll(Math.min(2, e.getToolTip().size()), Schutzanzeige.zeilen(r.satz(), e.getEntity()));
             }
         });
+    }
+
+    /** Saeulenherz: Wer damit am Boden schleicht, wird nicht zurueckgestossen. */
+    private static void onRueckstoss(final net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent e)
+    {
+        if (e.getEntity() instanceof Player p && p.isShiftKeyDown() && p.onGround() && fantasyserver.fremde.inhalt.Fuerstenschatz.traegt(p, Ausruestung.SAEULENHERZ.get()))
+        {
+            e.setCanceled(true);
+        }
     }
 
     private static void onSchaden(final LivingIncomingDamageEvent e)
@@ -234,6 +246,10 @@ public final class AusruestungEreignisse
 
     private static void onSpielerTick(final PlayerTickEvent.Post e)
     {
+        if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer s)
+        {
+            Rettungsanker.tick(s);
+        }
         if (!e.getEntity().level().isClientSide() && e.getEntity().tickCount % 10 == 0)
         {
             wirke(e.getEntity());

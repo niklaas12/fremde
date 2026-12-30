@@ -1,6 +1,7 @@
 package fantasyserver.fremde.spawn;
 
 import fantasyserver.fremde.Fremde;
+import fantasyserver.fremde.entity.Glutrochen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -66,6 +67,15 @@ public final class Netherboden
                 return Optional.of(new Spawner.Ort(new BlockPos(x, y, z), lage));
             }
         }
+        // Kein Boden, aber vielleicht offene Lava: Dort lebt der Glutrochen
+        for (int y = bis; y >= von; y--)
+        {
+            final BlockPos p = new BlockPos(x, y, z);
+            if (Glutrochen.see(level, p))
+            {
+                return Optional.of(new Spawner.Ort(p, Spawner.Lage.LAVASEE));
+            }
+        }
         return Optional.empty();
     }
 
@@ -75,7 +85,7 @@ public final class Netherboden
         for (int i = 0; i <= 6; i++)
         {
             final BlockPos q = p.above((i + 1) / 2 * (i % 2 == 0 ? -1 : 1));
-            if (q.getY() <= decke(level) && lage(level, q) == lage)
+            if (q.getY() <= decke(level) && (lage == Spawner.Lage.LAVASEE ? Glutrochen.see(level, q) : lage(level, q) == lage))
             {
                 return q;
             }

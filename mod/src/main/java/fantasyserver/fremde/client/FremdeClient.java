@@ -237,6 +237,10 @@ public final class FremdeClient
         event.registerEntityRenderer(FremdeEntities.RAUCHFALTER.get(), RauchfalterRenderer::new);
         event.registerEntityRenderer(FremdeEntities.KLAGEWURZ.get(), ctx -> geo(ctx, "klagewurz", false, 0.4f));
         event.registerEntityRenderer(FremdeEntities.BUESSER.get(), BuesserRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.GLUTROCHEN.get(), ctx -> new WesenRenderer<>(ctx, "glutrochen", false, 1.2f, true));
+        event.registerEntityRenderer(FremdeEntities.SAEULENGAENGER.get(), SaeulengaengerRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.VERSUNKENER.get(), VersunkenerRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.NAMENLOSER.get(), ctx -> geo(ctx, "namenloser", true, 0.4f));
         // neu.py: Renderer
         // Ausruestung
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.KRAEHENPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "kraehenpfeil"));
@@ -538,6 +542,33 @@ public final class FremdeClient
         return r;
     }
 
+    /** Diese Arten gibt es auch erloest ({@link fantasyserver.fremde.fluch.Erloesung}), der Moosbock hat einen eigenen Renderer. */
+    private static final java.util.Set<String> RUSSSPUR = java.util.Set.of("nebelkroete", "aschkraehe", "glutfalter", "frostwolf");
+
+    /** Russspur im Fell eines Erloesten, ueber jeder Variante: textures/entity/&lt;name&gt;_russ.png. */
+    private static final class RussSchicht<T extends Mob & GeoEntity> extends software.bernie.geckolib.renderer.layer.GeoRenderLayer<T>
+    {
+        private final ResourceLocation russ;
+
+        RussSchicht(final GeoEntityRenderer<T> eltern, final String name)
+        {
+            super(eltern);
+            russ = Fremde.id("textures/entity/" + name + "_russ.png");
+        }
+
+        @Override
+        public void render(final com.mojang.blaze3d.vertex.PoseStack pose, final T wesen, final software.bernie.geckolib.cache.object.BakedGeoModel modell,
+                           final RenderType typ, final MultiBufferSource puffer, final com.mojang.blaze3d.vertex.VertexConsumer vc, final float teil,
+                           final int licht, final int overlay)
+        {
+            if (!wesen.isInvisible() && fantasyserver.fremde.fluch.Erloesung.erloest(wesen))
+            {
+                final RenderType art = RenderType.entityCutoutNoCull(russ);
+                getRenderer().reRender(modell, pose, puffer, wesen, art, puffer.getBuffer(art), teil, licht, overlay, -1);
+            }
+        }
+    }
+
     /** Zeichnet die Augen noch einmal voll leuchtend darueber. Varianten haben ihre eigenen. */
     private static class AugenSchicht<T extends Mob & GeoEntity> extends software.bernie.geckolib.renderer.layer.GeoRenderLayer<T>
     {
@@ -613,6 +644,55 @@ public final class FremdeClient
             {
                 zeige.accept("kruste" + i, wesen.kruste() >= i);
             }
+        }
+    }
+
+    /** Saeulengaenger: Als Saeule glimmt nur selten die Fuge auf, die Augen sind dann zu. */
+    private static final class SaeulengaengerRenderer extends TeileRenderer<fantasyserver.fremde.entity.Saeulengaenger>
+    {
+        SaeulengaengerRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "saeulengaenger", true, 0.9f);
+            addRenderLayer(new AugenSchicht<>(this)
+            {
+                @Override
+                protected int farbe(final fantasyserver.fremde.entity.Saeulengaenger wesen, final float teil)
+                {
+                    final float welle = net.minecraft.util.Mth.sin((wesen.tickCount + teil + wesen.getId() * 13) * 0.05f);
+                    final int hell = (int) (wesen.steht() ? 40 + 150 * Math.max(0, welle - 0.6f) : 215 + 40 * welle);
+                    return net.minecraft.util.FastColor.ARGB32.color(255, hell, hell, hell);
+                }
+            });
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Saeulengaenger wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            zeige.accept("augen", !wesen.steht());
+        }
+    }
+
+    /** Versunkener: Eingesunken glimmt nur noch der Schaedel, und das schwach. */
+    private static final class VersunkenerRenderer extends TeileRenderer<fantasyserver.fremde.entity.Versunkener>
+    {
+        VersunkenerRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "versunkener", true, 1.4f);
+            addRenderLayer(new AugenSchicht<>(this)
+            {
+                @Override
+                protected int farbe(final fantasyserver.fremde.entity.Versunkener wesen, final float teil)
+                {
+                    final float welle = net.minecraft.util.Mth.sin((wesen.tickCount + teil + wesen.getId() * 13) * 0.07f);
+                    final int hell = (int) (wesen.lauert() ? 70 + 40 * welle : wesen.fest() ? 255 : 200 + 40 * welle);
+                    return net.minecraft.util.FastColor.ARGB32.color(255, hell, hell, hell);
+                }
+            });
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Versunkener wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
         }
     }
 
@@ -786,6 +866,10 @@ public final class FremdeClient
             });
             shadowRadius = schatten;
             this.leuchtet = leuchtet;
+            if (RUSSSPUR.contains(name))
+            {
+                addRenderLayer(new RussSchicht<>(this, name));
+            }
         }
 
         @Override
@@ -868,6 +952,7 @@ public final class FremdeClient
                 }
             });
             shadowRadius = 0.5f;
+            addRenderLayer(new RussSchicht<>(this, "moosbock"));
         }
     }
 

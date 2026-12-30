@@ -104,6 +104,10 @@ public class Fremde
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, fantasyserver.fremde.spawn.Staerke::onJoin);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Russwolke::onZiel);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.inhalt.Busslast::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Glutrochen::onSchaden);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Namenloser::onInteract);
+        fantasyserver.fremde.fluch.Erloesung.register(NeoForge.EVENT_BUS);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, fantasyserver.fremde.entity.Saeulengaenger::onBlockAbbau);
         fantasyserver.fremde.drache.Drachenhort.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Drachenblut.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Drachengabe.register(NeoForge.EVENT_BUS);

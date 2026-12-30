@@ -565,6 +565,28 @@ public final class FremdeSounds
     public static final DeferredHolder<SoundEvent, SoundEvent> BUESSER_SCHMERZ = sound("entity.buesser.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> BUESSER_TOD = sound("entity.buesser.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> BUESSER_STEIN = sound("entity.buesser.stein");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GLUTROCHEN_RUF = sound("entity.glutrochen.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GLUTROCHEN_SCHMERZ = sound("entity.glutrochen.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GLUTROCHEN_TOD = sound("entity.glutrochen.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GLUTROCHEN_SPRINGEN = sound("entity.glutrochen.springen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GLUTROCHEN_HAEUTEN = sound("entity.glutrochen.haeuten");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SAEULENGAENGER_RUF = sound("entity.saeulengaenger.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SAEULENGAENGER_SCHMERZ = sound("entity.saeulengaenger.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SAEULENGAENGER_TOD = sound("entity.saeulengaenger.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SAEULENGAENGER_KNIRSCHEN = sound("entity.saeulengaenger.knirschen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SAEULENGAENGER_ERHEBEN = sound("entity.saeulengaenger.erheben");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SAEULENGAENGER_STAMPFEN = sound("entity.saeulengaenger.stampfen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERSUNKENER_RUF = sound("entity.versunkener.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERSUNKENER_SCHMERZ = sound("entity.versunkener.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERSUNKENER_TOD = sound("entity.versunkener.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERSUNKENER_AUFTAUCHEN = sound("entity.versunkener.auftauchen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERSUNKENER_HIEB = sound("entity.versunkener.hieb");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERSUNKENER_EINSCHLAG = sound("entity.versunkener.einschlag");
+    public static final DeferredHolder<SoundEvent, SoundEvent> NAMENLOSER_RUF = sound("entity.namenloser.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> NAMENLOSER_SCHMERZ = sound("entity.namenloser.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> NAMENLOSER_TOD = sound("entity.namenloser.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> NAMENLOSER_GRIFF = sound("entity.namenloser.griff");
+    public static final DeferredHolder<SoundEvent, SoundEvent> NAMENLOSER_ERINNERN = sound("entity.namenloser.erinnern");
     // neu.py: Sounds
 
     private FremdeSounds()

@@ -144,7 +144,7 @@ public class AufruhrTests
                     h.onEachTick(() -> Beziehungen.wecke(wolf));
                     h.startSequence()
                             .thenWaitUntil(() -> h.assertTrue(!h.getLevel().canSeeSky(bock.blockPosition()) && bock.getNavigation().isDone(), "noch im Freien"))
-                            .thenExecuteFor(200, () -> h.assertTrue(!h.getLevel().canSeeSky(bock.blockPosition()), "laeuft wieder hinaus: " + bock.position().subtract(p.getCenter())))
+                            .thenExecuteFor(200, () -> h.assertTrue(bock.getX() > p.getX() + 2, "laeuft wieder hinaus: " + bock.position().subtract(p.getCenter())))
                             .thenExecute(() -> {
                                 h.assertTrue(bock.getHealth() == bock.getMaxHealth(), "der Wolf jagt im Aschesommer nicht");
                                 abbauen(h, p, R, HOCH);

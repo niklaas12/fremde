@@ -80,6 +80,7 @@ public final class Ziele
     /** Haelt waehrend der Flucht den Blick auf dem Weg. */
     private static final class Voraus extends Goal
     {
+        private static final float ZURUECK = 45;
         private final Mob mob;
 
         Voraus(final Mob mob)
@@ -91,7 +92,14 @@ public final class Ziele
         @Override
         public boolean canUse()
         {
-            return !mob.getNavigation().isDone() && mob.goalSelector.getAvailableGoals().stream().anyMatch(g -> g.isRunning() && flucht(g.getGoal()));
+            if (mob.getNavigation().isDone())
+            {
+                return false;
+            }
+            // Auch beim Schlendern: Dem Spieler nachsehen ja, aber nicht rueckwaerts
+            final boolean zurueck = Math.abs(Mth.wrapDegrees(mob.getYHeadRot() - mob.yBodyRot)) > ZURUECK;
+            return mob.goalSelector.getAvailableGoals().stream()
+                    .anyMatch(g -> g.isRunning() && (flucht(g.getGoal()) || zurueck && g.getGoal() instanceof net.minecraft.world.entity.ai.goal.LookAtPlayerGoal));
         }
 
         @Override

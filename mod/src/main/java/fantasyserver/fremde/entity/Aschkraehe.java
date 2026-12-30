@@ -188,6 +188,13 @@ public class Aschkraehe extends NeutralesWesen
         return super.mobInteract(spieler, hand);
     }
 
+    /** Erloest: gehoert dem Retter, auch wenn er gerade nicht da ist. */
+    public void gehoere(final UUID wem)
+    {
+        besitzer = wem;
+        setPersistenceRequired();
+    }
+
     public void zaehmversuch(final Player spieler, final boolean erfolg)
     {
         if (erfolg)
