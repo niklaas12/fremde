@@ -75,6 +75,11 @@ public final class Lebensweise
     public static final double WECKEN_SCHLEICHEND = 2;
     /** So weit sucht es Wasser. */
     public static final int WASSER_WEITE = 14;
+    /** Merkmal {@code schuebe}: So viele Ticks je Spieltag ruht es, und so heisst der gespeicherte Versatz. */
+    public static final int SCHUB = 6000;
+    public static final String RHYTHMUS = "fremde.rhythmus";
+    /** Merkmal {@code waermt}: So weit sucht es einen Platz an der Lava. */
+    private static final int WAERME_WEITE = 12;
     private static final double HERDE_WEIT = 24;
     private static final double HERDE_NAH = 8;
 
@@ -123,12 +128,32 @@ public final class Lebensweise
     /** Seine Schlafenszeit, je Wesen um bis zu 40 Sekunden versetzt. */
     public static boolean ruhezeit(final Mob m)
     {
+        if (hat(m, "schuebe"))
+        {
+            return Math.floorMod(m.level().getGameTime() + versatz(m), 24000) < SCHUB;
+        }
         if (m.level().dimensionType().hasFixedTime())
         {
             return false;
         }
         final long zeit = Math.floorMod(m.level().getDayTime() - Math.floorMod(m.getUUID().hashCode(), 800), 24000);
         return hat(m, "nachts") && zeit > 13000 && zeit < 22800 || hat(m, "tags") && zeit > 800 && zeit < 11800 || hat(m, "mittags") && zeit > 4500 && zeit < 8500;
+    }
+
+    /**
+     * Wo es weder Tag noch Nacht gibt, ruht jede Gegend zu ihrer eigenen Zeit. Wer zu einer Herde stoesst, uebernimmt ihren Rhythmus und behaelt
+     * ihn: Sonst schliefe eine wandernde Herde nicht mehr gemeinsam.
+     */
+    private static int versatz(final Mob m)
+    {
+        final var daten = m.getPersistentData();
+        if (!daten.contains(RHYTHMUS))
+        {
+            final int hier = Math.floorMod(new net.minecraft.world.level.ChunkPos(m.blockPosition().getX() >> 7, m.blockPosition().getZ() >> 7).hashCode() * 31, 24) * 1000;
+            daten.putInt(RHYTHMUS, m instanceof PathfinderMob p ? artgenossen(p, 16).stream().map(a -> a.getPersistentData()).filter(d -> d.contains(RHYTHMUS))
+                    .mapToInt(d -> d.getInt(RHYTHMUS)).findFirst().orElse(hier) : hier);
+        }
+        return daten.getInt(RHYTHMUS);
     }
 
     // ---------------------------------------------------------------- Ereignisse
@@ -158,7 +183,7 @@ public final class Lebensweise
         {
             m.goalSelector.addGoal(3, new Rasten(m));
         }
-        else if (hat(m, "nachts") || hat(m, "tags") || hat(m, "mittags"))
+        else if (hat(m, "nachts") || hat(m, "tags") || hat(m, "mittags") || hat(m, "schuebe"))
         {
             m.goalSelector.addGoal(5, new Ruhen(m, false));
         }
@@ -578,7 +603,29 @@ public final class Lebensweise
                     platz = p != null && mob.level().canSeeSky(BlockPos.containing(p)) == sonne ? p : null;
                 }
             }
+            if (!sonne && hat(mob, "waermt") && !anLava(mob.blockPosition()))
+            {
+                for (int i = 0; i < 12 && (platz == null || !anLava(BlockPos.containing(platz))); i++)
+                {
+                    platz = DefaultRandomPos.getPos(mob, WAERME_WEITE, 5);
+                }
+                // Keine Lava in der Naehe: Dann eben hier
+                platz = platz != null && anLava(BlockPos.containing(platz)) ? platz : null;
+            }
             return platz != null || !sonne || mob.level().canSeeSky(mob.blockPosition());
+        }
+
+        /** Liegt Lava zwei Bloecke weiter und hoechstens zwei tiefer? */
+        private boolean anLava(final BlockPos p)
+        {
+            for (final BlockPos q : BlockPos.betweenClosed(p.offset(-2, -2, -2), p.offset(2, 0, 2)))
+            {
+                if (mob.level().getFluidState(q).is(FluidTags.LAVA))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         @Override

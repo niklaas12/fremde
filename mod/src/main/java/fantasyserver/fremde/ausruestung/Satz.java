@@ -53,6 +53,7 @@ public enum Satz
     URALT("uralt", 40, 12, 3, 0.2f, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> FremdeItems.STEINSCHUPPE, 0, 0, 9, 0),
     LOT("lot", 15, 15, 0, 0, SoundEvents.ARMOR_EQUIP_IRON, () -> FremdeItems.SCHWEREKERN, 2, 0, 0, 0),
     SALAMANDER("salamander", 13, 14, 0, 0, SoundEvents.ARMOR_EQUIP_LEATHER, () -> FremdeItems.SALAMANDERHAUT, 2, 0, 0, 0),
+    ASCHE("asche", 12, 15, 0, 0, SoundEvents.ARMOR_EQUIP_LEATHER, () -> FremdeItems.RUSSFELL, 1, 0, 0, 0),
     SCHLEIER("schleier", 12, 20, 0, 0, SoundEvents.ARMOR_EQUIP_LEATHER, () -> FremdeItems.GELBES_TUCH, 0, 0, 0, 1);
 
     /** Die vollen Saetze. */

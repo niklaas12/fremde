@@ -366,7 +366,7 @@ public class Irrlicht extends PathfinderMob implements GeoEntity, Variantentraeg
         final var zufall = level.getRandom();
         final var def = feinde.get(zufall.nextInt(feinde.size()));
         final var typ = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(def.entity());
-        final var stufe = fantasyserver.fremde.unruhe.Unruhe.stufe(level.getServer(), pos);
+        final var stufe = fantasyserver.fremde.unruhe.Unruhe.stufe(level, pos);
         final int anzahl = Math.max(2, fantasyserver.fremde.spawn.Spawner.gruppe(def, stufe, zufall));
         int n = 0;
         for (int i = 0; i < anzahl * 4 && n < anzahl; i++)
@@ -392,7 +392,7 @@ public class Irrlicht extends PathfinderMob implements GeoEntity, Variantentraeg
     public static java.util.List<fantasyserver.fremde.wesen.WesenDefinition> hinterhaltFeinde(final ServerLevel level, final int ring)
     {
         final java.util.List<fantasyserver.fremde.wesen.WesenDefinition> feinde = new java.util.ArrayList<>();
-        for (final fantasyserver.fremde.wesen.WesenDefinition def : fantasyserver.fremde.wesen.WesenRegister.alle())
+        for (final fantasyserver.fremde.wesen.WesenDefinition def : fantasyserver.fremde.wesen.WesenRegister.alle(fantasyserver.fremde.welt.Welt.OBERWELT))
         {
             // Wasserwesen (orte "wasser", "see", "hoehlensee") und Hoehlenwesen (orte "hoehle") nicht: Das Versteck liegt an Land, unter freiem Himmel. Himmelsjaeger (orte "himmel") jagen nur Fliegende.
             // Fremdfuersten haben eigene Regeln (Fuersten).

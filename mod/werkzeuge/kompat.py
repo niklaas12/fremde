@@ -206,7 +206,7 @@ GLUT = {"glutfalter", "glutmade", "glutschakal", "glutwurm", "aschbaer", "flimme
 # Schleichen + Rechtsklick mit leerer Hand hat bei ihnen eine eigene Bedeutung (Schulter), Carry On nimmt dieselbe Geste
 EIGENE_GESTE = {"flugdrache"}
 # Teile, Gefolge und Geschosse ohne eigenen Eintrag im Bestiarium: nie tragbar
-OHNE_ART = ["gliederwurm_glied", "brutling", "jagdhund", "dornenranke", "eisnetz"]
+OHNE_ART = ["gliederwurm_glied", "brutling", "jagdhund", "dornenranke", "eisnetz", "wurzelgriff"]
 # Wachen sollen den getarnten Wandler nicht verraten
 TARNUNG = {"wandler"}
 # Wandern nur ueber den Wolken, dort nimmt niemand Auftraege an
@@ -230,7 +230,7 @@ def wesen():
             klasse, breite, hoehe = masse[name]
             code = open(os.path.join(java, klasse + ".java"), encoding="utf-8").read() if os.path.exists(os.path.join(java, klasse + ".java")) else ""
             arten[name] = {
-                "verhalten": d["verhalten"], "typ": d.get("typ", ""), "ring": d.get("heimatring", 9), "selten": art == "selten",
+                "verhalten": d["verhalten"], "typ": d.get("typ", ""), "ring": d.get("heimatring", 9), "selten": art == "selten", "nether": d.get("welt", "oberwelt") != "oberwelt",
                 "klasse": klassen[d["familie"].split(":")[1]], "einbruch": "einbruch" in d, "breite": breite, "hoehe": hoehe,
                 "fuerst": re.search(r"extends (Fremdfuerst|EchterDrache)\b", code) is not None,
                 "zahm": re.search(r"extends (Begleiter|Reittier)\b", code) is not None,
@@ -245,7 +245,7 @@ def listen(a):
     fremd = lambda w: w["einbruch"] or w["klasse"] in ("aberrationen", "jenseitige")
     besonders = lambda w: w["selten"] or fremd(w) or w["klasse"] == "kryptiden"
     tragbar = lambda w: w["verhalten"] == "passiv" and not besonders(w) and w["typ"] != "gross" and w["breite"] <= 1 and w["hoehe"] <= 1.3 and not w["unverwundbar"]
-    ziel = lambda n, w: not besonders(w) and not fuerst(w) and w["typ"] != "gross" and w["ring"] <= 2 and not w["unverwundbar"] and w["klasse"] != "geistwesen" and n not in WOLKEN
+    ziel = lambda n, w: not besonders(w) and not w["nether"] and not fuerst(w) and w["typ"] != "gross" and w["ring"] <= 2 and not w["unverwundbar"] and w["klasse"] != "geistwesen" and n not in WOLKEN
     untragbar = v(lambda n, w: not tragbar(w)) + ["fremde:" + n for n in OHNE_ART + ["verwandter"]]
     return {
         ("carryon", "entity_blacklist"): untragbar + ["fremde:" + n for n in sorted(EIGENE_GESTE)],
@@ -298,7 +298,7 @@ RAUSCH = (dict(o="#3a2c08", y="#e0c83c", Y="#f8ec90", d="#a8841c", g="#cfd4c8", 
 # "block" heisst: so hell wie der Block selbst.
 LICHT_WESEN = {"bergmoench": 14, "irrlicht": 12, "lichtqualle": 12, "neumondqualle": 15, "sternling": 10, "mondhirsch": 8, "glimmaal": 8, "echoschnecke": 6,
                "glutfalter": (10, 4), "fee": 6, "elfentanz": 8}
-LICHT_DINGE = {"grubenlampe": "block", "reiflaterne": "block", "glutglas": "block", "lichtgelee": "block", "glimmsporen": "block",
+LICHT_DINGE = {"grubenlampe": "block", "falterlaterne": "block", "reiflaterne": "block", "glutglas": "block", "lichtgelee": "block", "glimmsporen": "block",
                "prismenkristall": "block", "lichtqualle_eimer": 12, "leuchtdruese": 12, "glimmhaut": 10, "sternstaub": 8, "mondsplitter": 6,
                "sternenschuppe": 6, "flimmerstaub": 5, "glutstaub": (8, True), "glutschleim": (6, True), "fee_im_glas": 10}
 
@@ -376,7 +376,7 @@ def main():
             "block": "fremde:" + name, "stats": {"maxEterna": 0, "eterna": 0, "quanta": quanta, "arcana": arcana, "clues": 0}})
     for (raum, name), arten in listen(wesen()).items():
         tag(raum, "entity_type", name, arten)
-    tag("carryon", "block", "block_blacklist", ["fremde:drachenaltar", "fremde:siegelstein", "fremde:greifenhorst", "fremde:schwingennest", "fremde:wyrmei", "fremde:drachenei", "fremde:drachenhort", "fremde:erddrachenei", "fremde:knochenhort", "fremde:lichtdrachenei", "fremde:lichtnische", "fremde:luftdrachenei", "fremde:schattendrachenei", "fremde:schuppentotem", "fremde:spur", "fremde:wasserdrachenei"])
+    tag("carryon", "block", "block_blacklist", ["fremde:buessermal", "fremde:drachenaltar", "fremde:siegelstein", "fremde:greifenhorst", "fremde:schwingennest", "fremde:wyrmei", "fremde:drachenei", "fremde:drachenhort", "fremde:erddrachenei", "fremde:knochenhort", "fremde:lichtdrachenei", "fremde:lichtnische", "fremde:luftdrachenei", "fremde:schattendrachenei", "fremde:schuppentotem", "fremde:spur", "fremde:wasserdrachenei"])
     # LiteMiner: der Riesenhammer schlaegt schon selbst 3 mal 3
     tag("liteminer", "item", "excluded_tools", ["fremde:riesenhammer", "fremde:wyrmschaufel"])
     licht()

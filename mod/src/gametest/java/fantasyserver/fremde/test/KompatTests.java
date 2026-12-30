@@ -151,13 +151,15 @@ public final class KompatTests
             // an die Oberwelt gebunden: Bosse und Abkoemmlinge ohne eigene Art (Dornenranke, Eisnetz)
             final boolean gebunden = typ.is(liste("c:bosses")) || m instanceof fantasyserver.fremde.entity.Abkoemmling
                     || List.of("dornenranke", "eisnetz").contains(name);
+            // Wilde Arten des Nethers bleiben dort, ihre Liste ist das Feld welt
+            final boolean nether = def != null && def.welt() != fantasyserver.fremde.welt.Welt.OBERWELT;
             if (gebunden != typ.is(liste("c:teleporting_not_supported")))
             {
                 fehler.add(name + (gebunden ? " darf die Dimension wechseln" : " ist ohne Grund an die Oberwelt gebunden"));
             }
-            if (net.neoforged.neoforge.common.CommonHooks.onTravelToDimension(m, net.minecraft.world.level.Level.NETHER) == gebunden)
+            if (net.neoforged.neoforge.common.CommonHooks.onTravelToDimension(m, net.minecraft.world.level.Level.NETHER) == (gebunden || nether))
             {
-                fehler.add(name + (gebunden ? " geht trotz Liste durchs Portal" : " kommt nicht durchs Portal"));
+                fehler.add(name + (gebunden || nether ? " geht trotz Liste durchs Portal" : " kommt nicht durchs Portal"));
             }
             if (typ.is(liste("fremde:nur_gezielt")) && feindlich)
             {
@@ -165,7 +167,7 @@ public final class KompatTests
             }
             for (final String art : List.of("aggressive", "defensive", "neutral"))
             {
-                if (typ.is(liste("wildernature:bounty_huntable/" + art)) && (def == null || def.daten().heimatring() > 2 || fuerst || fremd
+                if (typ.is(liste("wildernature:bounty_huntable/" + art)) && (def == null || def.daten().heimatring() > 2 || nether || fuerst || fremd
                         || m.isInvulnerableTo(h.getLevel().damageSources().generic())))
                 {
                     fehler.add(name + " taugt nicht als Kopfgeld");

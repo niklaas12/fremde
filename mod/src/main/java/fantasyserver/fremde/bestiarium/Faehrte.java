@@ -124,7 +124,8 @@ public record Faehrte(int ringe, int saisons)
         final int grundfront = Front.grundfront(server, def);
         final double einwanderung = Front.einwanderung(server, def);
         final double abfall = Config.HAEUFIGKEIT_ABFALL.get();
-        final double rand = Config.RAND_HAEUFIGKEIT.get();
+        // Ausserhalb der Oberwelt gibt es keinen Rand nach innen
+        final double rand = def.welt().wandert() ? Config.RAND_HAEUFIGKEIT.get() : 0;
         int ringe = 0;
         for (int i = 0; i < WesenDefinition.SAISONS.size(); i++)
         {

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:fortress",
+    "minecraft:bastion_remnant",
+    {
+      "id": "betterfortresses:fortress",
+      "required": false
+    }
+  ]
+}

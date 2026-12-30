@@ -8,6 +8,7 @@ import fantasyserver.fremde.unruhe.Stufe;
 import fantasyserver.fremde.unruhe.Unruhe;
 import fantasyserver.fremde.welt.Jahreszeit;
 import fantasyserver.fremde.welt.Ringe;
+import fantasyserver.fremde.welt.Welt;
 import fantasyserver.fremde.wesen.Front;
 import fantasyserver.fremde.wesen.Vorkommen;
 import fantasyserver.fremde.wesen.WesenDefinition;
@@ -41,6 +42,7 @@ import java.util.Optional;
  *     <li>Ring, Unruhe und Zivilisation gelten am Spieler, Biom, Licht und Tageszeit am Spawnort.</li>
  *     <li>Auswahl gewichtet nach Haeufigkeit (Vorkommen) mal Spawngewicht. Im Heimatland zaehlt die Haeufigkeit auch absolut:
  *     Was gerade erst einwandert, kommt dort wirklich selten.</li>
+ *     <li>Im Nether laeuft er getrennt, mit eigener Ortssuche ({@link Netherboden}), eigenen Arten und eigenen Obergrenzen.</li>
  *     <li>Caps je Spieler (128 Bloecke) und global. Vanilla-Spawns bleiben unberuehrt. Himmelsjaeger zaehlen nicht mit,
  *     sie kommen ueber den Flugbann.</li>
  * </ul>
@@ -57,11 +59,12 @@ public final class Spawner
 
     /**
      * Lage eines Spawnorts. WASSER ist Wasser an der Oberflaeche in Meer, Fluss oder Strand, SEE stehendes Wasser an Land
-     * (alle anderen Biome, auch Sumpf), HOEHLENSEE Wasser unter Tage mit Hoehlenluft darueber.
+     * (alle anderen Biome, auch Sumpf), HOEHLENSEE Wasser unter Tage mit Hoehlenluft darueber. NETHERBODEN ist natuerlicher Boden im
+     * Nether, LAVAUFER derselbe dicht an der Lava.
      */
     public enum Lage
     {
-        OBERFLAECHE, UNTERGRUND, TIEFER_UNTERGRUND, WASSER, SEE, HOEHLENSEE
+        OBERFLAECHE, UNTERGRUND, TIEFER_UNTERGRUND, WASSER, SEE, HOEHLENSEE, NETHERBODEN, LAVAUFER
     }
 
     /** Ort "see": nur stehendes Wasser an Land (Lage {@link Lage#SEE}). */
@@ -73,6 +76,8 @@ public final class Spawner
      * unter Hoehe 0 ("untergrund" allein laesst ein Wesen weiter auch an der Oberflaeche spawnen).
      */
     public static final String ORT_HOEHLE = "hoehle";
+    /** Ort "lavaufer": nur dicht an der Lava im Nether (Lage {@link Lage#LAVAUFER}). */
+    public static final String ORT_LAVAUFER = "lavaufer";
     /** Biome, deren Wasser kein See ist. */
     private static final List<String> KEIN_SEE = List.of("#fremde:ozean", "#fremde:tiefsee", "#fremde:fluss", "#fremde:strand");
 
@@ -179,6 +184,8 @@ public final class Spawner
             case UNTERGRUND -> orte.contains("untergrund") || orte.contains(ORT_HOEHLE) && !orte.contains("tiefer_untergrund");
             case TIEFER_UNTERGRUND -> orte.contains("untergrund") || orte.contains("tiefer_untergrund") || orte.contains(ORT_HOEHLE);
             case WASSER, SEE, HOEHLENSEE -> false;
+            case NETHERBODEN -> grund == Vorkommen.Grund.JA && !orte.contains(ORT_LAVAUFER);
+            case LAVAUFER -> grund == Vorkommen.Grund.JA && orte.contains(ORT_LAVAUFER);
         };
     }
 
@@ -268,14 +275,32 @@ public final class Spawner
         return bewohnt ? Math.min(chance(stufe), BEWOHNT_CHANCE[stufe.ordinal()]) : chance(stufe) * ringFaktor(ring);
     }
 
-    /** Hoechstens so viele Wesen um einen Spieler. */
+    /** Hoechstens so viele Wesen um einen Spieler in dieser Welt. Im Nether zaehlt der Ring nicht mit. */
+    public static int obergrenze(final Welt welt, final int ring, final boolean bewohnt)
+    {
+        return welt == Welt.NETHER ? Config.NETHER_CAP_SPIELER.get() : obergrenze(ring, bewohnt);
+    }
+
+    /** Hoechstens so viele davon feindlich. */
+    public static int obergrenzeFeindlich(final Welt welt, final int ring, final boolean bewohnt)
+    {
+        return welt == Welt.NETHER ? Config.NETHER_CAP_FEINDLICH.get() : obergrenzeFeindlich(ring, bewohnt);
+    }
+
+    /** Hoechstens so viele geladene Wesen in dieser Welt. */
+    public static int obergrenzeGesamt(final Welt welt)
+    {
+        return (welt == Welt.NETHER ? Config.NETHER_CAP_GLOBAL : Config.SPAWNER_CAP_GLOBAL).get();
+    }
+
+    /** Hoechstens so viele Wesen um einen Spieler (Oberwelt). */
     public static int obergrenze(final int ring, final boolean bewohnt)
     {
         final int cap = Config.SPAWNER_CAP_SPIELER.get();
         return bewohnt ? Math.min(BEWOHNT_GESAMT, cap) : (int) Math.round(cap * ringFaktor(ring));
     }
 
-    /** Hoechstens so viele davon feindlich. */
+    /** Hoechstens so viele davon feindlich (Oberwelt). */
     public static int obergrenzeFeindlich(final int ring, final boolean bewohnt)
     {
         final int cap = Config.RUHE_CAP_FEINDLICH.get();
@@ -308,7 +333,17 @@ public final class Spawner
             return;
         }
         ticks = 0;
-        final ServerLevel level = server.overworld();
+        for (final Welt welt : Welt.values())
+        {
+            if (welt.level(server) != null)
+            {
+                takt(welt.level(server), welt);
+            }
+        }
+    }
+
+    private static void takt(final ServerLevel level, final Welt welt)
+    {
         if (WesenRegister.alle().isEmpty() || level.players().isEmpty() || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING))
         {
             return;
@@ -316,15 +351,16 @@ public final class Spawner
         int global = anzahl(level);
         for (final ServerPlayer p : level.players())
         {
-            if (p.isSpectator() || global >= Config.SPAWNER_CAP_GLOBAL.get())
+            if (p.isSpectator() || global >= obergrenzeGesamt(welt))
             {
                 continue;
             }
             final BlockPos pos = p.blockPosition();
-            final Stufe stufe = Unruhe.stufe(server, pos);
+            final Stufe stufe = Unruhe.stufe(level, pos);
             final double zivil = Zivilisation.grad(level, pos);
             double chance = chance(stufe, Ringe.ring(Ringe.ringWert(level, pos)), Ruhe.bewohnt(zivil));
-            if (stufe.ordinal() >= Stufe.AUFGEWUEHLT.ordinal() && !level.isDay())
+            // Im Nether ist fuer Minecraft immer Nacht, dort gaelte der Zuschlag staendig
+            if (welt == Welt.OBERWELT && stufe.ordinal() >= Stufe.AUFGEWUEHLT.ordinal() && !level.isDay())
             {
                 chance *= 1.3;
             }
@@ -332,7 +368,7 @@ public final class Spawner
             {
                 if (level.getRandom().nextDouble() < chance)
                 {
-                    global += versuche(level, p, global, stufe, zivil);
+                    global += versuche(level, welt, p, global, stufe, zivil);
                 }
             }
         }
@@ -383,12 +419,12 @@ public final class Spawner
     /**
      * @return Anzahl gespawnter Wesen
      */
-    private static int versuche(final ServerLevel level, final ServerPlayer spieler, final int global, final Stufe stufe, final double zivil)
+    private static int versuche(final ServerLevel level, final Welt welt, final ServerPlayer spieler, final int global, final Stufe stufe, final double zivil)
     {
         final RandomSource zufall = level.getRandom();
         final BlockPos ppos = spieler.blockPosition();
         final int ringSpieler = Ringe.ring(Ringe.ringWert(level, ppos));
-        final int frei = Math.min(obergrenze(ringSpieler, Ruhe.bewohnt(zivil)) - anzahlNahe(level, ppos), Config.SPAWNER_CAP_GLOBAL.get() - global);
+        final int frei = Math.min(obergrenze(welt, ringSpieler, Ruhe.bewohnt(zivil)) - anzahlNahe(level, ppos), obergrenzeGesamt(welt) - global);
         if (frei <= 0)
         {
             return 0;
@@ -409,7 +445,7 @@ public final class Spawner
                     level.getMaxLocalRawBrightness(o.pos()), level.isDay(),
                     level.isRaining() && level.getBiome(o.pos()).value().getPrecipitationAt(o.pos()) != Biome.Precipitation.NONE);
             // Wesen ausserhalb der Stufen: eigene Chance je Wurf, vor der normalen Auswahl
-            final int eingebrochen = Einbruch.versuch(level, ppos, o, u, zufall);
+            final int eingebrochen = welt == Welt.OBERWELT ? Einbruch.versuch(level, ppos, o, u, zufall) : 0;
             if (eingebrochen > 0)
             {
                 return eingebrochen;
@@ -423,7 +459,7 @@ public final class Spawner
             int platz = frei;
             if (Ruhe.feindlich(def))
             {
-                platz = Math.min(platz, obergrenzeFeindlich(ringSpieler, Ruhe.bewohnt(zivil)) - anzahlFeindlichNahe(level, ppos));
+                platz = Math.min(platz, obergrenzeFeindlich(welt, ringSpieler, Ruhe.bewohnt(zivil)) - anzahlFeindlichNahe(level, ppos));
                 if (platz <= 0 || zufall.nextDouble() >= Ruhe.feindAnteil(zivil))
                 {
                     return 0;
@@ -461,8 +497,13 @@ public final class Spawner
         final List<Double> gewichte = new ArrayList<>();
         final double bremse = Zivilisation.frontBremse(zivil);
         final boolean friedlich = level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL;
+        final Welt welt = Welt.von(level);
         for (final WesenDefinition def : WesenRegister.alle())
         {
+            if (def.welt() != welt)
+            {
+                continue;
+            }
             // Auf "Friedlich" verschwaende Feindliches im naechsten Tick wieder und naehme den anderen den Platz weg
             if (friedlich && Ruhe.feindlich(def))
             {
@@ -503,6 +544,10 @@ public final class Spawner
         if (!level.isLoaded(new BlockPos(x, 0, z)) || !level.isPositionEntityTicking(new BlockPos(x, spieler.getBlockY(), z)))
         {
             return Optional.empty();
+        }
+        if (Welt.von(level) == Welt.NETHER)
+        {
+            return Netherboden.ort(level, x, z, spieler.getBlockY(), zufall);
         }
         final BlockPos oben = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
         if (zufall.nextInt(4) == 0)
@@ -626,6 +671,10 @@ public final class Spawner
         {
             return p;
         }
+        if (lage == Lage.NETHERBODEN || lage == Lage.LAVAUFER)
+        {
+            return Netherboden.nebenan(level, p, lage);
+        }
         final int tiefe = lage == Lage.OBERFLAECHE ? 0 : 4;
         BlockPos q = p;
         for (int i = 0; i <= tiefe; i++)
@@ -722,6 +771,12 @@ public final class Spawner
         // Der Steinschild ruht an Erzadern: nur mit Erz in der Naehe
         if (typ == fantasyserver.fremde.entity.FremdeEntities.STEINSCHILD.get() && grund == MobSpawnType.EVENT
                 && !fantasyserver.fremde.entity.Steinschild.erzInDerNaehe(level, p, 6))
+        {
+            return null;
+        }
+        // Klagewurze stehen allein: Sonst waere man zwischen zwei Rufen gefangen
+        if (typ == fantasyserver.fremde.entity.FremdeEntities.KLAGEWURZ.get() && !level.getEntitiesOfClass(fantasyserver.fremde.entity.Klagewurz.class,
+                new net.minecraft.world.phys.AABB(p).inflate(fantasyserver.fremde.entity.Klagewurz.ABSTAND)).isEmpty())
         {
             return null;
         }

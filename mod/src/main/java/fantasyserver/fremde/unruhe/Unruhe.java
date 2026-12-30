@@ -5,6 +5,7 @@ import fantasyserver.fremde.fuerst.Fuersten;
 import fantasyserver.fremde.spawn.Ruhe;
 import fantasyserver.fremde.welt.FremdeDaten;
 import fantasyserver.fremde.welt.Ringe;
+import fantasyserver.fremde.welt.Welt;
 import fantasyserver.fremde.wesen.WesenDefinition;
 import fantasyserver.fremde.zivil.Zivilisation;
 import net.minecraft.core.BlockPos;
@@ -12,7 +13,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 
 import java.util.HashMap;
 import java.util.List;
@@ -29,6 +29,7 @@ import java.util.function.LongPredicate;
  *     nicht als Nachbar.</li>
  *     <li>Was ein Spieler sich selbst eingebrockt hat, folgt ihm auch nach Hause ({@link #folge}).</li>
  *     <li>Sie breitet sich aus: Die 8 Nachbarregionen bekommen je einen Anteil, die 16 dahinter einen kleineren.</li>
+ *     <li>Oberwelt und Nether haben getrennte Werte ({@link Welt}).</li>
  *     <li>Nach der letzten Tat gilt eine Schonfrist, dann klingt die Unruhe ab, auch wenn noch jemand da ist.</li>
  * </ul>
  */
@@ -38,7 +39,7 @@ public final class Unruhe
     private static final int AUFRAEUMEN_ERFASSUNGEN = 60;
 
     /** Abgebaute Bloecke der laufenden Minute und wo der letzte lag. */
-    private record Abbau(BlockPos zuletzt, int bloecke)
+    private record Abbau(ServerLevel level, BlockPos zuletzt, int bloecke)
     {
     }
 
@@ -68,16 +69,27 @@ public final class Unruhe
     }
 
     /**
-     * Aktuelle Unruhe am Ort (0 bis 100).
+     * Aktuelle Unruhe an diesem Ort der Oberwelt (0 bis 100).
      */
     public static double wert(final MinecraftServer server, final BlockPos pos)
     {
-        return UnruheDaten.get(server).wert(region(pos), FremdeDaten.get(server).aktiveTicks(), Regeln.ausConfig());
+        return wert(server.overworld(), pos);
     }
 
     public static Stufe stufe(final MinecraftServer server, final BlockPos pos)
     {
-        return Stufe.von(wert(server, pos));
+        return stufe(server.overworld(), pos);
+    }
+
+    /** Aktuelle Unruhe am Ort (0 bis 100). In Dimensionen ohne Fremde immer 0. */
+    public static double wert(final ServerLevel level, final BlockPos pos)
+    {
+        return Welt.von(level) == null ? 0 : UnruheDaten.get(level).wert(region(pos), FremdeDaten.get(level.getServer()).aktiveTicks(), Regeln.ausConfig());
+    }
+
+    public static Stufe stufe(final ServerLevel level, final BlockPos pos)
+    {
+        return Stufe.von(wert(level, pos));
     }
 
     // ---------------------------------------------------------------- Regeln
@@ -95,7 +107,7 @@ public final class Unruhe
 
     public static double faktor(final ServerLevel level, final BlockPos pos)
     {
-        return level.dimension() == Level.OVERWORLD ? faktor(Ringe.ring(Ringe.ringWert(level, pos)), Zivilisation.grad(level, pos)) : 0;
+        return Welt.von(level) != null ? faktor(Ringe.ring(Ringe.ringWert(level, pos)), Zivilisation.grad(level, pos)) : 0;
     }
 
     /**
@@ -133,7 +145,7 @@ public final class Unruhe
         final double p = punkte * faktor(level, pos);
         if (p > 0)
         {
-            anwenden(UnruheDaten.get(level.getServer()), region(pos), p, n -> faktor(level, mitte(n)) <= 0,
+            anwenden(UnruheDaten.get(level), region(pos), p, n -> faktor(level, mitte(n)) <= 0,
                     FremdeDaten.get(level.getServer()).aktiveTicks(), Regeln.ausConfig());
         }
         return p;
@@ -145,7 +157,11 @@ public final class Unruhe
      */
     public static void folge(final ServerLevel level, final BlockPos pos, final double punkte)
     {
-        UnruheDaten.get(level.getServer()).erhoehe(region(pos), punkte, FremdeDaten.get(level.getServer()).aktiveTicks(), Regeln.ausConfig());
+        if (Welt.von(level) == null)
+        {
+            return;
+        }
+        UnruheDaten.get(level).erhoehe(region(pos), punkte, FremdeDaten.get(level.getServer()).aktiveTicks(), Regeln.ausConfig());
     }
 
     /** Punkte fuer den Kill dieses Wesens. Wesen ausserhalb der Stufen und Fuersten (ihr Tod macht die Region still) zaehlen nicht. */
@@ -163,9 +179,9 @@ public final class Unruhe
     /** Ein Block wurde ausserhalb bewohnter Orte abgebaut. */
     public static void abgebaut(final Player player, final BlockPos pos)
     {
-        if (player instanceof ServerPlayer sp && !sp.isSpectator() && sp.level().dimension() == Level.OVERWORLD)
+        if (player instanceof ServerPlayer sp && !sp.isSpectator() && Welt.von(sp.level()) != null)
         {
-            ABBAU.merge(sp.getUUID(), new Abbau(pos.immutable(), 1), (alt, neu) -> new Abbau(neu.zuletzt(), alt.bloecke() + 1));
+            ABBAU.merge(sp.getUUID(), new Abbau(sp.serverLevel(), pos.immutable(), 1), (alt, neu) -> new Abbau(neu.level(), neu.zuletzt(), alt.bloecke() + 1));
         }
     }
 
@@ -184,11 +200,17 @@ public final class Unruhe
         }
         letzteErfassung = jetzt;
         final Regeln regeln = Regeln.ausConfig();
-        ABBAU.values().forEach(a -> tat(server.overworld(), a.zuletzt(), regeln.abbau(a.bloecke())));
+        ABBAU.values().forEach(a -> tat(a.level(), a.zuletzt(), regeln.abbau(a.bloecke())));
         ABBAU.clear();
         if (++erfassungen % AUFRAEUMEN_ERFASSUNGEN == 0)
         {
-            UnruheDaten.get(server).aufraeumen(jetzt, regeln);
+            for (final Welt w : Welt.values())
+            {
+                if (w.level(server) != null)
+                {
+                    UnruheDaten.get(w.level(server)).aufraeumen(jetzt, regeln);
+                }
+            }
         }
     }
 

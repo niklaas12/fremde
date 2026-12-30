@@ -239,7 +239,7 @@ public final class Beziehungen
             {
                 return false;
             }
-            return jagd ? vogelfrei(e) : frei(e) && !angeschlagen(e) && !angeschlagen(mob) && mob.level() instanceof ServerLevel sl
+            return jagd ? vogelfrei(e) && !Russwolke.verbirgt(mob, e) : frei(e) && !angeschlagen(e) && !angeschlagen(mob) && mob.level() instanceof ServerLevel sl
                     && !Ruhe.bewohnt(Zivilisation.grad(sl, e.blockPosition()));
         }
 
@@ -294,7 +294,7 @@ public final class Beziehungen
             {
                 return false;
             }
-            return frisst > 0 || dauer < (lauert ? LAUER_AUSDAUER : schleicht ? 2 * AUSDAUER : AUSDAUER) && opfer.isAlive() && (jagd || !angeschlagen(opfer) && !angeschlagen(mob)) && mob.distanceToSqr(opfer) < 28 * 28;
+            return frisst > 0 || !Russwolke.verbirgt(mob, opfer) && dauer < (lauert ? LAUER_AUSDAUER : schleicht ? 2 * AUSDAUER : AUSDAUER) && opfer.isAlive() && (jagd || !angeschlagen(opfer) && !angeschlagen(mob)) && mob.distanceToSqr(opfer) < 28 * 28;
         }
 
         @Override

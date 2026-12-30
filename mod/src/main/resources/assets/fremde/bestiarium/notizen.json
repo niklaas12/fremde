@@ -54,6 +54,11 @@
   "x": 0.528,
   "y": 0.58
  },
+ "buesser": {
+  "ecke": "ur",
+  "x": 0.476,
+  "y": 0.458
+ },
  "buschgrossmutter": {
   "ecke": "or",
   "x": 0.5,
@@ -101,8 +106,8 @@
  },
  "elfentanz": {
   "ecke": "ur",
-  "x": 0.649,
-  "y": 0.521
+  "x": 0.632,
+  "y": 0.503
  },
  "elwetritsch": {
   "ecke": "ol",
@@ -255,9 +260,9 @@
   "y": 0.347
  },
  "gruenes_irrlicht": {
-  "ecke": "ol",
-  "x": 0.486,
-  "y": 0.458
+  "ecke": "ul",
+  "x": 0.5,
+  "y": 0.868
  },
  "grundhuene": {
   "ecke": "ol",
@@ -325,9 +330,9 @@
   "y": 0.299
  },
  "irrlicht": {
-  "ecke": "ol",
-  "x": 0.486,
-  "y": 0.458
+  "ecke": "ul",
+  "x": 0.5,
+  "y": 0.868
  },
  "jungdrache": {
   "ecke": "or",
@@ -339,10 +344,20 @@
   "x": 0.712,
   "y": 0.549
  },
+ "kettenhund": {
+  "ecke": "ol",
+  "x": 0.729,
+  "y": 0.375
+ },
  "klabautermann": {
   "ecke": "ol",
-  "x": 0.552,
+  "x": 0.503,
   "y": 0.25
+ },
+ "klagewurz": {
+  "ecke": "or",
+  "x": 0.524,
+  "y": 0.347
  },
  "klagling": {
   "ecke": "ur",
@@ -371,8 +386,8 @@
  },
  "kristallhaeuter": {
   "ecke": "or",
-  "x": 0.455,
-  "y": 0.253
+  "x": 0.503,
+  "y": 0.267
  },
  "kristallschnecke": {
   "ecke": "or",
@@ -471,7 +486,7 @@
  },
  "nebelkroete": {
   "ecke": "ur",
-  "x": 0.708,
+  "x": 0.705,
   "y": 0.681
  },
  "nebelspinne": {
@@ -488,6 +503,11 @@
   "ecke": "ol",
   "x": 0.448,
   "y": 0.431
+ },
+ "pechkraehe": {
+  "ecke": "or",
+  "x": 0.694,
+  "y": 0.323
  },
  "perlmuttschlinge": {
   "ecke": "or",
@@ -506,13 +526,18 @@
  },
  "prismenhaeuter": {
   "ecke": "or",
-  "x": 0.455,
-  "y": 0.253
+  "x": 0.503,
+  "y": 0.267
  },
  "rasselbock": {
   "ecke": "ol",
   "x": 0.698,
   "y": 0.392
+ },
+ "rauchfalter": {
+  "ecke": "ur",
+  "x": 0.503,
+  "y": 0.507
  },
  "reifgams": {
   "ecke": "ol",
@@ -536,8 +561,8 @@
  },
  "rindenhueter": {
   "ecke": "ul",
-  "x": 0.51,
-  "y": 0.545
+  "x": 0.503,
+  "y": 0.552
  },
  "rotauge": {
   "ecke": "ur",
@@ -548,6 +573,11 @@
   "ecke": "or",
   "x": 0.524,
   "y": 0.326
+ },
+ "russbock": {
+  "ecke": "ol",
+  "x": 0.372,
+  "y": 0.438
  },
  "sandlaeufer": {
   "ecke": "or",
@@ -568,6 +598,11 @@
   "ecke": "ur",
   "x": 0.521,
   "y": 0.205
+ },
+ "schlackenkroete": {
+  "ecke": "ol",
+  "x": 0.34,
+  "y": 0.458
  },
  "schneegeist": {
   "ecke": "ol",
@@ -715,9 +750,9 @@
   "y": 0.497
  },
  "unkenkoenig": {
-  "ecke": "ur",
-  "x": 0.719,
-  "y": 0.503
+  "ecke": "or",
+  "x": 0.722,
+  "y": 0.486
  },
  "wabenhummel": {
   "ecke": "ol",
@@ -746,8 +781,8 @@
  },
  "weidenmutter": {
   "ecke": "ol",
-  "x": 0.389,
-  "y": 0.444
+  "x": 0.392,
+  "y": 0.448
  },
  "weisse_kraehe": {
   "ecke": "ol",

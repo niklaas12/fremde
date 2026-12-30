@@ -5,6 +5,7 @@ import fantasyserver.fremde.welt.Chronik;
 import fantasyserver.fremde.welt.ChronikEintrag;
 import fantasyserver.fremde.welt.FremdeDaten;
 import fantasyserver.fremde.welt.Ringe;
+import fantasyserver.fremde.welt.Welt;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -17,7 +18,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 
 /**
@@ -147,11 +147,12 @@ public final class Zurueckdraengen
     }
 
     /**
-     * Ein Wesen in der Oberwelt wurde von einem Spieler getoetet oder (Irrlicht) ausgeloescht.
+     * Ein Wesen wurde von einem Spieler getoetet oder (Irrlicht) ausgeloescht. Das macht die Region unruhig, in jeder Welt der Fremde.
+     * Zurueckgedraengt wird nur, was in der Oberwelt lebt und dort faellt.
      */
     public static Ergebnis getoetet(final Entity wesen, final Entity verursacher)
     {
-        if (!(verursacher instanceof Player) || !(wesen.level() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD
+        if (!(verursacher instanceof Player) || !(wesen.level() instanceof ServerLevel level) || Welt.von(level) == null
                 || wesen instanceof fantasyserver.fremde.entity.FremdWesen w && !w.wild())
         {
             return Ergebnis.ZAEHLT_NICHT;
@@ -163,6 +164,10 @@ public final class Zurueckdraengen
             return Ergebnis.ZAEHLT_NICHT;
         }
         fantasyserver.fremde.unruhe.Unruhe.getoetet(level, def, wesen.blockPosition());
+        if (Welt.von(level) != Welt.OBERWELT || def.welt() != Welt.OBERWELT)
+        {
+            return Ergebnis.ZAEHLT_NICHT;
+        }
         return kill(level.getServer(), def, Ringe.ring(Ringe.ringWert(level, wesen.blockPosition())));
     }
 

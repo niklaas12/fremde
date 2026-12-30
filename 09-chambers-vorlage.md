@@ -180,3 +180,22 @@ Diese Stellen sind **vollständig und Zeile für Zeile übersetzt**, ohne Auslas
 2. Die Länge bleibt (Akt 1 mit 59 Seiten, Akt 2 mit 30).
 3. Keine englische Fassung, solange niemand auf Englisch spielt. Dafür müsste die Datei je Sprache getrennt werden.
 4. Cassilda und Camilla bleiben Mutter und Tochter (eigene Zutat, Chambers nennt keine Beziehung).
+
+## 8. Bierce: *An Inhabitant of Carcosa* (1886)
+
+Gelesen am 2026-12-30 bei Wikisource (*Collected Works*, Band 3), gemeinfrei. Vorlage für die Dimension Karkosa ([14-dimensionen.md](14-dimensionen.md), Abschnitt 6).
+
+**Was in der Geschichte steht**
+- **Motto** von Hali über verschiedene Arten des Todes. Bei manchen bleibt der Körper, bei manchen verschwindet er mit dem Geist.
+- **Die Ebene:** öde, hohes dürres Gras im Herbstwind, seltsam geformte dunkle Felsen, die sich untereinander zu verstehen scheinen, einige tote Bäume. Tiefe bleigraue Wolken, die Sonne ist nicht zu sehen. Kein Vogel, kein Tier, kein Insekt.
+- **Die Gräber:** verwitterte, bemooste, halb versunkene Steine. Keiner steht senkrecht, Hügel gibt es nicht mehr.
+- **Der Erzähler** lag im Fieber und glaubt, er sei seinen Pflegern entkommen. Er weiß von der Kälte, aber sie macht ihm nichts aus.
+- **Niemand bemerkt ihn:** Ein Luchs läuft eine Handbreit an ihm vorbei. Ein Mann in Fellen mit Bogen und Fackel antwortet auf seinen Gruß nicht und geht singend weiter.
+- **Sterne ohne Dunkelheit:** Durch einen Riss in den Wolken sieht er Aldebaran und die Hyaden, obwohl es für ihn hell ist. Eine Eule ruft.
+- **Der Stein:** Eine Baumwurzel hält eine Grabplatte umklammert. Der Wind legt die Schrift frei: sein eigener Name, sein Geburtstag, sein Todestag.
+- **Sonnenaufgang:** Er steht zwischen Baum und Sonne, und auf dem Stamm liegt kein Schatten. Wölfe heulen auf den Grabhügeln. Da erkennt er die Ruinen der alten und berühmten Stadt Karkosa.
+- **Schlusssatz:** Ein Medium hat das alles vom Geist des Hoseib Alar Robardin erfahren.
+
+**Was nicht darin steht:** ein König, zwei Sonnen, schwarze Sterne, ein See, das Gelbe Zeichen. Das kommt alles erst von Chambers.
+
+**Karkosa als zerstörtes Reich Gottes** ist eine spätere Deutung. Der User kennt sie von Tale Foundry und möchte sie als Grundlage (2026-12-30). Der Kanal hat Videos zum König in Gelb, ihren genauen Inhalt habe ich nicht gefunden. Festgehalten ist deshalb nur, was der User beschrieben hat. Am nächsten kommt ihr bei Chambers die Bibelstelle am Ende von *In the Court of the Dragon* (Abschnitt 6.3).

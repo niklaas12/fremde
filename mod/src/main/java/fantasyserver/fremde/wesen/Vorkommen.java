@@ -21,6 +21,7 @@ import java.util.function.Predicate;
  * Effektive Front = Grundfront − Vorstoss (Jahreszeit) − Vorstoss (Kataklysmus) − Vorstoss (Biom) + Bremse (Zivilisation)
  * </pre>
  * Die effektive Front wird nach innen durch die Grenze begrenzt. Plus beim Vorstoss heisst Richtung Spawn.
+ * Ausserhalb der Oberwelt steht die Front fest im Heimatring: Jahreszeit, Kataklysmus, Zivilisation und Rand verschieben nichts.
  * Ins Heimatland (Ring 0) kommt nur, was es durch Wanderung erreicht hat, siehe {@link #heimatlandFrei}.
  */
 public final class Vorkommen
@@ -206,6 +207,12 @@ public final class Vorkommen
                                     final String kataklysmus, final Holder<Biome> biom, final int ring, final double zivilBremse,
                                     final double abfall, final double rand)
     {
+        if (!def.welt().wandert())
+        {
+            final boolean passt = passt(biom, def.daten().biome().basis());
+            final double anteil = ring < def.heimatring() ? 0 : heimatFaktor(def, ring, abfall);
+            return new Ergebnis(def.heimatring(), passt ? anteil : 0, !passt ? Grund.FALSCHES_BIOM : anteil <= 0 ? Grund.AUSSERHALB_FRONT : Grund.JA);
+        }
         final double front = effektiveFront(def, grundfront, saisonVorstoss(def, saison) + kataklysmusVorstoss(def, kataklysmus),
                 biomVorstoss(def, biom), zivilBremse);
         if (!aktiv(def, saison))

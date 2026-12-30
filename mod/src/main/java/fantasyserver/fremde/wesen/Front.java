@@ -9,6 +9,8 @@ import net.minecraft.server.MinecraftServer;
  *     <li>Grundfront: startet im Heimatring und rueckt je volle Wanderzeit einen Ring Richtung Spawn, nie ueber die Grenze.</li>
  *     <li>Einwanderung: Im zuletzt erreichten Ring steigt die Haeufigkeit ueber eine Wanderzeit linear von 0 auf 1.</li>
  * </ul>
+ * Ausserhalb der Oberwelt wandert nichts: Dort ist die Front immer der Heimatring.
+ * <p>
  * Alles wird aus dem Spieltag berechnet, es gibt keinen Tick pro Wesen.
  */
 public final class Front
@@ -19,7 +21,7 @@ public final class Front
 
     public static FrontStand stand(final WesenDefinition def, final FrontStand gespeichert)
     {
-        if (gespeichert == null)
+        if (gespeichert == null || !def.welt().wandert())
         {
             return new FrontStand(def.heimatring(), 0);
         }
@@ -73,6 +75,10 @@ public final class Front
      */
     public static void setze(final MinecraftServer server, final WesenDefinition def, final int ring)
     {
+        if (!def.welt().wandert())
+        {
+            return;
+        }
         final FremdeDaten daten = FremdeDaten.get(server);
         final int front = Math.max(def.grenze(), Math.min(def.heimatring(), ring));
         daten.setzeFrontStand(def.id(), new FrontStand(front, daten.spieltag()));

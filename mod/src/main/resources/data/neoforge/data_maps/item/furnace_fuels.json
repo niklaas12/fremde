@@ -5,6 +5,9 @@
     },
     "fremde:harz": {
       "burn_time": 1200
+    },
+    "fremde:schlackenkruste": {
+      "burn_time": 2400
     }
   }
 }

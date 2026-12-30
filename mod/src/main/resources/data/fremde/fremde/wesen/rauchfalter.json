@@ -1,0 +1,25 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:russgefieder",
+  "welt": "nether",
+  "herkunft": "fremde:glutfalter",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:soul_sand_valley",
+      "minecraft:crimson_forest",
+      "minecraft:warped_forest",
+      "minecraft:basalt_deltas"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      4,
+      7
+    ],
+    "gewicht": 7
+  }
+}

@@ -13,6 +13,14 @@ public final class Config
 
     public static final ModConfigSpec.IntValue RINGE_BREITE;
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> RINGE_GRENZEN;
+    public static final ModConfigSpec.BooleanValue NETHER_AKTIV;
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> NETHER_GRENZEN;
+    public static final ModConfigSpec.IntValue NETHER_CAP_SPIELER;
+    public static final ModConfigSpec.IntValue NETHER_CAP_FEINDLICH;
+    public static final ModConfigSpec.IntValue NETHER_CAP_GLOBAL;
+    public static final ModConfigSpec.DoubleValue NETHER_ZIVIL_PUNKTE_VOLL;
+    public static final ModConfigSpec.BooleanValue NETHER_HUND_NUR_RENNENDE;
+    public static final ModConfigSpec.IntValue NETHER_KRAEHE_SUCHWEITE;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_LEBEN;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_SCHADEN;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_HEIMAT;
@@ -252,6 +260,33 @@ public final class Config
         SPAWNER_ABSTAND_MAX = BUILDER
                 .comment("Hoechster Abstand zum Spieler beim Spawnen")
                 .defineInRange("abstandMax", 48, 16, 128);
+        BUILDER.pop();
+
+        BUILDER.comment("Die Fremde im Nether: eigene Ringe um den Punkt unter dem Weltspawn, eigene Arten, eigene Unruhe").push("nether");
+        NETHER_AKTIV = BUILDER
+                .comment("Aus = im Nether gibt es weder Ringe noch Wesen der Fremde")
+                .define("aktiv", true);
+        NETHER_GRENZEN = BUILDER
+                .comment("Beginn von Ring 1, 2, 3 und 4 in Netherbloecken, aufsteigend. Davor liegt die Schwelle, dort lebt nichts aus der Fremde")
+                .defineList("ringGrenzen", List.of(500, 1500, 2500, 3500), () -> 500, o -> o instanceof Integer i && i > 0);
+        NETHER_CAP_SPIELER = BUILDER
+                .comment("Hoechstens so viele Wesen im Umkreis von 128 Bloecken um einen Spieler")
+                .defineInRange("wesenJeSpieler", 10, 0, 100);
+        NETHER_CAP_FEINDLICH = BUILDER
+                .comment("Davon hoechstens so viele feindliche")
+                .defineInRange("feindeJeSpieler", 4, 0, 100);
+        NETHER_CAP_GLOBAL = BUILDER
+                .comment("Hoechstens so viele geladene Wesen im ganzen Nether")
+                .defineInRange("wesenGesamt", 80, 0, 1000);
+        NETHER_ZIVIL_PUNKTE_VOLL = BUILDER
+                .comment("Punkte, ab denen eine Region im Nether voll zivilisiert ist. Weniger als in der Oberwelt: Dort baut man kleiner")
+                .defineInRange("zivilPunkteFuerVoll", 30.0, 1.0, 10000.0);
+        NETHER_HUND_NUR_RENNENDE = BUILDER
+                .comment("Kettenhunde greifen nur an, wer rennt, reitet, gleitet oder zuschlaegt. false: Sie greifen jeden an, den sie bemerken")
+                .define("kettenhundJagtNurRennende", true);
+        NETHER_KRAEHE_SUCHWEITE = BUILDER
+                .comment("So viele Felder rundum kennt eine Pechkraehe die Festungen und Bastionen, ein Feld ist etwa 430 Bloecke breit. 0: nur im eigenen")
+                .defineInRange("kraeheSuchweite", 1, 0, 3);
         BUILDER.pop();
 
         BUILDER.comment("Eliten ueber Apotheosis (nur wenn Apotheosis installiert ist und das Wesen ein 'elite' im Datapack hat)").push("eliten");
@@ -556,5 +591,17 @@ public final class Config
         }
         final int b = RINGE_BREITE.get();
         return new int[] {b, 2 * b, 3 * b, 4 * b};
+    }
+
+    /** Die vier Ringgrenzen im Nether. Ungueltige Listen fallen auf die Startwerte zurueck. */
+    public static int[] netherGrenzen()
+    {
+        final int[] g = NETHER_GRENZEN.get().stream().mapToInt(Integer::intValue).toArray();
+        if (g.length == 4 && g[0] < g[1] && g[1] < g[2] && g[2] < g[3])
+        {
+            return g;
+        }
+        Fremde.LOGGER.warn("nether.ringGrenzen braucht genau 4 aufsteigende Werte, es gelten die Startwerte");
+        return NETHER_GRENZEN.getDefault().stream().mapToInt(Integer::intValue).toArray();
     }
 }

@@ -68,6 +68,11 @@ public final class FremdeEffekte
             .addAttributeModifier(net.neoforged.neoforge.common.NeoForgeMod.CREATIVE_FLIGHT, Fremde.id("effect.flugbann"), -1.0,
                     AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /** Busslast (docs/fremde/15-welle10a-nether.md, Abschnitt 5.5): langsamer und kein Sprinten ({@link Busslast}). */
+    public static final DeferredHolder<MobEffect, MobEffect> BUSSLAST = EFFEKTE.register("busslast",
+            () -> new Effekt(MobEffectCategory.HARMFUL, 0x4a4454)
+                    .addAttributeModifier(Attributes.MOVEMENT_SPEED, Fremde.id("effect.busslast"), -0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
     /** Kaelteschutz: keine Unterkuehlung, kein Erfrieren (Trank aus Frostessenz). */
     public static final DeferredHolder<MobEffect, MobEffect> KAELTESCHUTZ = EFFEKTE.register("kaelteschutz",
             () -> new Effekt(MobEffectCategory.BENEFICIAL, 0x9ad4f4));

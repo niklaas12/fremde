@@ -1,11 +1,11 @@
 package fantasyserver.fremde.welt;
 
-import fantasyserver.fremde.Config;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
 /**
- * Ringe um den Weltspawn. Betten und Respawnpunkte zaehlen nicht.
+ * Ringe um den Weltspawn. Betten und Respawnpunkte zaehlen nicht. Im Nether liegt die Mitte unter dem Weltspawn (Koordinaten geteilt
+ * durch 8), mit eigenen Grenzen und Namen ({@link Welt}).
  * <p>
  * Der Ringwert ist eine Kommazahl: ganzzahliger Teil = Ring, Nachkommateil = Anteil des Weges durch den Ring.
  * Ring 4 ist nach aussen offen und wird bei 4,999 gedeckelt (gerechnet mit der Breite von Ring 3).
@@ -13,28 +13,30 @@ import net.minecraft.server.level.ServerLevel;
 public final class Ringe
 {
     public static final int ANZAHL = 5;
-    private static final String[] NAMEN = {"Heimatland", "Grenzland", "Wildnis", "Tiefe Fremde", "Das Unbekannte"};
 
     private Ringe()
     {
     }
 
+    /** Name eines Rings der Oberwelt. */
     public static String name(final int ring)
     {
-        return NAMEN[Math.max(0, Math.min(ANZAHL - 1, ring))];
+        return Welt.OBERWELT.ringName(ring);
     }
 
     public static double distanz(final ServerLevel level, final BlockPos pos)
     {
         final BlockPos spawn = level.getSharedSpawnPos();
-        final double dx = pos.getX() - spawn.getX();
-        final double dz = pos.getZ() - spawn.getZ();
+        final double massstab = level.dimensionType().coordinateScale();
+        final double dx = pos.getX() - spawn.getX() / massstab;
+        final double dz = pos.getZ() - spawn.getZ() / massstab;
         return Math.sqrt(dx * dx + dz * dz);
     }
 
     public static double ringWert(final ServerLevel level, final BlockPos pos)
     {
-        return ringWert(distanz(level, pos), Config.ringGrenzen());
+        final Welt welt = Welt.von(level);
+        return ringWert(distanz(level, pos), (welt == null ? Welt.OBERWELT : welt).ringGrenzen());
     }
 
     /**

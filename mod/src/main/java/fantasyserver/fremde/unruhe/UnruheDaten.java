@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.ArrayList;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Unruhe aller Regionen der Oberwelt (data/fremde_unruhe.dat), docs/fremde/01-grundlagen.md, Abschnitt 7.
+ * Unruhe aller Regionen einer Welt (fremde_unruhe.dat im data-Ordner ihrer Dimension), docs/fremde/01-grundlagen.md, Abschnitt 7.
  * <p>
  * Zeitbasis sind die aktiven Ticks aus {@link FremdeDaten} (nur Ticks mit Spielern online). Gespeichert werden je Region
  * der Wert, der Tick dieses Werts und der Tick der letzten Tat. Der Abbau wird erst beim Lesen berechnet.
@@ -37,9 +38,16 @@ public class UnruheDaten extends SavedData
 
     private final Map<Long, Eintrag> regionen = new HashMap<>();
 
+    /** Unruhe der Oberwelt. */
     public static UnruheDaten get(final MinecraftServer server)
     {
-        return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(UnruheDaten::new, UnruheDaten::laden, null), NAME);
+        return get(server.overworld());
+    }
+
+    /** Jede Welt hat ihre eigene Datei. */
+    public static UnruheDaten get(final ServerLevel level)
+    {
+        return level.getDataStorage().computeIfAbsent(new Factory<>(UnruheDaten::new, UnruheDaten::laden, null), NAME);
     }
 
     // ---------------------------------------------------------------- Regionen

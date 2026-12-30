@@ -140,6 +140,14 @@ public final class Bestiarium
             Map.entry(FremdeItems.SCHATTENSCHUPPE, "schattendrache"),
             Map.entry(FremdeItems.WYRMKRALLE, "wyrm"),
             Map.entry(FremdeItems.WYRMEI_ITEM, "wyrm"),
+            Map.entry(FremdeItems.RUSSFELL, "russbock"),
+            Map.entry(FremdeItems.RAUCHFLEISCH, "russbock"),
+            Map.entry(FremdeItems.KETTENGLIED, "kettenhund"),
+            Map.entry(FremdeItems.SCHLACKENKRUSTE, "schlackenkroete"),
+            Map.entry(FremdeItems.PECHFEDER, "pechkraehe"),
+            Map.entry(FremdeItems.RAUCHSTAUB, "rauchfalter"),
+            Map.entry(FremdeItems.KLAGEWURZEL, "klagewurz"),
+            Map.entry(FremdeItems.BUSSSTEIN, "buesser"),
             // neu.py: Fundstuecke
             Map.entry(FremdeItems.MOOSFELL, "moosbock"),
             Map.entry(FremdeItems.DORNENFASER, "dornling"),
@@ -881,7 +889,8 @@ public final class Bestiarium
                     .map(v -> a.id().withPath(v.id())).filter(w::kenntFarbschlag).map(Varianten::nameSchluessel).toList();
             seiten.add(new BestiariumDaten.Seite(a.id(), a.name(), f.id(), a.ring(), a.seltenheit(), e.stufe(), e.funde(), e.erlegt(), noetig(a), e.anatomie(),
                     fortschritt(e), vertraut, e.anatomie() >= BestiariumWissen.BEUTE ? Anatomie.beute(spieler.getServer(), a) : List.of(),
-                    e.anatomie() >= BestiariumWissen.KOERPERBAU ? Anatomie.koerper(a) : List.of(), faehrte, farben));
+                    e.anatomie() >= BestiariumWissen.KOERPERBAU ? Anatomie.koerper(a) : List.of(), faehrte, farben,
+                    ringName(def, a), herkunft(def, e, w)));
         }
         final FremdeDaten fd = FremdeDaten.get(spieler.getServer());
         final List<ChronikEintrag> liste = fd.chronik();
@@ -891,6 +900,24 @@ public final class Bestiarium
             chronik.add(Chronik.text(liste.get(i)));
         }
         return new BestiariumDaten(spieler.getGameProfile().getName(), fd.spieltag(), familien, seiten, chronik, List.copyOf(w.erstgeborene()));
+    }
+
+    /** Nur ausserhalb der Oberwelt: dort heissen die Ringe anders, und eine blosse Zahl waere missverstaendlich. */
+    private static String ringName(final WesenDefinition def, final Art a)
+    {
+        return def == null || def.welt() == fantasyserver.fremde.welt.Welt.OBERWELT || a.ring() < 0 || a.ring() >= fantasyserver.fremde.welt.Ringe.ANZAHL
+                ? "" : def.welt().ringText(a.ring());
+    }
+
+    /** Von wem die Art abstammt, sobald man beide beobachtet hat. */
+    private static String herkunft(final WesenDefinition def, final BestiariumWissen.Eintrag e, final BestiariumWissen w)
+    {
+        if (def == null || e.stufe() < BestiariumWissen.BEOBACHTET)
+        {
+            return "";
+        }
+        return def.daten().herkunft().filter(h -> w.eintrag(h).stufe() >= BestiariumWissen.BEOBACHTET)
+                .map(h -> "entity." + h.getNamespace() + "." + h.getPath()).orElse("");
     }
 
     public static void oeffnen(final ServerPlayer spieler)

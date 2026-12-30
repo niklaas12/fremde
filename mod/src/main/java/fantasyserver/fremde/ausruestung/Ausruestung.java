@@ -107,6 +107,8 @@ public final class Ausruestung
             new Ruestung.Zusatz(Attributes.JUMP_STRENGTH, 0.08, ADD_VALUE), new Ruestung.Zusatz(Attributes.SAFE_FALL_DISTANCE, 7, ADD_VALUE));
     /** Salamanderhaut: Magmabloecke und Lagerfeuer verbrennen nicht, jedes Feuer ein Viertel weniger (12-drachen.md, Abschnitt 5). */
     public static final DeferredItem<Ruestung> SALAMANDERSTIEFEL = ruestung("salamanderstiefel", Satz.SALAMANDER, ArmorItem.Type.BOOTS, Rarity.UNCOMMON);
+    /** Russfell: Magmabloecke und Lagerfeuer verbrennen nicht (15-welle10a-nether.md, Abschnitt 6). */
+    public static final DeferredItem<Ruestung> ASCHENTRETER = ruestung("aschentreter", Satz.ASCHE, ArmorItem.Type.BOOTS, Rarity.COMMON);
     /** Eulenfeder: Schritte und Landungen machen keine Vibrationen (Sculk, Warden), auch ohne Schleichen. */
     public static final DeferredItem<Ruestung> LEISE_SOHLEN = ruestung("leise_sohlen", Satz.LEISE, ArmorItem.Type.BOOTS, Rarity.COMMON);
     /** Gezeitenperle: viermal so langer Atem, unter Wasser normal schnell abbauen. */
@@ -167,8 +169,13 @@ public final class Ausruestung
     public static final DeferredItem<Spiegelschild> SPIEGELSCHILD = merke(KAMPF, FremdeItems.ITEMS.register("spiegelschild",
             () -> new Spiegelschild(new Item.Properties().durability(336).rarity(Rarity.UNCOMMON))));
 
+    /** Schild mit Schlackenkruste: Wer in den erhobenen Schild schlaegt, brennt (15-welle10a-nether.md, Abschnitt 6). */
+    public static final DeferredItem<Krustenschild> KRUSTENSCHILD = merke(KAMPF, FremdeItems.ITEMS.register("krustenschild",
+            () -> new Krustenschild(new Item.Properties().durability(380).rarity(Rarity.UNCOMMON))));
+
     // ---------------------------------------------------------------- Pfeile
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Federpfeil>> PECHPFEIL_ENTITY = pfeil("pechpfeil");
     public static final DeferredHolder<EntityType<?>, EntityType<Federpfeil>> KRAEHENPFEIL_ENTITY = pfeil("kraehenpfeil");
     public static final DeferredHolder<EntityType<?>, EntityType<Federpfeil>> WINDPFEIL_ENTITY = pfeil("windpfeil");
     /** Kraehenfeder: faellt langsamer, fliegt also weiter. */
@@ -178,8 +185,18 @@ public final class Ausruestung
     public static final DeferredItem<FederpfeilItem> WINDPFEIL = merke(KAMPF, FremdeItems.ITEMS.register("windpfeil",
             () -> new FederpfeilItem(WINDPFEIL_ENTITY, new Item.Properties())));
 
+    /** Pechfeder: Der Getroffene klebt fest. */
+    public static final DeferredItem<FederpfeilItem> PECHPFEIL = merke(KAMPF, FremdeItems.ITEMS.register("pechpfeil",
+            () -> new FederpfeilItem(PECHPFEIL_ENTITY, new Item.Properties())));
+
     // ---------------------------------------------------------------- Hilfsmittel und Talismane
 
+    /** Kettenglied: Leine, die nicht reisst. */
+    public static final DeferredItem<Item> KETTENLEINE = merke(WERKZEUG, FremdeItems.ITEMS.register("kettenleine",
+            () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON))));
+    /** Klagewurzel: lockt Feindliche an die Stelle, auf die man blickt. */
+    public static final DeferredItem<Wurzelpfeife> WURZELPFEIFE = merke(WERKZEUG, FremdeItems.ITEMS.register("wurzelpfeife",
+            () -> new Wurzelpfeife(new Item.Properties().durability(96).rarity(Rarity.UNCOMMON))));
     /** Schattenessenz: kurzer Sprung in Blickrichtung. */
     public static final DeferredItem<Schattenstein> SCHATTENSTEIN = merke(WERKZEUG, FremdeItems.ITEMS.register("schattenstein",
             () -> new Schattenstein(new Item.Properties().durability(128).rarity(Rarity.RARE))));
@@ -299,6 +316,7 @@ public final class Ausruestung
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
             DispenserBlock.registerProjectileBehavior(KRAEHENPFEIL.get());
             DispenserBlock.registerProjectileBehavior(WINDPFEIL.get());
+            DispenserBlock.registerProjectileBehavior(PECHPFEIL.get());
         }));
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.COMBAT)

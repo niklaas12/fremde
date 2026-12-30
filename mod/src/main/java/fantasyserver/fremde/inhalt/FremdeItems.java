@@ -135,6 +135,10 @@ public final class FremdeItems
     public static final DeferredBlock<fantasyserver.fremde.kryptid.SpurBlock> SPUR = BLOCKS.register("spur",
             () -> new fantasyserver.fremde.kryptid.SpurBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).noCollission().instabreak()
                     .noLootTable().replaceable().noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY).sound(SoundType.MUD)));
+    /** Buessermal: setzen nur die Buesser, deshalb ohne Gegenstand. */
+    public static final DeferredBlock<BuessermalBlock> BUESSERMAL = BLOCKS.register("buessermal",
+            () -> new BuessermalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.8f).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY).sound(SoundType.STONE)));
     /** Blutleerer Kadaver (Ziegensauger). Teilt sich die Daten mit der Spur. */
     public static final DeferredBlock<fantasyserver.fremde.kryptid.KadaverBlock> KADAVER = BLOCKS.register("kadaver",
             () -> new fantasyserver.fremde.kryptid.KadaverBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noCollission().strength(0.4f)
@@ -285,6 +289,11 @@ public final class FremdeItems
             () -> new net.minecraft.world.level.block.LanternBlock(BlockBehaviour.Properties.of().mapColor(MapColor.ICE).forceSolidOn().strength(3.5f)
                     .sound(SoundType.LANTERN).lightLevel(s -> 11).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     public static final DeferredItem<BlockItem> REIFLATERNE_ITEM = ITEMS.registerSimpleBlockItem(REIFLATERNE);
+    /** Rauchstaub: warnt vor Feindlichen in der Naehe. */
+    public static final DeferredBlock<FalterlaterneBlock> FALTERLATERNE = BLOCKS.register("falterlaterne",
+            () -> new FalterlaterneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(3.5f).sound(SoundType.LANTERN)
+                    .lightLevel(FalterlaterneBlock::licht).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final DeferredItem<BlockItem> FALTERLATERNE_ITEM = ITEMS.registerSimpleBlockItem(FALTERLATERNE);
 
     /** Hainbluete (Haintraeger, gepflueckt): laesst Feldfruechte und Setzlinge in der Naehe schneller wachsen. */
     public static final DeferredBlock<HainbluetenBlock> HAINBLUETE = BLOCKS.register("hainbluete",
@@ -455,6 +464,15 @@ public final class FremdeItems
     public static final DeferredItem<Item> LICHTSCHUPPE = ITEMS.registerSimpleItem("lichtschuppe", new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<Item> SCHATTENSCHUPPE = ITEMS.registerSimpleItem("schattenschuppe", new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<Item> WYRMKRALLE = ITEMS.registerSimpleItem("wyrmkralle", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> RUSSFELL = ITEMS.registerSimpleItem("russfell", new Item.Properties().rarity(Rarity.COMMON));
+    public static final DeferredItem<Item> RAUCHFLEISCH = ITEMS.registerSimpleItem("rauchfleisch", new Item.Properties().food(
+            new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()));
+    public static final DeferredItem<Item> KETTENGLIED = ITEMS.registerSimpleItem("kettenglied", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> SCHLACKENKRUSTE = ITEMS.registerSimpleItem("schlackenkruste", new Item.Properties().rarity(Rarity.COMMON));
+    public static final DeferredItem<Item> PECHFEDER = ITEMS.registerSimpleItem("pechfeder", new Item.Properties().rarity(Rarity.COMMON));
+    public static final DeferredItem<Item> RAUCHSTAUB = ITEMS.registerSimpleItem("rauchstaub", new Item.Properties().rarity(Rarity.COMMON));
+    public static final DeferredItem<Item> KLAGEWURZEL = ITEMS.registerSimpleItem("klagewurzel", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> BUSSSTEIN = ITEMS.register("bussstein", () -> new Talisman(new Item.Properties().rarity(Rarity.UNCOMMON)));
     // neu.py: Gegenstaende
 
     public static void register(final IEventBus modBus)
@@ -468,7 +486,7 @@ public final class FremdeItems
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Weidenherz::onPlayerTick);
         Fuerstenschatz.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) -> {
-            if (event.getItemStack().is(REIFLATERNE_ITEM.get()) || event.getItemStack().is(HAINBLUETE_ITEM.get())
+            if (event.getItemStack().is(REIFLATERNE_ITEM.get()) || event.getItemStack().is(FALTERLATERNE_ITEM.get()) || event.getItemStack().is(HAINBLUETE_ITEM.get())
                     || event.getItemStack().is(LEUCHTDRUESE.get()) || event.getItemStack().is(GLIMMHAUT.get())
                     || event.getItemStack().is(FALKENEI_ITEM.get()) || event.getItemStack().is(WEISSFALKENEI_ITEM.get())
                     || event.getItemStack().is(MORCHELSPOREN.get()) || event.getItemStack().is(LICHTNISCHE_ITEM.get())
@@ -528,6 +546,13 @@ public final class FremdeItems
                 event.accept(LICHTSCHUPPE);
                 event.accept(SCHATTENSCHUPPE);
                 event.accept(WYRMKRALLE);
+                event.accept(RUSSFELL);
+                event.accept(KETTENGLIED);
+                event.accept(SCHLACKENKRUSTE);
+                event.accept(PECHFEDER);
+                event.accept(RAUCHSTAUB);
+                event.accept(KLAGEWURZEL);
+                event.accept(BUSSSTEIN);
                 // neu.py: INGREDIENTS
             }
             else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS)
@@ -536,6 +561,7 @@ public final class FremdeItems
                 event.accept(SPIEGELEI);
                 event.accept(GELEE_ROYALE);
                 event.accept(DRACHENBLUT);
+                event.accept(RAUCHFLEISCH);
                 // neu.py: FOOD_AND_DRINKS
             }
             else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES)
@@ -587,6 +613,7 @@ public final class FremdeItems
                 event.accept(FOSSILSPLITTER_ITEM);
                 event.accept(LICHTGELEE_ITEM);
                 event.accept(REIFLATERNE_ITEM);
+                event.accept(FALTERLATERNE_ITEM);
                 event.accept(HAINBLUETE_ITEM);
                 event.accept(LICHTNISCHE_ITEM);
                 event.accept(KREUZSTUMPF_ITEM);

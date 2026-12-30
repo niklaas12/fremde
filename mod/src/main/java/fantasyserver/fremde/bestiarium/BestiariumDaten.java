@@ -60,10 +60,12 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
      * @param koerper    siehe {@link Anatomie#koerper}, nur wenn bekannt
      * @param faehrte    Ringe und Jahreszeiten, nur bei vollstaendiger Familie oder vertrauter Art (sonst {@link Faehrte#KEINE})
      * @param farbschlaege Uebersetzungsschluessel der gesehenen Farbschlaege
+     * @param ringName   Uebersetzungsschluessel des Rings, leer in der Oberwelt (dort steht die Zahl)
+     * @param herkunft   Uebersetzungsschluessel der Art, von der sie abstammt, oder leer. Erst wenn beide beobachtet sind
      */
     public record Seite(ResourceLocation wesen, String name, ResourceLocation familie, int ring, int seltenheit, int stufe, int funde,
                         int erlegt, int noetig, int anatomie, int beobachtet, int vertraut, List<String> beute, List<Integer> koerper,
-                        Faehrte faehrte, List<String> farbschlaege)
+                        Faehrte faehrte, List<String> farbschlaege, String ringName, String herkunft)
     {
         public static final StreamCodec<ByteBuf, Seite> CODEC = StreamCodec.of((buf, s) -> {
             ResourceLocation.STREAM_CODEC.encode(buf, s.wesen());
@@ -82,6 +84,8 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
             ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()).encode(buf, s.koerper());
             Faehrte.CODEC.encode(buf, s.faehrte());
             ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).encode(buf, s.farbschlaege());
+            ByteBufCodecs.STRING_UTF8.encode(buf, s.ringName());
+            ByteBufCodecs.STRING_UTF8.encode(buf, s.herkunft());
         }, buf -> new Seite(ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
                 ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
                 ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
@@ -89,7 +93,7 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
                 ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
                 ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf),
                 ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()).decode(buf), Faehrte.CODEC.decode(buf),
-                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf)));
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf)));
 
     }
 

@@ -169,6 +169,13 @@ WESEN = {
     "lichtdrache": (modelle.lichtdrache, 26),
     "schattendrache": (modelle.schattendrache, 26),
     "wyrm": (modelle.wyrm, 32),
+    "russbock": (modelle.russbock, 58),
+    "kettenhund": (modelle.kettenhund, 50),
+    "schlackenkroete": (modelle.schlackenkroete, 52),
+    "pechkraehe": (modelle.pechkraehe, 60),
+    "rauchfalter": (modelle.rauchfalter, 60),
+    "klagewurz": (modelle.klagewurz, 48),
+    "buesser": (modelle.buesser, 40),
 }
 
 # Seltene Varianten: Grundmodell, umgefaerbt wie in modelle.VARIANTEN
@@ -277,6 +284,13 @@ NOTIZEN = {
     "lichtdrache": "head",
     "schattendrache": "head",
     "wyrm": "head",
+    "russbock": "body",
+    "kettenhund": "head",
+    "schlackenkroete": "body",
+    "pechkraehe": "head",
+    "rauchfalter": "body",
+    "klagewurz": "head",
+    "buesser": "body",
 }
 
 

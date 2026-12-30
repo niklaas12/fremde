@@ -122,7 +122,7 @@ public final class Drachenhort
         {
             return Grund.RING;
         }
-        if (Unruhe.stufe(level.getServer(), pos) != Stufe.ERWACHT)
+        if (Unruhe.stufe(level, pos) != Stufe.ERWACHT)
         {
             return Grund.UNRUHE;
         }

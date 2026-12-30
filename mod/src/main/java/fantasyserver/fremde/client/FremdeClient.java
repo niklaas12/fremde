@@ -135,6 +135,7 @@ public final class FremdeClient
         event.registerEntityRenderer(FremdeEntities.KRAEHENFUERST.get(), ctx -> geo(ctx, "kraehenfuerst", true, 0.6f));
         event.registerEntityRenderer(FremdeEntities.LEITWOLF.get(), ctx -> geo(ctx, "leitwolf", true, 0.9f));
         event.registerEntityRenderer(FremdeEntities.DORNENRANKE.get(), DornenrankeRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.WURZELGRIFF.get(), WurzelgriffRenderer::new);
         event.registerEntityRenderer(FremdeEntities.EISNETZ_GESCHOSS.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(FremdeEntities.EISNETZ.get(), EisnetzRenderer::new);
         event.registerEntityRenderer(FremdeEntities.WOLKENOTTER.get(), ctx -> geo(ctx, "wolkenotter", true, 0.3f));
@@ -229,10 +230,18 @@ public final class FremdeClient
         event.registerEntityRenderer(FremdeEntities.SCHATTENDRACHE.get(), ctx -> drache(ctx, "schattendrache", 1.4f));
         event.registerEntityRenderer(FremdeEntities.WYRM.get(), ctx -> geo(ctx, "wyrm", true, 0.9f));
         event.registerEntityRenderer(FremdeEntities.VERWANDTER.get(), VerwandterRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.RUSSBOCK.get(), ctx -> augen(ctx, "russbock", true, 0.5f));
+        event.registerEntityRenderer(FremdeEntities.KETTENHUND.get(), KettenhundRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.SCHLACKENKROETE.get(), SchlackenkroeteRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.PECHKRAEHE.get(), PechkraeheRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.RAUCHFALTER.get(), RauchfalterRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.KLAGEWURZ.get(), ctx -> geo(ctx, "klagewurz", false, 0.4f));
+        event.registerEntityRenderer(FremdeEntities.BUESSER.get(), BuesserRenderer::new);
         // neu.py: Renderer
         // Ausruestung
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.KRAEHENPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "kraehenpfeil"));
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.WINDPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "windpfeil"));
+        event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.PECHPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "pechpfeil"));
     }
 
     /** Ziehen des Frostbogens: gleiche Stufen wie beim Vanilla-Bogen (models/item/frostbogen.json). */
@@ -240,6 +249,8 @@ public final class FremdeClient
     public static void einrichten(final net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event)
     {
         event.enqueueWork(() -> {
+            net.minecraft.client.renderer.item.ItemProperties.register(fantasyserver.fremde.ausruestung.Ausruestung.KRUSTENSCHILD.get(),
+                    ResourceLocation.withDefaultNamespace("blocking"), (stack, level, wer, saat) -> wer != null && wer.isUsingItem() && wer.getUseItem() == stack ? 1f : 0f);
             net.minecraft.client.renderer.item.ItemProperties.register(fantasyserver.fremde.ausruestung.Ausruestung.SPIEGELSCHILD.get(),
                     ResourceLocation.withDefaultNamespace("blocking"), (stack, level, wer, saat) -> wer != null && wer.isUsingItem() && wer.getUseItem() == stack ? 1f : 0f);
             fantasyserver.fremde.ausruestung.Satz.ECHTE_DRACHEN.forEach(s -> fantasyserver.fremde.ausruestung.Ausruestung.RUESTUNGEN.get(s).values().forEach(teil ->
@@ -546,7 +557,190 @@ public final class FremdeClient
             }
             final RenderType augen = RenderType.eyes(getTextureResource(wesen).withPath(p -> p.replace(".png", "_augen.png")));
             getRenderer().reRender(modell, pose, puffer, wesen, augen, puffer.getBuffer(augen), teil, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT,
-                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, -1);
+                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, farbe(wesen, teil));
+        }
+
+        /** Dunkler gefaerbt glimmt es schwaecher. */
+        protected int farbe(final T wesen, final float teil)
+        {
+            return -1;
+        }
+    }
+
+    /** Ein Wesen, bei dem einzelne Knochen nur manchmal zu sehen sind. */
+    private abstract static class TeileRenderer<T extends Mob & GeoEntity> extends GeoEntityRenderer<T>
+    {
+        TeileRenderer(final EntityRendererProvider.Context ctx, final String name, final boolean kopf, final float schatten)
+        {
+            super(ctx, new DefaultedEntityGeoModel<T>(Fremde.id(name), kopf));
+            shadowRadius = schatten;
+        }
+
+        protected abstract void teile(T wesen, java.util.function.BiConsumer<String, Boolean> zeige);
+
+        @Override
+        public void preRender(final com.mojang.blaze3d.vertex.PoseStack pose, final T wesen, final software.bernie.geckolib.cache.object.BakedGeoModel modell,
+                              final MultiBufferSource puffer, final com.mojang.blaze3d.vertex.VertexConsumer vc, final boolean erneut, final float teil, final int licht,
+                              final int overlay, final int farbe)
+        {
+            super.preRender(pose, wesen, modell, puffer, vc, erneut, teil, licht, overlay, farbe);
+            teile(wesen, (knochen, da) -> modell.getBone(knochen).ifPresent(b -> b.setHidden(!da)));
+        }
+    }
+
+    /** Schlackenkroete: Die Risse glimmen im Takt des Atems, abgeschlagene Kruste fehlt, die Augen sind zu, bis jemand kommt. */
+    private static final class SchlackenkroeteRenderer extends TeileRenderer<fantasyserver.fremde.entity.Schlackenkroete>
+    {
+        SchlackenkroeteRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "schlackenkroete", false, 0.6f);
+            addRenderLayer(new AugenSchicht<>(this)
+            {
+                @Override
+                protected int farbe(final fantasyserver.fremde.entity.Schlackenkroete wesen, final float teil)
+                {
+                    final int hell = (int) (165 + 90 * net.minecraft.util.Mth.sin((wesen.tickCount + teil + wesen.getId() * 13) * 0.09f));
+                    return net.minecraft.util.FastColor.ARGB32.color(255, hell, hell, hell);
+                }
+            });
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Schlackenkroete wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            zeige.accept("augen", wesen.offen());
+            for (int i = 1; i <= fantasyserver.fremde.entity.Schlackenkroete.SCHICHTEN; i++)
+            {
+                zeige.accept("kruste" + i, wesen.kruste() >= i);
+            }
+        }
+    }
+
+    private static final class PechkraeheRenderer extends TeileRenderer<fantasyserver.fremde.entity.Pechkraehe>
+    {
+        PechkraeheRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "pechkraehe", true, 0.25f);
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Pechkraehe wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            zeige.accept("gold", wesen.traegt());
+        }
+    }
+
+    private static final class BuesserRenderer extends TeileRenderer<fantasyserver.fremde.entity.Buesser>
+    {
+        BuesserRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "buesser", true, 0.4f);
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Buesser wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            zeige.accept("stein", wesen.stein());
+        }
+    }
+
+    /** Rauchfalter: Fluegel wie duenner Rauch. */
+    private static final class RauchfalterRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Rauchfalter>
+    {
+        RauchfalterRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Rauchfalter>(Fremde.id("rauchfalter")));
+            shadowRadius = 0.15f;
+        }
+
+        @Override
+        public RenderType getRenderType(final fantasyserver.fremde.entity.Rauchfalter wesen, final ResourceLocation textur, final MultiBufferSource puffer, final float teil)
+        {
+            return RenderType.entityTranslucent(textur);
+        }
+    }
+
+    /** Wurzeln der Klagewurz. */
+    private static final class WurzelgriffRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Wurzelgriff>
+    {
+        WurzelgriffRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Wurzelgriff>(Fremde.id("wurzelgriff")));
+            shadowRadius = 0f;
+        }
+    }
+
+    /** Kettenhund: Augen und Ketten glimmen. Haengt die Kette an jemandem, spannt sie sich von seinem Hals dorthin (Textur der Vanilla-Kette). */
+    private static final class KettenhundRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Kettenhund>
+    {
+        private static final RenderType KETTE = RenderType.entityCutoutNoCull(ResourceLocation.withDefaultNamespace("textures/block/chain.png"));
+
+        KettenhundRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Kettenhund>(Fremde.id("kettenhund"), true));
+            shadowRadius = 0.6f;
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        public boolean shouldRender(final fantasyserver.fremde.entity.Kettenhund hund, final net.minecraft.client.renderer.culling.Frustum sicht, final double x, final double y,
+                                    final double z)
+        {
+            return super.shouldRender(hund, sicht, x, y, z) || hund.gekettet() != null;
+        }
+
+        @Override
+        public void render(final fantasyserver.fremde.entity.Kettenhund hund, final float drehung, final float teil, final com.mojang.blaze3d.vertex.PoseStack pose,
+                           final MultiBufferSource puffer, final int licht)
+        {
+            super.render(hund, drehung, teil, pose, puffer, licht);
+            final net.minecraft.world.entity.Entity ziel = hund.gekettet();
+            if (ziel == null)
+            {
+                return;
+            }
+            final net.minecraft.world.phys.Vec3 hals = new net.minecraft.world.phys.Vec3(0, hund.getBbHeight() * 0.75, 0);
+            final org.joml.Vector3f a = hals.toVector3f();
+            final org.joml.Vector3f b = ziel.getPosition(teil).add(0, ziel.getBbHeight() * 0.55, 0).subtract(hund.getPosition(teil)).toVector3f();
+            final org.joml.Vector3f lang = new org.joml.Vector3f(b).sub(a);
+            final float weit = lang.length();
+            if (weit < 0.1f)
+            {
+                return;
+            }
+            final org.joml.Vector3f seite = new org.joml.Vector3f(lang).cross(0, 1, 0);
+            if (seite.lengthSquared() < 1.0E-4f)
+            {
+                seite.set(1, 0, 0);
+            }
+            seite.normalize(1.5f / 16);
+            final org.joml.Vector3f hoch = new org.joml.Vector3f(seite).cross(lang).normalize(1.5f / 16);
+            final com.mojang.blaze3d.vertex.VertexConsumer vc = puffer.getBuffer(KETTE);
+            // Zwei gekreuzte Baender wie beim Block, je Block Laenge ein Bild
+            for (float t = 0; t < weit; t++)
+            {
+                final float ende = Math.min(1, weit - t);
+                final org.joml.Vector3f von = new org.joml.Vector3f(lang).mul(t / weit).add(a);
+                final org.joml.Vector3f bis = new org.joml.Vector3f(lang).mul((t + ende) / weit).add(a);
+                band(vc, pose.last(), von, bis, seite, 0, ende, licht);
+                band(vc, pose.last(), von, bis, hoch, 3f / 16, ende, licht);
+            }
+        }
+
+        private static void band(final com.mojang.blaze3d.vertex.VertexConsumer vc, final com.mojang.blaze3d.vertex.PoseStack.Pose pose, final org.joml.Vector3f von,
+                                 final org.joml.Vector3f bis, final org.joml.Vector3f breit, final float u, final float ende, final int licht)
+        {
+            ecke(vc, pose, von.x - breit.x, von.y - breit.y, von.z - breit.z, u, 0, licht);
+            ecke(vc, pose, bis.x - breit.x, bis.y - breit.y, bis.z - breit.z, u, ende, licht);
+            ecke(vc, pose, bis.x + breit.x, bis.y + breit.y, bis.z + breit.z, u + 3f / 16, ende, licht);
+            ecke(vc, pose, von.x + breit.x, von.y + breit.y, von.z + breit.z, u + 3f / 16, 0, licht);
+        }
+
+        private static void ecke(final com.mojang.blaze3d.vertex.VertexConsumer vc, final com.mojang.blaze3d.vertex.PoseStack.Pose pose, final float x, final float y,
+                                 final float z, final float u, final float v, final int licht)
+        {
+            vc.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).setLight(licht)
+                    .setNormal(pose, 0, 1, 0);
         }
     }
 

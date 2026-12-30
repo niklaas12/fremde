@@ -518,6 +518,7 @@ public class BestiariumScreen extends Screen
         final Component ort = s.ring() == fantasyserver.fremde.bestiarium.Art.RING_AUSSERHALB
                 ? Component.translatable("bestiarium.fremde.ausserhalb")
                 : s.ring() >= 5 ? Component.translatable("bestiarium.fremde.fuerst")
+                : !s.ringName().isEmpty() ? Component.translatable(s.ringName())
                 : Component.translatable("bestiarium.fremde.ring", s.ring());
         final Component familie = Component.translatable("familie." + s.familie().getNamespace() + "." + s.familie().getPath());
         // Kopfzeile: lange Familien- und Ortsnamen werden kleiner statt ueber den Rand zu laufen
@@ -542,6 +543,10 @@ public class BestiariumScreen extends Screen
         {
             links.add(new Stueck(Component.translatable("bestiarium.fremde.lebensraum"), TINTE, 1));
             links.add(new Stueck(Component.translatable(basis + ".lebensraum"), TINTE, 3));
+            if (!s.herkunft().isEmpty())
+            {
+                links.add(new Stueck(Component.translatable("bestiarium.fremde.herkunft", Component.translatable(s.herkunft())), GOLD, 3));
+            }
         }
         else
         {

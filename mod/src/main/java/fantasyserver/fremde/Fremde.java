@@ -99,8 +99,11 @@ public class Fremde
             fantasyserver.fremde.inhalt.Entrueckung.onServerTick(event.getServer());
             fantasyserver.fremde.koenig.Vorhang.onServerTick(event.getServer());
             fantasyserver.fremde.fuerst.Bossregeln.onServerTick(event.getServer());
+            fantasyserver.fremde.entity.Russwolke.onServerTick(event.getServer());
         });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, fantasyserver.fremde.spawn.Staerke::onJoin);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Russwolke::onZiel);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.inhalt.Busslast::onPlayerTick);
         fantasyserver.fremde.drache.Drachenhort.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Drachenblut.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Drachengabe.register(NeoForge.EVENT_BUS);
@@ -181,6 +184,24 @@ public class Fremde
             event.addListener(new fantasyserver.fremde.familie.FamilienRegister());
         });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> FremdeBefehl.register(event.getDispatcher()));
+        // Ein neues Portal zaehlt im Nether als bewohnt. Portale, die bei der Ankunft entstehen, melden sich nicht: dann zaehlt der Ort neu
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (BlockEvent.PortalSpawnEvent event) -> {
+            if (!event.isCanceled() && event.getLevel() instanceof net.minecraft.world.level.Level level)
+            {
+                Zivilisation.umgebungGeaendert(level, event.getPos());
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) ->
+                Zivilisation.umgebungGeaendert(event.getEntity().level(), event.getEntity().blockPosition()));
+        // Wesen des Nethers bleiben dort
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent event) -> {
+            final fantasyserver.fremde.wesen.WesenDefinition def = event.getEntity() instanceof fantasyserver.fremde.entity.FremdWesen w && w.wild()
+                    ? Zurueckdraengen.definition(event.getEntity().getType()) : null;
+            if (def != null && def.welt() != fantasyserver.fremde.welt.Welt.OBERWELT)
+            {
+                event.setCanceled(true);
+            }
+        });
         // Fuersten, Jenseitige und Abkoemmlinge leben nur in der Oberwelt: kein Portal, kein Riss (Liste c:teleporting_not_supported)
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent event) -> {
             final net.minecraft.world.entity.EntityType<?> typ = event.getEntity().getType();
@@ -201,6 +222,7 @@ public class Fremde
             fantasyserver.fremde.flug.Flugbann.zuruecksetzen();
             fantasyserver.fremde.flug.Landung.zuruecksetzen();
             fantasyserver.fremde.spawn.Wolkenmeer.zuruecksetzen();
+            fantasyserver.fremde.entity.Russwolke.zuruecksetzen();
         });
     }
 

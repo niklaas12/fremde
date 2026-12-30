@@ -364,6 +364,20 @@ public final class FremdeEntities
             wesen("schattendrache", Schattendrache::new, 2.6f, 2.5f, Schattendrache::attribute, 0x38304a, 0xc060ff);
     public static final DeferredHolder<EntityType<?>, EntityType<Wyrm>> WYRM =
             wesen("wyrm", Wyrm::new, 1.9f, 1.2f, Wyrm::attribute, 0xc89a5c, 0x6e4826);
+    public static final DeferredHolder<EntityType<?>, EntityType<Russbock>> RUSSBOCK =
+            wesen("russbock", Russbock::new, 0.9f, 1.6f, Russbock::attribute, 0x38312e, 0xff7a2a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Kettenhund>> KETTENHUND =
+            wesen("kettenhund", Kettenhund::new, 0.8f, 1.0f, Kettenhund::attribute, 0x4a3c36, 0xff7a2a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Schlackenkroete>> SCHLACKENKROETE =
+            wesen("schlackenkroete", Schlackenkroete::new, 1.1f, 0.8f, Schlackenkroete::attribute, 0x3a302c, 0xff8a2a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Pechkraehe>> PECHKRAEHE =
+            wesen("pechkraehe", Pechkraehe::new, 0.5f, 0.6f, Pechkraehe::attribute, 0x1c1a20, 0xffc93a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Rauchfalter>> RAUCHFALTER =
+            wesen("rauchfalter", Rauchfalter::new, 0.5f, 0.5f, Rauchfalter::attribute, 0x6a6468, 0xc8c0c4);
+    public static final DeferredHolder<EntityType<?>, EntityType<Klagewurz>> KLAGEWURZ =
+            wesen("klagewurz", Klagewurz::new, 0.9f, 1.2f, Klagewurz::attribute, 0x8a8078, 0xa03a48);
+    public static final DeferredHolder<EntityType<?>, EntityType<Buesser>> BUESSER =
+            wesen("buesser", Buesser::new, 0.6f, 1.9f, Buesser::attribute, 0x5e5146, 0xc8962a);
     // neu.py: Wesen
 
     /** Abgeloestes Glied des Gliederwurms, Brutling des Brutsacks und Hund der Wilden Jagd (keine Arten, kein Spawn-Ei). */
@@ -381,6 +395,11 @@ public final class FremdeEntities
     public static final DeferredHolder<EntityType<?>, EntityType<Dornenranke>> DORNENRANKE = TYPEN.register("dornenranke",
             () -> EntityType.Builder.<Dornenranke>of(Dornenranke::new, MobCategory.MISC).sized(1.2f, 2.0f)
                     .clientTrackingRange(8).updateInterval(2).build(Fremde.MOD_ID + ":dornenranke"));
+
+    /** Wurzeln der Klagewurz, halten fest (keine Art). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Wurzelgriff>> WURZELGRIFF = TYPEN.register("wurzelgriff",
+            () -> EntityType.Builder.<Wurzelgriff>of(Wurzelgriff::new, MobCategory.MISC).sized(1.2f, 1.4f)
+                    .clientTrackingRange(8).updateInterval(2).fireImmune().build(Fremde.MOD_ID + ":wurzelgriff"));
 
     private FremdeEntities()
     {

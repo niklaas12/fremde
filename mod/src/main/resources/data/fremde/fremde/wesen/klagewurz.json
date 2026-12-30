@@ -1,0 +1,23 @@
+{
+  "typ": "rudel",
+  "verhalten": "feindlich",
+  "familie": "fremde:wurzelwerk_der_tiefe",
+  "welt": "nether",
+  "herkunft": "fremde:dornling",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:soul_sand_valley",
+      "minecraft:crimson_forest"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 7
+  },
+  "elite": "fremde:klagewurz"
+}

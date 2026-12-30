@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import fantasyserver.fremde.Fremde;
+import fantasyserver.fremde.welt.Welt;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -33,6 +34,12 @@ public class WesenRegister extends SimpleJsonResourceReloadListener
     public static Collection<WesenDefinition> alle()
     {
         return wesen.values();
+    }
+
+    /** Nur die Arten dieser Welt. */
+    public static Collection<WesenDefinition> alle(final Welt welt)
+    {
+        return wesen.values().stream().filter(d -> d.welt() == welt).toList();
     }
 
     public static WesenDefinition get(final ResourceLocation id)

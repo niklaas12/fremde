@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fremde:block/buessermal"
+      },
+      {
+        "model": "fremde:block/buessermal",
+        "y": 90
+      },
+      {
+        "model": "fremde:block/buessermal",
+        "y": 180
+      },
+      {
+        "model": "fremde:block/buessermal",
+        "y": 270
+      }
+    ]
+  }
+}

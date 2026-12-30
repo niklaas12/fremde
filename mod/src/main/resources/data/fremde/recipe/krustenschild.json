@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " K ",
+    "KSK"
+  ],
+  "key": {
+    "K": {
+      "item": "fremde:schlackenkruste"
+    },
+    "S": {
+      "item": "minecraft:shield"
+    }
+  },
+  "result": {
+    "id": "fremde:krustenschild",
+    "count": 1
+  }
+}

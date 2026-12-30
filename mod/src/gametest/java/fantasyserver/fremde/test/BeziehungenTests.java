@@ -143,6 +143,8 @@ public class BeziehungenTests
     {
         final BlockPos p = plattform(h, oben, Blocks.GRASS_BLOCK, 14, HOCH, true);
         sobaldGeladen(h, p, 17, () -> {
+            // Die Uhr der Testwelt laeuft von Lauf zu Lauf weiter, und nachts schlaeft er
+            h.getLevel().setDayTime(1000);
             final Mob bock = setze(h, typ, p);
             final ServerPlayer s = ueberlebender(h, p.offset(3, 0, 0));
             final double[] ort = {bock.getX(), bock.getZ()};
@@ -174,25 +176,27 @@ public class BeziehungenTests
                     s.moveTo(bock.getX() + (bock.getX() > p.getX() ? -4 : 4), p.getY(), bock.getZ() + (bock.getZ() > p.getZ() ? -3 : 3));
                 }
             });
-            h.runAfterDelay(500, () -> {
+            // Er grast und ruht zwischendurch: warten, bis er weit genug gelaufen ist
+            h.startSequence().thenIdle(500).thenWaitUntil(() -> h.assertTrue(zahl[0] > 40, typ.toShortString() + ": erst " + zahl[0] + " Ticks unterwegs")).thenExecute(() -> {
                 final String bild = typ.toShortString() + ": " + zahl[0] + " Ticks unterwegs, Leib quer " + zahl[1] + " (" + schief + "), Kopf zurueck " + zahl[2];
                 Fremde.LOGGER.info("Laufrichtung {}", bild);
                 bock.discard();
                 weg(h, s);
-                h.assertTrue(zahl[0] > 40 && zahl[1] <= zahl[0] / 10 && zahl[2] <= zahl[0] / 10, bild);
+                // Erst abbauen: Eine stehengebliebene Plattform nimmt den Tests darunter den Himmel (wyrmeiReiftAufSandAmTag)
                 abbauen(h, p, 14, HOCH);
+                h.assertTrue(zahl[1] <= zahl[0] / 10 && zahl[2] <= zahl[0] / 10, bild);
                 h.succeed();
             });
         });
     }
 
-    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 800)
+    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 2000)
     public static void moosbockLaeuftVorwaerts(final GameTestHelper h)
     {
         laeuftVorwaerts(h, 100, FremdeEntities.MOOSBOCK.get());
     }
 
-    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 800)
+    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 2000)
     public static void sporenhirschLaeuftVorwaerts(final GameTestHelper h)
     {
         laeuftVorwaerts(h, 125, FremdeEntities.SPORENHIRSCH.get());

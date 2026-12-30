@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import fantasyserver.fremde.unruhe.Stufe;
+import fantasyserver.fremde.welt.Welt;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
@@ -27,7 +28,7 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
     public static final List<String> SAISONS = List.of("fruehling", "sommer", "herbst", "winter");
     /** Ids der Kataklysmen (Mod Kataklysmen), Schluessel fuer {@code vorstoss.kataklysmus}. */
     public static final List<String> KATAKLYSMEN = List.of("ewiger_winter", "aschesommer", "sturmfront", "wucherung", "ewige_nacht");
-    public static final Set<String> ORTE = Set.of("untergrund", "tiefer_untergrund", "wasser", "see", "hoehlensee", "hoehle", "himmel", "wolken", "ereignis");
+    public static final Set<String> ORTE = Set.of("untergrund", "tiefer_untergrund", "wasser", "see", "hoehlensee", "hoehle", "himmel", "wolken", "ereignis", "lavaufer");
     /** In {@code orte_saison}, und in {@code orte} nur neben "himmel" (Schwingdrache): Oberflaeche. Sonst gilt sie bei {@code orte} immer ueber die Biome. */
     public static final String OBERFLAECHE = "oberflaeche";
     public static final Set<String> LICHT = Set.of("dunkel", "hell", "egal");
@@ -52,6 +53,13 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
     public int grenze()
     {
         return daten.grenze();
+    }
+
+    /** Die Welt, in der die Art lebt. */
+    public Welt welt()
+    {
+        final Welt w = Welt.mitSchluessel(daten.welt());
+        return w == null ? Welt.OBERWELT : w;
     }
 
     /**
@@ -111,6 +119,17 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
         if (g.size() != 2 || g.get(0) < 1 || g.get(1) < g.get(0)) fehler.add("spawn.gruppe muss [min, max] mit 1 <= min <= max sein");
         if (d.spawn().gewicht() <= 0) fehler.add("spawn.gewicht muss groesser 0 sein");
         if (d.spawn().niederschlag() < 0) fehler.add("spawn.niederschlag darf nicht negativ sein");
+        if (Welt.mitSchluessel(d.welt()) == null) fehler.add("welt '" + d.welt() + "' unbekannt");
+        else if (!welt().wandert())
+        {
+            // Ausserhalb der Oberwelt steht die Front fest, und es gibt weder Jahreszeit noch Tag und Nacht
+            if (d.heimatring() < 1) fehler.add("heimatring: Ring 0 bleibt ausserhalb der Oberwelt frei");
+            if (d.wanderzeit() != 0) fehler.add("wanderzeit: nur in der Oberwelt wandern Arten (0)");
+            if (!d.vorstoss().equals(Vorstoss.LEER)) fehler.add("vorstoss: nur in der Oberwelt");
+            if (!d.aktiv().equals(SAISONS) || !d.biome().saison().isEmpty() || !d.orteSaison().isEmpty()) fehler.add("Jahreszeiten gibt es nur in der Oberwelt");
+            if (!"immer".equals(d.spawn().tageszeit())) fehler.add("spawn.tageszeit: nur in der Oberwelt");
+            if (d.einbruch().isPresent()) fehler.add("einbruch: nur in der Oberwelt");
+        }
         if (d.elite().isPresent() && "passiv".equals(d.verhalten())) fehler.add("elite: passive Wesen werden nie Elite");
         d.einbruch().ifPresent(e -> {
             if (e.chance().isEmpty()) fehler.add("einbruch.chance braucht mindestens einen Ring");
@@ -226,8 +245,18 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
     public record Daten(Optional<ResourceLocation> wesen, String typ, String verhalten, int heimatring, int wanderzeit, int grenze,
                         Optional<Integer> rueckdraengenKills, List<String> aktiv, Biome biome, List<String> orte,
                         Vorstoss vorstoss, Spawn spawn, Optional<ResourceLocation> elite, List<Variante> varianten, ResourceLocation familie,
-                        Map<String, List<String>> orteSaison, Optional<Einbruch> einbruch)
+                        Map<String, List<String>> orteSaison, Optional<Einbruch> einbruch, String welt, Optional<ResourceLocation> herkunft)
     {
+        /** Art der Oberwelt ohne Herkunft. */
+        public Daten(final Optional<ResourceLocation> wesen, final String typ, final String verhalten, final int heimatring, final int wanderzeit,
+                     final int grenze, final Optional<Integer> rueckdraengenKills, final List<String> aktiv, final Biome biome, final List<String> orte,
+                     final Vorstoss vorstoss, final Spawn spawn, final Optional<ResourceLocation> elite, final List<Variante> varianten,
+                     final ResourceLocation familie, final Map<String, List<String>> orteSaison, final Optional<Einbruch> einbruch)
+        {
+            this(wesen, typ, verhalten, heimatring, wanderzeit, grenze, rueckdraengenKills, aktiv, biome, orte, vorstoss, spawn, elite, varianten,
+                    familie, orteSaison, einbruch, Welt.OBERWELT.schluessel(), Optional.empty());
+        }
+
         /** Ohne Einbruch (alle Wesen innerhalb der Stufen). */
         public Daten(final Optional<ResourceLocation> wesen, final String typ, final String verhalten, final int heimatring, final int wanderzeit,
                      final int grenze, final Optional<Integer> rueckdraengenKills, final List<String> aktiv, final Biome biome, final List<String> orte,
@@ -240,8 +269,17 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
 
         public Daten mitEinbruch(final Optional<Einbruch> e)
         {
+            return mitRest(e, welt, herkunft);
+        }
+
+        /**
+         * @param w Welt, in der die Art lebt ({@link Welt#schluessel})
+         * @param h Art, aus der sie hervorgegangen ist (Zeile im Bestiarium)
+         */
+        public Daten mitRest(final Optional<Einbruch> e, final String w, final Optional<ResourceLocation> h)
+        {
             return new Daten(wesen, typ, verhalten, heimatring, wanderzeit, grenze, rueckdraengenKills, aktiv, biome, orte, vorstoss, spawn, elite,
-                    varianten, familie, orteSaison, e);
+                    varianten, familie, orteSaison, e, w, h);
         }
 
         /** Ohne Elite (fuer Tests und Wesen, die nie Elite werden). */
@@ -275,7 +313,9 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
 
         public static final Codec<Daten> CODEC = RecordCodecBuilder.create(i -> i.group(
                 BASIS.forGetter(d -> d),
-                Einbruch.CODEC.optionalFieldOf("einbruch").forGetter(Daten::einbruch)
-        ).apply(i, Daten::mitEinbruch));
+                Einbruch.CODEC.optionalFieldOf("einbruch").forGetter(Daten::einbruch),
+                Codec.STRING.optionalFieldOf("welt", Welt.OBERWELT.schluessel()).forGetter(Daten::welt),
+                ResourceLocation.CODEC.optionalFieldOf("herkunft").forGetter(Daten::herkunft)
+        ).apply(i, Daten::mitRest));
     }
 }

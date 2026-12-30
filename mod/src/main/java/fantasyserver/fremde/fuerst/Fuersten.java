@@ -110,7 +110,7 @@ public final class Fuersten
     public static Grund pruefe(final ServerLevel level, final BlockPos pos)
     {
         final FremdeDaten daten = FremdeDaten.get(level.getServer());
-        final Grund g = amSpieler(Ringe.ring(Ringe.ringWert(level, pos)), Unruhe.stufe(level.getServer(), pos), Zivilisation.grad(level, pos),
+        final Grund g = amSpieler(Ringe.ring(Ringe.ringWert(level, pos)), Unruhe.stufe(level, pos), Zivilisation.grad(level, pos),
                 daten.spieltag(), daten.fuerstAbklingBis(Unruhe.region(pos)));
         return g == Grund.JA && lebtHier(level, pos) ? Grund.LEBT : g;
     }

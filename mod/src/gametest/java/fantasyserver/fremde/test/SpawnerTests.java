@@ -49,7 +49,7 @@ public class SpawnerTests
         return d;
     }
 
-    private static Holder<Biome> biom(final GameTestHelper helper, final ResourceKey<Biome> key)
+    static Holder<Biome> biom(final GameTestHelper helper, final ResourceKey<Biome> key)
     {
         return helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(key);
     }

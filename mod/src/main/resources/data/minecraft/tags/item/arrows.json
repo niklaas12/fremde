@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "fremde:kraehenpfeil",
-    "fremde:windpfeil"
+    "fremde:windpfeil",
+    "fremde:pechpfeil"
   ]
 }

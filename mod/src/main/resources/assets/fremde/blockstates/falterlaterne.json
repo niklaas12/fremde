@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "hanging=false,unruhe=0,waterlogged=false": {
+      "model": "fremde:block/falterlaterne"
+    },
+    "hanging=false,unruhe=0,waterlogged=true": {
+      "model": "fremde:block/falterlaterne"
+    },
+    "hanging=false,unruhe=1,waterlogged=false": {
+      "model": "fremde:block/falterlaterne"
+    },
+    "hanging=false,unruhe=1,waterlogged=true": {
+      "model": "fremde:block/falterlaterne"
+    },
+    "hanging=false,unruhe=2,waterlogged=false": {
+      "model": "fremde:block/falterlaterne_matt"
+    },
+    "hanging=false,unruhe=2,waterlogged=true": {
+      "model": "fremde:block/falterlaterne_matt"
+    },
+    "hanging=true,unruhe=0,waterlogged=false": {
+      "model": "fremde:block/falterlaterne_haengend"
+    },
+    "hanging=true,unruhe=0,waterlogged=true": {
+      "model": "fremde:block/falterlaterne_haengend"
+    },
+    "hanging=true,unruhe=1,waterlogged=false": {
+      "model": "fremde:block/falterlaterne_haengend"
+    },
+    "hanging=true,unruhe=1,waterlogged=true": {
+      "model": "fremde:block/falterlaterne_haengend"
+    },
+    "hanging=true,unruhe=2,waterlogged=false": {
+      "model": "fremde:block/falterlaterne_matt_haengend"
+    },
+    "hanging=true,unruhe=2,waterlogged=true": {
+      "model": "fremde:block/falterlaterne_matt_haengend"
+    }
+  }
+}

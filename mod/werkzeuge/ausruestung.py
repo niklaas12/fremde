@@ -50,6 +50,7 @@ SAETZE = {
     "uralt": (dict(o="#1e2016", d="#3e4430", b="#5a6246", h="#7c8662", a="#4e8a34", A="#80bc54"), "platte", "schuppen"),
     "lot": (dict(o="#1a1238", d="#3a2878", b="#5a5a7c", h="#7a7a9c", a="#6a4ac8", A="#b8a8ff"), "platte", "baender"),
     "salamander": (dict(o="#1c0e08", d="#3a1c10", b="#5a2c18", h="#7c4426", a="#e07818", A="#ffc048"), "fell", "flecken"),
+    "asche": (dict(o="#120e0d", d="#2c2624", b="#3e3734", h="#5a504b", a="#8c847c", A="#ff8a2a"), "fell", "flecken"),
     "schleier": (dict(o="#4a3a10", d="#a8841c", b="#d8b030", h="#f0d468", a="#e8e4d8", A="#fafaf0"), "fell", "falten"),
 }
 
@@ -454,6 +455,57 @@ SYMBOLE = {
         "..hks...........",
         "..rkkhh.........",
         "...rkk..........",
+        "................",
+        "................"]),
+    "pechpfeil": (dict(s="#8a6640", k="#1a181f", h="#565064", r="#6d6052", i="#3a3440", e="#1a181f"), "#0e0c11", [
+        "................",
+        "...........iiii.",
+        "...........eiii.",
+        "...........seii.",
+        "..........s.ee..",
+        ".........s......",
+        "........s.......",
+        ".......s........",
+        "......s.........",
+        ".....s..........",
+        "..h.s...........",
+        "..hks...........",
+        "..rkkhh.........",
+        "...rkk..........",
+        "................",
+        "................"]),
+    "kettenleine": (dict(k="#4a4442", h="#948c88", m="#6c6562", l="#8a6640", d="#6a4a2c"), "#1e1a19", [
+        "................",
+        "....llll........",
+        "...ld..dl.......",
+        "...l....l.......",
+        "...ld..dl.......",
+        "....llhm........",
+        "......mkh.......",
+        ".......hk.......",
+        "........mhm.....",
+        "........h.k.....",
+        "........mkhm....",
+        "...........hk...",
+        "...........mkh..",
+        "............mk..",
+        "................",
+        "................"]),
+    "wurzelpfeife": (dict(b="#8a8078", h="#b0a598", d="#5e564f", s="#8a6640", k="#231f1c", n="#6a4a2c"), "#231f1c", [
+        "................",
+        "...........hh...",
+        "..........hbbh..",
+        ".........hbkbd..",
+        "........hbbbd...",
+        ".......hbkbd....",
+        "......nsnbd.....",
+        ".....hbsnd......",
+        "....hbkbd.......",
+        "...hbbbd........",
+        "...bbbd.........",
+        "..sbbd..........",
+        ".s.dd...........",
+        "s...............",
         "................",
         "................"]),
     "schattenstein": (dict(d="#1a1424", b="#2e2440", h="#4a3a66", v="#8a5cd8", w="#d0b4ff"), "#0a0810", [
@@ -1013,6 +1065,12 @@ def rezepte():
     geformt("leise_sohlen", ["MGM", " M "], {"M": "eulenfeder", "G": "minecraft:leather_boots"})
     geformt("lotstiefel", ["K", "G"], {"K": "schwerekern", "G": "minecraft:iron_boots"})
     geformt("salamanderstiefel", ["MGM", " M "], {"M": "salamanderhaut", "G": "minecraft:leather_boots"})
+    geformt("aschentreter", ["MGM", "M M"], {"M": "russfell", "G": "minecraft:leather_boots"})
+    geformt("krustenschild", [" K ", "KSK"], {"K": "schlackenkruste", "S": "minecraft:shield"})
+    geformt("pechpfeil", ["F", "S", "K"], {"F": "minecraft:flint", "S": "#c:rods/wooden", "K": "pechfeder"}, 4)
+    geformt("kettenleine", [" K ", "KLK", " K "], {"K": "kettenglied", "L": "minecraft:lead"})
+    geformt("wurzelpfeife", ["W", "S", "S"], {"W": "klagewurzel", "S": "#c:rods/wooden"})
+    geformt("falterlaterne", ["R", "L", "R"], {"R": "rauchstaub", "L": "minecraft:lantern"}, art="misc")
     geformt("fahler_schleier", ["TNT", "T T"], {"T": "gelbes_tuch", "N": "nahtgarn"})
     geformt("gezeitenhelm", ["SPS", "SGS"], {"S": "schlingerschuppe", "P": "gezeitenperle", "G": "minecraft:iron_helmet"})
     # Wer die Neumondqualle erlegt, bekommt keine Tiefenperle, deshalb die Gezeitenperle
@@ -1075,7 +1133,7 @@ def tags():
     it = ("minecraft", "tags", "item")
     v = lambda *n: ["fremde:" + x for x in n]
     helme = [s + "_helm" for s in VOLLE] + ["gezeitenhelm", "quallenhelm", "fahler_schleier"]
-    stiefel = [s + "_stiefel" for s in VOLLE] + ["distelstiefel", "steigeisen", "leise_sohlen", "lotstiefel", "salamanderstiefel"]
+    stiefel = [s + "_stiefel" for s in VOLLE] + ["distelstiefel", "steigeisen", "leise_sohlen", "lotstiefel", "salamanderstiefel", "aschentreter"]
     ergaenze_tag(*it, "head_armor", werte=v(*helme))
     ergaenze_tag(*it, "chest_armor", werte=v(*[s + "_brust" for s in VOLLE], "uralter_harnisch"))
     ergaenze_tag(*it, "leg_armor", werte=v(*[s + "_beine" for s in VOLLE]))
@@ -1087,16 +1145,16 @@ def tags():
     ergaenze_tag(*it, "axes", werte=v("geweihaxt"))
     ergaenze_tag(*it, "shovels", werte=v("geweihschaufel", "wyrmschaufel"))
     ergaenze_tag(*it, "hoes", werte=v("geweihhacke"))
-    ergaenze_tag(*it, "arrows", werte=v("kraehenpfeil", "windpfeil"))
+    ergaenze_tag(*it, "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil"))
     ergaenze_tag(*it, "enchantable", "bow", werte=v("frostbogen"))
     ergaenze_tag(*it, "enchantable", "durability", werte=v("frostbogen", "sternenschwingen", "lederschwingen", "schattenstein", "sturmfaecher"))
-    ergaenze_tag(*it, "enchantable", "durability", werte=v("spiegelschild", "basiliskenauge"))
-    ergaenze_tag("c", "tags", "item", "tools", "shield", werte=v("spiegelschild"))
+    ergaenze_tag(*it, "enchantable", "durability", werte=v("spiegelschild", "krustenschild", "basiliskenauge", "wurzelpfeife"))
+    ergaenze_tag("c", "tags", "item", "tools", "shield", werte=v("spiegelschild", "krustenschild"))
     ergaenze_tag(*it, "enchantable", "equippable", werte=v("sternenschwingen", "lederschwingen"))
     ergaenze_tag(*it, "trim_materials", werte=v(*[z for z, _, _ in BESATZ.values()]))
     ergaenze_tag("c", "tags", "item", "tools", "bow", werte=v("frostbogen"))
-    ergaenze_tag("minecraft", "tags", "entity_type", "arrows", werte=v("kraehenpfeil", "windpfeil"))
-    ergaenze_tag("curios", "tags", "item", "charm", werte=v("mondamulett", "sternenamulett", "tauschband", "traumfaenger", "blasse_maske", "gelbes_zeichen", "drachenherz"))
+    ergaenze_tag("minecraft", "tags", "entity_type", "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil"))
+    ergaenze_tag("curios", "tags", "item", "charm", werte=v("mondamulett", "sternenamulett", "tauschband", "traumfaenger", "blasse_maske", "gelbes_zeichen", "drachenherz", "bussstein"))
     ergaenze_tag("minecraft", "tags", "block", "mineable", "pickaxe", werte=v("bernsteinblock", "drachenaltar"))
     # Ecliptic Seasons: Glutfellkapuze und Hitzeschutz verhindern den Hitzschlag (ohne die Mod wirkungslos)
     ergaenze_tag("eclipticseasons", "tags", "item", "heat_protective_helmets", werte=v("glutfell_helm"))
@@ -1106,8 +1164,10 @@ def tags():
     brennstoff = os.path.join(DATEN, "neoforge", "data_maps", "item", "furnace_fuels.json")
     with open(brennstoff, encoding="utf-8") as d:
         karte = json.load(d)
-    if "fremde:harz" not in karte["values"]:
-        karte["values"]["fremde:harz"] = {"burn_time": 1200}
+    # Schlackenkruste: 12 Schmelzvorgaenge
+    neu = {"fremde:" + n: {"burn_time": t} for n, t in (("harz", 1200), ("schlackenkruste", 2400)) if "fremde:" + n not in karte["values"]}
+    if neu:
+        karte["values"].update(neu)
         js(brennstoff, karte)
 
 
@@ -1167,6 +1227,7 @@ def main():
     symbol("leise_sohlen", male(SAETZE["leise"][0], STIEFEL))
     symbol("lotstiefel", male(SAETZE["lot"][0], STIEFEL))
     symbol("salamanderstiefel", male(SAETZE["salamander"][0], STIEFEL))
+    symbol("aschentreter", male(SAETZE["asche"][0], STIEFEL))
     symbol("fahler_schleier", male(SAETZE["schleier"][0], KAPUZE))
     symbol("gezeitenhelm", male(SAETZE["gezeiten"][0], HELM))
     symbol("quallenhelm", male(SAETZE["qualle"][0], HELM[:11] + ["..oAo......oAo..", "..AoA......AoA..", "..A..........A..", "................", "................"]))
@@ -1194,6 +1255,7 @@ def main():
     bild(lederfluegel(), "entity", "lederschwingen")
     bild(pfeil("#2a2a2e", "#55555f", "#141418"), "entity", "projectiles", "kraehenpfeil")
     bild(pfeil("#a8c8dc", "#e8f6ff", "#6a94b4"), "entity", "projectiles", "windpfeil")
+    bild(pfeil("#1a181f", "#565064", "#0e0c11"), "entity", "projectiles", "pechpfeil")
     # Stachelfalle: Dornengeflecht, flach am Boden, mit gekreuzten Dornen darueber
     dornen = dict(g="#46562a", d="#2f3a1a", l="#5c6e30", t="#a89a6a", w="#d8cfa8")
     geflecht = male(dornen, [

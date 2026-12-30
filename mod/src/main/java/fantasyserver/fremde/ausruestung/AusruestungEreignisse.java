@@ -82,6 +82,13 @@ public final class AusruestungEreignisse
         bus.addListener(AusruestungEreignisse::onSturz);
         bus.addListener(AusruestungEreignisse::onSpielerTick);
         bus.addListener(Tauschband::onInteract);
+        bus.addListener(Krustenschild::onBlock);
+        bus.addListener(Kettenleine::onInteract);
+        bus.addListener(Kettenleine::onTick);
+        bus.addListener(Kettenleine::onLeine);
+        bus.addListener(Wurzelpfeife::onServerTick);
+        bus.addListener(Wurzelpfeife::onZiel);
+        bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Wurzelpfeife.zuruecksetzen());
         bus.addListener(Lederschwingen::onRakete);
         bus.addListener((ItemTooltipEvent e) -> {
             final Component hinweis = Ausruestung.hinweis(e.getItemStack().getItem());
@@ -111,8 +118,8 @@ public final class AusruestungEreignisse
             e.setCanceled(true);
             return;
         }
-        // Salamanderstiefel: Magma und Lagerfeuer unter den Sohlen
-        if ((quelle.is(DamageTypes.HOT_FLOOR) || quelle.is(DamageTypes.CAMPFIRE)) && Ruestung.teile(opfer, Satz.SALAMANDER) > 0)
+        // Salamanderstiefel und Aschentreter: Magma und Lagerfeuer unter den Sohlen
+        if ((quelle.is(DamageTypes.HOT_FLOOR) || quelle.is(DamageTypes.CAMPFIRE)) && Ruestung.teile(opfer, Satz.SALAMANDER) + Ruestung.teile(opfer, Satz.ASCHE) > 0)
         {
             e.setCanceled(true);
             return;

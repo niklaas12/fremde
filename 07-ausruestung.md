@@ -58,6 +58,7 @@ Je Satz gibt es Helm, Brustpanzer, Hose und Stiefel. **Rezept:** das Leder- oder
 | **Lotstiefel** | Eisenstiefel unter einem Schwerekern | 2 | Kein Fallschaden bis 10 Blöcke, Sprung leicht erhöht (Welle 5a) |
 | **Lederschwingen** | 6 Schwingenleder + Segelhaut | – | Gleiten wie Elytren, aber Raketen geben keinen Schub. Haltbarkeit 300, flicken mit Schwingenleder (Welle 7b) |
 | **Salamanderstiefel** | Lederstiefel + 3 Salamanderhäute | 2 | Magmablöcke und Lagerfeuer verbrennen nicht, anderes Feuer 25 % weniger Schaden (Welle 7a) |
+| **Aschentreter** | Lederstiefel + 4 Rußfell | 1 | Magmablöcke und Lagerfeuer verbrennen nicht (Welle 10a) |
 | **Fahler Schleier** | 5 Gelbes Tuch in Helmform, Nahtgarn oben in der Mitte | 1 | Entrückung höchstens Stufe II. Flicken mit Gelbem Tuch (Welle 5b) |
 
 Beim Schmiedetisch ist die Reihenfolge: Vorlage, Grundteil, Zusatz. Die Vorlage wird verbraucht.
@@ -79,6 +80,8 @@ Der Flugbann gilt auch für die Sternenschwingen und die Lederschwingen.
 | **Wurmzahnspeer** | Wurmzahn über 2 Stöcken | 8 Schaden, langsam, Reichweite +1 Block, 4 Schaden mehr gegen alles im Wasser. Haltbarkeit 1.100 (Welle 7b) |
 | **Stacheldolch** | Drachenstachel über einem Stock | 5 Schaden, schnell, jeder Treffer vergiftet 4 Sekunden. Haltbarkeit 700 (Welle 7b) |
 | **Spiegelschild** | Schild, vier Glasscheiben darum | Blockt wie ein Schild und wirft den Blick des Basilisken zurück. Haltbarkeit 336, flicken mit Glas ([12-drachen.md](12-drachen.md), Abschnitt 6) |
+| **Krustenschild** | Schild + 3 Schlackenkrusten | Blockt wie ein Schild. Wer im Nahkampf hineinschlägt, brennt 2 Sekunden. Haltbarkeit 380, flicken mit Schlackenkruste (Welle 10a) |
+| **Pechpfeile** (4) | Feuerstein, Stock, Pechfeder | Das Ziel ist 3 Sekunden lang 90 % langsamer, Bosse nicht (Welle 10a) |
 | **Gliederkette** | 2 Gliederknochen über einer Kette | 6 Schaden wie Eisen, Reichweite +1 Block, trifft auch den nächsten Gegner bis 2,5 Blöcke hinter dem Ziel in derselben Linie (nie Spieler und eigene Tiere). Haltbarkeit 500 (Welle 5a) |
 
 - Der Riesenhammer nimmt nur Blöcke mit, für die eine Spitzhacke das richtige Werkzeug ist und die nicht härter sind als der angeschlagene. Holz, Erde und Obsidian bleiben also stehen.
@@ -95,6 +98,10 @@ Der Flugbann gilt auch für die Sternenschwingen und die Lederschwingen.
 | **Stachelfalle** (4) | 4 Dornenfaser + Stock | Sticht und bremst Monster. Spieler, Haustiere und Dorfbewohner gehen unversehrt hindurch |
 | **Tauschband** | Tauschhaut in 4 Fäden | Schleichen und Rechtsklick auf ein eigenes zahmes Tier tauscht den Platz mit ihm. Alle 5 Sekunden (Welle 5a) |
 | **Traumfänger** | Traumkern, 3 Fäden (oben, links, rechts), 2 Federn unten | Entrückung hält halb so lange und vergeht im Licht doppelt so schnell. Nebenhand oder Talisman-Slot (Welle 5c) |
+| **Bußstein** | Fund im Büßermal, kein Rezept | Kettenhunde jagen den Träger nicht, wenn er rennt, bis er einen schlägt. Nebenhand oder Talisman-Slot (Welle 10a) |
+| **Wurzelpfeife** | Klagewurzel über 2 Stöcken | Ruft bis 16 Blöcke entfernt, dort, wohin man blickt. Feindliche in 16 Blöcken gehen 6 Sekunden lang hin, Bosse nicht. Alle 30 Sekunden, 96-mal (Welle 10a) |
+| **Kettenleine** | Leine + 4 Kettenglieder | Leine, die nicht reißt (Welle 10a) |
+| **Falterlaterne** | Laterne + 2 Rauchstaub | Laterne, die flackert, wenn etwas Feindliches in 16 Blöcken ist (Welle 10a) |
 | **Blasse Maske** | Beute des Königs in Gelb, kein Rezept | Immun gegen Entrückung. Nebenhand oder Talisman-Slot (Welle 5d) |
 | **Gelbes Zeichen** | Beute des Königs in Gelb, kein Rezept | Aberrationen und Jenseitige greifen den Träger nicht an, bis er sie angreift. Preis: Entrückung I, solange er es trägt. Nebenhand oder Talisman-Slot (Welle 5d) |
 | **Chorstein** | Beute des Tiefenchors, kein Rezept | Rechtsklick nimmt eine Stufe Entrückung, der Stein ist danach verbraucht (Welle 5b) |
@@ -123,6 +130,9 @@ Kälteschutz, Hitzeschutz und Theriak halten 3 Minuten, mit Redstone 8 Minuten. 
 | Harz + Kolben | Klebriger Kolben |
 | Harz + 4 Fäden | 2 Leinen |
 | Harz | Brennstoff für 6 Gegenstände |
+| Schlackenkruste | Brennstoff für 12 Gegenstände |
+| 2 Kettenglieder | Kette |
+| Rußfell | 2 schwarzer Farbstoff |
 | 4 Bernsteinsplitter | Bernsteinblock (Zierblock, leuchtet schwach), wieder zerlegbar |
 | Bernsteinsplitter | 2 oranger Farbstoff |
 | Prachtfeder | 2 türkiser Farbstoff |

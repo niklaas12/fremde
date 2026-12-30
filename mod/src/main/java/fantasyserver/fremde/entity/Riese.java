@@ -105,7 +105,7 @@ public class Riese extends NeutralesWesen
         if (level() instanceof ServerLevel sl)
         {
             ortGeprueft = 100;
-            unruhig = Unruhe.stufe(sl.getServer(), blockPosition()).ordinal() >= Stufe.UNRUHIG.ordinal();
+            unruhig = Unruhe.stufe(sl, blockPosition()).ordinal() >= Stufe.UNRUHIG.ordinal();
             bewohnt = Ruhe.bewohnt(Zivilisation.grad(sl, blockPosition()));
         }
     }

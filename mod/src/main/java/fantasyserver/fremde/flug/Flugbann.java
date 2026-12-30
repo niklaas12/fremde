@@ -364,7 +364,7 @@ public final class Flugbann
         final String saison = Jahreszeit.aktuell(level);
         final double bremse = Zivilisation.frontBremse(Zivilisation.grad(level, spieler.blockPosition()));
         double groesster = 0;
-        for (final WesenDefinition def : WesenRegister.alle())
+        for (final WesenDefinition def : WesenRegister.alle(fantasyserver.fremde.welt.Welt.OBERWELT))
         {
             if (!himmelsjaeger(def) || !wer.test(def) || !BuiltInRegistries.ENTITY_TYPE.containsKey(def.entity()) || !hochGenug(def, spieler))
             {

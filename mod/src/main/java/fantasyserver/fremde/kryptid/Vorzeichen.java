@@ -175,7 +175,7 @@ public final class Vorzeichen
 
     private static boolean fuerstDroht(final ServerLevel level, final BlockPos pos, final int ring, final String saison)
     {
-        if (ring != Fuersten.RING || Unruhe.stufe(level.getServer(), pos).ordinal() < Stufe.AUFGEWUEHLT.ordinal())
+        if (ring != Fuersten.RING || Unruhe.stufe(level, pos).ordinal() < Stufe.AUFGEWUEHLT.ordinal())
         {
             return false;
         }

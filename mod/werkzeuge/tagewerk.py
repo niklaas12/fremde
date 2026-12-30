@@ -26,6 +26,9 @@ FUTTER = {
     "beeren": ["minecraft:sweet_berry_bush", "minecraft:grass_block", "minecraft:podzol", "minecraft:moss_block", "minecraft:snow_block", "minecraft:mud"],
     "kristall": ["minecraft:amethyst_block", "minecraft:budding_amethyst", "minecraft:calcite", "minecraft:deepslate", "minecraft:tuff", "minecraft:stone"],
     "stein": ["minecraft:moss_block", "minecraft:glow_lichen", "#minecraft:base_stone_overworld", "minecraft:mossy_cobblestone", "minecraft:calcite"],
+    # Netherrack gehoert dazu, sonst faende eine Herde in der Netherwueste nichts
+    "nether": ["minecraft:crimson_nylium", "minecraft:warped_nylium", "minecraft:crimson_roots", "minecraft:warped_roots", "minecraft:nether_sprouts", "minecraft:crimson_fungus",
+               "minecraft:warped_fungus", "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:netherrack"],
 }
 
 # Art: (Futter oder None, uebrige Merkmale)
@@ -33,6 +36,7 @@ FUTTER = {
 # sonnt: liegt morgens in der Sonne · regenscheu: sucht bei Regen ein Dach · steigt_nachts: nachts oben im Wasser, tags in der Tiefe
 # rastet: Flieger, landet zu seiner Ruhezeit und bei Regen · wurzelt: steht in Morgensonne, Regen und Nacht still
 # regenfroh: bleibt im Regen stehen · schattig: sucht am Tag den Schatten
+# schuebe: ruht ohne Tag und Nacht, jede Gegend zu ihrer eigenen Zeit (Nether) · waermt: legt sich dazu an die Lava
 ARTEN = {
     # Hufwild, Mischwesen, Kleinpelze
     "moosbock": ("gras", "nachts trinkt herde"),
@@ -107,6 +111,10 @@ ARTEN = {
     "lichtqualle": (None, "steigt_nachts"),
     "glimmaal": (None, "steigt_nachts"),
     "tiefennautilus": (None, "steigt_nachts"),
+    # Verfluchte im Nether
+    "russbock": ("nether", "schuebe herde"),
+    "kettenhund": (None, "schuebe herde waermt"),
+    "pechkraehe": (None, "schuebe"),
 }
 
 # Ergaenzt die Beute, die schon in den Tags steht (handgepflegt, wird nicht ueberschrieben)
@@ -126,12 +134,16 @@ BEUTE = {
     # Vom Horst aus im Sturzflug (Horst.jagen)
     "sturmschwinge": ["minecraft:sheep", "minecraft:goat", "minecraft:rabbit", "fremde:reifgams", "fremde:moosbock", "fremde:felsenmurmel"],
     "windreisser": ["minecraft:rabbit", "minecraft:chicken", "fremde:distelhase", "fremde:felsenmurmel", "fremde:schneehermelin"],
+    "kettenhund": ["fremde:russbock"],
 }
 MODELL = {"aschkraehen": "aschkraehe"}
 
 # Vorhandene Haltung als Ruhelage uebernehmen
 OHNE_POSE = {"sturmschwinge", "windreisser"}  # jagen im Flug
 VORLAGE = ("misc.sleep", "misc.schlafen")
+# Schleifende Ketten: Haltung beim Fressen und Ruhen
+SCHLEIFT = {"kettenhund": {"misc.fressen": {"kette_l1": (42, 0, -4), "kette_r1": (42, 0, 4), "kette_l2": (-54, 0, 0), "kette_r2": (-54, 0, 0)},
+                           "misc.ruhen": {"kette_l1": (78, 0, -8), "kette_r1": (78, 0, 8), "kette_l2": (-78, 20, 0), "kette_r2": (-78, -20, 0)}}}
 SITZT = {"eiskauz", "nebeleule", "sturmfalke", "staublaeufer", "moorlaeufer", "flugdrache"}
 
 
@@ -218,7 +230,7 @@ def posen(M, m):
     art, futter, liste = arten.get(m.name, (m.name, None, ""))
     liste = liste.split()
     frisst = futter or "trinkt" in liste or art in jaeger() - OHNE_POSE
-    ruht = {"nachts", "tags", "mittags", "sonnt"} & set(liste)
+    ruht = {"nachts", "tags", "mittags", "sonnt", "schuebe"} & set(liste)
     namen = {b["name"]: b for b in m.bones}
     if "rastet" in liste and "beine" in namen:
         # Sitzt am Boden schon in misc.idle
@@ -242,6 +254,9 @@ def posen(M, m):
             m.anims["misc.ruhen"] = m.anims[vor]
         else:
             _ruhen(M, m, L, hals, beine, am_leib, maul)
+    # Was vom Leib auf den Boden haengt, legt sich nach hinten, wenn der Leib sinkt
+    for anim, knochen in SCHLEIFT.get(m.name, {}).items():
+        M.ergaenze(m, anim, {n: {"rotation": M.kf((0, w))} for n, w in knochen.items()})
 
 
 def _kette(hals, summe, kopf):

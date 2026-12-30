@@ -1,6 +1,6 @@
 """Vorschau des Schriftzugs beim Betreten eines Rings (client/RingSchriftzug.java) mit der Schrift aus Minecraft.
 
-  python werkzeuge/schriftzug.py     schreibt bilder/schriftzug.png
+  python werkzeuge/schriftzug.py     schreibt bilder/schriftzug.png (Oberwelt) und bilder/schriftzug_nether.png
 Masse und Farben muessen zu RingSchriftzug.java passen.
 """
 import io
@@ -12,6 +12,8 @@ from PIL import Image, ImageDraw
 import vorschau_bloecke as vb
 
 FARBEN = [(0xF4FFD8, 0x6FB04A), (0xFFF3C4, 0xD9912E), (0xDCFFF6, 0x2FA39A), (0xF1E2FF, 0x8A55D0), (0xFFE0D2, 0xC02A3A)]
+NETHER = [(0xE8E2DE, 0x8A807C), (0xF2DCC4, 0xA8765A), (0xFFE0B0, 0xC8743A), (0xFFD08A, 0xE0561E), (0xFFB090, 0xC41E1E)]
+HINTER_NETHER = [((60, 22, 20), (92, 38, 36))] * 5
 HINTER = [((120, 170, 225), (96, 150, 70)), ((150, 185, 225), (150, 140, 80)), ((120, 150, 170), (50, 85, 60)), ((70, 70, 110), (45, 50, 60)), ((225, 230, 240), (205, 215, 225))]
 B, H, F = 480, 270, 2     # GUI-Punkte und Pixel je Punkt
 rgb = lambda c: (c >> 16 & 255, c >> 8 & 255, c & 255)
@@ -51,11 +53,11 @@ def text(ziel, z, s, x, y, gross, weite, farbe, alpha=255, oben=None, unten=None
     ziel.paste(Image.new("RGB", ziel.size, farbe), (0, 0), ebene.point(lambda v: v * alpha // 255))
 
 
-def bild(z, ring, name, zeile):
-    hell, satt = FARBEN[ring]
-    b = Image.new("RGB", (B * F, H * F), HINTER[ring][0])
+def bild(z, farben, hinter, name, zeile):
+    hell, satt = farben
+    b = Image.new("RGB", (B * F, H * F), hinter[0])
     d = ImageDraw.Draw(b, "RGBA")
-    d.rectangle((0, H * F * 6 // 10, B * F, H * F), fill=HINTER[ring][1])
+    d.rectangle((0, H * F * 6 // 10, B * F, H * F), fill=hinter[1])
     y, m = H // 2, B // 2
     streifen = Image.new("L", b.size)
     ds = ImageDraw.Draw(streifen)
@@ -93,10 +95,11 @@ def main():
     z = schrift()
     with open(os.path.join(vb.ASSETS, "lang", "de_de.json"), encoding="utf-8") as f:
         t = json.load(f)
-    alle = Image.new("RGB", (B * F * 2 + 10, H * F * 3 + 20), (30, 30, 30))
-    for r in range(5):
-        alle.paste(bild(z, r, t[f"ring.fremde.{r}"], t[f"ring.fremde.{r}.zeile"]), (r % 2 * (B * F + 10), r // 2 * (H * F + 10)))
-    alle.save(os.path.join(vb.BILDER, "..", "schriftzug.png"))
+    for welt, farben, hinter, datei in (("", FARBEN, HINTER, "schriftzug.png"), ("nether.", NETHER, HINTER_NETHER, "schriftzug_nether.png")):
+        alle = Image.new("RGB", (B * F * 2 + 10, H * F * 3 + 20), (30, 30, 30))
+        for r in range(5):
+            alle.paste(bild(z, farben[r], hinter[r], t[f"ring.fremde.{welt}{r}"], t[f"ring.fremde.{welt}{r}.zeile"]), (r % 2 * (B * F + 10), r // 2 * (H * F + 10)))
+        alle.save(os.path.join(vb.BILDER, "..", datei))
 
 
 if __name__ == "__main__":

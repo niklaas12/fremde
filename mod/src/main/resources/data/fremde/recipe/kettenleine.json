@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " K ",
+    "KLK",
+    " K "
+  ],
+  "key": {
+    "K": {
+      "item": "fremde:kettenglied"
+    },
+    "L": {
+      "item": "minecraft:lead"
+    }
+  },
+  "result": {
+    "id": "fremde:kettenleine",
+    "count": 1
+  }
+}

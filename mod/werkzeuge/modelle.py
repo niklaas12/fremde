@@ -6436,6 +6436,39 @@ def dornenranke():
     return m
 
 
+def wurzelgriff():
+    """Wurzeln der Klagewurz, die jemanden halten: fuenf graue Straenge, niedriger als die Dornenranke und ohne Dornen."""
+    m = Modell("wurzelgriff", 1.6, 1.6, 503)
+    ranke = {"farbe": "#8a8078", "down": "#6c635c", "verlauf": True}
+    hell = {"farbe": "#a0958a", "down": "#8a8078", "verlauf": True}
+    m.bone("root")
+    m.bone("netz", "root", (0, 0, 0))
+    for i in range(5):
+        n = f"wurzel{i}"
+        a, b = (ranke, hell) if i % 2 else (hell, ranke)
+        m.bone(n, "netz", (0, 0, 0), rotation=(0, i * 72, 0))
+        m.cube(n, (-1.9, 0, -9.4), (3.6, 0.9, 3.2), {"farbe": "#4b3a30", "up": "#584539"})
+        for k, (x, z) in enumerate(((-1.3, -8.9), (-0.9, -8.5), (-1.2, -7.9))):
+            m.cube(n, (x, 0.4 + k * 3, z), (2.4 - k * 0.3, 3.3, 2.4 - k * 0.3), a if k % 2 else b)
+        o = n + "o"
+        m.bone(o, n, (0, 9, -7), rotation=(-34, 0, 14 if i % 2 else -10))
+        for k, d in enumerate((1.6, 1.3, 0.9)):
+            m.cube(o, (-d / 2, 8.6 + k * 2.8, -7.4), (d, 3.1, d), b if k % 2 else a)
+        # Eine Schlinge zum Nachbarn, liegt dicht am Leib
+        m.cube(n, (0.4, 5.6 + i % 3, -6.8), (4.4, 1.2, 1.2), b)
+        m.cube(n, (-4.4, 5.2 + i % 3, -6.8), (4.4, 1.2, 1.2), a)
+    wachsen = {"netz": {"position": kf((0, [0, -9, 0]), (0.2, [0, -2, 0]), (0.35, [0, 0.4, 0]), (0.6, [0, 0, 0]))}}
+    halten = {"netz": {"scale": schwingung(1.5, ([-0.03, 0.01, -0.03], 2, 0), mitte=(1, 1, 1))}}
+    for i in range(5):
+        v = i * 0.02
+        wachsen[f"wurzel{i}"] = {"rotation": kf((0, [40, 0, 0]), (0.22 + v, [22, 0, 0]), (0.36 + v, [-8, 0, 0]), (0.6, [0, 0, 0]))}
+        wachsen[f"wurzel{i}o"] = {"rotation": kf((0, [44, 0, 0]), (0.24 + v, [32, 0, 0]), (0.4 + v, [-14, 0, 0]), (0.6, [0, 0, 0]))}
+        halten[f"wurzel{i}o"] = {"rotation": schwingung(1.5, ([-7, 0, 0], 2, 0.08), ([0, 0, 5], 1, i / 5))}
+    m.anim("misc.wachsen", 0.6, wachsen, loop=False)
+    m.anim("misc.idle", 1.5, halten)
+    return m
+
+
 def glutwurm():
     """Riesiger Wurm, der aufgerichtet aus dem Sand ragt: wachsfarbene Glieder mit gluehenden Ringen, dunkler Kopf mit Zangen."""
     m = Modell("glutwurm", 3.0, 3.8, 503)
@@ -13611,6 +13644,556 @@ def wyrm():
     return m
 
 
+def russbock():
+    """Der Moosbock, wie er im Nether geworden ist: hager, das Fell verklumpt und russschwarz, statt Moos eine Kruste aus Asche, die Hoerner
+    gesprungen (das linke abgebrochen), in den Rissen glimmt es."""
+    m = Modell("russbock", 1.5, 2.0, 1011)
+    glut, hell = "#ff7a2a", "#ffc060"
+    fell = {"farbe": "#38312e", "fell": True, "verlauf": True, "down": "#241f1d"}
+    asche = {"farbe": "#6c6560", "up": "#7c746e", "flecken": ("#8c847c", 0.18), "kante": True}
+
+    def rippen(px, x0, y0, fw, fh):
+        for xx in range(2, fw - 4, 2):
+            for yy in range(2, fh - 1):
+                px[x0 + xx, y0 + yy] = mische(px[x0 + xx, y0 + yy], 0.74)
+
+    def riss(*stellen):
+        return punkte(glut, stellen)
+    horn = {"farbe": "#7a6f62", "up": "#8a7f70", "kante": True}
+    m.bone("root")
+    m.bone("body", "root", (0, 13, 0))
+    # Brust, eingefallener Bauch, Kruppe: der Leib des Moosbocks, aber abgemagert
+    m.cube("body", (-3.6, 10.2, -7), (7.2, 8, 6), fell)
+    m.cube("body", (-2.9, 11.8, -1), (5.8, 6, 5), dict(fell, deko={"east": rippen, "west": rippen}))
+    m.cube("body", (-3.3, 11, 3.6), (6.6, 6.8, 3.6), fell)
+    # Aschekruste auf dem Ruecken, in Schollen gebrochen
+    for x, y, z, b, h, t in ((-3.2, 17.9, -6.4, 6.4, 1.2, 4.4), (-2.6, 17.6, -1.6, 5.2, 1, 3.4), (-2.9, 17.5, 2.6, 5.8, 1, 3.8)):
+        m.cube("body", (x, y, z), (b, h, t), asche)
+    # Zwischen den Schollen glimmt es noch
+    for z in (-1.85, 2.0):
+        m.cube("body", (-2.4, 17.75, z), (4.8, 0.3, 0.5), {"farbe": glut, "glatt": True})
+    # Verklumptes Fell haengt in Straehnen
+    for x in (-3.65, 3.55):
+        fransen(m, "body", x, 11.4, -6.6, 0, 3, "#2c2624", tiefe=5, muster="11010", gespiegelt=x > 0)
+        fransen(m, "body", x * 0.9, 12.4, 3.8, 0, 2.6, "#2c2624", tiefe=3, muster="101", gespiegelt=x > 0)
+    m.bone("tail", "body", (0, 16.4, 7))
+    m.cube("tail", (-0.8, 13.4, 6.9), (1.6, 3.4, 1.4), {"farbe": "#2c2624", "fell": True, "kante": True})
+    m.bone("head", "body", (0, 16.6, -7))
+    m.cube("head", (-1.8, 14.2, -10), (3.6, 6, 4), fell)
+    fransen(m, "head", -1.6, 15.6, -10.1, 3.2, 3.6, "#241f1d", muster="1101")
+    # Schmaler Schaedel, eingefallene Wangen, Augen wie Kohlen
+    gesicht = {"farbe": "#453c38", "north": "#544a44",
+               "deko": {"north": vaugen(glut, "#1a1210", 1, 1, bruecke=0.9, aussen_hell=False), "east": punkte(glut, [(2, 1)]), "west": punkte(glut, [(3, 1)])}}
+    m.cube("head", (-2.7, 19, -13), (5.4, 4.6, 6), gesicht)
+    m.cube("head", (-1.7, 18.8, -16.2), (3.4, 2.8, 3.4), {"farbe": "#3a322f", "deko": {"north": schnauze("#171311", nuestern=True)}})
+    m.bone("kiefer", "head", (0, 19, -13))
+    m.cube("kiefer", (-1.4, 18, -15.6), (2.8, 1, 3.2), {"farbe": "#2c2624"})
+    fransen(m, "kiefer", -0.9, 18.1, -15, 1.8, 3.4, "#6c6560", muster="110")
+    for n, x, s in (("ear_l", -4.6, -1), ("ear_r", 2.6, 1)):
+        m.bone(n, "head", (2.6 * s, 22, -9.4), rotation=(0, 0, -18 * s))
+        m.cube(n, (x, 21.4, -10), (2, 1.2, 1), {"farbe": "#2c2624", "north": "#5a443c"})
+    # Rechtes Horn ganz, mit gluehenden Rissen. Links ist es abgebrochen, der Bruch glimmt
+    for i, (x, y, z, b, h, t) in enumerate(((1, 23.4, -11.8, 2.4, 2, 3), (2.8, 23, -11, 2.2, 2.8, 4), (3.5, 20.4, -8.6, 1.8, 4, 2.2), (4, 19.4, -10.8, 1.5, 1.8, 3), (4.6, 20, -12, 1.1, 1.7, 1.5))):
+        m.cube("head", (x, y, z), (b, h, t), dict(horn, deko={"up": riss((1, 1)), "east": riss((1, 0), (1, 1), (2, 1)), "north": riss((1, 1))} if i in (1, 2) else {}))
+        if i < 2:
+            m.cube("head", (-x - b, y, z), (b, h, t), dict(horn, deko={"up": riss((0, 1), (1, 2)), "west": riss((1, 1), (2, 0))} if i else {}))
+    m.cube("head", (-4.7, 23.4, -7.3), (1.6, 1.8, 0.7), {"farbe": glut, "south": hell, "glatt": True})
+    m.cube("head", (-1, 23.4, -12), (2, 1, 3), asche)
+    # Lange duerre Laeufe mit dicken Gelenken
+    for n, x, z in (("leg_fl", -3.6, -6), ("leg_fr", 1.2, -6), ("leg_bl", -3.4, 3.8), ("leg_br", 1, 3.8)):
+        m.bone(n, "root", (x + 1.2, 11, z + 1.2))
+        m.cube(n, (x, 6, z), (2.4, 5.4, 2.6), {"farbe": "#332c29", "fell": True})
+        m.cube(n, (x + 0.2, 1.4, z + 0.3), (2, 4.4, 2), {"farbe": "#292321"})
+        m.cube(n, (x + 0.05, 5, z + 0.1), (2.3, 1.6, 2.3), {"farbe": "#453c38"})
+        m.cube(n, (x, 0, z + 0.1), (2.4, 1.6, 2.4), {"farbe": "#171311", "kante": True})
+    # Ruhe: laesst den Kopf haengen, hustet kurz Russ, horcht auf und schaut sich um
+    m.anim("misc.idle", 6.0, {"body": atmen(6.0, 0.3, 4),
+                              "head": {"rotation": kf((0, [10, 0, 0]), (1.6, [14, 0, 0]), (1.8, [20, 0, 0]), (1.95, [12, 0, 0]), (2.1, [21, 0, 0]), (2.3, [12, 0, 0]),
+                                                      (3.0, [-4, 16, 2]), (4.0, [-4, 16, 2]), (4.7, [0, -12, 0]), (5.3, [0, -12, 0]), (6.0, [10, 0, 0]))},
+                              "kiefer": schnappen(6.0, 1.7, 2.0, auf=16, dauer=0.2),
+                              "ear_l": {"rotation": zucken(6.0, (0.7, 3.2, 4.1), (0, 0, 24))}, "ear_r": {"rotation": zucken(6.0, (1.1, 3.0, 5.0), (0, 0, -24))},
+                              "tail": {"rotation": zucken(6.0, (0.5, 2.6, 4.4), (0, 0, 26))}})
+    m.anim("move.walk", 0.9, gang4(0.9, 36, heben=1.2, tief=0.5, rollen=2, nick=6, gier=3))
+    ergaenze(m, "move.walk", {"tail": {"rotation": schwingung(0.9, ([6, 0, 0], 2, 0.3), ([0, 0, 8], 1, 0.2))}})
+    L = 0.6
+    m.anim("move.run", L, {"leg_fl": schreiten(50, L, heben=2.0), "leg_fr": {"rotation": schwingung(L, ([50, 0, 0], 1, 0.92)), "position": schwingung(L, ([0, 1, 0], 1, 0.67), mitte=(0, 1, 0))},
+                           "leg_bl": schreiten(50, L, True, 2.0), "leg_br": {"rotation": schwingung(L, ([50, 0, 0], 1, 0.42)), "position": schwingung(L, ([0, 1, 0], 1, 0.17), mitte=(0, 1, 0))},
+                           "body": {"rotation": schwingung(L, ([7, 0, 0], 1, 0.2)), "position": schwingung(L, ([0, 1.2, 0], 1, 0.0), mitte=(0, 0.6, 0))},
+                           "head": {"rotation": schwingung(L, ([-9, 0, 0], 1, 0.28), mitte=(8, 0, 0))},
+                           "ear_l": {"rotation": schwingung(L, ([0, 14, 0], 1, 0.3), mitte=(0, 30, 0))}, "ear_r": {"rotation": schwingung(L, ([0, -14, 0], 1, 0.3), mitte=(0, -30, 0))},
+                           "tail": {"rotation": kf((0, [40, 0, 0]))}})
+    # Schreck: steift die Beine, schuettelt sich vom Kopf bis zum Schwanz, der Russ fliegt
+    S = 0.9
+    z = lambda w, v: kf((0, [0, 0, 0]), *((round(0.1 + 0.1 * i + v, 2), [0, 0, w * (1 if i % 2 else -1) * (1 if i < 5 else 0.5)]) for i in range(7)), (S, [0, 0, 0]))
+    m.anim("misc.schuetteln", S, {"body": {"rotation": z(9, 0.04), "position": kf((0, [0, 0, 0]), (0.12, [0, -1, 0]), (0.7, [0, -0.8, 0]), (S, [0, 0, 0]))},
+                                  "head": {"rotation": z(24, 0), "position": kf((0, [0, 0, 0]), (0.12, [0, -1.2, 0]), (0.7, [0, -1, 0]), (S, [0, 0, 0]))},
+                                  "ear_l": {"rotation": z(40, 0.03)}, "ear_r": {"rotation": z(40, 0.03)}, "tail": {"rotation": z(35, 0.07)},
+                                  "leg_fl": {"rotation": kf((0, [0, 0, 0]), (0.12, [0, 0, -7]), (0.7, [0, 0, -7]), (S, [0, 0, 0]))}, "leg_fr": {"rotation": kf((0, [0, 0, 0]), (0.12, [0, 0, 7]), (0.7, [0, 0, 7]), (S, [0, 0, 0]))},
+                                  "leg_bl": {"rotation": kf((0, [0, 0, 0]), (0.12, [0, 0, -7]), (0.7, [0, 0, -7]), (S, [0, 0, 0]))}, "leg_br": {"rotation": kf((0, [0, 0, 0]), (0.12, [0, 0, 7]), (0.7, [0, 0, 7]), (S, [0, 0, 0]))}}, loop=False)
+    return m
+
+
+def kettenhund():
+    """Was aus dem Frostwolf geworden ist: groesser, das Fell versengt und in Flecken ausgefallen, um Hals und Brust gluehende Ketten. Zwei
+    abgerissene Enden schleifen neben ihm ueber den Boden."""
+    m = Modell("kettenhund", 1.4, 1.5, 1012)
+    glut, hell, eisen = "#ff7a2a", "#ffc060", "#5c5654"
+    fell = {"farbe": "#4a3c36", "fell": True, "verlauf": True, "down": "#30262a"}
+    dunkel = {"farbe": "#332a27", "fell": True, "kante": True}
+
+    def kahl(*stellen):
+        """Versengte Haut, wo das Fell fehlt."""
+        c = hexf("#7e5244")
+
+        def f(px, x0, y0, fw, fh):
+            for x, y, b, h in stellen:
+                for xx in range(x, min(fw, x + b)):
+                    for yy in range(y, min(fh, y + h)):
+                        px[x0 + xx, y0 + yy] = c
+        return f
+
+    def glied(bone, x, y, z, laengs, heiss=False, quer=False):
+        """Ein Kettenglied: abwechselnd flach und hochkant. laengs: Achse der Kette."""
+        s = {"farbe": glut if heiss else eisen, "up": hell if heiss else "#77706c", "glatt": True}
+        b = {"x": (1.9, 1.5, 0.6), "y": (1.5, 1.9, 0.6), "z": (1.5, 0.6, 1.9)}[laengs]
+        if quer:
+            b = {"x": (1.9, 0.6, 1.5), "y": (0.6, 1.9, 1.5), "z": (0.6, 1.5, 1.9)}[laengs]
+        m.cube(bone, tuple(round(v - g / 2, 2) for v, g in zip((x, y, z), b)), b, s)
+    m.bone("root")
+    m.bone("body", "root", (0, 11, 0))
+    # Tiefe Brust, hohe Schultern, schmale Lenden: schwerer als ein Wolf
+    m.cube("body", (-2.9, 8.8, -1.6), (5.8, 5, 8), dict(fell, deko={"east": kahl((1, 1, 3, 2)), "west": kahl((3, 2, 3, 2))}))
+    m.cube("body", (-3.7, 7.6, -7.4), (7.4, 7.6, 6.4), dict(fell, deko={"west": kahl((1, 4, 2, 2))}))
+    m.cube("body", (-3.3, 8.2, 3.2), (6.6, 5.4, 4), fell)
+    # Gestraeubter Kamm, verkohlt
+    for i, (z, h, w) in enumerate(((-7, 2.4, 20), (-5, 2.8, 26), (-3, 2.4, 30), (-0.8, 1.8, 32), (1.6, 1.4, 34))):
+        m.bone(f"kamm{i}", "body", (0, 14.6 if i < 3 else 13.4, z + 0.8), rotation=(-w, 0, 0))
+        m.cube(f"kamm{i}", (-1.2, 14.4 if i < 3 else 13.2, z), (2.4, h, 1.6), dict(dunkel, up="#1e1817"))
+    m.bone("head", "body", (0, 13.4, -7))
+    gesicht = {"farbe": "#44362f", "north": "#4e4038", "deko": {"north": kombi(vaugen(glut, hell, 1, 2, bruecke=0.86, lid=0.6), unterkante(0.8)), "east": kahl((2, 3, 2, 2))}}
+    m.cube("head", (-3.2, 11, -12.6), (6.4, 6, 5.6), gesicht)
+    m.cube("head", (-3.6, 10.4, -9.6), (7.2, 5.6, 2.4), dunkel)
+    # Breiter Fang, die Lefzen hochgezogen
+    m.cube("head", (-1.8, 12, -16.4), (3.6, 2.2, 4), {"farbe": "#2e2523", "up": "#3a2f2b"})
+    m.cube("head", (-0.9, 13.4, -16.8), (1.8, 1, 0.8), {"farbe": "#120e0d", "glatt": True})
+    for x, z, h in ((-1.75, -16.2, 1.3), (1.05, -16.2, 1.3), (-1.75, -14.4, 0.8), (1.05, -14.4, 0.8)):
+        m.cube("head", (x, 12.1 - h, z), (0.7, h, 0.7), {"farbe": "#e6d8c0", "glatt": True})
+    m.bone("kiefer", "head", (0, 11.8, -12))
+    m.cube("kiefer", (-1.5, 10.6, -15.8), (3, 1.1, 4), {"farbe": "#2a211f", "up": "#a04030"})
+    for x in (-1.4, 0.8):
+        m.cube("kiefer", (x, 11.6, -15.6), (0.6, 0.7, 0.6), {"farbe": "#e6d8c0", "glatt": True})
+    # Ohren angelegt, das rechte eingerissen
+    for n, x, s in (("ear_l", -3, -1), ("ear_r", 1, 1)):
+        m.bone(n, "head", (x + 1, 16.6, -9), rotation=(-22, 0, -14 * s))
+        m.cube(n, (x, 16.4, -9.6), (2, 1.8, 1.1), {"farbe": "#332a27", "north": "#6a4438"})
+        m.cube(n, (x + (0.35 if s < 0 else 0), 18, -9.5), (1.3 if s < 0 else 0.8, 1.6 if s < 0 else 0.9, 0.9), {"farbe": "#1e1817", "north": "#4a3029"})
+    m.bone("tail", "body", (0, 13, 7), rotation=(-38, 0, 0))
+    m.cube("tail", (-0.9, 11.9, 7), (1.8, 1.8, 3.4), {"farbe": "#4a3c36", "fell": True})
+    m.bone("tail2", "tail", (0, 12.8, 10.2), rotation=(10, 0, 0))
+    m.cube("tail2", (-0.7, 12.1, 10.2), (1.4, 1.4, 3.6), {"farbe": "#332a27", "fell": True, "kante": True})
+    m.cube("tail2", (-0.5, 12.3, 13.6), (1, 1, 1), {"farbe": "#1e1817"})
+    # Halseisen und Brustkette, von innen gluehend
+    m.cube("body", (-4, 13, -8), (8, 1.9, 1.9), {"farbe": eisen, "up": "#77706c", "kante": True})
+    for x in (-4, 2.6):
+        m.cube("body", (x, 8.2, -8), (1.4, 5, 1.9), {"farbe": eisen, "kante": True})
+    m.cube("body", (-1, 11.2, -8.7), (2, 2.2, 0.9), {"farbe": glut, "up": hell, "glatt": True})
+    for i in range(5):
+        y = 14.6 - 1.55 * i
+        for x in (-4, 4):
+            glied("body", x, y, -2.4 + 0.5 * i, "y", heiss=i in (1, 3), quer=i % 2 == 0)
+    for i in range(5):
+        glied("body", -3 + 1.5 * i, 15.4, -2.4, "x", heiss=i == 2, quer=i % 2 == 0)
+    # Zwei abgerissene Enden: haengen vom Hals herab und schleifen neben ihm her
+    for n, x, laenge in (("l", -4.7, 5), ("r", 4.7, 3)):
+        m.bone(f"kette_{n}1", "body", (x, 9.4, -7))
+        for i in range(5):
+            glied(f"kette_{n}1", x, 8.6 - 1.55 * i, -7, "y", heiss=i == 1, quer=i % 2 == 0)
+        m.bone(f"kette_{n}2", f"kette_{n}1", (x, 1, -7))
+        for i in range(laenge):
+            glied(f"kette_{n}2", x, 0.8, -5.9 + 1.55 * i, "z", heiss=i == 2, quer=i % 2 == 0)
+    for n, x, z in (("leg_fl", -3.6, -6.4), ("leg_fr", 1.2, -6.4), ("leg_bl", -3.4, 3.8), ("leg_br", 1, 3.8)):
+        m.bone(n, "root", (x + 1.2, 8.4, z + 1.2))
+        hinten = z > 0
+        m.cube(n, (x + 0.1, 0.6, z), (2.2, 8, 2.2), {"farbe": "#3a2f2b", "kante": True})
+        m.cube(n, (x - 0.25, 5 if hinten else 5.8, z - 0.4), (2.8, 4.4 if hinten else 3.6, 3.6 if hinten else 3), {"farbe": "#4a3c36", "fell": True, "kante": True})
+        m.cube(n, (x, 0.9, z - 0.1), (2.4, 2, 2.4), {"farbe": "#231c1a"})
+        tatze(m, n, x, z, 2.4, 2.3, "#231c1a", 1.3, 0.9, "#8a7c70")
+    schleifen = lambda L, n, w=5: {"kette_l1": {"rotation": schwingung(L, ([w, 0, 0], n, 0.2), ([0, 0, w * 0.4], n, 0.45))}, "kette_l2": {"rotation": schwingung(L, ([-w, w, 0], n, 0.25))},
+                                   "kette_r1": {"rotation": schwingung(L, ([w, 0, 0], n, 0.65), ([0, 0, w * 0.4], n, 0.9))}, "kette_r2": {"rotation": schwingung(L, ([-w, -w, 0], n, 0.7))}}
+    kamm = lambda L, n, w: {f"kamm{i}": {"rotation": schwingung(L, ([w, 0, 0], n, 0.15 * i))} for i in range(5)}
+    # Steht nie ganz still: hebt den Kopf, wittert, laesst ihn sinken und knurrt
+    m.anim("misc.idle", 5.0, {"body": dict(atmen(5.0, 0.3, 3)),
+                              "head": {"rotation": kf((0, [6, 0, 0]), (0.9, [-10, 14, 0]), (1.1, [-13, 14, 0]), (1.3, [-10, 14, 0]), (1.5, [-13, 14, 0]), (2.1, [-6, -16, 0]), (2.9, [-6, -16, 0]),
+                                                      (3.5, [16, 0, 0]), (4.4, [18, 0, 3]), (5.0, [6, 0, 0]))},
+                              "kiefer": {"rotation": kf((0, [4, 0, 0]), (3.4, [4, 0, 0]), (3.7, [12, 0, 0]), (4.4, [12, 0, 0]), (4.6, [4, 0, 0]), (5.0, [4, 0, 0]))},
+                              "ear_l": {"rotation": zucken(5.0, (0.8, 2.6), (0, 22, 8))}, "ear_r": {"rotation": zucken(5.0, (1.6, 3.9), (0, -22, -8))},
+                              "tail": {"rotation": schwingung(5.0, ([0, 8, 0], 2, 0), ([3, 0, 0], 1, 0.2))}, "tail2": {"rotation": schwingung(5.0, ([0, 12, 0], 2, 0.2))},
+                              **schleifen(5.0, 2, 1.5), **kamm(5.0, 3, 3)})
+    # Schleicht geduckt, den Kopf unter der Schulterlinie
+    m.anim("move.walk", 0.8, gang4(0.8, 32, heben=1.1, tief=0.5, rollen=2.5, nick=2.5, gier=4, schwanz=8))
+    ergaenze(m, "move.walk", {"head": {"rotation": schwingung(0.8, ([2.5, 0, 0], 2, 0.45), ([0, 4, 0], 1, 0.6), mitte=(16, 0, 0)), "position": kf((0, [0, -1.6, -0.6]))},
+                              "tail2": {"rotation": schwingung(0.8, ([0, 12, 0], 1, 0.5))}, "ear_l": {"rotation": kf((0, [-8, 0, 0]))}, "ear_r": {"rotation": kf((0, [-8, 0, 0]))},
+                              **schleifen(0.8, 1, 9), **kamm(0.8, 2, 4)})
+    L = 0.5
+    m.anim("move.run", L, {"leg_fl": {"rotation": schwingung(L, ([54, 0, 0], 1, 0.0)), "position": schwingung(L, ([0, 1, 0], 1, 0.75), mitte=(0, 1, 0))},
+                           "leg_fr": {"rotation": schwingung(L, ([54, 0, 0], 1, 0.9)), "position": schwingung(L, ([0, 1, 0], 1, 0.65), mitte=(0, 1, 0))},
+                           "leg_bl": {"rotation": schwingung(L, ([54, 0, 0], 1, 0.5)), "position": schwingung(L, ([0, 1, 0], 1, 0.25), mitte=(0, 1, 0))},
+                           "leg_br": {"rotation": schwingung(L, ([54, 0, 0], 1, 0.4)), "position": schwingung(L, ([0, 1, 0], 1, 0.15), mitte=(0, 1, 0))},
+                           "body": {"rotation": schwingung(L, ([8, 0, 0], 1, 0.2)), "position": schwingung(L, ([0, 1.3, 0], 1, 0), mitte=(0, 0.6, 0))},
+                           "head": {"rotation": schwingung(L, ([-9, 0, 0], 1, 0.28), mitte=(4, 0, 0))}, "kiefer": {"rotation": schwingung(L, ([5, 0, 0], 1, 0.4), mitte=(16, 0, 0))},
+                           "ear_l": {"rotation": kf((0, [-26, 0, 0]))}, "ear_r": {"rotation": kf((0, [-26, 0, 0]))},
+                           "tail": {"rotation": schwingung(L, ([8, 0, 0], 1, 0.4), mitte=(30, 0, 0))}, "tail2": {"rotation": schwingung(L, ([10, 0, 0], 1, 0.55))},
+                           "kette_l1": {"rotation": schwingung(L, ([10, 0, 5], 1, 0.3), mitte=(46, 0, -8))}, "kette_l2": {"rotation": schwingung(L, ([16, 10, 0], 1, 0.5), mitte=(-28, 0, 0))},
+                           "kette_r1": {"rotation": schwingung(L, ([10, 0, 5], 1, 0.7), mitte=(46, 0, 8))}, "kette_r2": {"rotation": schwingung(L, ([16, 10, 0], 1, 0.9), mitte=(-28, 0, 0))}, **kamm(L, 1, 6)})
+    m.anim("attack.bite", 0.4, biss4(0.4, 22, 18, 1.8), loop=False)
+    an = {"rotation": kf((0, [0, 0, 0]), (0.12, [-24, 0, 0]), (0.28, [-20, 0, 0]), (0.4, [0, 0, 0]))}
+    ergaenze(m, "attack.bite", {"kiefer": {"rotation": kf((0, [0, 0, 0]), (0.12, [38, 0, 0]), (0.2, [40, 0, 0]), (0.235, [0, 0, 0]), (0.4, [0, 0, 0]))}, "ear_l": an, "ear_r": an,
+                                "kette_l1": {"rotation": kf((0, [0, 0, 0]), (0.12, [18, 0, 0]), (0.26, [-38, 0, 0]), (0.4, [0, 0, 0]))}, "kette_r1": {"rotation": kf((0, [0, 0, 0]), (0.14, [18, 0, 0]), (0.28, [-38, 0, 0]), (0.4, [0, 0, 0]))},
+                                **{n: {"rotation": kf((0, [0, 0, 0]), (0.12, [-18, 0, 0]), (0.27, [18, 0, 0]), (0.4, [0, 0, 0]))} for n in ("kette_l2", "kette_r2")}})
+    # Kettenzug: 0,6 Sekunden lang holt er aus, die linke Kette kreist ueber dem Kopf. Dann schnellt sie vor, er stemmt sich ein und reisst zurueck
+    K = 1.4
+    breit = lambda s, v: {"rotation": kf((0, [0, 0, 0]), (0.2, [v, 0, 6 * s]), (0.9, [v, 0, 6 * s]), (1.15, [v * 1.6, 0, 6 * s]), (K, [0, 0, 0]))}
+    m.anim("attack.kette", K, {"body": {"rotation": kf((0, [0, 0, 0]), (0.25, [-8, 0, 5]), (0.55, [-10, 0, -5]), (0.7, [8, 0, 0]), (0.9, [6, 0, 0]), (1.1, [-9, 0, 0]), (K, [0, 0, 0])),
+                                        "position": kf((0, [0, 0, 0]), (0.25, [0, -1, 0.8]), (0.6, [0, -1.2, 1.2]), (0.7, [0, -0.8, -1.4]), (0.9, [0, -1, -1]), (1.1, [0, -1.6, 2.4]), (K, [0, 0, 0]))},
+                               "head": {"rotation": kf((0, [0, 0, 0]), (0.25, [-16, 14, 0]), (0.55, [-20, -14, 0]), (0.7, [16, 0, 0]), (0.9, [10, 0, 0]), (1.1, [-18, 0, 0]), (K, [0, 0, 0]))},
+                               "kiefer": {"rotation": kf((0, [0, 0, 0]), (0.5, [8, 0, 0]), (0.7, [30, 0, 0]), (0.9, [6, 0, 0]), (K, [0, 0, 0]))},
+                               "kette_l1": {"rotation": kf((0, [0, 0, 0]), (0.2, [40, 0, -70]), (0.35, [-60, 0, -120]), (0.5, [-150, 0, -90]), (0.6, [-190, 0, -60]), (0.7, [-96, 0, -6]), (0.95, [-94, 0, -4]), (1.1, [-70, 0, -4]), (K, [0, 0, 0]))},
+                               "kette_l2": {"rotation": kf((0, [0, 0, 0]), (0.2, [40, 0, 0]), (0.6, [60, 0, 0]), (0.7, [92, 0, 0]), (0.95, [92, 0, 0]), (1.1, [60, 0, 0]), (K, [0, 0, 0]))},
+                               "kette_r1": {"rotation": kf((0, [0, 0, 0]), (0.3, [10, 0, 0]), (0.7, [-14, 0, 0]), (1.1, [12, 0, 0]), (K, [0, 0, 0]))},
+                               "leg_fl": breit(-1, -16), "leg_fr": breit(1, -16), "leg_bl": breit(-1, 12), "leg_br": breit(1, 12),
+                               "ear_l": {"rotation": kf((0, [0, 0, 0]), (0.2, [-24, 0, 0]), (1.1, [-24, 0, 0]), (K, [0, 0, 0]))}, "ear_r": {"rotation": kf((0, [0, 0, 0]), (0.2, [-24, 0, 0]), (1.1, [-24, 0, 0]), (K, [0, 0, 0]))}}, loop=False)
+    return m
+
+
+def schlackenkroete():
+    """Die Nebelkroete im Nether: breit und flach, der Leib glueht unter drei Schichten erkalteter Schlacke. Mit geschlossenen Augen sieht
+    sie aus wie ein Haufen Magma. Die Schichten kruste1 bis kruste3 fallen im Kampf ab, die Zunge steckt im Maul."""
+    m = Modell("schlackenkroete", 1.6, 1.1, 1013)
+    glut, hell = "#ff7a2a", "#ffc060"
+
+    def adern(*zuege):
+        """Gluehende Risse als Linien aus einzelnen Pixeln."""
+        return punkte(glut, [p for z in zuege for p in z])
+    leib = {"farbe": "#3a302c", "flecken": ("#2e2623", 0.2), "kante": True, "down": "#241d1b",
+            "up": "#4a2a1c", "deko": {"up": adern(((2, 1), (3, 2), (3, 3), (4, 4), (5, 4), (6, 5), (6, 6)), ((12, 1), (11, 2), (11, 3), (10, 4), (9, 4), (8, 5)), ((4, 9), (5, 8), (6, 8), (7, 7), (8, 7), (9, 8), (10, 9), (11, 9))),
+                                      "east": adern(((2, 1), (3, 2), (4, 2), (5, 3)), ((8, 2), (9, 3), (9, 4))), "west": adern(((3, 2), (4, 3), (4, 4)), ((8, 1), (9, 2), (10, 2)))}}
+    schlacke = {"farbe": "#544a46", "up": "#665b55", "flecken": ("#463d3a", 0.16), "kante": True}
+    m.bone("root")
+    m.bone("body", "root", (0, 4, 0))
+    m.cube("body", (-7.5, 1.6, -4), (15, 6, 12), leib)
+    m.cube("body", (-6, 2, 7.4), (12, 4.4, 1.8), {"farbe": "#332a27", "kante": True})
+    m.bone("head", "body", (0, 4.6, -4))
+
+    def maul(px, x0, y0, fw, fh):
+        for xx in range(1, fw - 1):
+            px[x0 + xx, y0 + fh - 2] = hexf("#120d0c")
+        for xx in (3, 4, 8):
+            px[x0 + xx, y0 + fh - 2] = hexf(glut)
+    m.cube("head", (-6.2, 1.8, -10), (12.4, 4.6, 6.4), {"farbe": "#3f3531", "kante": True, "down": "#2a2220", "deko": {"north": maul}})
+    # Glubschaugen, gluehend mit schmalem Schlitz. Der Knochen verschwindet, wenn sie sie schliesst
+    m.bone("augen", "head", (0, 6, -7.4))
+    for x in (-5.6, 2.8):
+        m.cube("augen", (x, 5.6, -8.8), (2.8, 2.4, 2.8), {"farbe": hell, "glatt": True, "up": "#4a3f3a"})
+        m.cube("augen", (x + 1.1, 5.8, -9), (0.6, 1.9, 0.5), {"farbe": "#140c08", "glatt": True})
+        m.cube("augen", (x - 0.2, 7.5, -9.1), (3.2, 0.9, 3.2), {"farbe": "#4a3f3a", "kante": True})
+    # Lider darunter: geschlossen sind es zwei Buckel
+    for x in (-5.4, 3):
+        m.cube("head", (x, 5.6, -8.6), (2.4, 1.6, 2.4), {"farbe": "#463b37", "kante": True})
+    m.bone("throat", "head", (0, 2.6, -7.4))
+    m.cube("throat", (-3.4, 1, -9), (6.8, 1.8, 4.6), {"farbe": "#5a3626", "kante": True, "deko": {"north": punkte(glut, [(2, 0), (4, 1)])}})
+    m.bone("zunge", "head", (0, 3.4, -4.6))
+    m.cube("zunge", (-1, 3, -9.4), (2, 0.9, 4.8), {"farbe": "#c84a2a", "up": "#e0603a"})
+    # Drei Schichten Schlacke, jede ein paar Schollen, die ueber dem gluehenden Leib liegen
+    m.bone("kruste1", "body", (0, 7.6, 3))
+    for x, y, z, b, h, t in ((-6.6, 7, 0.4, 6, 1.8, 5.4), (0.2, 7.2, 1.6, 6.2, 1.5, 5), (-3.6, 8.2, 3, 5.4, 1.4, 3.6)):
+        m.cube("kruste1", (x, y, z), (b, h, t), schlacke)
+    m.bone("kruste2", "body", (0, 7.4, -1))
+    for x, y, z, b, h, t in ((-7, 6.9, -4.3, 6.2, 1.5, 4), (0.6, 7, -4.2, 6.2, 1.7, 5), (-2, 8, -3.2, 4, 1.2, 3.6)):
+        m.cube("kruste2", (x, y, z), (b, h, t), schlacke)
+    m.bone("kruste3", "body", (0, 5, 2))
+    for x in (-8.4, 6.6):
+        m.cube("kruste3", (x, 3, -2.6), (1.8, 4, 4.4), schlacke)
+        m.cube("kruste3", (x + (0.2 if x < 0 else -0.2), 2.6, 2.6), (1.8, 3.6, 4.6), schlacke)
+    for n, x, z, gr in (("leg_fl", -8, -6.4, (3.4, 3, 3.4)), ("leg_fr", 4.6, -6.4, (3.4, 3, 3.4)), ("leg_bl", -8.8, 3, (4.4, 3.2, 5.4)), ("leg_br", 4.4, 3, (4.4, 3.2, 5.4))):
+        m.bone(n, "root", (x + gr[0] / 2, 3, z + gr[2] / 2))
+        m.cube(n, (x, 0, z), gr, {"farbe": "#332a27", "kante": True, "deko": {"up": punkte(glut, [(1, 1), (2, 2)])}})
+        for i in range(3):
+            m.cube(n, (round(x + 0.2 + i * (gr[0] - 1) / 2, 2), 0, z - 0.8), (0.7, 0.7, 1), {"farbe": "#1a1413", "glatt": True})
+    beben = {"kruste1": {"position": schwingung(6.0, ([0, 0.25, 0], 2, 0.05), mitte=(0, 0.2, 0))}, "kruste2": {"position": schwingung(6.0, ([0, 0.25, 0], 2, 0.0), mitte=(0, 0.2, 0))},
+             "kruste3": {"scale": schwingung(6.0, ([0.03, 0, 0], 2, 0.0), mitte=(1.03, 1, 1))}}
+    # Hockt stundenlang: Der Leib hebt und senkt sich langsam, die Schollen gehen mit
+    m.anim("misc.idle", 6.0, {"body": {"scale": schwingung(6.0, ([0.02, 0.05, 0.02], 2, 0), mitte=(1.02, 1.04, 1.02))}, "throat": {"scale": schwingung(6.0, ([0.12, 0.2, 0.12], 2, 0.1), mitte=(1.1, 1.15, 1.1))},
+                              "head": umschauen(6.0, 7, -2), **beben})
+    hoch = ((0, 0), (0.15, 0), (0.4, 1.8), (0.6, 0), (1.0, 0))
+    bein_ = lambda a, b: {"rotation": kf((0, [0, 0, 0]), (0.15, [0, 0, 0]), (0.32, [a, 0, 0]), (0.5, [b, 0, 0]), (0.62, [0, 0, 0]), (1.0, [0, 0, 0])), "position": kf(*[(t, [0, y, 0]) for t, y in hoch])}
+    # Schwerer, niedriger Satz, danach sackt sie zusammen
+    m.anim("move.walk", 1.0, {"body": {"position": kf((0, [0, 0, 0]), (0.15, [0, -0.7, 0]), (0.4, [0, 1.8, 0]), (0.6, [0, -0.9, 0]), (0.75, [0, 0, 0]), (1.0, [0, 0, 0])), "rotation": kf((0, [0, 0, 0]), (0.15, [-3, 0, 0]), (0.34, [-9, 0, 0]), (0.56, [5, 0, 0]), (0.72, [0, 0, 0]), (1.0, [0, 0, 0]))},
+                              "head": {"rotation": kf((0, [0, 0, 0]), (0.34, [6, 0, 0]), (0.56, [-6, 0, 0]), (0.72, [2, 0, 0]), (1.0, [0, 0, 0]))}, "throat": {"scale": kf((0, [1, 1, 1]), (0.58, [1, 1, 1]), (0.68, [1.2, 1.4, 1.2]), (1.0, [1, 1, 1]))},
+                              "leg_fl": bein_(22, -28), "leg_fr": bein_(22, -28), "leg_bl": bein_(46, 14), "leg_br": bein_(46, 14)})
+    # Satz nach vorn: duckt sich tief, reisst das Maul auf und wirft sich mit dem ganzen Gewicht
+    m.anim("attack.satz", 0.8, {"body": {"position": kf((0, [0, 0, 0]), (0.3, [0, -1.2, 1.6]), (0.42, [0, 2.6, -2.4]), (0.56, [0, -1, -1]), (0.8, [0, 0, 0])), "rotation": kf((0, [0, 0, 0]), (0.3, [6, 0, 0]), (0.42, [-16, 0, 0]), (0.56, [8, 0, 0]), (0.8, [0, 0, 0])),
+                                         "scale": kf((0, [1, 1, 1]), (0.3, [1.08, 0.86, 1.06]), (0.42, [0.96, 1.08, 1]), (0.56, [1.1, 0.84, 1.06]), (0.8, [1, 1, 1]))},
+                                "head": {"rotation": kf((0, [0, 0, 0]), (0.3, [-8, 0, 0]), (0.42, [-22, 0, 0]), (0.56, [12, 0, 0]), (0.8, [0, 0, 0]))},
+                                "leg_bl": {"rotation": kf((0, [0, 0, 0]), (0.3, [0, 0, 0]), (0.42, [58, 0, 0]), (0.56, [0, 0, 0]), (0.8, [0, 0, 0]))}, "leg_br": {"rotation": kf((0, [0, 0, 0]), (0.3, [0, 0, 0]), (0.42, [58, 0, 0]), (0.56, [0, 0, 0]), (0.8, [0, 0, 0]))},
+                                "leg_fl": {"rotation": kf((0, [0, 0, 0]), (0.3, [0, 0, 0]), (0.42, [-50, 0, 0]), (0.56, [0, 0, 0]), (0.8, [0, 0, 0]))}, "leg_fr": {"rotation": kf((0, [0, 0, 0]), (0.3, [0, 0, 0]), (0.42, [-50, 0, 0]), (0.56, [0, 0, 0]), (0.8, [0, 0, 0]))}}, loop=False)
+    # Zunge: schnellt drei Bloecke weit vor und ist schon wieder drin
+    m.anim("attack.zunge", 0.6, {"zunge": {"scale": kf((0, [1, 1, 1]), (0.12, [1, 1, 1]), (0.2, [0.9, 0.9, 10]), (0.28, [1, 1, 10]), (0.4, [1, 1, 1]), (0.6, [1, 1, 1])), "rotation": kf((0, [0, 0, 0]), (0.12, [-14, 0, 0]), (0.28, [-14, 0, 0]), (0.4, [0, 0, 0]), (0.6, [0, 0, 0]))},
+                                 "head": {"rotation": kf((0, [0, 0, 0]), (0.12, [6, 0, 0]), (0.2, [-10, 0, 0]), (0.4, [-4, 0, 0]), (0.6, [0, 0, 0]))}, "body": {"position": kf((0, [0, 0, 0]), (0.12, [0, -0.3, 0.8]), (0.2, [0, 0, -0.8]), (0.6, [0, 0, 0]))},
+                                 "throat": {"scale": kf((0, [1, 1, 1]), (0.38, [1, 1, 1]), (0.46, [1.5, 1.8, 1.4]), (0.6, [1, 1, 1]))}}, loop=False)
+    return m
+
+
+def pechkraehe():
+    """Eine Aschkraehe, die in Pech gebadet hat: Das Gefieder klebt in nassen Straehnen zusammen, an Fluegeln und Schwanz haengen Tropfen, die
+    Augen sind goldgelb. gold: der Klumpen im Schnabel, nur zu sehen, wenn sie etwas traegt."""
+    m = Modell("pechkraehe", 1.0, 1.0, 1016)
+    glanz = "#4a4a5e"
+
+    def nass(px, x0, y0, fw, fh):
+        """Straehnen mit einem schmalen Lichtstreif, wie Teer."""
+        for xx in range(fw):
+            for yy in range(fh):
+                if xx % 3 == 0 and yy > 0:
+                    px[x0 + xx, y0 + yy] = mische(px[x0 + xx, y0 + yy], 0.7)
+                if xx % 4 == 1 and yy == 1 and fw > 2:
+                    px[x0 + xx, y0 + yy] = hexf(glanz)
+    pech = {"farbe": "#1c1b21", "deko": {s: nass for s in ("up", "north", "south", "east", "west")}}
+    tropf = {"farbe": "#141318", "glatt": True}
+    m.bone("root")
+    m.bone("body", "root", (0, 5, 0), rotation=(-12, 0, 0))
+    m.cube("body", (-2.1, 3, -3), (4.2, 4.2, 7), pech)
+    m.cube("body", (-2.4, 2.8, -3.6), (4.8, 4.4, 2.8), dict(pech, kante=True))
+    for x, z, h in ((-1.7, -2.4, 1.8), (0.4, -1, 1.3), (-0.8, 1.6, 2), (1.2, 2.6, 1.2)):
+        m.cube("body", (x, 3 - h, z), (0.6, h, 0.6), tropf)
+    # Verklebter Schopf
+    for x, z, w in ((-0.9, -2.6, -24), (0.3, -1.8, -34)):
+        m.bone(f"schopf{int(x > 0)}", "body", (x, 7.2, z), rotation=(w, 0, 0))
+        m.cube(f"schopf{int(x > 0)}", (x - 0.3, 6.9, z), (0.9, 1.8, 0.9), pech)
+    m.bone("tail", "body", (0, 5.4, 4))
+    m.cube("tail", (-1.6, 4.6, 3.6), (3.2, 1, 4), pech)
+    for x, l in ((-1.5, 2.2), (-0.4, 3), (0.7, 1.8)):
+        m.cube("tail", (x, 4.5, 7.2), (0.8, 0.8, l), pech)
+    m.bone("head", "body", (0, 6.2, -3))
+    m.cube("head", (-1.6, 6, -5.7), (3.2, 3, 3.1), pech)
+    m.cube("head", (-1.2, 8.6, -4.4), (2.4, 0.8, 2.4), pech)
+    for x in (-1.85, 1.05):
+        m.cube("head", (x, 7.2, -5.9), (0.8, 1, 0.9), {"farbe": "#ffc72a", "glatt": True})
+        m.cube("head", (x + (0 if x < 0 else 0.5), 7.5, -6), (0.3, 0.4, 0.3), {"farbe": "#120e04", "glatt": True})
+    m.cube("head", (-0.8, 6.5, -7.6), (1.6, 1.4, 2.2), {"farbe": "#3a3a42", "up": "#5a5a66"})
+    m.cube("head", (-0.5, 6.3, -9), (1, 1, 1.7), {"farbe": "#2a2a30"})
+    m.bone("gold", "head", (0, 6.4, -8.8))
+    m.cube("gold", (-0.65, 5.7, -9.3), (1.3, 0.9, 1.1), {"farbe": "#f0c030", "up": "#ffe070", "kante": True})
+    for n, x, s in (("wing_l", -3.1, -1), ("wing_r", 2.1, 1)):
+        m.bone(n, "body", (2 * s, 7.2, -2))
+        m.cube(n, (x, 4, -2.2), (1, 3.2, 7.4), pech)
+        for z, h in ((-0.6, 1.2), (1.4, 2), (3.4, 1.4)):
+            m.cube(n, (x + 0.2, 4 - h, z), (0.6, h, 0.9), tropf)
+    for n, x in (("leg_l", -1.9), ("leg_r", 1.1)):
+        m.bone(n, "root", (x + 0.4, 3, 0))
+        m.cube(n, (x, 0, -0.9), (0.8, 3, 0.8), {"farbe": "#33302e"})
+        m.cube(n, (x - 0.5, -0.4, -2.6), (1.8, 0.5, 2.6), bogen("up", ("k.k", "kkk", ".k."), {"k": "#33302e"}))
+    wl, wr = spiegel(((0, 0), (2.2, 0), (2.3, -26), (2.4, -4), (2.5, -26), (2.6, -4), (2.7, -26), (2.9, 0), (5.0, 0)))
+    # Legt den Kopf schief, schuettelt das klebrige Gefieder, hackt nach etwas am Boden
+    m.anim("misc.idle", 5.0, {"head": {"rotation": kf((0, [0, 0, 0]), (0.4, [0, 0, 0]), (0.45, [0, 24, 18]), (1.3, [0, 24, 18]), (1.35, [0, -26, -14]), (2.0, [0, -26, -14]), (2.05, [0, 0, 0]), (3.4, [0, 0, 0]), (3.6, [44, 0, 0]), (3.7, [30, 0, 0]), (3.8, [46, 0, 0]), (4.0, [0, 0, 0]), (5.0, [0, 0, 0]))},
+                              "body": dict(atmen(5.0, 0.1, 3), rotation=kf((0, [0, 0, 0]), (2.2, [0, 0, 0]), (2.3, [0, 0, 7]), (2.4, [0, 0, -7]), (2.5, [0, 0, 7]), (2.6, [0, 0, -7]), (2.8, [0, 0, 0]), (3.4, [0, 0, 0]), (3.6, [16, 0, 0]), (3.8, [16, 0, 0]), (4.0, [0, 0, 0]), (5.0, [0, 0, 0]))),
+                              "tail": {"rotation": kf((0, [0, 0, 0]), (1.3, [0, 0, 0]), (1.4, [12, 0, 0]), (1.55, [0, 0, 0]), (3.4, [0, 0, 0]), (3.6, [-14, 0, 0]), (4.0, [0, 0, 0]), (5.0, [0, 0, 0]))}, "wing_l": wl, "wing_r": wr})
+    m.anim("move.walk", 0.5, vogelgang(0.5, 30))
+    wl, wr, hub = schlagflug(1.4, 3, 0.34)
+    m.anim("move.fly", 1.4, {"wing_l": wl, "wing_r": wr, "body": {"rotation": kf((0, [18, 0, 0])), "position": hub}, "head": {"rotation": kf((0, [-14, 0, 0]))}, "tail": {"rotation": schwingung(1.4, ([5, 0, 0], 3, 0.3))},
+                             "leg_l": {"rotation": kf((0, [60, 0, 0])), "position": hub}, "leg_r": {"rotation": kf((0, [60, 0, 0])), "position": hub}})
+    m.anim("attack.bite", 0.3, vogelbiss(0.3), loop=False)
+    # Weist den Weg: streckt sich lang und zeigt mit dem Schnabel, die Fluegel halb offen
+    wl, wr = spiegel(((0, -30), (0.5, -38), (1.0, -30)))
+    m.anim("misc.weisen", 1.0, {"body": {"rotation": schwingung(1.0, ([2, 0, 0], 1, 0), mitte=(12, 0, 0))}, "head": {"rotation": schwingung(1.0, ([4, 0, 0], 2, 0), mitte=(-6, 0, 0)), "position": schwingung(1.0, ([0, 0, -0.5], 2, 0), mitte=(0, 0, -0.8))},
+                                "tail": {"rotation": schwingung(1.0, ([8, 0, 0], 2, 0.2))}, "wing_l": wl, "wing_r": wr})
+    return m
+
+
+def rauchfalter():
+    """Der Glutfalter, dem die Glut ausgegangen ist: Der Leib ein verkohlter Docht mit einem letzten Funken, die Fluegel duenner Rauch,
+    durchscheinend und am Rand ausgefranst."""
+    m = Modell("rauchfalter", 0.9, 0.7, 1015)
+    m.bone("root")
+    m.bone("body", "root", (0, 4, 0))
+    m.cube("body", (-1, 3.2, -1.6), (2, 1.8, 2.8), {"farbe": "#4a4648", "fell": True, "kante": True})
+    m.cube("body", (-0.6, 3.4, 1.2), (1.2, 1.3, 2.4), {"farbe": "#2a2729"})
+    m.cube("body", (-0.4, 3.6, 3.6), (0.8, 0.9, 1), {"farbe": "#1c191a"})
+    m.cube("body", (-0.3, 3.75, 4.5), (0.6, 0.6, 0.5), {"farbe": "#ff7a2a", "glatt": True})
+    m.bone("head", "body", (0, 4.2, -1.6))
+    m.cube("head", (-1.2, 3.4, -3), (2.4, 1.6, 1.5), {"farbe": "#575255", "deko": {"north": punkte("#d8d4d8", [(0, 0), (2, 0)])}})
+    for s in (-1, 1):
+        m.cube("head", (-2.6 if s < 0 else 0, 4.8, -2.9), (2.6, 2.6, 0.3), bogen("north", ("k..", ".k.", "..k"), {"k": "#6a6568"}, s < 0))
+    # Rauch: innen dichter, nach aussen immer duenner, der Rand in Fetzen
+    d, r, w, f = (*hexf("#6c676b")[:3], 235), (*hexf("#89848a")[:3], 190), (*hexf("#a8a4aa")[:3], 135), (*hexf("#bdb9c0")[:3], 80)
+    farben = {"d": d, "r": r, "w": w, "f": f}
+    vorn = ("..wf.f..", "drrwwf.f", "ddrrrwwf", "dddrrww.", "ddrrwwf.", ".drrw.wf", "..rw.f..")
+    hinten = ("drrww.", "ddrrwf", ".drrw.", ".drw.f", "..rw..", "..w.f.", "..f...")
+    for s, n in ((-1, "wing_l"), (1, "wing_r")):
+        m.bone(n, "body", (0.8 * s, 4.8, -0.4))
+        m.cube(n, (-6.8 if s < 0 else 0.8, 4.4, 0.6), (6, 0.2, 7), bogen("up", hinten, farben, s < 0))
+        m.cube(n, (-8.8 if s < 0 else 0.8, 4.7, -3.6), (8, 0.2, 7), bogen("up", vorn, farben, s < 0))
+    sitz = ((0, -70), (1.2, -58), (2.4, -70), (2.9, -70), (3.05, -30), (3.2, -70), (4.0, -70))
+    m.anim("misc.idle", 4.0, {"wing_l": {"rotation": kf(*[(t, [0, 0, z]) for t, z in sitz])}, "wing_r": {"rotation": kf(*[(t, [0, 0, -z]) for t, z in sitz])},
+                              "body": atmen(4.0, 0.12), "head": umschauen(4.0, 12, 2)})
+    # Weicher, langsamer Schlag, eher ein Wogen: Die Hinterkante laeuft nach
+    L = 0.6
+    m.anim("move.fly", L, {"wing_l": {"rotation": schwingung(L, ([0, 0, 44], 1, 0), ([10, 0, 0], 1, 0.25), mitte=(0, 0, -14))}, "wing_r": {"rotation": schwingung(L, ([0, 0, -44], 1, 0), ([10, 0, 0], 1, 0.25), mitte=(0, 0, 14))},
+                           "body": {"position": schwingung(L, ([0, 0.7, 0], 1, 0.3)), "rotation": schwingung(L, ([5, 0, 0], 1, 0.1), mitte=(-6, 0, 0))}, "head": {"rotation": schwingung(L, ([-5, 0, 0], 1, 0.15), mitte=(6, 0, 0))}})
+    wl, wr = spiegel(((0, -60), (0.1, -50), (0.2, -60), (0.3, -72), (0.38, -20), (0.5, -64), (0.6, -60)))
+    m.anim("move.walk", 0.6, {"wing_l": wl, "wing_r": wr, "body": {"position": kf((0, [0, 0, 0]), (0.3, [0, 0, 0]), (0.42, [0, 1.2, -0.4]), (0.55, [0, 0, 0]), (0.6, [0, 0, 0])), "rotation": kf((0, [0, 0, 0]), (0.3, [5, 0, 0]), (0.42, [-10, 0, 0]), (0.6, [0, 0, 0]))}})
+    # Erstarrt: Fluegel weit gespreizt, nur die Spitzen zittern. Das ist die Warnung
+    m.anim("misc.erstarrt", 0.4, {"wing_l": {"rotation": schwingung(0.4, ([0, 0, 3], 2, 0), mitte=(0, 0, 8))}, "wing_r": {"rotation": schwingung(0.4, ([0, 0, -3], 2, 0), mitte=(0, 0, -8))},
+                                  "body": {"rotation": kf((0, [-24, 0, 0]))}, "head": {"rotation": kf((0, [16, 0, 0]))}})
+    return m
+
+
+def klagewurz():
+    """Ein Bueschel grauer Wurzeln, halb im Boden. Aus der Mitte waechst ein Stengel mit einer Bluete, die wie ein offener Mund geformt ist."""
+    m = Modell("klagewurz", 1.4, 1.5, 1014)
+    wurzel = {"farbe": "#8d877e", "verlauf": True, "kante": True}
+    dunkel = {"farbe": "#6a655e", "kante": True}
+    schlund, lippe, blatt = "#4a141c", "#b87a80", "#a89a9c"
+    m.bone("root")
+    m.bone("body", "root", (0, 0, 0))
+    # Knorriger Stock, in der Mitte dichter
+    m.cube("body", (-3, 0, -3), (6, 4.4, 6), dict(wurzel, deko={s: streifen_spalten("#746e66", 1) for s in ("north", "south", "east", "west")}))
+    m.cube("body", (-2.2, 4, -2.4), (4.4, 2.2, 4.4), dunkel)
+    for i, (x, z, h) in enumerate(((-3.6, -2.6, 5.4), (2.4, -3.2, 4.6), (2.8, 1.8, 6), (-3.2, 2, 4.8))):
+        m.cube("body", (x, 0, z), (1.4, h, 1.4), wurzel)
+    # Wurzelarme: gehen nach aussen, knicken ab und stecken im Boden
+    for i in range(6):
+        a = 60 * i + 20
+        w = f"wurzel{i}"
+        m.bone(w, "body", (0, 2, 0), rotation=(0, a, 0))
+        m.cube(w, (-0.7, 1.4 + 0.5 * (i % 2), -5.6), (1.4, 1.5, 3), wurzel)
+        m.bone(w + "b", w, (0, 2.4 + 0.5 * (i % 2), -5.4), rotation=(24, 0, 0))
+        m.cube(w + "b", (-0.55, 1.4 + 0.5 * (i % 2), -8.4), (1.1, 1.1, 3.2), dunkel)
+    # Zwei lange Ranken, mit denen sie schlaegt
+    for n, s in (("arm_l", -1), ("arm_r", 1)):
+        m.bone(n, "body", (2.6 * s, 4, -0.6), rotation=(0, 0, -34 * s))
+        m.cube(n, (2.6 * s - 0.6, 4, -1.2), (1.2, 5, 1.2), wurzel)
+        m.bone(n + "2", n, (2.6 * s, 8.8, -0.6), rotation=(0, 0, -46 * s))
+        m.cube(n + "2", (2.6 * s - 0.45, 8.6, -1.05), (0.9, 4.6, 0.9), dunkel)
+        m.cube(n + "2", (2.6 * s - 0.25, 13, -0.85), (0.5, 1.6, 0.5), {"farbe": "#544f49"})
+    # Stengel in zwei Gliedern
+    m.bone("hals", "body", (0, 5.4, 0), rotation=(8, 0, 0))
+    m.cube("hals", (-1, 5.2, -1), (2, 4.4, 2), {"farbe": "#79736a", "kante": True})
+    m.bone("hals2", "hals", (0, 9.4, 0), rotation=(-18, 0, 0))
+    m.cube("hals2", (-0.8, 9.2, -0.8), (1.6, 3.6, 1.6), {"farbe": "#857d76"})
+    # Bluete: ein Kelch, vorn offen wie ein Mund, darum die Lippen und fuenf welke Blaetter
+    m.bone("head", "hals2", (0, 12.6, 0))
+    m.cube("head", (-2.4, 11.6, -2.6), (4.8, 4.8, 3.8), {"farbe": "#8a7678", "kante": True, "north": schlund, "deko": {"north": punkte("#1a0609", [(1, 1), (2, 1), (3, 1), (1, 2), (2, 2), (3, 2), (2, 3)])}})
+    m.cube("head", (-1.6, 12.4, 1), (3.2, 3.2, 1.2), {"farbe": "#6d5c5f"})
+    m.bone("lippe_o", "head", (0, 16, -2.4))
+    m.cube("lippe_o", (-2.6, 15.6, -3.8), (5.2, 1.2, 1.7), {"farbe": lippe, "down": schlund})
+    m.bone("kiefer", "head", (0, 12, -2.4))
+    m.cube("kiefer", (-2.4, 11.2, -4), (4.8, 1.2, 1.9), {"farbe": lippe, "up": schlund})
+    for x in (-2, 1.3):
+        m.cube("kiefer", (x, 12.3, -3.8), (0.7, 0.9, 0.6), {"farbe": "#d8cfc0", "glatt": True})
+        m.cube("lippe_o", (x + (0.6 if x < 0 else -0.6), 14.8, -3.6), (0.7, 0.9, 0.6), {"farbe": "#d8cfc0", "glatt": True})
+    form = ("..aa..", ".abba.", "aabbaa", "aabbaa", ".abba.", ".a..a.")
+    for i, (w, l) in enumerate(((0, 1), (68, 0.95), (-68, 0.95), (138, 0.8), (-138, 0.8))):
+        m.bone(f"blatt{i}", "head", (0, 14, -1), rotation=(0, 0, w))
+        m.bone(f"blatt{i}b", f"blatt{i}", (0, 16.2, -1), rotation=(-30, 0, 0))
+        m.cube(f"blatt{i}b", (-2.6, 16, -1), (5.2, round(5 * l, 2), 0.3), bogen("north", form, {"a": blatt, "b": "#8a6e74"}))
+    blaetter = lambda L, w, n=1: {f"blatt{i}b": {"rotation": schwingung(L, ([w, 0, 0], n, 0.13 * i))} for i in range(5)}
+    zu = lambda *z: {f"blatt{i}b": {"rotation": kf(*[(t, [w, 0, 0]) for t, w in z])} for i in range(5)}
+    # Wiegt sich langsam, der Mund geht auf und zu, als holte er Luft
+    m.anim("misc.idle", 6.0, {"hals": {"rotation": schwingung(6.0, ([3, 0, 0], 1, 0.0), ([0, 0, 6], 1, 0.25))}, "hals2": {"rotation": schwingung(6.0, ([4, 0, 0], 1, 0.12), ([0, 0, 7], 1, 0.36))},
+                              "head": {"rotation": schwingung(6.0, ([5, 0, 0], 2, 0.1), ([0, 10, 0], 1, 0.4))}, "kiefer": {"rotation": schwingung(6.0, ([7, 0, 0], 2, 0.2), mitte=(10, 0, 0))},
+                              "arm_l": {"rotation": schwingung(6.0, ([0, 0, 5], 1, 0.1), ([4, 0, 0], 2, 0.3))}, "arm_r": {"rotation": schwingung(6.0, ([0, 0, 5], 1, 0.5), ([4, 0, 0], 2, 0.7))},
+                              "arm_l2": {"rotation": schwingung(6.0, ([0, 0, 8], 1, 0.25))}, "arm_r2": {"rotation": schwingung(6.0, ([0, 0, 8], 1, 0.65))}, **blaetter(6.0, 5)})
+    # Schlaf: Bluete eingezogen, Blaetter geschlossen, Ranken am Boden
+    m.anim("misc.schlafen", 6.0, {"hals": {"rotation": schwingung(6.0, ([1.2, 0, 0], 1, 0), mitte=(20, 0, 0)), "position": schwingung(6.0, ([0, 0.2, 0], 1, 0), mitte=(0, -4.6, 0))}, "hals2": {"rotation": kf((0, [36, 0, 0])), "position": kf((0, [0, -2.4, 0]))},
+                                  "head": {"rotation": schwingung(6.0, ([2, 0, 0], 1, 0.1), mitte=(24, 0, 0))}, "kiefer": {"rotation": kf((0, [-8, 0, 0]))},
+                                  "arm_l": {"rotation": kf((0, [30, 0, -44]))}, "arm_r": {"rotation": kf((0, [30, 0, 44]))}, "arm_l2": {"rotation": kf((0, [0, 0, 26]))}, "arm_r2": {"rotation": kf((0, [0, 0, -26]))},
+                                  **{f"blatt{i}b": {"rotation": kf((0, [-74, 0, 0]))} for i in range(5)}})
+    # Ruf: reckt sich, die Blaetter klappen zurueck, der Mund steht weit offen
+    m.anim("misc.rufen", 2.0, {"hals": {"rotation": kf((0, [0, 0, 0]), (0.4, [-10, 0, 0]), (1.5, [-12, 0, 0]), (2.0, [0, 0, 0]))}, "hals2": {"rotation": kf((0, [0, 0, 0]), (0.4, [-8, 0, 0]), (1.5, [-8, 0, 0]), (2.0, [0, 0, 0]))},
+                               "head": {"rotation": kf((0, [0, 0, 0]), (0.4, [-16, 0, 0]), (0.7, [-18, 6, 0]), (1.1, [-18, -6, 0]), (1.5, [-16, 0, 0]), (2.0, [0, 0, 0]))},
+                               "kiefer": {"rotation": kf((0, [0, 0, 0]), (0.4, [40, 0, 0]), (0.8, [32, 0, 0]), (1.1, [42, 0, 0]), (1.5, [36, 0, 0]), (2.0, [0, 0, 0]))}, "lippe_o": {"rotation": kf((0, [0, 0, 0]), (0.4, [-22, 0, 0]), (1.5, [-22, 0, 0]), (2.0, [0, 0, 0]))},
+                               **zu((0, 0), (0.4, 28), (1.5, 24), (2.0, 0))}, loop=False)
+    # Schlag: beide Ranken holen ueber den Kopf aus und peitschen nach vorn
+    m.anim("attack.schlag", 0.6, {"arm_l": {"rotation": kf((0, [0, 0, 0]), (0.2, [-40, 0, 30]), (0.32, [96, 0, 34]), (0.42, [84, 0, 30]), (0.6, [0, 0, 0]))}, "arm_r": {"rotation": kf((0, [0, 0, 0]), (0.24, [-40, 0, -30]), (0.36, [96, 0, -34]), (0.46, [84, 0, -30]), (0.6, [0, 0, 0]))},
+                                  "arm_l2": {"rotation": kf((0, [0, 0, 0]), (0.2, [-40, 0, 40]), (0.34, [30, 0, 46]), (0.6, [0, 0, 0]))}, "arm_r2": {"rotation": kf((0, [0, 0, 0]), (0.24, [-40, 0, -40]), (0.38, [30, 0, -46]), (0.6, [0, 0, 0]))},
+                                  "hals": {"rotation": kf((0, [0, 0, 0]), (0.2, [-12, 0, 0]), (0.34, [18, 0, 0]), (0.6, [0, 0, 0]))}, "head": {"rotation": kf((0, [0, 0, 0]), (0.2, [-10, 0, 0]), (0.34, [14, 0, 0]), (0.6, [0, 0, 0]))},
+                                  "kiefer": {"rotation": kf((0, [0, 0, 0]), (0.2, [34, 0, 0]), (0.36, [10, 0, 0]), (0.6, [0, 0, 0]))}, **zu((0, 0), (0.2, 26), (0.36, -20), (0.6, 0))}, loop=False)
+    return m
+
+
+def buesser():
+    """Schmale, verhuellte Gestalt in grobem Sackleinen. Unter der Kapuze ist nur Schatten. Mit beiden Armen traegt sie einen Stein vor der Brust.
+    Der Knochen stein verschwindet, wenn sie ihn abgelegt hat."""
+    m = Modell("buesser", 1.2, 2.1, 1017)
+    seiten = ("north", "south", "east", "west")
+    leinen = {"farbe": "#6b5d50", "verlauf": True, "kante": True, "deko": {s: falten("#2a211a", 3, 1) for s in seiten}}
+    saum = {"farbe": "#594c41", "deko": {s: kombi(falten("#2a211a", 3, 1), zerrissen([0, 1, 0, 2, 1, 0, 1, 2])) for s in seiten}}
+    kap = {"farbe": "#5e5146", "verlauf": True, "kante": True}
+    innen, haut, binde = "#0b0908", "#8f8378", "#a39884"
+    m.bone("root")
+    for n, x in (("leg_l", -2.9), ("leg_r", 0.5)):
+        m.bone(n, "root", (x + 1.2, 10, 0))
+        m.cube(n, (x + 0.3, 1, -1), (1.8, 9, 2), {"farbe": "#7a6e64"})
+        m.cube(n, (x + 0.1, 2.2, -1.2), (2.2, 2.6, 2.4), {"farbe": binde, "deko": {s: streifen_zeilen("#857a68", 1) for s in seiten}})
+        m.cube(n, (x, 0, -2.6), (2.4, 1.1, 4), {"farbe": haut, "kante": True})
+    m.bone("body", "root", (0, 10, 0))
+    m.bone("rock", "body", (0, 13, 0))
+    m.cube("rock", (-4, 3, -2.8), (8, 5, 5.6), saum)
+    m.cube("rock", (-3.6, 7.6, -2.5), (7.2, 6.4, 5), leinen)
+    m.bone("brust", "body", (0, 13, 0), rotation=(12, 0, 0))
+    m.cube("brust", (-3.4, 13, -2.3), (6.8, 9.6, 4.6), leinen)
+    # Strick mit losem Ende
+    m.cube("brust", (-3.7, 13, -2.6), (7.4, 1, 5.2), {"farbe": "#8d7c5e", "deko": {s: streifen_spalten("#6e6048", 1) for s in seiten}})
+    m.bone("strick", "brust", (2.2, 13.4, -2.8))
+    m.cube("strick", (1.8, 8.6, -3), (0.7, 5, 0.6), {"farbe": "#8d7c5e"})
+    # Schulterkragen
+    m.cube("brust", (-4.2, 20.4, -2.8), (8.4, 3, 5.6), dict(kap, deko={s: zerrissen([0, 1, 0, 0, 2, 0, 1]) for s in seiten}))
+    m.bone("head", "brust", (0, 22.6, -0.4), rotation=(10, 0, 0))
+    m.cube("head", (-3, 22.4, 0.2), (6, 6.4, 3), kap)
+    m.cube("head", (-3.4, 28, -3.6), (6.8, 1.4, 6.6), dict(kap, down=innen))
+    m.cube("head", (-3.4, 22.4, -3.6), (1.3, 5.8, 4.4), dict(kap, east=innen, west=kap["farbe"]))
+    m.cube("head", (2.1, 22.4, -3.6), (1.3, 5.8, 4.4), dict(kap, west=innen, east=kap["farbe"]))
+    m.cube("head", (-2.2, 22.6, -1), (4.4, 5.6, 1.4), {"farbe": innen, "glatt": True})
+    m.cube("head", (-2.2, 22.4, -3), (4.4, 0.8, 2.4), {"farbe": innen, "glatt": True})
+    # Vom Gesicht sieht man nur ein blasses Kinn
+    m.cube("head", (-1.1, 23, -1.7), (2.2, 1.6, 1), {"farbe": "#5a5048", "down": "#453c36"})
+    m.bone("zipfel", "head", (0, 28.4, 2.6))
+    m.cube("zipfel", (-1.6, 25.4, 2.6), (3.2, 3.6, 1.8), kap)
+    # Arme gebeugt vor der Brust, die Haende unter dem Stein. Spiegelt der Generator nicht, deshalb beide einzeln
+    for n, x, s in (("arm_l", -5.4, -1), ("arm_r", 3, 1)):
+        m.bone(n, "brust", (4.2 * s, 21.6, 0), rotation=(-34, 0, 6 * s))
+        m.cube(n, (x, 15.4, -1.4), (2.4, 6.8, 2.8), leinen)
+        m.bone(n + "2", n, (4.2 * s, 16, 0), rotation=(-52, 0, -34 * s))
+        m.cube(n + "2", (x - 0.2, 11.4, -1.6), (2.8, 5, 3.2), dict(kap, down=innen, deko={k: zerrissen([0, 1, 0, 1]) for k in seiten}))
+        m.cube(n + "2", (x + 0.3, 9.4, -1), (1.8, 2.6, 2), {"farbe": binde, "kante": True})
+    # Der Stein: roh behauen, zu gross fuer die schmale Gestalt
+    m.bone("stein", "brust", (0, 15.6, -5.4))
+    m.cube("stein", (-2.6, 13.6, -7.8), (5.2, 4.6, 4.4), {"farbe": "#37323a", "up": "#4c4650", "flecken": ("#2a262d", 0.22), "kante": True, "deko": {"north": punkte("#c89a3a", [(1, 1), (2, 2), (3, 2)])}})
+    m.cube("stein", (-1.9, 18, -7.2), (3.6, 1, 3.2), {"farbe": "#3f3942", "up": "#544d58", "kante": True})
+    m.anim("misc.idle", 6.0, {"brust": {"rotation": schwingung(6.0, ([1.8, 0, 0], 2, 0), ([0, 0, 1.2], 1, 0.2))}, "head": {"rotation": kf((0, [6, 0, 0]), (2.2, [10, 0, 0]), (3.2, [10, -10, 0]), (4.4, [8, -10, 0]), (6.0, [6, 0, 0]))},
+                              "stein": {"position": schwingung(6.0, ([0, 0.2, 0], 2, 0.05))}, "rock": {"rotation": schwingung(6.0, ([0.8, 0, 0], 2, 0.3))}, "strick": {"rotation": schwingung(6.0, ([3, 0, 0], 2, 0.3), ([0, 0, 4], 1, 0.1))}, "zipfel": {"rotation": schwingung(6.0, ([3, 0, 0], 2, 0.3))}})
+    # Schwerer, langsamer Gang, der Kopf bleibt gesenkt
+    W = 1.6
+    g = gang2(W, 18, heben=0.7, tief=0.8, rollen=2.6, gieren=1.5, arme=0, arme_aus=0, nick=2)
+    for k in ("arm_l", "arm_r"):
+        g[k] = {"rotation": schwingung(W, ([2, 0, 0], 2, 0.3))}
+    g.update(head={"rotation": schwingung(W, ([3, 0, 0], 2, 0.4), mitte=(12, 0, 0))}, rock={"rotation": schwingung(W, ([4, 0, 0], 2, 0.3), ([0, 0, -2], 1, 0.1), mitte=(2, 0, 0))}, stein={"position": schwingung(W, ([0, 0.4, 0], 2, 0.6))},
+             strick={"rotation": schwingung(W, ([9, 0, 0], 2, 0.5), ([0, 0, 7], 1, 0.3))}, zipfel={"rotation": schwingung(W, ([6, 0, 0], 2, 0.5))})
+    m.anim("move.walk", W, g)
+    # Kniet: Beine untergeschlagen, der Leib sinkt vornueber, die Haende am Boden
+    K = 6.0
+    m.anim("misc.knien", K, {"body": {"position": schwingung(K, ([0, 0.15, 0], 2, 0), mitte=(0, -6.6, 0))}, "brust": {"rotation": schwingung(K, ([2, 0, 0], 2, 0), mitte=(26, 0, 0))}, "head": {"rotation": schwingung(K, ([3, 0, 0], 1, 0.1), mitte=(24, 0, 0))},
+                             "leg_l": {"rotation": kf((0, [80, 0, 0])), "position": kf((0, [0, -8.2, -2]))}, "leg_r": {"rotation": kf((0, [80, 0, 0])), "position": kf((0, [0, -8.2, -2]))}, "rock": {"rotation": kf((0, [6, 0, 0])), "scale": kf((0, [1.16, 0.62, 1.3]))},
+                             "arm_l": {"rotation": kf((0, [-10, 0, 0]))}, "arm_r": {"rotation": kf((0, [-10, 0, 0]))}, "arm_l2": {"rotation": kf((0, [6, 0, 0]))}, "arm_r2": {"rotation": kf((0, [6, 0, 0]))}, "strick": {"rotation": kf((0, [-60, 0, 0]))}})
+    # Reicht den Stein weiter oder legt ihn auf: streckt die Arme, verharrt, nimmt sie leer zurueck
+    G = 1.6
+    arm = {"rotation": kf((0, [0, 0, 0]), (0.5, [-30, 0, 0]), (1.0, [-32, 0, 0]), (G, [0, 0, 0]))}
+    m.anim("misc.geben", G, {"brust": {"rotation": kf((0, [0, 0, 0]), (0.5, [10, 0, 0]), (1.0, [12, 0, 0]), (G, [0, 0, 0]))}, "head": {"rotation": kf((0, [0, 0, 0]), (0.5, [-14, 0, 0]), (1.0, [-14, 0, 0]), (G, [0, 0, 0]))}, "arm_l": arm, "arm_r": arm,
+                             "arm_l2": {"rotation": kf((0, [0, 0, 0]), (0.5, [24, 0, 0]), (1.0, [26, 0, 0]), (G, [0, 0, 0]))}, "arm_r2": {"rotation": kf((0, [0, 0, 0]), (0.5, [24, 0, 0]), (1.0, [26, 0, 0]), (G, [0, 0, 0]))},
+                             "stein": {"position": kf((0, [0, 0, 0]), (0.5, [0, 1.6, -4.6]), (1.0, [0, 1.6, -5]), (G, [0, 0, 0]))}}, loop=False)
+    return m
+
+
 WESEN = [
     ("moosbock", moosbock, "Moosbock", "Grenzland · passiv · Herde · Wald und Taiga"),
     ("dornling", dornling, "Dornling", "Grenzland · feindlich · Gruppe · verlangsamt bei Treffern"),
@@ -13681,6 +14264,7 @@ WESEN = [
     ("dornenkoenigin", dornenkoenigin, "Dornenkönigin", "Fremdfürst · Frühling, Wald · Ranken fesseln, Pflanzen heilen sie"),
     ("gliederwurm_glied", gliederwurm_glied, "Glied des Gliederwurms", "Löst sich vom Gliederwurm · kämpft 20 Sekunden allein"),
     ("brutling", brutling, "Brutling", "Schlüpft aus dem Brutsack · vergeht, wenn der Sack fällt"),
+    ("wurzelgriff", wurzelgriff, "Wurzelgriff", "Wurzeln der Klagewurz · halten fest, ein Treffer auf die Pflanze löst sie"),
     ("dornenranke", dornenranke, "Dornenranke", "Von der Dornenkönigin gerufen · hält fest, drei Schläge zerreißen sie"),
     ("glutwurm", glutwurm, "Glutwurm", "Fremdfürst · Sommer, Wüste · bricht unter dem Ziel aus dem Boden"),
     ("kraehenfuerst", kraehenfuerst, "Krähenfürst", "Fremdfürst · Herbst, Ebene und Sumpf · Schwarm, Nebel, Teleport"),
@@ -13754,6 +14338,13 @@ WESEN = [
     ("lichtdrache", lichtdrache, "Lichtdrache", "Legendär · Ring 3 und 4 · zwischen Blüten, nachts schwächer"),
     ("schattendrache", schattendrache, "Schattendrache", "Legendär · Ring 3 und 4 · in tiefster Finsternis, scheut Licht"),
     ("wyrm", wyrm, "Wyrm", "Tiefe Fremde · feindlich · taucht durch den Wüstensand und spürt Schritte"),
+    ("russbock", russbock, "Rußbock", "Nether, Ring 1 · passiv · hüllt sich in Ruß, wenn man ihn erschreckt"),
+    ("kettenhund", kettenhund, "Kettenhund", "Nether, Ring 2 · feindlich · jagt nur, was rennt"),
+    ("schlackenkroete", schlackenkroete, "Schlackenkröte", "Nether, Ring 1 · neutral · sitzt am Lavaufer, Kruste aus Schlacke"),
+    ("pechkraehe", pechkraehe, "Pechkrähe", "Nether, Ring 1 · neutral · sammelt Gold und weist den Weg"),
+    ("rauchfalter", rauchfalter, "Rauchfalter", "Nether, Ring 2 · passiv · warnt vor Feinden"),
+    ("klagewurz", klagewurz, "Klagewurz", "Nether, Ring 2 · feindlich · ruft mit fremden Stimmen"),
+    ("buesser", buesser, "Büßer", "Nether, Ring 2 · friedlich · ein Zug, der Steine trägt"),
     # neu.py: Wesen
 ]
 
@@ -13775,11 +14366,21 @@ def geschoren(modell, schluessel="schur"):
 
 # Leuchtende Augen: diese Farben kommen zusaetzlich in textures/entity/<name>_augen.png (client/FremdeClient, AugenSchicht)
 AUGEN = {"rotauge": "#ff2a1a", "schwarzer_hund": "#ff6a1a", "huettenmops": "#ffd21a", "wilder_jaeger": "#b8ffd8", "jagdhund": "#b8ffd8",
-         "ziegensauger": "#e03020", "bergmoench": "#ffdf8a", "ruebezahl": "#d6ecff"}
+         "ziegensauger": "#e03020", "bergmoench": "#ffdf8a", "ruebezahl": "#d6ecff",
+         # glut: alles, was orange glimmt (Augen, Risse, Ketten der Verfluchten)
+         "russbock": "glut", "kettenhund": "glut", "schlackenkroete": "glut"}
 
 
 def augen_maske(name, img):
     """Nur die Augen auf schwarzem, durchsichtigem Grund."""
+    if AUGEN[name] == "glut":
+        maske = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        for x in range(img.width):
+            for y in range(img.height):
+                r, g, b, a = img.getpixel((x, y))
+                if a and r >= 185 and r - b >= 100:
+                    maske.putpixel((x, y), (r, g, b, 255))
+        return maske
     ziel = hexf(AUGEN[name])[:3]
     maske = Image.new("RGBA", img.size, (0, 0, 0, 0))
     treffer = [(x, y) for x in range(img.width) for y in range(img.height) if img.getpixel((x, y))[3] and img.getpixel((x, y))[:3] == ziel]

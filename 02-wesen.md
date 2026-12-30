@@ -736,6 +736,10 @@ Das **Menschenfischlein** (verborgene Art der Lurche) steht in [03-bestiarium.md
 
 Flugdrache (Ring 1), Schuppling und Schuppenältester (Ring 2) und Glutsalamander (Ring 3) stehen mit allen Werten in [12-drachen.md](12-drachen.md), Abschnitt 10, Lindwurm (Ring 3) und Schwingdrache (Ring 4) in Abschnitt 11, Hortdrache, Hortwächter und Jungdrache (Ring 4) in Abschnitt 12. Der Wyrm (Ring 3) und die zahmen Drachenverwandten stehen in [13-echte-drachen.md](13-echte-drachen.md), Abschnitt 17.
 
+### Nether (0.11.0, 2026-12-30)
+
+Rußbock, Schlackenkröte und Pechkrähe (Vorhölle), Kettenhund, Büßer, Klagewurz und Rauchfalter (Aschenland) stehen mit allen Werten in [15-welle10a-nether.md](15-welle10a-nether.md), Abschnitt 5.
+
 ## 4. Neue Gegenstände (Überblick)
 
 Alle Rezepte und die Verwendung der übrigen Materialien stehen in [07-ausruestung.md](07-ausruestung.md).
@@ -775,6 +779,14 @@ Alle Rezepte und die Verwendung der übrigen Materialien stehen in [07-ausruestu
 | Kristallsplitter | Kristallhäuter | Verzauberung, Schmuck |
 | Wolkenflaum | Schäfchenwolke (Scheren) | Benutzen: 10 Sekunden Langsamer Fall |
 | Himmelsambra | Wolkenwal (Mitreisen) | Benutzen: ruft einen Wolkenwal |
+| Rußfell | Rußbock | Aschentreter, schwarzer Farbstoff |
+| Rauchfleisch | Rußbock | Essen (6 Hunger) |
+| Schlackenkruste | Schlackenkröte | Krustenschild, Brennstoff für 12 Gegenstände |
+| Pechfeder | Pechkrähe | Pechpfeile |
+| Kettenglied | Kettenhund | Kettenleine, Kette |
+| Klagewurzel | Klagewurz | Wurzelpfeife |
+| Rauchstaub | Rauchfalter | Falterlaterne |
+| Bußstein | Büßermal | Talisman: Kettenhunde jagen den Träger nicht |
 | Dornenkrone, Glutkern, Krähenauge, Leitwolfzahn | Fremdfürsten | Talisman (Curios) oder Nebenhand: Schutz und Achtung der Verwandten (Startwerte, siehe „Fremdfürsten“) |
 
 ## 5. Zähmbare Wesen (Überblick)

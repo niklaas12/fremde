@@ -533,6 +533,38 @@ public final class FremdeSounds
     public static final DeferredHolder<SoundEvent, SoundEvent> WYRM_TOD = sound("entity.wyrm.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> WYRM_GRABEN = sound("entity.wyrm.graben");
     public static final DeferredHolder<SoundEvent, SoundEvent> WYRM_AUSBRUCH = sound("entity.wyrm.ausbruch");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUSSBOCK_RUF = sound("entity.russbock.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUSSBOCK_SCHMERZ = sound("entity.russbock.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUSSBOCK_TOD = sound("entity.russbock.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RUSSBOCK_RUSS = sound("entity.russbock.russ");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KETTENHUND_RUF = sound("entity.kettenhund.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KETTENHUND_SCHMERZ = sound("entity.kettenhund.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KETTENHUND_TOD = sound("entity.kettenhund.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KETTENHUND_KETTE = sound("entity.kettenhund.kette");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KETTENHUND_WURF = sound("entity.kettenhund.wurf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHLACKENKROETE_RUF = sound("entity.schlackenkroete.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHLACKENKROETE_SCHMERZ = sound("entity.schlackenkroete.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHLACKENKROETE_TOD = sound("entity.schlackenkroete.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHLACKENKROETE_KRUSTE = sound("entity.schlackenkroete.kruste");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHLACKENKROETE_SATZ = sound("entity.schlackenkroete.satz");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHLACKENKROETE_ZUNGE = sound("entity.schlackenkroete.zunge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PECHKRAEHE_RUF = sound("entity.pechkraehe.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PECHKRAEHE_SCHMERZ = sound("entity.pechkraehe.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PECHKRAEHE_TOD = sound("entity.pechkraehe.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> PECHKRAEHE_PICKEN = sound("entity.pechkraehe.picken");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RAUCHFALTER_RUF = sound("entity.rauchfalter.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RAUCHFALTER_SCHMERZ = sound("entity.rauchfalter.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RAUCHFALTER_TOD = sound("entity.rauchfalter.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RAUCHFALTER_STIEBEN = sound("entity.rauchfalter.stieben");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KLAGEWURZ_RUF = sound("entity.klagewurz.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KLAGEWURZ_SCHMERZ = sound("entity.klagewurz.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KLAGEWURZ_TOD = sound("entity.klagewurz.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KLAGEWURZ_WARNUNG = sound("entity.klagewurz.warnung");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KLAGEWURZ_SCHLAG = sound("entity.klagewurz.schlag");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BUESSER_RUF = sound("entity.buesser.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BUESSER_SCHMERZ = sound("entity.buesser.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BUESSER_TOD = sound("entity.buesser.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BUESSER_STEIN = sound("entity.buesser.stein");
     // neu.py: Sounds
 
     private FremdeSounds()

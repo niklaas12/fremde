@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "fremde:spiegelschild"
+    "fremde:spiegelschild",
+    "fremde:krustenschild"
   ]
 }

@@ -1,15 +1,27 @@
-# Wesen der Fremde – Stand 29.12.2026
+# Wesen der Fremde – Stand 30.12.2026
 
 | | |
 |---|---|
-| Version | 0.10.0, Mod-ID `fremde` |
+| Version | 0.11.0 (gebaut, nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
 | Freiwillig angebunden | Iron's Spellbooks ab 3.16 (fünf eigene Zauber), Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
-| Umfang | 161 Arten in 39 Familien |
-| Letzte Änderung am Mod | 29.12.2026 |
-| Automatische Tests | alle grün: voller Lauf mit 589 Tests, mit den echten Mod-Jars 606 und 17 Tests |
+| Umfang | 168 Arten in 43 Familien |
+| Letzte Änderung am Mod | 30.12.2026 |
+| Automatische Tests | alle grün: voller Lauf mit 627 Tests, mit den echten Mod-Jars 644 und 17 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
+
+## Geplant
+
+- **Nether (Rest), End, Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Als Nächstes Welle 10b: Tiefe Glut und Verdammnis.
+
+## Neu in 0.11.0 (Welle 10a, Auftrag vom 30.12.2026)
+
+- **Der Nether hat Ringe:** Die Schwelle, Vorhölle, Aschenland, Tiefe Glut, Die Verdammnis, ohne Wanderung, mit eigener Unruhe und Zivilisation (`15`, Abschnitte 2 bis 4).
+- **Sieben Arten:** Rußbock, Schlackenkröte, Pechkrähe, Kettenhund, Büßer, Klagewurz, Rauchfalter (`15`, Abschnitt 5), dazu die Eliten Leithund und Alte Klagewurz.
+- **Sieben Gegenstände:** Aschentreter, Krustenschild, Pechpfeile, Kettenleine, Bußstein, Wurzelpfeife, Falterlaterne (`07`).
+- **Bestiarium:** Namen der Netherringe und die Zeile „Stammt ab von“.
+- Testplan: `testplans/fremde-welle10a.md`.
 
 ## Neu in 0.10.0 (Auftrag vom 29.12.2026)
 

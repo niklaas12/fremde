@@ -149,6 +149,8 @@ public final class Selten
             // Hoehlenwasser ist kein Fluss und kein Meer: Der Tiefennautilus kaeme sonst in einer Hoehle unter der Tiefsee
             case HOEHLENSEE -> Spawner.ORT_HOEHLENSEE;
             case UNTERGRUND, TIEFER_UNTERGRUND -> "untergrund";
+            // Seltene Arten leben bisher nur in der Oberwelt
+            case NETHERBODEN, LAVAUFER -> "nether";
         };
         if (!def.daten().lage().contains(l) && !(lage == Spawner.Lage.TIEFER_UNTERGRUND && def.daten().lage().contains(TIEFE)))
         {
@@ -159,7 +161,7 @@ public final class Selten
 
     public static Umstaende umstaende(final ServerLevel level, final BlockPos pos)
     {
-        return new Umstaende(Ringe.ring(Ringe.ringWert(level, pos)), Unruhe.stufe(level.getServer(), pos),
+        return new Umstaende(Ringe.ring(Ringe.ringWert(level, pos)), Unruhe.stufe(level, pos),
                 fantasyserver.fremde.zivil.Zivilisation.grad(level, pos), Jahreszeit.aktuell(level), level.getDayTime(), level.getMoonPhase(),
                 level.isRaining() && level.getBiome(pos).value().getPrecipitationAt(pos) == net.minecraft.world.level.biome.Biome.Precipitation.RAIN,
                 !level.isRaining());

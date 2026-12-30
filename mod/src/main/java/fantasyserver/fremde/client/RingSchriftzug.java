@@ -2,6 +2,7 @@ package fantasyserver.fremde.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import fantasyserver.fremde.Fremde;
+import fantasyserver.fremde.welt.Welt;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -15,6 +16,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
+import java.util.Map;
+
 /**
  * Grosser Schriftzug mitten auf dem Bildschirm, wenn man einen Ring betritt: der Name in der Farbe des Rings mit Verlauf und dunkler
  * Kontur, darunter eine Zierlinie, die sich von der Mitte aus oeffnet, und eine kurze Zeile. Vorschau: werkzeuge/schriftzug.py.
@@ -25,11 +28,13 @@ public final class RingSchriftzug
     private static final int STEHT = 64;
     private static final int AUS = 28;
     private static final int GESAMT = EIN + STEHT + AUS;
-    /** Je Ring: hell (oben) und satt (unten). */
-    private static final int[][] FARBEN = {{0xF4FFD8, 0x6FB04A}, {0xFFF3C4, 0xD9912E}, {0xDCFFF6, 0x2FA39A}, {0xF1E2FF, 0x8A55D0}, {0xFFE0D2, 0xC02A3A}};
+    /** Je Ring: hell (oben) und satt (unten). Im Nether von Russgrau bis Glutrot. */
+    private static final Map<Welt, int[][]> FARBEN = Map.of(Welt.OBERWELT, new int[][] {{0xF4FFD8, 0x6FB04A}, {0xFFF3C4, 0xD9912E}, {0xDCFFF6, 0x2FA39A}, {0xF1E2FF, 0x8A55D0}, {0xFFE0D2, 0xC02A3A}},
+            Welt.NETHER, new int[][] {{0xE8E2DE, 0x8A807C}, {0xF2DCC4, 0xA8765A}, {0xFFE0B0, 0xC8743A}, {0xFFD08A, 0xE0561E}, {0xFFB090, 0xC41E1E}});
     private static final int KONTUR = 0x100C14;
     private static final int BAENDER = 7;
 
+    private static Welt welt = Welt.OBERWELT;
     private static int ring = -1;
     private static int alter;
 
@@ -37,9 +42,10 @@ public final class RingSchriftzug
     {
     }
 
-    public static void zeige(final int neu)
+    public static void zeige(final Welt wo, final int neu)
     {
-        ring = Mth.clamp(neu, 0, FARBEN.length - 1);
+        welt = wo;
+        ring = Mth.clamp(neu, 0, FARBEN.get(welt).length - 1);
         alter = 0;
     }
 
@@ -97,9 +103,9 @@ public final class RingSchriftzug
         final int breit = g.guiWidth();
         final int mitte = breit / 2;
         final int y = g.guiHeight() / 2;
-        final String name = I18n.get("ring.fremde." + ring);
-        final int hell = FARBEN[ring][0];
-        final int satt = FARBEN[ring][1];
+        final String name = I18n.get(welt.ringText(ring));
+        final int hell = FARBEN.get(welt)[ring][0];
+        final int satt = FARBEN.get(welt)[ring][1];
 
         RenderSystem.enableBlend();
         // Weicher dunkler Streifen, damit der Name auf Schnee und Himmel lesbar bleibt
@@ -156,7 +162,7 @@ public final class RingSchriftzug
         final int spaet = Math.round(alpha * weich((t - EIN * 0.6f) / EIN));
         if (spaet >= 8)
         {
-            final String zeile = I18n.get("ring.fremde." + ring + ".zeile");
+            final String zeile = I18n.get(welt.ringText(ring) + ".zeile");
             g.drawString(schrift, zeile, mitte - schrift.width(zeile) / 2, y + 20, spaet << 24 | hell, true);
         }
         RenderSystem.disableBlend();

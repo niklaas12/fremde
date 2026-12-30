@@ -1517,6 +1517,23 @@ EFFEKTE = {
         "................",
         "................",
         "................"], False),
+    "busslast": ({"o": "#17151b", "b": "#3c3844", "h": "#5c5668", "d": "#2a2730", "g": "#c8962a", "p": "#8f8378"}, [
+        "................",
+        "......oooo......",
+        "....oohhhbo.....",
+        "...ohhbbbbboo...",
+        "..ohbbbbbbbddo..",
+        "..obbbgbbbbbdo..",
+        ".ohbbggbbbbbddo.",
+        ".obbbbgggbbbbdo.",
+        ".obbdbbbggbbddo.",
+        ".obbbbbbbgggddo.",
+        "..obbbdbbbbdgo..",
+        "..oddbbbddddo...",
+        "...pp......pp...",
+        "....pppppppp....",
+        ".....pppppp.....",
+        "................"], False),
     "unterkuehlung": ({"o": "#1e3a5c", "w": "#eef8ff", "b": "#8ac8f0", "d": "#4a8ac0"}, [
         "......ooo.......",
         ".....oowoo......",
@@ -2112,6 +2129,12 @@ ITEMS["ruebezahls_laub"] = ({"o": "#3a3418", "a": "#7a7a34", "b": "#9c9440", "h"
     ".......s..ooo...",
     "......s........."])
 
+# Falterlaterne: rauchgraues Eisen, warmes Licht. Im Flackern matter
+FALTERLATERNE_FARBEN = {"o": "#1e1b1e", "i": "#5c565a", "c": "#ffb458", "w": "#ffe6a8"}
+ITEMS["falterlaterne"] = (FALTERLATERNE_FARBEN, ITEMS["reiflaterne"][1])
+BLOECKE["falterlaterne"] = ({**FALTERLATERNE_FARBEN, ".": None}, BLOECKE["reiflaterne"][1])
+BLOECKE["falterlaterne_matt"] = ({**FALTERLATERNE_FARBEN, "c": "#b8682c", "w": "#e8a050", ".": None}, BLOECKE["reiflaterne"][1])
+
 # Grubenlampe: gleiche Form wie die Reiflaterne, Eisen und warmes Licht
 GRUBENLAMPE_FARBEN = {"o": "#262220", "i": "#5c564e", "c": "#ffc860", "w": "#fff0b8"}
 ITEMS["grubenlampe"] = (GRUBENLAMPE_FARBEN, ITEMS["reiflaterne"][1])
@@ -2567,6 +2590,150 @@ ITEMS["wyrmkralle"] = ({"o": "#2c1a0c", "d": "#543418", "b": "#7c5230", "h": "#a
     "...oooo.........",
     "................"])
 
+ITEMS["russfell"] = ({"o": "#120e0d", "b": "#38312e", "h": "#4a413c", "g": "#6c6560", "l": "#8c847c", "d": "#544d49", "a": "#ff7a2a"}, [
+    "................",
+    "....oo....oo....",
+    "...oggo..oggo...",
+    "..oglggoogllgo..",
+    "..ogllgggglggo..",
+    "...oggglgggdgo..",
+    "...ogdggagggo...",
+    "...obbbabbbbo...",
+    "..obhbbabbbhbo..",
+    "..obbbbaabbbbo..",
+    "...obbbhbabbo...",
+    "...obbbbbbabo...",
+    "..obbbbbbbhbbo..",
+    "..oboobbbboobo..",
+    "...o..oooo..o...",
+    "................"])
+
+ITEMS["rauchfleisch"] = ({"o": "#24120c", "r": "#7a3a26", "d": "#5a281a", "b": "#a86a4a", "w": "#e0d4c0"}, [
+    "................",
+    "................",
+    ".........ooo....",
+    "......ooobbbo...",
+    "....oorrrbbbbo..",
+    "...orrdrrrbbbo..",
+    "..orrrrrdrrbo...",
+    "..ordrrrrrrro...",
+    ".orrrrdrrrdro...",
+    ".orrrrrrrrro....",
+    ".ordrrrdrro.....",
+    "..orrrrroo......",
+    "..owwroo........",
+    "..owoo..........",
+    "...o............",
+    "................"])
+
+ITEMS["kettenglied"] = ({"o": "#1e1a19", "b": "#4a4442", "a": "#6c6562", "h": "#948c88", "g": "#ff7a2a"}, [
+    "................",
+    "................",
+    "........oooo....",
+    ".......ohhhho...",
+    "......ohaaaaho..",
+    ".....ohaoooabo..",
+    "....ohao...oabo.",
+    "...ohao....oabo.",
+    "...oaao...oabo..",
+    "...ogao..oabo...",
+    "...ogaoooabo....",
+    "...obgaaabo.....",
+    "....obbbbo......",
+    ".....oooo.......",
+    "................",
+    "................"])
+
+ITEMS["schlackenkruste"] = ({"o": "#171211", "b": "#3f3531", "h": "#5e514a", "d": "#2c2421", "a": "#ff8a2a"}, [
+    "................",
+    "......oooo......",
+    "....oobbbboo....",
+    "...obbhhbbbbo...",
+    "..obhhbbabbbbo..",
+    "..obhbbaabbddo..",
+    ".obbbbaaobbbbdo.",
+    ".obabbaobbaabdo.",
+    ".obaaabbbbbaado.",
+    ".obbbaabbdbbabo.",
+    "..obbbabbddbbo..",
+    "..oddbaabbbddo..",
+    "...oddbabbddo...",
+    "....ooddddoo....",
+    "......oooo......",
+    "................"])
+
+ITEMS["pechfeder"] = ({"o": "#0e0c11", "b": "#26232c", "h": "#565064", "d": "#1a181f", "w": "#6d6052"}, [
+    "................",
+    "............oo..",
+    "..........oobbo.",
+    ".........obhbo..",
+    "........obhbbo..",
+    ".......obhbbo...",
+    "......obhbbbo...",
+    "......ohbbdo....",
+    ".....obwbbdo....",
+    ".....obwbdo.....",
+    "....obwbdo......",
+    "....odwdo.......",
+    "....oowo........",
+    "....owo.........",
+    "...owo..........",
+    "....o..........."])
+
+ITEMS["rauchstaub"] = ({"o": "#2a272a", "b": "#5c565a", "d": "#474247", "l": "#8d868a", "w": "#d2cacd", "h": "#79727a"}, [
+    "................",
+    "................",
+    "................",
+    "................",
+    "......hh........",
+    ".....hllh..h....",
+    "....hlwwlh......",
+    "...hlwwbllh.....",
+    "...olbbbbbloo...",
+    "..obbbbdbbbbo...",
+    ".obbdbbbbbdbbo..",
+    ".obbbbbdbbbbbo..",
+    "..oobbbbbbboo...",
+    "....ooooooo.....",
+    "................",
+    "................"])
+
+ITEMS["klagewurzel"] = ({"o": "#231f1c", "b": "#8a8078", "h": "#b0a598"}, [
+    "................",
+    "..........oo....",
+    ".........obbo...",
+    "....oo..obho....",
+    "...obbo.obo.....",
+    "....ohbobbo.....",
+    ".....obbhbo.oo..",
+    "......obbboobbo.",
+    ".....obhbbbbho..",
+    "....obbboobo....",
+    "...obho.obbo....",
+    "..obbo...obho...",
+    ".obbo.....obo...",
+    ".oho......obbo..",
+    "..o........oo...",
+    "................"])
+
+ITEMS["bussstein"] = ({"o": "#17151b", "b": "#3c3844", "h": "#5c5668", "d": "#2a2730", "g": "#c8962a"}, [
+    "................",
+    "................",
+    "......oooo......",
+    "....oohhhbo.....",
+    "...ohhbbbbboo...",
+    "..ohbbbbbbbddo..",
+    "..obbbgbbbbbdo..",
+    ".ohbbggbbbbbddo.",
+    ".obbbbgggbbbbdo.",
+    ".obbdbbbggbbddo.",
+    ".obbbbbbbgggddo.",
+    "..obbbdbbbbdgo..",
+    "..oddbbbddddo...",
+    "...oodddddoo....",
+    ".....ooooo......",
+    "................"])
+
 # neu.py: Gegenstaende
 
 
@@ -2841,6 +3008,24 @@ def totem_modell():
                         "firstperson_righthand": {"rotation": [0, 135, 0], "translation": [0, -1, 0], "scale": [0.35, 0.35, 0.35]}}}
 
 
+def krustenschild(tex_item):
+    """Krustenschild: Masse und Aufteilung wie der Spiegelschild. Holz mit drei Schlackenplatten, dazwischen glimmt es."""
+    img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(22):
+        for x in range(12):
+            rand = x in (0, 11) or y in (0, 21)
+            fuge = y in (7, 14) or (x == 6 and 7 < y < 14)
+            ton = (x * 5 + y * 3 + x * y) % 7
+            glut = fuge and (x * 3 + y) % 5 < 2
+            px[x, y] = hexf("#211b19" if rand else "#ff8a2a" if glut else "#171211" if fuge else "#5e514a" if y in (1, 8, 15) else "#2c2421" if ton == 0 else "#3f3531")
+            px[12 + x, y] = hexf("#3c2a18" if rand else "#6a4c2c" if x % 4 else "#54391f")
+    for y in range(22, 32):
+        for x in range(32):
+            px[x, y] = hexf("#2c2421" if x < 16 else "#54391f" if (x + y) % 5 else "#46301a")
+    img.save(os.path.join(tex_item, "krustenschild.png"))
+
+
 def spiegelschild(mod_item, tex_item):
     """Spiegelschild: Masse und Haltung wie der Vanilla-Schild (den zeichnet das Spiel von Hand, deshalb hier als eigenes Modell).
     Textur 32 x 32: oben links die Vorderseite, daneben Rueckseite, unten Kante und Griff."""
@@ -2875,11 +3060,11 @@ def spiegelschild(mod_item, tex_item):
             "gui": gui, "fixed": lage([0, 180, 0], [-4.5, 4.5, -5], 0.55), "ground": lage([0, 0, 0], [2, 4, 2], 0.25)}
     block = {"thirdperson_righthand": lage([45, 155, 0], [-3.49, 11, -2]), "thirdperson_lefthand": lage([45, 155, 0], [11.51, 7, 2.5]),
              "firstperson_righthand": lage([0, 180, -5], [-15, 5, -11], 1.25), "firstperson_lefthand": lage([0, 180, -5], [5, 5, -11], 1.25), "gui": gui}
-    for name, haltung, mehr in (("spiegelschild", ruhe, {"overrides": [{"predicate": {"blocking": 1}, "model": "fremde:item/spiegelschild_block"}]}),
-                                ("spiegelschild_block", block, {})):
-        with open(os.path.join(mod_item, name + ".json"), "w", encoding="utf-8") as datei:
-            json.dump({"gui_light": "front", "textures": {"s": "fremde:item/spiegelschild", "particle": "fremde:item/spiegelschild"}, "display": haltung,
-                       "elements": teile, **mehr}, datei, indent=2)
+    for schild in ("spiegelschild", "krustenschild"):
+        tex = "fremde:item/" + schild
+        for name, haltung, mehr in ((schild, ruhe, {"overrides": [{"predicate": {"blocking": 1}, "model": tex + "_block"}]}), (schild + "_block", block, {})):
+            with open(os.path.join(mod_item, name + ".json"), "w", encoding="utf-8") as datei:
+                json.dump({"gui_light": "front", "textures": {"s": tex, "particle": tex}, "display": haltung, "elements": teile, **mehr}, datei, indent=2)
     return img
 
 
@@ -3060,6 +3245,13 @@ def main():
     with open(os.path.join(ASSETS, "blockstates", "grubenlampe.json"), "w", encoding="utf-8") as f:
         json.dump({"variants": {f"hanging={h},waterlogged={w}": {"model": "fremde:block/grubenlampe" + ("_haengend" if h == "true" else "")}
                                 for h in ("false", "true") for w in ("false", "true")}}, f, indent=2)
+    for tex in ("falterlaterne", "falterlaterne_matt"):
+        for endung, vorlage in (("", "template_lantern"), ("_haengend", "template_hanging_lantern")):
+            with open(os.path.join(mod_block, tex + endung + ".json"), "w", encoding="utf-8") as f:
+                json.dump({"parent": "minecraft:block/" + vorlage, "render_type": "minecraft:cutout", "textures": {"lantern": "fremde:block/" + tex}}, f, indent=2)
+    with open(os.path.join(ASSETS, "blockstates", "falterlaterne.json"), "w", encoding="utf-8") as f:
+        json.dump({"variants": {f"hanging={h},unruhe={u},waterlogged={w}": {"model": "fremde:block/falterlaterne" + ("_matt" if u == 2 else "") + ("_haengend" if h == "true" else "")}
+                                for h in ("false", "true") for u in (0, 1, 2) for w in ("false", "true")}}, f, indent=2)
     for name, vorlage in (("reiflaterne", "template_lantern"), ("reiflaterne_haengend", "template_hanging_lantern")):
         with open(os.path.join(mod_block, name + ".json"), "w", encoding="utf-8") as f:
             json.dump({"parent": "minecraft:block/" + vorlage, "render_type": "minecraft:cutout",
@@ -3086,6 +3278,13 @@ def main():
         json.dump({"variants": {f"facing={r},form={n}": {"model": "fremde:block/" + t, **({"y": w} if w else {})}
                                 for r, w in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
                                 for n, t in enumerate(("spur_gross", "spur_klein", "spur_pfote"))}}, f, indent=2)
+    # Buessermal: ein Haufen Steine aus Schwarzstein, einer davon mit Gold
+    steine = [([3, 0, 3], [9, 4, 8], "s"), ([8, 0, 5], [13, 3, 11], "s"), ([4, 0, 8], [9, 3, 13], "g"), ([5, 3, 6], [10, 6, 10], "s"), ([6, 6, 7], [9, 8, 9], "s")]
+    with open(os.path.join(mod_block, "buessermal.json"), "w", encoding="utf-8") as f:
+        json.dump({"parent": "minecraft:block/block", "textures": {"particle": "minecraft:block/blackstone", "s": "minecraft:block/blackstone", "g": "minecraft:block/gilded_blackstone"},
+                   "elements": [{"from": a, "to": b, "faces": {r: {"texture": "#" + t} for r in ("north", "south", "east", "west", "up", "down")}} for a, b, t in steine]}, f, indent=2)
+    with open(os.path.join(ASSETS, "blockstates", "buessermal.json"), "w", encoding="utf-8") as f:
+        json.dump({"variants": {"": [{"model": "fremde:block/buessermal", **({"y": w} if w else {})} for w in (0, 90, 180, 270)]}}, f, indent=2)
     # Blutleerer Kadaver (Ziegensauger): liegt auf der Seite, Kopf nach Norden, zwei Einstiche am Hals
     def fleisch(von, bis, t="#fell"):
         return {"from": von, "to": bis, "faces": {s: {"texture": t, "uv": [1, 1, 9, 7]} for s in ("north", "south", "east", "west", "up", "down")}}
@@ -3134,6 +3333,7 @@ def main():
         json.dump({"parent": "fremde:block/schuppentotem"}, f, indent=2)
     drachenbloecke(mod_block, mod_item)
     spiegelschild(mod_item, tex_item)
+    krustenschild(tex_item)
     # Falkennest: flacher Boden und ein Ring aus Zweigen (4 px hoch), mit Ei in der Mulde (ei=true)
     def kasten(von, bis, tex_oben, tex_seite, uv_oben=None, uv_seite=None):
         oben = {"texture": tex_oben, **({"uv": uv_oben} if uv_oben else {})}

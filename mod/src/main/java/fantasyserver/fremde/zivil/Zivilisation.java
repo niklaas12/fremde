@@ -3,15 +3,20 @@ package fantasyserver.fremde.zivil;
 import fantasyserver.fremde.Config;
 import fantasyserver.fremde.unruhe.Unruhe;
 import fantasyserver.fremde.unruhe.UnruheDaten;
+import fantasyserver.fremde.welt.Welt;
 import fantasyserver.fremde.welt.kompat.Kolonie;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -33,6 +38,8 @@ import java.util.function.Predicate;
  *     <li>Mischung: 1 Kategorie 60 %, 2 Kategorien 80 %, alle drei (Licht, Werkstatt, Wohnen) 100 %.</li>
  *     <li>Grad = Punkte × Mischung / zivilisation.punkteFuerVoll, hoechstens 1.</li>
  * </ol>
+ * Der Nether zaehlt getrennt, mit eigenen Gruppen (Portal, Schienen) und halb so vielen Punkten fuer voll. Was dort in den Teilen eines
+ * von der Welt erzeugten Bauwerks steht, zaehlt nicht: Festungen sind voller Laternen und Truhen und gaelten sonst als bewohnt.
  * Im Gebiet einer MineColonies-Kolonie gilt mindestens der Kolonie-Grad (abhaengig vom Rathauslevel).
  * <p>
  * Gezaehlt wird erst bei Bedarf und nur in Chunk-Sektionen, deren Palette einen Zivilisationsblock enthalten kann.
@@ -57,9 +64,23 @@ public final class Zivilisation
         }
     }
 
-    private static final Map<Long, int[]> ZAEHLER = new HashMap<>();
-    /** Chunks, die seit der letzten Zaehlung entladen waren. */
-    private static final Set<Long> VERALTET = new HashSet<>();
+    /**
+     * @param zaehler  je Chunk die Anzahl jeder Gruppe
+     * @param veraltet Chunks, die seit der letzten Zaehlung entladen waren
+     */
+    private record Zaehlung(Map<Long, int[]> zaehler, Set<Long> veraltet)
+    {
+    }
+
+    private static final Map<Welt, Zaehlung> ZAEHLUNGEN = new EnumMap<>(Welt.class);
+
+    static
+    {
+        for (final Welt w : Welt.values())
+        {
+            ZAEHLUNGEN.put(w, new Zaehlung(new HashMap<>(), new HashSet<>()));
+        }
+    }
 
     private Zivilisation()
     {
@@ -79,12 +100,14 @@ public final class Zivilisation
 
     public static Bewertung bewerte(final ServerLevel level, final BlockPos pos)
     {
-        if (level.dimension() != Level.OVERWORLD)
+        final Welt welt = Welt.von(level);
+        if (welt == null)
         {
             return new Bewertung(0, new TreeSet<>(), 0, 0, 0);
         }
         final long region = Unruhe.region(pos);
-        final Bewertung b = bewerte(regionSummen(level, region), ZivilRegister.gruppen(), Config.ZIVIL_PUNKTE_VOLL.get());
+        final Bewertung b = bewerte(regionSummen(level, welt, region), ZivilRegister.gruppen(welt),
+                (welt == Welt.NETHER ? Config.NETHER_ZIVIL_PUNKTE_VOLL : Config.ZIVIL_PUNKTE_VOLL).get());
         final double kolonie = Kolonie.grad(level, pos);
         return new Bewertung(b.punkte(), b.kategorien(), b.mischung(), b.grad(), kolonie);
     }
@@ -114,9 +137,9 @@ public final class Zivilisation
 
     // ---------------------------------------------------------------- Zaehlen
 
-    private static long[] regionSummen(final ServerLevel level, final long region)
+    private static long[] regionSummen(final ServerLevel level, final Welt welt, final long region)
     {
-        final List<ZivilRegister.Gruppe> gruppen = ZivilRegister.gruppen();
+        final List<ZivilRegister.Gruppe> gruppen = ZivilRegister.gruppen(welt);
         final long[] summen = new long[gruppen.size()];
         final int g = Unruhe.regionGroesse();
         final int x0 = UnruheDaten.regionX(region) * g;
@@ -125,7 +148,7 @@ public final class Zivilisation
         {
             for (int cz = z0; cz < z0 + g; cz++)
             {
-                final int[] z = zaehler(level, cx, cz, gruppen);
+                final int[] z = zaehler(level, ZAEHLUNGEN.get(welt), cx, cz, gruppen);
                 if (z == null)
                 {
                     continue;
@@ -139,11 +162,11 @@ public final class Zivilisation
         return summen;
     }
 
-    private static int[] zaehler(final ServerLevel level, final int cx, final int cz, final List<ZivilRegister.Gruppe> gruppen)
+    private static int[] zaehler(final ServerLevel level, final Zaehlung alle, final int cx, final int cz, final List<ZivilRegister.Gruppe> gruppen)
     {
         final long key = ChunkPos.asLong(cx, cz);
-        final int[] vorhanden = ZAEHLER.get(key);
-        if (vorhanden != null && !VERALTET.contains(key))
+        final int[] vorhanden = alle.zaehler().get(key);
+        if (vorhanden != null && !alle.veraltet().contains(key))
         {
             return vorhanden;
         }
@@ -153,21 +176,24 @@ public final class Zivilisation
             return vorhanden;
         }
         final int[] neu = zaehle(chunk, gruppen);
-        ZAEHLER.put(key, neu);
-        VERALTET.remove(key);
+        alle.zaehler().put(key, neu);
+        alle.veraltet().remove(key);
         return neu;
     }
 
     public static int[] zaehle(final LevelChunk chunk, final List<ZivilRegister.Gruppe> gruppen)
     {
         final int[] z = new int[gruppen.size()];
-        if (gruppen.isEmpty())
+        if (gruppen.isEmpty() || Welt.von(chunk.getLevel()) == null)
         {
             return z;
         }
-        final Predicate<BlockState> irgendeine = ZivilRegister.irgendeine();
-        for (final LevelChunkSection section : chunk.getSections())
+        // Erst suchen, wenn der Chunk ueberhaupt passende Bloecke hat
+        List<BoundingBox> bauwerke = null;
+        final Predicate<BlockState> irgendeine = ZivilRegister.irgendeine(Welt.von(chunk.getLevel()));
+        for (int nr = 0; nr < chunk.getSections().length; nr++)
         {
+            final LevelChunkSection section = chunk.getSection(nr);
             if (section.hasOnlyAir() || !section.maybeHas(irgendeine))
             {
                 continue;
@@ -183,9 +209,12 @@ public final class Zivilisation
                         {
                             continue;
                         }
+                        bauwerke = bauwerke == null ? bauwerke(chunk) : bauwerke;
                         for (int i = 0; i < z.length; i++)
                         {
-                            if (gruppen.get(i).passt().test(s))
+                            if (gruppen.get(i).passt().test(s) && (bauwerke.isEmpty() || gruppen.get(i).eintrag().inBauwerken()
+                                    || !imBauwerk(bauwerke, chunk.getPos().getBlockX(x), SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(nr), y),
+                                    chunk.getPos().getBlockZ(zz))))
                             {
                                 z[i]++;
                                 break;
@@ -198,6 +227,30 @@ public final class Zivilisation
         return z;
     }
 
+    /** Die Teile aller von der Welt erzeugten Bauwerke, die in diesen Chunk des Nethers ragen. In der Oberwelt leer: Doerfer zaehlen dort mit. */
+    private static List<BoundingBox> bauwerke(final LevelChunk chunk)
+    {
+        if (!(chunk.getLevel() instanceof ServerLevel level) || Welt.von(level) != Welt.NETHER || !chunk.hasAnyStructureReferences())
+        {
+            return List.of();
+        }
+        final ChunkPos c = chunk.getPos();
+        return level.structureManager().startsForStructure(c, s -> true).stream().flatMap(s -> s.getPieces().stream()).map(StructurePiece::getBoundingBox)
+                .filter(b -> b.intersects(c.getMinBlockX(), c.getMinBlockZ(), c.getMaxBlockX(), c.getMaxBlockZ())).toList();
+    }
+
+    private static boolean imBauwerk(final List<BoundingBox> bauwerke, final int x, final int y, final int z)
+    {
+        for (final BoundingBox b : bauwerke)
+        {
+            if (x >= b.minX() && x <= b.maxX() && y >= b.minY() && y <= b.maxY() && z >= b.minZ() && z <= b.maxZ())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // ---------------------------------------------------------------- Aenderungen
 
     /**
@@ -205,31 +258,48 @@ public final class Zivilisation
      */
     public static void geaendert(final Level level, final BlockPos pos)
     {
-        if (!level.isClientSide() && level.dimension() == Level.OVERWORLD)
+        final Welt welt = level.isClientSide() ? null : Welt.von(level);
+        if (welt != null)
         {
-            ZAEHLER.remove(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4));
+            ZAEHLUNGEN.get(welt).zaehler().remove(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4));
+        }
+    }
+
+    /** Wie {@link #geaendert}, auch fuer die Nachbarchunks: fuer Portale, die ueber eine Chunkgrenze reichen koennen. */
+    public static void umgebungGeaendert(final Level level, final BlockPos pos)
+    {
+        for (int dx = -16; dx <= 16; dx += 16)
+        {
+            for (int dz = -16; dz <= 16; dz += 16)
+            {
+                geaendert(level, pos.offset(dx, 0, dz));
+            }
         }
     }
 
     public static void entladen(final Level level, final ChunkPos pos)
     {
-        if (!level.isClientSide() && level.dimension() == Level.OVERWORLD)
+        final Welt welt = level.isClientSide() ? null : Welt.von(level);
+        if (welt != null)
         {
-            final int[] z = ZAEHLER.get(pos.toLong());
+            final Zaehlung alle = ZAEHLUNGEN.get(welt);
+            final int[] z = alle.zaehler().get(pos.toLong());
             if (z != null && java.util.Arrays.stream(z).allMatch(v -> v == 0))
             {
-                ZAEHLER.remove(pos.toLong());
+                alle.zaehler().remove(pos.toLong());
             }
             else if (z != null)
             {
-                VERALTET.add(pos.toLong());
+                alle.veraltet().add(pos.toLong());
             }
         }
     }
 
     public static void allesNeuZaehlen()
     {
-        ZAEHLER.clear();
-        VERALTET.clear();
+        ZAEHLUNGEN.values().forEach(z -> {
+            z.zaehler().clear();
+            z.veraltet().clear();
+        });
     }
 }

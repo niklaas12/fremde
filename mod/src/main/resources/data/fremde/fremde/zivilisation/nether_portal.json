@@ -1,0 +1,12 @@
+{
+  "bloecke": [
+    "minecraft:nether_portal"
+  ],
+  "gewicht": 10,
+  "kategorie": "wohnen",
+  "deckel_pro_chunk": 1,
+  "welten": [
+    "nether"
+  ],
+  "in_bauwerken": true
+}

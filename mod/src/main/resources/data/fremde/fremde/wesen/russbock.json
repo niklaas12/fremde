@@ -1,0 +1,23 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:gefallene_tiere",
+  "welt": "nether",
+  "herkunft": "fremde:moosbock",
+  "heimatring": 1,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:crimson_forest",
+      "minecraft:warped_forest"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      3,
+      5
+    ],
+    "gewicht": 10
+  }
+}

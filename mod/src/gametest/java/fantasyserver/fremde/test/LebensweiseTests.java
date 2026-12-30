@@ -354,7 +354,8 @@ public class LebensweiseTests
             final String name = typ.getId().getPath();
             final boolean frisst = im(typ.get(), "trinkt") || BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, Fremde.id("futter/von/" + name))).isPresent();
             // Fluginsekten sitzen schon in misc.idle
-            final boolean ruht = !im(typ.get(), "rastet") && (im(typ.get(), "nachts") || im(typ.get(), "tags") || im(typ.get(), "mittags") || im(typ.get(), "sonnt"));
+            final boolean ruht = !im(typ.get(), "rastet") && (im(typ.get(), "nachts") || im(typ.get(), "tags") || im(typ.get(), "mittags") || im(typ.get(), "sonnt")
+                    || im(typ.get(), "schuebe"));
             if (!frisst && !ruht)
             {
                 continue;

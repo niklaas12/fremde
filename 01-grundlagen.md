@@ -16,7 +16,7 @@ Dieses Dokument beschreibt die Systeme des Mods, unabhängig von den einzelnen W
 | Abhängigkeiten (hart) | GeckoLib |
 | Ecliptic Seasons 0.15.6 | Im Pack Pflicht. Technisch weich: Ohne den Mod gibt es keine Jahreszeit, alle Wesen sind aktiv und der Jahreszeiten-Vorstoß ist 0 |
 | Abhängigkeiten (weich, die Funktion entfällt ohne den Mod) | MineColonies, Apotheosis, Kataklysmen (siehe [04-kataklysmen.md](04-kataklysmen.md)) |
-| Dimension | Nur die Oberwelt. Nether und End bleiben unberührt. |
+| Dimension | Nur die Oberwelt. Nether und End bleiben unberührt. Ein Ausbau ist als Konzept beschrieben, aber nicht gebaut: [14-dimensionen.md](14-dimensionen.md). |
 | Aufteilung | Server: Zähler, Front, Unruhe, Zivilisation, Spawning, KI. Client: Modelle, Sounds, Atmosphäre. |
 | Code | `_tools/fremde/mod/` im Modpack-Ordner (Wunsch des Users) |
 
@@ -74,6 +74,16 @@ Jeder Ring ist **3.000 Blöcke** breit (Startwert, einstellbar).
 | Schaden | +10 % | +25 % | +50 % | +80 % | +110 % |
 
 Wer weit außen zuhause ist, bringt seine Stärke schon mit und bekommt weniger davon: Heimat im Heimatland oder in Ring 1 den ganzen Bonus, Ring 2 80 %, Ring 3 65 %, Ring 4 die Hälfte. Bei seltenen Arten zählt ihr innerster Ring, bei echten Drachen Ring 4. Ein Drache hat an der Grenze zu Ring 4 also +55 % Leben und +40 % Schaden. Config: `ringe.bonusLeben`, `ringe.bonusSchaden`, `ringe.bonusAnteilHeimat`. Der alte Schalter verfällt.
+
+**Nether (0.11.0, Startwerte):** Dort gibt es eigene Ringe. Ihr Mittelpunkt ist der Weltspawn geteilt durch 8, und die Arten wandern nicht. Unruhe und Zivilisation zählen getrennt von der Oberwelt. Einzelheiten in [15-welle10a-nether.md](15-welle10a-nether.md), Abschnitte 2 bis 4.
+
+| Ring | Name im Nether | Distanz |
+|---|---|---|
+| 0 | Die Schwelle | 0–500 |
+| 1 | Vorhölle | 500–1.500 |
+| 2 | Aschenland | 1.500–2.500 |
+| 3 | Tiefe Glut | 2.500–3.500 |
+| 4 | Die Verdammnis | ab 3.500 |
 
 ## 5. Wanderung und Front
 
@@ -446,6 +456,12 @@ Die Zivilisationsblöcke haben ein eigenes Format, siehe Abschnitt 8.
 | `spawner.chanceNachUnruhe` | 0,35 / 0,5 / 0,7 / 0,85 / 1,0 (bis 0.6.0 `chanceJeStufe`, 0,25 / 0,4 / 0,6 / 0,75 / 0,9) |
 | `spawner.abstandMin` | 24 |
 | `spawner.abstandMax` | 48 |
+| `nether.aktiv` | an |
+| `nether.ringGrenzen` | 500, 1500, 2500, 3500 |
+| `nether.wesenJeSpieler`, `feindeJeSpieler`, `wesenGesamt` | 10 / 4 / 80 |
+| `nether.zivilPunkteFuerVoll` | 30 |
+| `nether.kettenhundJagtNurRennende` | an |
+| `nether.kraeheSuchweite` | 1 (Rasterfelder zu rund 430 Blöcken, 0 bis 3) |
 
 ## 15. Befehle
 

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R",
+    "L",
+    "R"
+  ],
+  "key": {
+    "R": {
+      "item": "fremde:rauchstaub"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    }
+  },
+  "result": {
+    "id": "fremde:falterlaterne",
+    "count": 1
+  }
+}

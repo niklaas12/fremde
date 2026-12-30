@@ -1,0 +1,24 @@
+{
+  "typ": "rudel",
+  "verhalten": "neutral",
+  "familie": "fremde:schuldtraeger",
+  "welt": "nether",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:soul_sand_valley",
+      "minecraft:crimson_forest",
+      "minecraft:warped_forest",
+      "minecraft:basalt_deltas"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      4,
+      6
+    ],
+    "gewicht": 4
+  }
+}

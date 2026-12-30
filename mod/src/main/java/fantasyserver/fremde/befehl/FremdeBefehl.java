@@ -19,6 +19,7 @@ import fantasyserver.fremde.welt.FremdeDaten;
 import fantasyserver.fremde.welt.Jahreszeit;
 import fantasyserver.fremde.welt.Kataklysmus;
 import fantasyserver.fremde.welt.Ringe;
+import fantasyserver.fremde.welt.Welt;
 import fantasyserver.fremde.wesen.Front;
 import fantasyserver.fremde.wesen.Vorkommen;
 import fantasyserver.fremde.wesen.WesenDefinition;
@@ -162,7 +163,9 @@ public final class FremdeBefehl
                         .then(Commands.literal("sturmschwinge").executes(ctx -> greifenhorst(ctx, "sturmschwinge"))))
                 .then(Commands.literal("schriftzug").requires(FremdeBefehl::admin)
                         .then(Commands.argument("ring", IntegerArgumentType.integer(0, 4)).executes(ctx -> {
-                            fantasyserver.fremde.welt.Ringwechsel.zeige(ctx.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(ctx, "ring"));
+                            final Welt hier = Welt.von(ctx.getSource().getLevel());
+                            fantasyserver.fremde.welt.Ringwechsel.zeige(ctx.getSource().getPlayerOrException(), hier == null ? Welt.OBERWELT : hier,
+                                    IntegerArgumentType.getInteger(ctx, "ring"));
                             return 1;
                         })))
                 .then(Commands.literal("lager").requires(FremdeBefehl::admin).executes(FremdeBefehl::lager))
@@ -246,23 +249,24 @@ public final class FremdeBefehl
         final BlockPos pos = BlockPos.containing(src.getPosition());
 
         zeile(src, "Spieltag " + daten.spieltag() + " (" + daten.aktiveTicks() + " aktive Ticks)", ChatFormatting.GOLD);
-        if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD)
+        final Welt welt = Welt.von(level);
+        if (welt == null)
         {
-            zeile(src, "Die Fremde gibt es nur in der Oberwelt.", ChatFormatting.GRAY);
+            zeile(src, "Die Fremde gibt es nur in der Oberwelt und im Nether.", ChatFormatting.GRAY);
             return 1;
         }
         final double distanz = Ringe.distanz(level, pos);
         final double ringWert = Ringe.ringWert(level, pos);
         final int ring = Ringe.ring(ringWert);
-        zeile(src, String.format(Locale.GERMAN, "Ring %d – %s (Ringwert %.2f, %.0f Blöcke vom Weltspawn)",
-                ring, Ringe.name(ring), ringWert, distanz), ChatFormatting.YELLOW);
+        zeile(src, String.format(Locale.GERMAN, "%s, Ring %d – %s (Ringwert %.2f, %.0f Blöcke vom %s)",
+                welt.anzeige(), ring, welt.ringName(ring), ringWert, distanz, welt == Welt.OBERWELT ? "Weltspawn" : "Punkt unter dem Weltspawn"), ChatFormatting.YELLOW);
 
-        zeile(src, unruheText(server, pos), ChatFormatting.YELLOW);
+        zeile(src, unruheText(level, pos), ChatFormatting.YELLOW);
         final String saison = Jahreszeit.aktuell(level);
         final Holder<Biome> biom = level.getBiome(pos);
         zeile(src, "Jahreszeit: " + saisonText(saison) + ", Biom: "
                 + biom.unwrapKey().map(k -> k.location().toString()).orElse("?"), ChatFormatting.YELLOW);
-        if (Kataklysmus.aktuell() != null)
+        if (welt == Welt.OBERWELT && Kataklysmus.aktuell() != null)
         {
             zeile(src, "Kataklysmus: " + Kataklysmus.name(Kataklysmus.aktuell()) + " (Ausbruch)", ChatFormatting.YELLOW);
         }
@@ -273,7 +277,7 @@ public final class FremdeBefehl
                 zivilGrad * 100, bremse, Unruhe.faktor(ring, zivilGrad) * 100), ChatFormatting.YELLOW);
 
         int anzahl = 0;
-        for (final WesenDefinition def : WesenRegister.alle())
+        for (final WesenDefinition def : WesenRegister.alle(welt))
         {
             final int grundfront = Front.grundfront(server, def);
             final Vorkommen.Ergebnis e = Vorkommen.berechne(def, grundfront, Front.einwanderung(server, def), saison, biom, ring, bremse);
@@ -291,15 +295,15 @@ public final class FremdeBefehl
         {
             zeile(src, "  Hier kommen gerade keine Wesen vor.", ChatFormatting.GRAY);
         }
-        final Stufe stufe = Unruhe.stufe(server, pos);
-        zeile(src, String.format(Locale.GERMAN, "Spawner: %d von %d Wesen im Umkreis, %d von %d in der Oberwelt, Chance je Versuch %.0f %%",
-                Spawner.anzahlNahe(level, pos), Spawner.obergrenze(ring, Ruhe.bewohnt(zivilGrad)), Spawner.anzahl(level), Config.SPAWNER_CAP_GLOBAL.get(),
+        final Stufe stufe = Unruhe.stufe(level, pos);
+        zeile(src, String.format(Locale.GERMAN, "Spawner: %d von %d Wesen im Umkreis, %d von %d im ganzen Gebiet (%s), Chance je Versuch %.0f %%",
+                Spawner.anzahlNahe(level, pos), Spawner.obergrenze(welt, ring, Ruhe.bewohnt(zivilGrad)), Spawner.anzahl(level), Spawner.obergrenzeGesamt(welt), welt.anzeige(),
                 Spawner.chance(stufe, ring, Ruhe.bewohnt(zivilGrad)) * 100), ChatFormatting.YELLOW);
         final double eliteMax = Config.ELITE_CHANCEN.get().size() == Stufe.values().length && stufe.ordinal() >= Stufe.UNRUHIG.ordinal()
                 && !Ruhe.bewohnt(zivilGrad) ? Config.ELITE_CHANCEN.get().get(stufe.ordinal()) * (ring == 0 ? Config.ELITE_FAKTOR_RING0.get() : 1) : 0;
         zeile(src, String.format(Locale.GERMAN, "Ruhe: %s, feindliche Spawns %.0f %%, feindlich %d von %d im Umkreis. Ringbonus bis +%.0f %% Leben und +%.0f %% Schaden, Elite-Chance %.1f %%%s",
                 Ruhe.bewohnt(zivilGrad) ? "bewohnt" : "nicht bewohnt", Ruhe.feindAnteil(zivilGrad) * 100,
-                Spawner.anzahlFeindlichNahe(level, pos), Spawner.obergrenzeFeindlich(ring, Ruhe.bewohnt(zivilGrad)),
+                Spawner.anzahlFeindlichNahe(level, pos), Spawner.obergrenzeFeindlich(welt, ring, Ruhe.bewohnt(zivilGrad)),
                 Staerke.ringBonus(Ringe.ringWert(level, pos), Config.RINGE_LEBEN.get()) * 100, Staerke.ringBonus(Ringe.ringWert(level, pos), Config.RINGE_SCHADEN.get()) * 100, eliteMax * 100,
                 Staerke.apotheosisDa() ? "" : " (ohne Apotheosis keine Eliten)"), ChatFormatting.YELLOW);
         zeile(src, "Häufigkeit vor Licht und Tageszeit. Die Unruhe-Stufe wirkt auf Chance und Rudelgröße.", ChatFormatting.DARK_GRAY);
@@ -320,12 +324,12 @@ public final class FremdeBefehl
         return 1;
     }
 
-    private static String unruheText(final MinecraftServer server, final BlockPos pos)
+    private static String unruheText(final ServerLevel level, final BlockPos pos)
     {
         final long region = Unruhe.region(pos);
-        final double wert = Unruhe.wert(server, pos);
-        final UnruheDaten.Eintrag e = UnruheDaten.get(server).eintrag(region);
-        final long jetzt = FremdeDaten.get(server).aktiveTicks();
+        final double wert = Unruhe.wert(level, pos);
+        final UnruheDaten.Eintrag e = UnruheDaten.get(level).eintrag(region);
+        final long jetzt = FremdeDaten.get(level.getServer()).aktiveTicks();
         String zusatz = "";
         if (e != null && e.letzteTat() >= 0)
         {
@@ -339,27 +343,27 @@ public final class FremdeBefehl
     private static int unruhe(final CommandContext<CommandSourceStack> ctx)
     {
         final CommandSourceStack src = ctx.getSource();
-        if (src.getLevel().dimension() != net.minecraft.world.level.Level.OVERWORLD)
+        if (Welt.von(src.getLevel()) == null)
         {
-            zeile(src, "Die Unruhe gibt es nur in der Oberwelt.", ChatFormatting.GRAY);
+            zeile(src, "Die Unruhe gibt es nur in der Oberwelt und im Nether.", ChatFormatting.GRAY);
             return 0;
         }
-        zeile(src, unruheText(src.getServer(), BlockPos.containing(src.getPosition())), ChatFormatting.GOLD);
-        zeile(src, UnruheDaten.get(src.getServer()).anzahl() + " Regionen mit Unruhe gespeichert", ChatFormatting.GRAY);
+        zeile(src, unruheText(src.getLevel(), BlockPos.containing(src.getPosition())), ChatFormatting.GOLD);
+        zeile(src, UnruheDaten.get(src.getLevel()).anzahl() + " Regionen mit Unruhe gespeichert (" + Welt.von(src.getLevel()).anzeige() + ")", ChatFormatting.GRAY);
         return 1;
     }
 
     private static int unruheSetzen(final CommandContext<CommandSourceStack> ctx, final double wert)
     {
         final CommandSourceStack src = ctx.getSource();
-        if (src.getLevel().dimension() != net.minecraft.world.level.Level.OVERWORLD)
+        if (Welt.von(src.getLevel()) == null)
         {
-            zeile(src, "Die Unruhe gibt es nur in der Oberwelt.", ChatFormatting.RED);
+            zeile(src, "Die Unruhe gibt es nur in der Oberwelt und im Nether.", ChatFormatting.RED);
             return 0;
         }
         final MinecraftServer server = src.getServer();
         final long region = Unruhe.region(BlockPos.containing(src.getPosition()));
-        UnruheDaten.get(server).setze(region, wert, FremdeDaten.get(server).aktiveTicks());
+        UnruheDaten.get(src.getLevel()).setze(region, wert, FremdeDaten.get(server).aktiveTicks());
         src.sendSuccess(() -> Component.literal(String.format(Locale.GERMAN, "Unruhe der Region %d/%d auf %.1f (%s) gesetzt",
                 UnruheDaten.regionX(region), UnruheDaten.regionZ(region), wert, Stufe.von(wert).anzeige())), true);
         return 1;
@@ -388,7 +392,7 @@ public final class FremdeBefehl
             return 0;
         }
         final var spieler = src.getPlayer();
-        final int anzahl = elite ? 1 : Spawner.gruppe(def, Unruhe.stufe(src.getServer(), pos), level.getRandom());
+        final int anzahl = elite ? 1 : Spawner.gruppe(def, Unruhe.stufe(level, pos), level.getRandom());
         int n = 0;
         for (int i = 0; i < anzahl * 3 && n < anzahl; i++)
         {
@@ -412,9 +416,9 @@ public final class FremdeBefehl
     {
         final CommandSourceStack src = ctx.getSource();
         final ServerLevel level = src.getLevel();
-        if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD)
+        if (Welt.von(level) == null)
         {
-            zeile(src, "Zivilisation zählt nur in der Oberwelt.", ChatFormatting.GRAY);
+            zeile(src, "Zivilisation zählt nur in der Oberwelt und im Nether.", ChatFormatting.GRAY);
             return 0;
         }
         final Zivilisation.Bewertung b = Zivilisation.bewerte(level, BlockPos.containing(src.getPosition()));
@@ -530,12 +534,13 @@ public final class FremdeBefehl
     {
         final CommandSourceStack src = ctx.getSource();
         final MinecraftServer server = src.getServer();
-        if (WesenRegister.alle().isEmpty())
+        final var arten = WesenRegister.alle(Welt.OBERWELT);
+        if (arten.isEmpty())
         {
             zeile(src, "Keine Wesen geladen.", ChatFormatting.RED);
             return 0;
         }
-        for (final WesenDefinition def : WesenRegister.alle())
+        for (final WesenDefinition def : arten)
         {
             final int front = Front.grundfront(server, def);
             final double ein = Front.einwanderung(server, def);
@@ -545,7 +550,7 @@ public final class FremdeBefehl
             zeile(src, String.format(Locale.GERMAN, "%s: Heimat %d, Grenze %d, Wanderzeit %d → Front Ring %d (eingewandert %.0f %%)%s",
                     def.id().getPath(), def.heimatring(), def.grenze(), def.wanderzeit(), front, ein * 100, kills), ChatFormatting.WHITE);
         }
-        return WesenRegister.alle().size();
+        return arten.size();
     }
 
     private static int frontSetzen(final CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException
@@ -555,6 +560,11 @@ public final class FremdeBefehl
         if (def == null)
         {
             throw UNBEKANNT.create(id);
+        }
+        if (!def.welt().wandert())
+        {
+            ctx.getSource().sendFailure(Component.literal(id.getPath() + " lebt im " + def.welt().anzeige() + ". Dort wandert nichts, die Front bleibt im Heimatring"));
+            return 0;
         }
         final int ring = IntegerArgumentType.getInteger(ctx, "ring");
         Front.setze(ctx.getSource().getServer(), def, ring);

@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import fantasyserver.fremde.Fremde;
+import fantasyserver.fremde.welt.Welt;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -12,6 +13,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -32,22 +34,33 @@ public class ZivilRegister extends SimpleJsonResourceReloadListener
     {
     }
 
-    private static volatile List<Gruppe> gruppen = List.of();
-    private static volatile Predicate<BlockState> irgendeine = s -> false;
+    /** Je Welt ihre Gruppen und eine Pruefung, ob ein Block zu irgendeiner davon gehoert. */
+    private record Satz(List<Gruppe> gruppen, Predicate<BlockState> irgendeine)
+    {
+    }
+
+    private static final Satz LEER = new Satz(List.of(), s -> false);
+    private static volatile Map<Welt, Satz> saetze = Map.of();
 
     public ZivilRegister()
     {
         super(GSON, "fremde/zivilisation");
     }
 
+    /** Die Gruppen der Oberwelt. */
     public static List<Gruppe> gruppen()
     {
-        return gruppen;
+        return gruppen(Welt.OBERWELT);
     }
 
-    public static Predicate<BlockState> irgendeine()
+    public static List<Gruppe> gruppen(final Welt welt)
     {
-        return irgendeine;
+        return saetze.getOrDefault(welt, LEER).gruppen();
+    }
+
+    public static Predicate<BlockState> irgendeine(final Welt welt)
+    {
+        return saetze.getOrDefault(welt, LEER).irgendeine();
     }
 
     /**
@@ -55,15 +68,24 @@ public class ZivilRegister extends SimpleJsonResourceReloadListener
      */
     public static void setze(final Map<ResourceLocation, ZivilEintrag> eintraege)
     {
-        final List<Gruppe> neu = new ArrayList<>();
-        new TreeMap<>(eintraege).forEach((id, e) -> neu.add(new Gruppe(id, e, e.praedikat())));
-        Predicate<BlockState> alle = s -> false;
-        for (final Gruppe g : neu)
+        final Map<Welt, Satz> alleWelten = new EnumMap<>(Welt.class);
+        for (final Welt welt : Welt.values())
         {
-            alle = alle.or(g.passt());
+            final List<Gruppe> neu = new ArrayList<>();
+            new TreeMap<>(eintraege).forEach((id, e) -> {
+                if (e.welten().contains(welt.schluessel()))
+                {
+                    neu.add(new Gruppe(id, e, e.praedikat()));
+                }
+            });
+            Predicate<BlockState> alle = s -> false;
+            for (final Gruppe g : neu)
+            {
+                alle = alle.or(g.passt());
+            }
+            alleWelten.put(welt, new Satz(List.copyOf(neu), alle));
         }
-        gruppen = List.copyOf(neu);
-        irgendeine = alle;
+        saetze = Map.copyOf(alleWelten);
         Zivilisation.allesNeuZaehlen();
     }
 

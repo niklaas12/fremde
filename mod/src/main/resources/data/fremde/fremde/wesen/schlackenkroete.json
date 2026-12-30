@@ -1,0 +1,25 @@
+{
+  "typ": "rudel",
+  "verhalten": "neutral",
+  "familie": "fremde:gefallene_tiere",
+  "welt": "nether",
+  "herkunft": "fremde:nebelkroete",
+  "heimatring": 1,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:basalt_deltas"
+    ]
+  },
+  "orte": [
+    "lavaufer"
+  ],
+  "spawn": {
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 8
+  }
+}

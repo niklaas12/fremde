@@ -66,7 +66,7 @@ public class Brutsack extends NeutralesWesen
     protected void customServerAiStep()
     {
         super.customServerAiStep();
-        if (!(level() instanceof ServerLevel s) || ++brutZeit < intervall(Unruhe.stufe(s.getServer(), blockPosition())))
+        if (!(level() instanceof ServerLevel s) || ++brutZeit < intervall(Unruhe.stufe(s, blockPosition())))
         {
             return;
         }
