@@ -180,6 +180,7 @@ WESEN = {
     "saeulengaenger": (modelle.saeulengaenger, 25),
     "versunkener": (modelle.versunkener, 35),
     "namenloser": (modelle.namenloser, 42),
+    "suendenbock": (modelle.suendenbock, 30),
 }
 
 # Seltene Varianten: Grundmodell, umgefaerbt wie in modelle.VARIANTEN
@@ -299,6 +300,7 @@ NOTIZEN = {
     "saeulengaenger": "head",
     "versunkener": "arm_r",
     "namenloser": "head",
+    "suendenbock": "last_neid",
 }
 
 

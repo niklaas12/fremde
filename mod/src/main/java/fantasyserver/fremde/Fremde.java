@@ -74,6 +74,7 @@ public class Fremde
         fantasyserver.fremde.koenig.Koenig.register(modBus);
         fantasyserver.fremde.koenig.StueckLeser.register(modBus);
         fantasyserver.fremde.kryptid.Kryptiden.register(modBus);
+        fantasyserver.fremde.fuerst.Suendenbruch.register(modBus);
         // Getraenke und Tees gibt es nur mit den passenden Mods (docs/fremde/11-kompatibilitaet.md)
         if (net.neoforged.fml.ModList.get().isLoaded("brewery"))
         {
@@ -113,6 +114,7 @@ public class Fremde
         fantasyserver.fremde.drache.Drachengabe.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Elementkreis.register(NeoForge.EVENT_BUS);
         fantasyserver.fremde.drache.Urkampf.register(NeoForge.EVENT_BUS);
+        fantasyserver.fremde.fuerst.Lasten.register(NeoForge.EVENT_BUS);
         // Nach Koenig und Urkampf: Deren Grenze je Treffer gilt zuerst, dann der Vorrat
         fantasyserver.fremde.fuerst.Bossregeln.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> fantasyserver.fremde.fuerst.Bossregeln.vergessen());

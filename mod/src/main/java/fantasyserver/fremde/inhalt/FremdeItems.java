@@ -302,6 +302,19 @@ public final class FremdeItems
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StimmenglasBlockEntity>> STIMMENGLAS_BE =
             BLOCK_ENTITIES.register("stimmenglas", () -> BlockEntityType.Builder.of(StimmenglasBlockEntity::new, STIMMENGLAS.get()).build(null));
+    /** Schale im Suendenbruch. Unzerstoerbar wie ein Altar, sonst laege der Bock fuer immer da. */
+    public static final DeferredBlock<fantasyserver.fremde.fuerst.BussschaleBlock> BUSSSCHALE = BLOCKS.register("bussschale",
+            () -> new fantasyserver.fremde.fuerst.BussschaleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1, 3_600_000).noLootTable().noOcclusion()
+                    .sound(SoundType.POLISHED_DEEPSLATE).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .lightLevel(z -> switch (z.getValue(fantasyserver.fremde.fuerst.BussschaleBlock.ZUSTAND)) { case SCHLAF -> 7; case WACH -> 13; case LEER -> 0; })));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<fantasyserver.fremde.fuerst.BussschaleBlockEntity>> BUSSSCHALE_BE =
+            BLOCK_ENTITIES.register("bussschale", () -> BlockEntityType.Builder.of(fantasyserver.fremde.fuerst.BussschaleBlockEntity::new, BUSSSCHALE.get()).build(null));
+    public static final DeferredItem<BlockItem> BUSSSCHALE_ITEM = ITEMS.registerSimpleBlockItem(BUSSSCHALE, new Item.Properties().rarity(Rarity.EPIC));
+    /** Kette der Traegheit. Gibt es nur im Kampf, deshalb ohne Gegenstand. */
+    public static final DeferredBlock<fantasyserver.fremde.fuerst.BussketteBlock> BUSSKETTE = BLOCKS.register("busskette",
+            () -> new fantasyserver.fremde.fuerst.BussketteBlock(BlockBehaviour.Properties.of().forceSolidOn().strength(1.5f, 6).noLootTable().noOcclusion().sound(SoundType.CHAIN)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     public static final DeferredItem<BlockItem> STIMMENGLAS_ITEM = ITEMS.registerSimpleBlockItem(STIMMENGLAS, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
 
     /** Hainbluete (Haintraeger, gepflueckt): laesst Feldfruechte und Setzlinge in der Naehe schneller wachsen. */
@@ -481,7 +494,7 @@ public final class FremdeItems
     public static final DeferredItem<Item> PECHFEDER = ITEMS.registerSimpleItem("pechfeder", new Item.Properties().rarity(Rarity.COMMON));
     public static final DeferredItem<Item> RAUCHSTAUB = ITEMS.registerSimpleItem("rauchstaub", new Item.Properties().rarity(Rarity.COMMON));
     public static final DeferredItem<Item> KLAGEWURZEL = ITEMS.registerSimpleItem("klagewurzel", new Item.Properties().rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<Item> BUSSSTEIN = ITEMS.register("bussstein", () -> new Talisman(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> BUSSSTEIN = ITEMS.register("bussstein", () -> new Bussstein(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<Item> GLUTHAUT = ITEMS.registerSimpleItem("gluthaut", new Item.Properties().fireResistant().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> BASALTKERN = ITEMS.registerSimpleItem("basaltkern", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> SCHWARZGLUT = ITEMS.registerSimpleItem("schwarzglut", new Item.Properties().rarity(Rarity.RARE));

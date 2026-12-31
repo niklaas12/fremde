@@ -199,7 +199,7 @@ class Modell:
 
 
 # Schleifen, die ein eigener Controller ueber die Bewegung legt
-UEBERLAGERT = {"misc.ohne_maske"}
+UEBERLAGERT = {"misc.ohne_maske", "last.zorn", "last.gier", "last.traegheit", "last.neid", "last.hochmut"}
 
 # Erlaubte Abweichung der Zwischenwerte von der glatten Kurve: Grad, Pixel, Faktor
 TOLERANZ = {"rotation": 0.4, "position": 0.03, "scale": 0.004}
@@ -14496,6 +14496,184 @@ def namenloser():
     return m
 
 
+def suendenbock():
+    """Ein riesiger Bock, dem alle Schuld aufgeladen wurde: russschwarzes Zottelfell, eckig gewundene Hoerner, das rechte geborsten und mit Eisen
+    geklammert, Halseisen und Fussfesseln. Auf dem Ruecken fuenf Lasten an Ketten: glimmender Eisenklotz (Zorn), Truhe (Gier), Muehlstein
+    (Traegheit), gruenes Glas im Gitter (Neid), geborstene Bueste mit Krone (Hochmut). Haengt eine Last, schwingt sie tief an der Flanke."""
+    m = Modell("suendenbock", 3.6, 4.6, 2047)
+    glut, hell = "#ff7a2a", "#ffc060"
+    fell = {"farbe": "#38322f", "fell": True, "flecken": ("#2e2926", 0.12, "gross"), "kante": True, "down": "#2a2522"}
+    mahne = {"farbe": "#241f1e", "fell": True, "flecken": ("#2e2826", 0.12, "gross")}
+    haut = {"farbe": "#4a423e", "flecken": ("#3f3834", 0.12, "gross"), "kante": True}
+    horn = {"farbe": "#8a7a64", "flecken": ("#786a56", 0.14, "gross"), "kante": True, "down": "#6a5d4c"}
+    eisen = {"farbe": "#4c4a52", "up": "#5e5c66", "kante": True}
+    kette = {"farbe": "#3a3840", "kante": True}
+    huf = {"farbe": "#1e1a19", "kante": True}
+
+    def risse(*p):
+        return punkte(glut, p)
+
+    def glied(b, x, y, z, laenge):
+        """Haengende Kette aus abwechselnd gedrehten Gliedern, x und z sind die Mitte."""
+        for i in range(laenge):
+            if i % 2:
+                m.cube(b, (x - 0.5, y - 2 * i - 2, z - 1), (1, 2.6, 2), kette)
+            else:
+                m.cube(b, (x - 1, y - 2 * i - 2, z - 0.5), (2, 2.6, 1), kette)
+    m.bone("root")
+    m.bone("body", "root", (0, 24, 2))
+    m.cube("body", (-10.5, 19, -15), (21, 20, 18), dict(fell, deko={"north": risse((4, 7), (5, 8), (5, 9), (6, 10), (15, 6), (15, 7), (14, 8))}))
+    m.cube("body", (-9, 19, 3), (18, 17, 16), dict(fell, deko={"south": risse((5, 6), (6, 7), (6, 8), (12, 9), (11, 10))}))
+    m.cube("body", (-8, 37, -16), (16, 5, 13), mahne)
+    for x in (-11.2, 10.2):
+        m.cube("body", (x, 13, -13), (1, 9, 30), dict(mahne, deko={k: zerrissen((0, 2, 1, 3, 0, 1, 2)) for k in ("east", "west", "north", "south")}))
+    m.cube("body", (-7.5, 12, -15.6), (15, 12, 1), dict(mahne, deko={k: zerrissen((1, 3, 0, 2, 0, 1)) for k in ("north", "south")}))
+    # Tragegurte
+    for z in (-9, 8):
+        m.cube("body", (-11.4 if z < 0 else -9.6, 18.4, z), (22.8 if z < 0 else 19.2, 21.2 if z < 0 else 18.2, 2.4), {"farbe": "#5a3e28", "kante": True})
+    m.bone("tail", "body", (0, 34, 19))
+    m.cube("tail", (-2, 28, 18.4), (4, 7, 3), mahne)
+    # Hals und Kopf
+    m.bone("hals_t", "body", (0, 32, -13))
+    m.cube("hals_t", (-6, 28, -24), (12, 13, 13), fell)
+    m.cube("hals_t", (-5, 20, -22), (10, 9, 6), dict(mahne, deko={k: zerrissen((1, 0, 2, 3, 0, 2)) for k in ("north", "south", "east", "west")}))
+    m.cube("hals_t", (-7, 27, -20.5), (14, 15, 4), eisen)
+    glied("hals_t", 0, 28, -21, 4)
+    m.bone("head", "hals_t", (0, 37, -22))
+    m.cube("head", (-5, 32, -33), (10, 11, 12), fell)
+    m.cube("head", (-3.8, 30.4, -40), (7.6, 7.6, 8), dict(haut, up="#38322f"))
+    m.cube("head", (-3, 33.6, -41), (6, 3.4, 1.6), {"farbe": "#241c1b", "kante": True})
+    for x in (-5.6, 3.6):
+        m.cube("head", (x, 36.8, -31.6), (2, 3, 3.6), {"farbe": hell, "glatt": True})
+        m.cube("head", (x - 0.2, 37.8, -31), (2.4, 1, 2.4), {"farbe": "#1a0e0a", "glatt": True})
+        m.cube("head", (x - 0.4, 39.6, -32.2), (2.8, 1.6, 4.6), haut)
+    m.bone("kiefer", "head", (0, 32, -30))
+    m.cube("kiefer", (-3.2, 28.4, -39), (6.4, 2.6, 9), haut)
+    m.cube("kiefer", (-2.4, 20.4, -36.4), (4.8, 8.4, 3), dict(mahne, deko={k: zerrissen((2, 0, 1, 3, 1)) for k in ("north", "south", "east", "west")}))
+    for n, s in (("ohr_l", -1), ("ohr_r", 1)):
+        m.bone(n, "head", (s * 5, 39, -24))
+        m.cube(n, (-12 if s < 0 else 5, 37.4, -25.5), (7, 3, 2), dict(fell, north="#6a4a42"))
+    # Hoerner: eckig nach hinten, hinab und wieder nach vorn. Das rechte ist geborsten
+    m.cube("head", (-7, 41, -30), (6, 6, 6), horn)
+    m.cube("head", (-11, 44, -28), (6.4, 6, 9), horn)
+    m.cube("head", (-15, 41, -21), (6.4, 6.4, 7), horn)
+    m.cube("head", (-17, 34, -20), (5.6, 8, 6), horn)
+    m.cube("head", (-18, 30, -25), (5, 5.4, 8), horn)
+    m.cube("head", (-18.6, 30.8, -30), (4, 4, 6), dict(horn, farbe="#6a5d4c"))
+    m.cube("head", (1, 41, -30), (6, 6, 6), horn)
+    m.cube("head", (4.6, 44, -28), (6.4, 6, 9), horn)
+    m.cube("head", (8.4, 43, -21.4), (6, 5, 4), dict(horn, deko={"south": risse((1, 1), (2, 2), (3, 2), (4, 3)), "down": risse((2, 1), (3, 2))}))
+    m.cube("head", (4, 43.4, -25.4), (7.6, 7.2, 2.4), eisen)
+    # Beine
+    for n, x, z, vorn in (("leg_fl", -6.4, -9, True), ("leg_fr", 6.4, -9, True), ("leg_bl", -5.6, 13, False), ("leg_br", 5.6, 13, False)):
+        m.bone(n, "body", (x, 23, z))
+        m.cube(n, (x - 3.6, 12, z - 4), (7.2, 13, 8.4), fell)
+        l = "lauf_" + n[4:]
+        m.bone(l, n, (x, 12.5, z))
+        m.cube(l, (x - 2.4, 3, z - 2.4), (4.8, 10.4, 5), dict(haut, deko={"north": risse((1, 3), (2, 4), (2, 5), (3, 6))}))
+        m.cube(l, (x - 3.2, 4.2, z - 3.2), (6.4, 2.6, 6.6), eisen)
+        for d in (-3, 0.3):
+            m.cube(l, (x + d, 0, z - 4), (2.7, 3.2, 6.6), huf)
+    # Gesprengte Ketten an den Vorderbeinen
+    for n, x in (("lauf_fl", -9.8), ("lauf_fr", 9.8)):
+        glied(n, x, 6, -9, 3)
+    # Fesseln, mit denen er am Boden haengt: nur im Schlaf zu sehen
+    m.bone("fesseln", "root", (0, 0, 0))
+    for sx in (-1, 1):
+        for z, r in ((-20, 1), (24, -1)):
+            for i in range(7):
+                x, y, zz = sx * (12 + i * 2.6), 13.4 - i * 2.05, z - r * -1 * 0 + (-r) * i * 0.7
+                m.cube("fesseln", (x - 1.6, y, zz - 0.7), (3.2, 1.6, 1.4) if i % 2 else (3.2, 1.4, 2.2), kette)
+            m.cube("fesseln", (sx * 30 - 2, 0, z - r * 5 - 2), (4, 3, 4), eisen)
+    # Die fuenf Lasten
+    m.bone("last_traegheit", "body", (0, 42, 7))
+    m.cube("last_traegheit", (-11, 37, -2), (22, 4.4, 18), {"farbe": "#6e7078", "up": "#7e8088", "flecken": ("#62646c", 0.14, "gross"), "kante": True})
+    m.cube("last_traegheit", (-8, 36.6, -4.4), (16, 5, 22.8), {"farbe": "#666870", "up": "#787a82", "flecken": ("#5c5e66", 0.14, "gross"), "kante": True})
+    m.cube("last_traegheit", (-2.4, 41, 4.6), (4.8, 1, 4.8), {"farbe": "#6ab4e8", "glatt": True})
+    m.bone("last_zorn", "body", (-13, 38, -6))
+    glied("last_zorn", -14, 41, -6, 2)
+    m.cube("last_zorn", (-18.6, 28, -10.6), (9, 9.4, 9), {"farbe": "#2c2628", "kante": True, "deko": {k: risse((1, 2), (2, 3), (3, 3), (4, 4), (4, 5), (5, 6), (6, 6), (6, 2), (5, 3), (2, 7)) for k in ("north", "south", "east", "west", "up", "down")}})
+    m.cube("last_zorn", (-19, 31.6, -11), (9.8, 2, 9.8), eisen)
+    m.bone("last_neid", "body", (13, 38, -6))
+    glied("last_neid", 14, 41, -6, 2)
+    m.cube("last_neid", (10.6, 28.4, -9.6), (7, 8, 7), {"farbe": "#58d070", "up": "#90f0a0", "flecken": ("#3ab058", 0.14, "gross"), "glatt": True})
+    for x in (10, 17):
+        for z in (-10.2, -3.2):
+            m.cube("last_neid", (x, 27.6, z), (1.4, 9.6, 1.4), eisen)
+    for y in (27.2, 36.6):
+        m.cube("last_neid", (9.8, y, -10.4), (8.8, 1.4, 8.8), eisen)
+    m.bone("last_gier", "body", (12, 36, 12))
+    glied("last_gier", 12, 38, 12, 2)
+    m.cube("last_gier", (9.4, 25, 6.4), (8, 7, 12), {"farbe": "#6a4526", "kante": True})
+    m.cube("last_gier", (9, 31.6, 6), (8.8, 3, 12.8), {"farbe": "#7a5230", "kante": True})
+    m.cube("last_gier", (17, 29, 10.8), (1.2, 4, 3.4), {"farbe": "#f0b83c", "kante": True})
+    for z in (7.4, 15.4):
+        m.cube("last_gier", (9, 24.8, z), (8.8, 10.2, 1.8), {"farbe": "#c8922c", "kante": True})
+    m.bone("last_hochmut", "body", (0, 41, 0))
+    m.cube("last_hochmut", (-5, 41, -6), (10, 3, 7), {"farbe": "#a09a9c", "up": "#b0aaac", "kante": True})
+    m.cube("last_hochmut", (-3.6, 44, -5.4), (7.2, 7.6, 6), {"farbe": "#b4aeb0", "flecken": ("#a29c9e", 0.14, "gross"), "kante": True, "deko": {"north": risse((3, 2), (4, 3), (3, 4), (4, 5), (4, 6))}})
+    m.cube("last_hochmut", (-1, 46, -6.4), (2, 3, 1.4), {"farbe": "#a29c9e", "kante": True})
+    m.cube("last_hochmut", (-4.2, 50.6, -6), (8.4, 1.6, 7.2), {"farbe": "#d8a838", "kante": True})
+    for x, z in ((-4.2, -6), (-0.8, -6), (2.6, -6), (-4.2, -0.6), (2.6, -0.6)):
+        m.cube("last_hochmut", (x, 52, z), (1.6, 2.2, 1.6), {"farbe": "#f0c850", "kante": True})
+    n = [0, 0, 0]
+    kf_ = lambda *p: {"rotation": kf(*p)}
+    A = 4.0
+    m.anim("misc.idle", A, {"body": {"position": schwingung(A, ([0, 0.5, 0], 2, 0)), "rotation": schwingung(A, ([0.8, 0, 0], 2, 0.1))}, "hals_t": {"rotation": schwingung(A, ([2, 0, 0], 2, 0.2), mitte=(6, 0, 0))},
+                            "head": umschauen(A, 12, 3), "kiefer": {"rotation": schwingung(A, ([5, 0, 0], 2, 0.2), mitte=(6, 0, 0))}, "tail": {"rotation": zucken(A, (1.2, 3.0), (0, 0, 18))}})
+    W = 1.6
+    beine = gang4(W) if False else None
+    schritt = lambda f, w=24: {"rotation": schwingung(W, ([w, 0, 0], 1, f))}
+    knick = lambda f: {"rotation": schwingung(W, ([16, 0, 0], 1, f + 0.22), mitte=(12, 0, 0))}
+    m.anim("move.walk", W, {"leg_fl": schritt(0), "leg_br": schritt(0.08), "leg_fr": schritt(0.5), "leg_bl": schritt(0.58), "lauf_fl": knick(0), "lauf_br": knick(0.08), "lauf_fr": knick(0.5), "lauf_bl": knick(0.58),
+                            "body": {"position": schwingung(W, ([0, 0.9, 0], 2, 0.1)), "rotation": schwingung(W, ([0, 0, 2.4], 1, 0.1), ([1.4, 0, 0], 2, 0.3))}, "hals_t": {"rotation": schwingung(W, ([4, 0, 0], 2, 0.2), mitte=(8, 0, 0))},
+                            "head": {"rotation": schwingung(W, ([3, 0, 0], 2, 0.4), mitte=(4, 0, 0))}, "tail": {"rotation": schwingung(W, ([0, 0, 10], 1, 0.2))}})
+    # Er liegt angekettet, der Kopf auf dem Boden, die Beine untergeschlagen
+    S = 6.0
+    liegen = {"leg_fl": [-88, 8, 0], "leg_fr": [-88, -8, 0], "leg_bl": [-74, 10, 0], "leg_br": [-74, -10, 0], "lauf_fl": [152, 0, 0], "lauf_fr": [152, 0, 0], "lauf_bl": [130, 0, 0], "lauf_br": [130, 0, 0]}
+    still = lambda w: {"rotation": kf((0, w), (S, w))}
+    m.anim("misc.schlafen", S, {**{k: still(w) for k, w in liegen.items()}, "body": {"position": schwingung(S, ([0, 0.5, 0], 2, 0), mitte=(0, -15.4, 0)), "rotation": schwingung(S, ([0.6, 0, 0], 2, 0.1))},
+                                "hals_t": {"rotation": schwingung(S, ([1.4, 0, 0], 2, 0.15), mitte=(34, 0, 0))}, "head": {"rotation": schwingung(S, ([0.8, 0, 0], 2, 0.2), mitte=(-14, 0, 4))}, "tail": {"rotation": schwingung(S, ([0, 0, 3], 1, 0))}})
+    auf = {k: kf_((0, w), (0.7, w), (1.5, [w[0] * 0.3, 0, 0]), (2.0, n), (3.0, n)) for k, w in liegen.items()}
+    m.anim("misc.erwachen", 3.0, {**auf, "body": {"position": kf((0, [0, -15.4, 0]), (0.7, [0, -15, 0]), (1.5, [0, -5, 0]), (2.0, [0, 0, 0]), (2.3, [0, 1, 0]), (3.0, n)), "rotation": kf((0, n), (1.1, [-9, 0, 0]), (1.8, [6, 0, 0]), (2.3, [-8, 0, 0]), (3.0, n))},
+                                  "hals_t": kf_((0, [34, 0, 0]), (0.5, [20, 0, 0]), (1.6, [24, 0, 0]), (2.2, [-22, 0, 0]), (2.7, [-18, 0, 0]), (3.0, [6, 0, 0])), "head": kf_((0, [-14, 0, 4]), (0.5, [0, 0, 0]), (2.2, [-20, 0, 0]), (3.0, n)), "kiefer": kf_((0, n), (2.0, n), (2.3, [28, 0, 0]), (2.7, [26, 0, 0]), (3.0, [6, 0, 0]))}, loop=False)
+    # Hornstoss: Kopf geht zurueck, stoesst bei 0,7 s von unten nach oben
+    m.anim("attack.hornstoss", 1.4, {"body": {"position": kf((0, n), (0.5, [0, -1.4, 3]), (0.7, [0, 0.6, -5]), (1.0, [0, 0, -4]), (1.4, n)), "rotation": kf((0, n), (0.5, [6, 0, 0]), (0.7, [-8, 0, 0]), (1.0, [-6, 0, 0]), (1.4, n))},
+                                     "hals_t": kf_((0, [6, 0, 0]), (0.5, [44, 0, 0]), (0.62, [46, 0, 0]), (0.76, [-26, 0, 0]), (1.0, [-20, 0, 0]), (1.4, [6, 0, 0])), "head": kf_((0, n), (0.5, [26, 0, 0]), (0.62, [28, 0, 0]), (0.76, [-22, 0, 0]), (1.0, [-14, 0, 0]), (1.4, n)),
+                                     "leg_fl": kf_((0, n), (0.5, [14, 0, 0]), (0.72, [-18, 0, 0]), (1.4, n)), "leg_fr": kf_((0, n), (0.5, [14, 0, 0]), (0.72, [-18, 0, 0]), (1.4, n)), "leg_bl": kf_((0, n), (0.5, [-10, 0, 0]), (0.72, [22, 0, 0]), (1.4, n)), "leg_br": kf_((0, n), (0.5, [-10, 0, 0]), (0.72, [22, 0, 0]), (1.4, n))}, loop=False)
+    # Stampfen: er steigt und schlaegt bei 0,9 s mit beiden Hufen auf
+    m.anim("attack.stampfen", 1.7, {"body": {"position": kf((0, n), (0.6, [0, 7, 5]), (0.78, [0, 7.4, 5]), (0.9, [0, -1.6, 0]), (1.2, [0, -1, 0]), (1.7, n)), "rotation": kf((0, n), (0.6, [-30, 0, 0]), (0.78, [-32, 0, 0]), (0.9, [6, 0, 0]), (1.2, [4, 0, 0]), (1.7, n))},
+                                    "leg_fl": kf_((0, n), (0.6, [-54, 0, 0]), (0.78, [-60, 0, 0]), (0.9, [-6, 0, 0]), (1.7, n)), "leg_fr": kf_((0, n), (0.6, [-46, 0, 0]), (0.78, [-52, 0, 0]), (0.9, [-6, 0, 0]), (1.7, n)), "lauf_fl": kf_((0, n), (0.6, [70, 0, 0]), (0.78, [60, 0, 0]), (0.9, n), (1.7, n)), "lauf_fr": kf_((0, n), (0.6, [60, 0, 0]), (0.78, [52, 0, 0]), (0.9, n), (1.7, n)),
+                                    "leg_bl": kf_((0, n), (0.6, [28, 0, 0]), (0.78, [30, 0, 0]), (0.9, [-4, 0, 0]), (1.7, n)), "leg_br": kf_((0, n), (0.6, [28, 0, 0]), (0.78, [30, 0, 0]), (0.9, [-4, 0, 0]), (1.7, n)), "hals_t": kf_((0, [6, 0, 0]), (0.6, [18, 0, 0]), (0.9, [30, 0, 0]), (1.2, [24, 0, 0]), (1.7, [6, 0, 0])), "kiefer": kf_((0, n), (0.6, [20, 0, 0]), (0.9, [6, 0, 0]), (1.7, n))}, loop=False)
+    # Rammen: scharrt mit gesenktem Kopf, dann Galopp
+    R = 0.8
+    m.anim("misc.scharren", R, {"body": {"rotation": schwingung(R, ([0.8, 0, 0], 1, 0), mitte=(8, 0, 0)), "position": schwingung(R, ([0, 0.4, 0], 1, 0), mitte=(0, -1.5, 2))}, "hals_t": {"rotation": schwingung(R, ([2, 0, 0], 1, 0.2), mitte=(38, 0, 0))}, "head": {"rotation": schwingung(R, ([0, 0, 3], 1, 0), mitte=(24, 0, 0))},
+                                "leg_fr": {"rotation": kf((0, [-30, 0, 0]), (0.25, [-36, 0, 0]), (0.5, [26, 0, 0]), (0.8, [-30, 0, 0]))}, "lauf_fr": {"rotation": kf((0, [50, 0, 0]), (0.25, [10, 0, 0]), (0.5, [6, 0, 0]), (0.8, [50, 0, 0]))}})
+    G = 0.6
+    sprung = lambda f, w: {"rotation": schwingung(G, ([w, 0, 0], 1, f))}
+    m.anim("move.ramme", G, {"leg_fl": sprung(0, 46), "leg_fr": sprung(0.08, 46), "leg_bl": sprung(0.45, 44), "leg_br": sprung(0.53, 44), "lauf_fl": {"rotation": schwingung(G, ([28, 0, 0], 1, 0.25), mitte=(26, 0, 0))}, "lauf_fr": {"rotation": schwingung(G, ([28, 0, 0], 1, 0.33), mitte=(26, 0, 0))}, "lauf_bl": {"rotation": schwingung(G, ([24, 0, 0], 1, 0.7), mitte=(20, 0, 0))}, "lauf_br": {"rotation": schwingung(G, ([24, 0, 0], 1, 0.78), mitte=(20, 0, 0))},
+                             "body": {"position": schwingung(G, ([0, 2, 0], 1, 0.2)), "rotation": schwingung(G, ([7, 0, 0], 1, 0), mitte=(4, 0, 0))}, "hals_t": {"rotation": schwingung(G, ([4, 0, 0], 1, 0.3), mitte=(40, 0, 0))}, "head": {"rotation": schwingung(G, ([2, 0, 0], 1, 0), mitte=(26, 0, 0))}})
+    B = 2.0
+    m.anim("misc.betaeubt", B, {"body": {"position": schwingung(B, ([0, 0.4, 0], 2, 0), mitte=(0, -3, 0)), "rotation": schwingung(B, ([0, 0, 4], 1, 0), mitte=(6, 0, 0))}, "hals_t": {"rotation": schwingung(B, ([0, 9, 0], 1, 0.2), ([3, 0, 0], 2, 0), mitte=(34, 0, 0))}, "head": {"rotation": schwingung(B, ([0, 0, 12], 1, 0.35), mitte=(6, 0, 0))}, "kiefer": {"rotation": schwingung(B, ([5, 0, 0], 2, 0), mitte=(16, 0, 0))},
+                                "leg_fl": {"rotation": schwingung(B, ([2, 0, 0], 1, 0), mitte=(-14, 0, 6))}, "leg_fr": {"rotation": schwingung(B, ([2, 0, 0], 1, 0.5), mitte=(-14, 0, -6))}, "lauf_fl": {"rotation": kf((0, [22, 0, 0]), (B, [22, 0, 0]))}, "lauf_fr": {"rotation": kf((0, [22, 0, 0]), (B, [22, 0, 0]))}})
+    # Ruf mit hochgerissenem Kopf: Sog, Glutwurf
+    m.anim("misc.ruf", B, {"body": {"position": schwingung(B, ([0, 0.4, 0], 4, 0), mitte=(0, -1, 2)), "rotation": schwingung(B, ([1, 0, 0], 4, 0), mitte=(-9, 0, 0))}, "hals_t": {"rotation": schwingung(B, ([0, 8, 0], 1, 0), mitte=(-28, 0, 0))}, "head": {"rotation": schwingung(B, ([0, 0, 3], 4, 0), mitte=(-26, 0, 0))}, "kiefer": {"rotation": schwingung(B, ([5, 0, 0], 4, 0), mitte=(34, 0, 0))},
+                           "leg_fl": {"rotation": kf((0, [-6, 0, 0]), (B, [-6, 0, 0]))}, "leg_fr": {"rotation": kf((0, [-6, 0, 0]), (B, [-6, 0, 0]))}, "leg_bl": {"rotation": kf((0, [12, 0, 0]), (B, [12, 0, 0]))}, "leg_br": {"rotation": kf((0, [12, 0, 0]), (B, [12, 0, 0]))}})
+    # Sprung: geduckt, abgestossen
+    m.anim("misc.ducken", R, {"body": {"position": schwingung(R, ([0, 0.3, 0], 2, 0), mitte=(0, -7, 1)), "rotation": schwingung(R, ([0.6, 0, 0], 2, 0), mitte=(-5, 0, 0))}, "hals_t": {"rotation": schwingung(R, ([1, 0, 0], 2, 0), mitte=(-4, 0, 0))}, **{k: {"rotation": kf((0, w), (R, w))} for k, w in {"leg_fl": [-40, 0, 0], "leg_fr": [-40, 0, 0], "leg_bl": [-34, 0, 0], "leg_br": [-34, 0, 0], "lauf_fl": [72, 0, 0], "lauf_fr": [72, 0, 0], "lauf_bl": [62, 0, 0], "lauf_br": [62, 0, 0]}.items()}})
+    m.anim("move.sprung", R, {"body": {"rotation": schwingung(R, ([1, 0, 0], 1, 0), mitte=(-14, 0, 0))}, "hals_t": {"rotation": schwingung(R, ([2, 0, 0], 1, 0), mitte=(10, 0, 0))}, **{k: {"rotation": kf((0, w), (R, w))} for k, w in {"leg_fl": [-46, 0, 0], "leg_fr": [-38, 0, 0], "leg_bl": [44, 0, 0], "leg_br": [36, 0, 0], "lauf_fl": [50, 0, 0], "lauf_fr": [58, 0, 0], "lauf_bl": [20, 0, 0], "lauf_br": [26, 0, 0]}.items()}})
+    # Er bricht vorn ein, der Kopf haengt
+    K = 3.0
+    m.anim("misc.knien", K, {"body": {"position": schwingung(K, ([0, 0.5, 0], 2, 0), mitte=(0, -7, 0)), "rotation": schwingung(K, ([1, 0, 0], 2, 0.1), mitte=(20, 0, 0))}, "hals_t": {"rotation": schwingung(K, ([2, 0, 0], 2, 0.2), mitte=(22, 0, 0))}, "head": {"rotation": schwingung(K, ([0, 0, 3], 1, 0), mitte=(18, 0, 0))}, "kiefer": {"rotation": schwingung(K, ([6, 0, 0], 2, 0), mitte=(12, 0, 0))},
+                            **{k: {"rotation": kf((0, w), (K, w))} for k, w in {"leg_fl": [-64, 0, 0], "leg_fr": [-64, 0, 0], "leg_bl": [-20, 0, 0], "leg_br": [-20, 0, 0], "lauf_fl": [118, 0, 0], "lauf_fr": [118, 0, 0], "lauf_bl": [10, 0, 0], "lauf_br": [10, 0, 0]}.items()}})
+    # Eine Last haengt: Sie rutscht tief an die Flanke und schwingt
+    H = 1.6
+    for k, (x, y, z) in {"zorn": (-3, -15, 0), "neid": (3, -15, 0), "gier": (3, -13, 0), "traegheit": (-17, -24, 0), "hochmut": (17, -30, 0)}.items():
+        dreh = {"traegheit": (0, 0, 76), "hochmut": (0, 0, 0)}.get(k, (0, 0, 0))
+        m.anim("last." + k, H, {"last_" + k: {"position": schwingung(H, ([0, 0.5, 0], 2, 0.1), mitte=(x, y, z)), "rotation": schwingung(H, ([9, 0, 0], 1, 0), ([0, 0, 5], 1, 0.25), mitte=dreh)}})
+    return m
+
+
 WESEN = [
     ("moosbock", moosbock, "Moosbock", "Grenzland · passiv · Herde · Wald und Taiga"),
     ("dornling", dornling, "Dornling", "Grenzland · feindlich · Gruppe · verlangsamt bei Treffern"),
@@ -14650,6 +14828,7 @@ WESEN = [
     ("glutrochen", glutrochen, "Glutrochen", "Nether, Ring 3 · friedlich · trägt durch den Lavasee, wer Feuerschutz hat"),
     ("saeulengaenger", saeulengaenger, "Säulengänger", "Nether, Ring 3 · neutral · steht als Säule im Basalt, bis er losgeht"),
     ("versunkener", versunkener, "Versunkener", "Nether, Ring 4 · feindlich · steckt im Boden und zieht sich mit den Armen voran"),
+    ("suendenbock", suendenbock, "Sündenbock", "Nether, Ring 4 · Boss · trägt fünf Lasten und schläft angekettet im Bruch"),
     ("namenloser", namenloser, "Namenloser", "Nether, Ring 4 · feindlich · leiht sich Stimmen und kommt von hinten"),
     # neu.py: Wesen
 ]
@@ -14674,17 +14853,20 @@ def geschoren(modell, schluessel="schur"):
 AUGEN = {"rotauge": "#ff2a1a", "schwarzer_hund": "#ff6a1a", "huettenmops": "#ffd21a", "wilder_jaeger": "#b8ffd8", "jagdhund": "#b8ffd8",
          "ziegensauger": "#e03020", "bergmoench": "#ffdf8a", "ruebezahl": "#d6ecff",
          # glut: alles, was orange glimmt (Augen, Risse, Ketten der Verfluchten)
-         "russbock": "glut", "kettenhund": "glut", "schlackenkroete": "glut", "glutrochen": "glut", "saeulengaenger": "glut", "versunkener": "glut"}
+         "russbock": "glut", "kettenhund": "glut", "schlackenkroete": "glut", "glutrochen": "glut", "saeulengaenger": "glut", "versunkener": "glut",
+         # lasten: dazu das gruene Glas (Neid) und das blaue Mal im Muehlstein (Traegheit)
+         "suendenbock": "lasten"}
 
 
 def augen_maske(name, img):
     """Nur die Augen auf schwarzem, durchsichtigem Grund."""
-    if AUGEN[name] == "glut":
+    if AUGEN[name] in ("glut", "lasten"):
         maske = Image.new("RGBA", img.size, (0, 0, 0, 0))
         for x in range(img.width):
             for y in range(img.height):
                 r, g, b, a = img.getpixel((x, y))
-                if a and r >= 185 and r - b >= 100:
+                bunt = AUGEN[name] == "lasten" and (g >= 150 and g - r >= 60 or b >= 180 and b - r >= 80)
+                if a and (r >= 185 and r - b >= 100 or bunt):
                     maske.putpixel((x, y), (r, g, b, 255))
         return maske
     ziel = hexf(AUGEN[name])[:3]

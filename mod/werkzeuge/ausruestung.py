@@ -51,6 +51,7 @@ SAETZE = {
     "lot": (dict(o="#1a1238", d="#3a2878", b="#5a5a7c", h="#7a7a9c", a="#6a4ac8", A="#b8a8ff"), "platte", "baender"),
     "salamander": (dict(o="#1c0e08", d="#3a1c10", b="#5a2c18", h="#7c4426", a="#e07818", A="#ffc048"), "fell", "flecken"),
     "asche": (dict(o="#120e0d", d="#2c2624", b="#3e3734", h="#5a504b", a="#8c847c", A="#ff8a2a"), "fell", "flecken"),
+    "horn": (dict(o="#141012", d="#2e2826", b="#463e3a", h="#625852", a="#8a7a64", A="#c4b294"), "platte", "baender"),
     "schleier": (dict(o="#4a3a10", d="#a8841c", b="#d8b030", h="#f0d468", a="#e8e4d8", A="#fafaf0"), "fell", "falten"),
 }
 
@@ -541,6 +542,23 @@ SYMBOLE = {
         ".....ssdsds.....",
         ".....dsddsd.....",
         "......dddd......",
+        "................"]),
+    "suehneglocke": (dict(k="#6c6562", K="#8a827e", g="#a8843a", h="#e0c070", d="#6e5220", n="#4a3614", r="#ff7a2a"), "#1e160c", [
+        "................",
+        "......kKKk......",
+        "......k..k......",
+        "......kKKk......",
+        ".......hg.......",
+        ".....hhggdd.....",
+        "....hhggggdd....",
+        "....hhggrgdd....",
+        "....hggrgggd....",
+        "....hgggrggd....",
+        "...hhgrgggddd...",
+        "...hggggggggd...",
+        "..hhhggggggddd..",
+        "..nnnnnnnnnnnn..",
+        ".......KK.......",
         "................"]),
     "rettungsanker": (dict(k="#6c6562", h="#5a5258", s="#3e383e", d="#2a2226", g="#ff7a2a", r="#a83a16", l="#ffc060"), "#120e10", [
         "......kkkk......",
@@ -1205,7 +1223,7 @@ def ergaenze_tag(*pfad, werte):
 def tags():
     it = ("minecraft", "tags", "item")
     v = lambda *n: ["fremde:" + x for x in n]
-    helme = [s + "_helm" for s in VOLLE] + ["gezeitenhelm", "quallenhelm", "fahler_schleier"]
+    helme = [s + "_helm" for s in VOLLE] + ["gezeitenhelm", "quallenhelm", "fahler_schleier", "hornhelm"]
     stiefel = [s + "_stiefel" for s in VOLLE] + ["distelstiefel", "steigeisen", "leise_sohlen", "lotstiefel", "salamanderstiefel", "aschentreter"]
     ergaenze_tag(*it, "head_armor", werte=v(*helme))
     ergaenze_tag(*it, "chest_armor", werte=v(*[s + "_brust" for s in VOLLE], "uralter_harnisch"))
@@ -1304,6 +1322,24 @@ def main():
     symbol("fahler_schleier", male(SAETZE["schleier"][0], KAPUZE))
     symbol("gezeitenhelm", male(SAETZE["gezeiten"][0], HELM))
     symbol("quallenhelm", male(SAETZE["qualle"][0], HELM[:11] + ["..oAo......oAo..", "..AoA......AoA..", "..A..........A..", "................", "................"]))
+    # Geschwungene Hoerner links und rechts, sie reichen ueber den Rand des Helms
+    symbol("hornhelm", male(SAETZE["horn"][0], [
+        "................",
+        ".oo..........oo.",
+        "oAAo.oooooo.oAAo",
+        "oAao.hhhbbb.oaAo",
+        "oaaoohhbbbbooaao",
+        ".oaahhbbbbbbaao.",
+        "..oohbbbbbbdoo..",
+        "..oAAAaaaaaaao..",
+        "..obboooooobdo..",
+        "..obo......odo..",
+        "..obo......odo..",
+        "..oao......oao..",
+        "...o........o...",
+        "................",
+        "................",
+        "................"]))
     symbol("uralter_harnisch", male(SAETZE["uralt"][0], PANZER))
     for name, (pal, rand, raster) in SYMBOLE.items():
         hand = name.startswith("geweih") or name in ("riesenhammer", "riesenkeule", "frostklinge", "sturmfaecher", "gliederkette", "wurmzahnspeer", "stacheldolch")

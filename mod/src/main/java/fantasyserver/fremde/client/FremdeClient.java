@@ -241,6 +241,7 @@ public final class FremdeClient
         event.registerEntityRenderer(FremdeEntities.SAEULENGAENGER.get(), SaeulengaengerRenderer::new);
         event.registerEntityRenderer(FremdeEntities.VERSUNKENER.get(), VersunkenerRenderer::new);
         event.registerEntityRenderer(FremdeEntities.NAMENLOSER.get(), ctx -> geo(ctx, "namenloser", true, 0.4f));
+        event.registerEntityRenderer(FremdeEntities.SUENDENBOCK.get(), SuendenbockRenderer::new);
         // neu.py: Renderer
         // Ausruestung
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.KRAEHENPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "kraehenpfeil"));
@@ -669,6 +670,35 @@ public final class FremdeClient
         protected void teile(final fantasyserver.fremde.entity.Saeulengaenger wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
         {
             zeige.accept("augen", !wesen.steht());
+        }
+    }
+
+    /** Suendenbock: Nur die Lasten sind zu sehen, die er noch traegt, und die Fesseln nur im Schlaf. */
+    private static final class SuendenbockRenderer extends TeileRenderer<fantasyserver.fremde.entity.Suendenbock>
+    {
+        SuendenbockRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "suendenbock", true, 1.6f);
+            addRenderLayer(new AugenSchicht<>(this)
+            {
+                @Override
+                protected int farbe(final fantasyserver.fremde.entity.Suendenbock wesen, final float teil)
+                {
+                    final float welle = net.minecraft.util.Mth.sin((wesen.tickCount + teil) * (wesen.schlaeft() ? 0.05f : 0.16f));
+                    final int hell = (int) (wesen.schlaeft() ? 95 + 40 * welle : 215 + 40 * welle);
+                    return net.minecraft.util.FastColor.ARGB32.color(255, hell, hell, hell);
+                }
+            });
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Suendenbock wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            zeige.accept("fesseln", wesen.schlaeft());
+            for (final fantasyserver.fremde.fuerst.Last l : fantasyserver.fremde.fuerst.Last.values())
+            {
+                zeige.accept("last_" + l.schluessel(), wesen.traegt(l));
+            }
         }
     }
 

@@ -587,6 +587,19 @@ public final class FremdeSounds
     public static final DeferredHolder<SoundEvent, SoundEvent> NAMENLOSER_TOD = sound("entity.namenloser.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> NAMENLOSER_GRIFF = sound("entity.namenloser.griff");
     public static final DeferredHolder<SoundEvent, SoundEvent> NAMENLOSER_ERINNERN = sound("entity.namenloser.erinnern");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_RUF = sound("entity.suendenbock.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_SCHMERZ = sound("entity.suendenbock.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_TOD = sound("entity.suendenbock.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_ERWACHEN = sound("entity.suendenbock.erwachen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_BRUELLEN = sound("entity.suendenbock.bruellen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_SCHARREN = sound("entity.suendenbock.scharren");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_STOSS = sound("entity.suendenbock.stoss");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_AUFSCHLAG = sound("entity.suendenbock.aufschlag");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_LAST = sound("entity.suendenbock.last");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_KETTE = sound("entity.suendenbock.kette");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_SPRUNG = sound("entity.suendenbock.sprung");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_KNIEN = sound("entity.suendenbock.knien");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUENDENBOCK_ERLOEST = sound("entity.suendenbock.erloest");
     // neu.py: Sounds
 
     private FremdeSounds()

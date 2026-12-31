@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "zustand=schlaf": {
+      "model": "fremde:block/bussschale_schlaf"
+    },
+    "zustand=wach": {
+      "model": "fremde:block/bussschale_wach"
+    },
+    "zustand=leer": {
+      "model": "fremde:block/bussschale_leer"
+    }
+  }
+}

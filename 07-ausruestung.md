@@ -104,6 +104,8 @@ Der Flugbann gilt auch für die Sternenschwingen und die Lederschwingen.
 | **Rettungsanker** | Kettenglied zwischen 2 Eisenbarren, ein weiteres darüber, Schwarzglut darunter | Zieht einmal aus der Lava auf den letzten festen Boden zurück, danach 5 Sekunden Feuerschutz. Liegt nur im Inventar, wird verbraucht (Welle 10b) |
 | **Stimmenglas** | Geliehene Stimme, Glasflasche | Rechtsklick auf ein Wesen merkt sich seinen Ruf. Aufgestellt gibt es ihn auf Klick oder Redstone wieder (Welle 10b) |
 | **Seelenbalsam** (2) | Bußstein, Pechfeder, Honigflasche, Glowstonestaub | Erlöst einen Verfluchten des Nethers, der höchstens noch die Hälfte seines Lebens hat ([16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 4) |
+| **Hornhelm** | Beute vom erschlagenen Sündenbock, kein Rezept | Kommt ein Angreifer von vorn angestürmt, bleiben 40 % des Schadens, man wird nicht zurückgestoßen, und er prallt ab. Dämpft auch den Aufprall im Gleitflug (Welle 10b) |
+| **Sühneglocke** | Beute vom erlösten Sündenbock, kein Rezept | Verfluchte in 16 Blöcken lassen 20 Sekunden lang ab, bis man sie schlägt. Alle 45 Sekunden (Welle 10b) |
 | **Wurzelpfeife** | Klagewurzel über 2 Stöcken | Ruft bis 16 Blöcke entfernt, dort, wohin man blickt. Feindliche in 16 Blöcken gehen 6 Sekunden lang hin, Bosse nicht. Alle 30 Sekunden, 96-mal (Welle 10a) |
 | **Kettenleine** | Leine + 4 Kettenglieder | Leine, die nicht reißt (Welle 10a) |
 | **Falterlaterne** | Laterne + 2 Rauchstaub | Laterne, die flackert, wenn etwas Feindliches in 16 Blöcken ist (Welle 10a) |

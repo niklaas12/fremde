@@ -165,6 +165,17 @@ public final class Staerke
         durchschlag(mob, ATTR_SCHUTZDURCHSCHLAG, stufenWert(Config.FUERST_SCHUTZDURCHSCHLAG.get(), stufe, 0));
     }
 
+    /** Der Suendenbock liegt oft schon lange da: Seine Werte richten sich nach dem, der ihn weckt. */
+    public static void fuerstNeu(final Mob mob, final Player spieler)
+    {
+        if (Config.STUFEN_AKTIV.get() && apotheosisDa())
+        {
+            final int stufe = ApotheosisStufe.stufe(spieler);
+            merkeStufe(mob, stufe);
+            fuerstProfil(mob, stufe);
+        }
+    }
+
     /** Ein Drache wird erst nach dem Erscheinen zum Erstgeborenen: Dann gelten dessen Werte statt der eines Fuersten. */
     public static void profilErneuern(final Mob mob)
     {

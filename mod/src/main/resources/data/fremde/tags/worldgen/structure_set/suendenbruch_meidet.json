@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:nether_complexes",
+    {
+      "id": "betterfortresses:fortress",
+      "required": false
+    }
+  ]
+}

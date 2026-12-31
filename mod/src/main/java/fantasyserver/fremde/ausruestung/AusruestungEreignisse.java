@@ -82,6 +82,8 @@ public final class AusruestungEreignisse
         bus.addListener(AusruestungEreignisse::onSturz);
         bus.addListener(AusruestungEreignisse::onSpielerTick);
         bus.addListener(Tauschband::onInteract);
+        Hornhelm.register(bus);
+        Suehneglocke.register(bus);
         bus.addListener(Krustenschild::onBlock);
         bus.addListener(AusruestungEreignisse::onRueckstoss);
         bus.addListener(Kettenleine::onInteract);

@@ -74,6 +74,8 @@ Der Fluch lässt sich lösen, wie bei den Dorfbewohnern, die zu Zombies wurden: 
 
 ### 3.4 Boss: der Sündenbock
 
+Gebaut mit 0.12.0, Einzelheiten in [16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 5.
+
 Nach dem alten Bild vom Bock, dem man alle Schuld auflädt und den man dann fortjagt. Er steht in der Verdammnis angekettet in einem eingestürzten, eckigen Bruch mit mehreren Ebenen und ist nur ein Ziel, wenn man ihn weckt.
 
 - Er trägt **fünf Lasten**. Jede gibt ihm eine Fähigkeit, und solange er alle trägt, ist er kaum zu verletzen.

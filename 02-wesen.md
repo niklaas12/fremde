@@ -179,7 +179,7 @@ Jeder Gegner bekommt einen Anteil dieser Werte:
 | König in Gelb | 100 % |
 | Erstgeborener | 90 % |
 | Heiliger Drache | 80 % |
-| Uralter Drache | 70 % |
+| Uralter Drache, Sündenbock | 70 % |
 | Alter Drache, Dunkelgestirn, Traumschläfer | 60 % |
 | Fremdfürsten, erwachsener Drache, Rübezahl | 50 % |
 | Junger Drache | 25 % |
@@ -738,7 +738,7 @@ Flugdrache (Ring 1), Schuppling und Schuppenältester (Ring 2) und Glutsalamande
 
 ### Nether (0.11.0, 2026-12-30)
 
-Rußbock, Schlackenkröte und Pechkrähe (Vorhölle), Kettenhund, Büßer, Klagewurz und Rauchfalter (Aschenland) stehen mit allen Werten in [15-welle10a-nether.md](15-welle10a-nether.md), Abschnitt 5. Glutrochen und Säulengänger (Tiefe Glut, 0.12.0), Versunkener und Namenloser (Verdammnis, 0.12.0) stehen in [16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 2.
+Rußbock, Schlackenkröte und Pechkrähe (Vorhölle), Kettenhund, Büßer, Klagewurz und Rauchfalter (Aschenland) stehen mit allen Werten in [15-welle10a-nether.md](15-welle10a-nether.md), Abschnitt 5. Glutrochen und Säulengänger (Tiefe Glut, 0.12.0), Versunkener und Namenloser (Verdammnis, 0.12.0) stehen in [16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 2, der Boss **Sündenbock** dort in Abschnitt 5.
 
 ## 4. Neue Gegenstände (Überblick)
 
@@ -789,8 +789,10 @@ Alle Rezepte und die Verwendung der übrigen Materialien stehen in [07-ausruestu
 | Bußstein | Büßermal | Talisman: Kettenhunde jagen den Träger nicht |
 | Gluthaut | Glutrochen (Füttern) | Glutsalbe |
 | Basaltkern | Säulengänger | Säulenherz |
-| Schwarzglut | Versunkener | Rettungsanker |
+| Schwarzglut | Versunkener, Sündenbock | Rettungsanker |
 | Geliehene Stimme | Namenloser | Stimmenglas |
+| Hornhelm | Sündenbock, erschlagen | Helm, fängt Rammstöße ab |
+| Sühneglocke | Sündenbock, erlöst | Beruhigt Verfluchte |
 | Dornenkrone, Glutkern, Krähenauge, Leitwolfzahn | Fremdfürsten | Talisman (Curios) oder Nebenhand: Schutz und Achtung der Verwandten (Startwerte, siehe „Fremdfürsten“) |
 
 ## 5. Zähmbare Wesen (Überblick)

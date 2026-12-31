@@ -1,6 +1,6 @@
-# Testplan: Nether, Tiefe Glut, Verdammnis und Erlösen (Fremde 0.12.0)
+# Testplan: Nether, Tiefe Glut, Verdammnis, Erlösen und Sündenbock (Fremde 0.12.0)
 
-Wächst mit der Welle 10b, es fehlt noch der Sündenbock. Vorbereitung: Überlebensmodus, Client und Server mit derselben Version. Die Tiefe Glut beginnt 2.500 Blöcke vom Punkt unter dem Weltspawn. Schneller geht es mit `/fremde spawn fremde:<name>`: `glutrochen` (direkt über Lava), `saeulengaenger`, `versunkener`, `namenloser`. Die Verdammnis ist der äußerste Ring.
+Vorbereitung: Überlebensmodus, Client und Server mit derselben Version. Die Tiefe Glut beginnt 2.500 Blöcke vom Punkt unter dem Weltspawn. Schneller geht es mit `/fremde spawn fremde:<name>`: `glutrochen` (direkt über Lava), `saeulengaenger`, `versunkener`, `namenloser`. Die Verdammnis ist der äußerste Ring.
 
 ### 1. Glutrochen
 
@@ -60,5 +60,39 @@ Wächst mit der Welle 10b, es fehlt noch der Sündenbock. Vorbereitung: Überleb
 - [ ] Bring einen Rußbock auf die Hälfte seines Lebens und gib ihm Seelenbalsam: Er zittert eine Minute, dann steht dort ein zahmer Moosbock mit Rußspur
 - [ ] Ein Kettenhund wird dein Frostwolf und folgt dir
 - [ ] Ein Büßer kniet zuletzt nieder und lässt einen Bußstein zurück
+
+☐ OK  ☐ Nicht OK — Bemerkung: ______________________________
+
+### 8. Der Bruch
+
+Schneller Weg: `/locate structure fremde:suendenbruch` im Nether. Mitnehmen: Bußsteine, Seelenbalsam.
+
+- [ ] Rechtsklick mit einem Bußstein in der Verdammnis nennt Richtung und Entfernung
+- [ ] Der Eingang ist zu finden, und von dort siehst du den Bock liegen
+- [ ] Alle drei Ebenen sind zu Fuß erreichbar, nirgends bleibst du hängen
+- [ ] Der Bruch passt zum Nether und wirkt nicht wie ein Fremdkörper
+
+☐ OK  ☐ Nicht OK — Bemerkung: ______________________________
+
+### 9. Sündenbock: Kampf
+
+- [ ] Er wacht erst auf, wenn ein Bußstein in der Schale liegt
+- [ ] Jeder Angriff kündigt sich an, und du kannst ausweichen
+- [ ] Du erkennst, wann eine Last herabhängt, und nimmst sie mit leerer Hand
+- [ ] Jede getragene Last schränkt dich spürbar ein, und er wird verwundbarer
+- [ ] An der Schale kann ein Mitspieler deine Last übernehmen
+- [ ] Er folgt dir auf jede Ebene
+- [ ] Allein ist der Kampf mit drei Lasten zu schaffen
+
+☐ OK  ☐ Nicht OK — Bemerkung: ______________________________
+
+### 10. Sündenbock: beide Enden
+
+- [ ] Im Knien erschlagen: Hornhelm
+- [ ] Im Knien Seelenbalsam geben: Er ist erlöst, Sühneglocke
+- [ ] Danach bist du alle Lasten los, auch nach einer Niederlage
+- [ ] Hornhelm: Der Rammstoß eines Hoglins prallt ab
+- [ ] Sühneglocke: Verfluchte lassen von dir ab, bis du sie schlägst
+- [ ] Nach 7 Spieltagen bringt ein Bußstein ihn zurück, vorher nicht
 
 ☐ OK  ☐ Nicht OK — Bemerkung: ______________________________

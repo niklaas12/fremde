@@ -584,6 +584,19 @@ SOUNDS = {
     "entity.namenloser.death": ("mob/evocation_illager/death", 2, 0.5, 0.9),
     "entity.namenloser.griff": ("mob/phantom/swoop", 4, 0.6, 0.7),
     "entity.namenloser.erinnern": ("block/bell/resonate", None, 0.6, 1.0),
+    "entity.suendenbock.ambient": ("mob/goat/idle", 8, 0.45, 1.4),
+    "entity.suendenbock.hurt": ("mob/goat/hurt", 4, 0.5, 1.4),
+    "entity.suendenbock.death": ("mob/goat/death", 5, 0.4, 1.8),
+    "entity.suendenbock.erwachen": ("block/chain/break", 4, 0.5, 1.8),
+    "entity.suendenbock.bruellen": ("mob/ravager/roar", 4, 0.65, 1.6),
+    "entity.suendenbock.scharren": ("mob/ravager/step", 5, 0.7, 1.6),
+    "entity.suendenbock.stoss": ("mob/irongolem/throw", None, 0.7, 1.6),
+    "entity.suendenbock.aufschlag": ("random/explode", 4, 0.7, 1.2),
+    "entity.suendenbock.last": ("block/chain/break", 4, 0.6, 1.8),
+    "entity.suendenbock.kette": ("block/chain/break", 4, 0.7, 1.8),
+    "entity.suendenbock.sprung": ("mob/phantom/swoop", 4, 0.6, 1.4),
+    "entity.suendenbock.knien": ("mob/ravager/death", 2, 0.6, 1.6),
+    "entity.suendenbock.erloest": ("block/bell/resonate", None, 0.7, 1.8),
 }
 
 

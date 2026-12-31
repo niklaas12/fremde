@@ -8,6 +8,7 @@ minecraft:armor_material fremde:firnpelz
 minecraft:armor_material fremde:frostseide
 minecraft:armor_material fremde:gezeiten
 minecraft:armor_material fremde:glutfell
+minecraft:armor_material fremde:horn
 minecraft:armor_material fremde:leise
 minecraft:armor_material fremde:lichtdrachen
 minecraft:armor_material fremde:lindwurm
@@ -29,6 +30,8 @@ minecraft:block fremde:baerenteppich
 minecraft:block fremde:bernsteinblock
 minecraft:block fremde:bernsteinlampe
 minecraft:block fremde:buessermal
+minecraft:block fremde:busskette
+minecraft:block fremde:bussschale
 minecraft:block fremde:drachenaltar
 minecraft:block fremde:drachenei
 minecraft:block fremde:drachenhort
@@ -101,6 +104,7 @@ minecraft:block fremde:wasserschuppen_treppe
 minecraft:block fremde:weissfalkenei
 minecraft:block fremde:wolkenkissen
 minecraft:block fremde:wyrmei
+minecraft:block_entity_type fremde:bussschale
 minecraft:block_entity_type fremde:drachenaltar
 minecraft:block_entity_type fremde:drachenhort
 minecraft:block_entity_type fremde:knochenhort
@@ -249,6 +253,7 @@ minecraft:entity_type fremde:strohwaechter
 minecraft:entity_type fremde:stueckwerk
 minecraft:entity_type fremde:sturmfalke
 minecraft:entity_type fremde:sturmschwinge
+minecraft:entity_type fremde:suendenbock
 minecraft:entity_type fremde:tanggraeber
 minecraft:entity_type fremde:tatzelwurm
 minecraft:entity_type fremde:tauschling
@@ -305,6 +310,7 @@ minecraft:item fremde:brutdruese
 minecraft:item fremde:brutsack_spawn_egg
 minecraft:item fremde:buesser_spawn_egg
 minecraft:item fremde:buschgrossmutter_spawn_egg
+minecraft:item fremde:bussschale
 minecraft:item fremde:bussstein
 minecraft:item fremde:chorstein
 minecraft:item fremde:distelfell
@@ -445,6 +451,7 @@ minecraft:item fremde:hoehlenaal_spawn_egg
 minecraft:item fremde:hoehlenbaer_spawn_egg
 minecraft:item fremde:holzspaene
 minecraft:item fremde:holzweibel_spawn_egg
+minecraft:item fremde:hornhelm
 minecraft:item fremde:hornspaene
 minecraft:item fremde:horntraeger_spawn_egg
 minecraft:item fremde:hortwaechter_spawn_egg
@@ -648,6 +655,8 @@ minecraft:item fremde:sturmfaecher
 minecraft:item fremde:sturmfalke_spawn_egg
 minecraft:item fremde:sturmschwinge_spawn_egg
 minecraft:item fremde:sturmschwingenfeder
+minecraft:item fremde:suehneglocke
+minecraft:item fremde:suendenbock_spawn_egg
 minecraft:item fremde:tanggraeber_spawn_egg
 minecraft:item fremde:tatzelwurm_spawn_egg
 minecraft:item fremde:tatzelwurmschuppe
@@ -729,6 +738,11 @@ minecraft:mob_effect fremde:giftfest
 minecraft:mob_effect fremde:himmelssegen
 minecraft:mob_effect fremde:hitzeschutz
 minecraft:mob_effect fremde:kaelteschutz
+minecraft:mob_effect fremde:last_gier
+minecraft:mob_effect fremde:last_hochmut
+minecraft:mob_effect fremde:last_neid
+minecraft:mob_effect fremde:last_traegheit
+minecraft:mob_effect fremde:last_zorn
 minecraft:mob_effect fremde:mondsegen
 minecraft:mob_effect fremde:tiefensegen
 minecraft:mob_effect fremde:unbemerkt
@@ -1215,6 +1229,19 @@ minecraft:sound_event fremde:entity.sturmschwinge.death
 minecraft:sound_event fremde:entity.sturmschwinge.hurt
 minecraft:sound_event fremde:entity.sturmschwinge.schwingen
 minecraft:sound_event fremde:entity.sturmschwinge.stoss
+minecraft:sound_event fremde:entity.suendenbock.ambient
+minecraft:sound_event fremde:entity.suendenbock.aufschlag
+minecraft:sound_event fremde:entity.suendenbock.bruellen
+minecraft:sound_event fremde:entity.suendenbock.death
+minecraft:sound_event fremde:entity.suendenbock.erloest
+minecraft:sound_event fremde:entity.suendenbock.erwachen
+minecraft:sound_event fremde:entity.suendenbock.hurt
+minecraft:sound_event fremde:entity.suendenbock.kette
+minecraft:sound_event fremde:entity.suendenbock.knien
+minecraft:sound_event fremde:entity.suendenbock.last
+minecraft:sound_event fremde:entity.suendenbock.scharren
+minecraft:sound_event fremde:entity.suendenbock.sprung
+minecraft:sound_event fremde:entity.suendenbock.stoss
 minecraft:sound_event fremde:entity.tanggraeber.ambient
 minecraft:sound_event fremde:entity.tanggraeber.death
 minecraft:sound_event fremde:entity.tanggraeber.hurt
@@ -1325,6 +1352,10 @@ minecraft:trim_material fremde:tiefenperle
 minecraft:worldgen/configured_feature fremde:erdstall
 minecraft:worldgen/feature fremde:erdstall
 minecraft:worldgen/placed_feature fremde:erdstall
+minecraft:worldgen/structure fremde:suendenbruch
+minecraft:worldgen/structure_piece fremde:suendenbruch
+minecraft:worldgen/structure_set fremde:suendenbruch
+minecraft:worldgen/structure_type fremde:suendenbruch
 neoforge:attachment_types fremde:bestiarium
 neoforge:attachment_types fremde:tun
 neoforge:biome_modifier fremde:erdstall

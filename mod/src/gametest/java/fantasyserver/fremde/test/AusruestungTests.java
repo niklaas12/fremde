@@ -137,7 +137,8 @@ public class AusruestungTests
         for (final var eintrag : Ausruestung.alle())
         {
             final Item item = eintrag.asItem();
-            if (rezepte.stream().noneMatch(r -> ergebnis(h, r).is(item)))
+            // Die Beute des Suendenbocks gibt es nur von ihm
+            if (item != Ausruestung.HORNHELM.get() && item != Ausruestung.SUEHNEGLOCKE.get() && rezepte.stream().noneMatch(r -> ergebnis(h, r).is(item)))
             {
                 ohne.add(BuiltInRegistries.ITEM.getKey(item).getPath());
             }

@@ -550,7 +550,8 @@ public final class Spawner
         }
         if (Welt.von(level) == Welt.NETHER)
         {
-            return Netherboden.ort(level, x, z, spieler.getBlockY(), zufall);
+            // Im Bruch des Suendenbocks stoert niemand
+            return Netherboden.ort(level, x, z, spieler.getBlockY(), zufall).filter(o -> !fantasyserver.fremde.fuerst.Suendenbruch.darin(level, o.pos()));
         }
         final BlockPos oben = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
         if (zufall.nextInt(4) == 0)

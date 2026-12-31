@@ -12743,5 +12743,320 @@
         "volume": 1.0
       }
     ]
+  },
+  "entity.suendenbock.ambient": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/goat/idle1",
+        "pitch": 0.45,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/idle2",
+        "pitch": 0.45,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/idle3",
+        "pitch": 0.45,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/idle4",
+        "pitch": 0.45,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/idle5",
+        "pitch": 0.45,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/idle6",
+        "pitch": 0.45,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/idle7",
+        "pitch": 0.45,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/idle8",
+        "pitch": 0.45,
+        "volume": 1.4
+      }
+    ]
+  },
+  "entity.suendenbock.hurt": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/goat/hurt1",
+        "pitch": 0.5,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/hurt2",
+        "pitch": 0.5,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/hurt3",
+        "pitch": 0.5,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/goat/hurt4",
+        "pitch": 0.5,
+        "volume": 1.4
+      }
+    ]
+  },
+  "entity.suendenbock.death": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/goat/death1",
+        "pitch": 0.4,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:mob/goat/death2",
+        "pitch": 0.4,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:mob/goat/death3",
+        "pitch": 0.4,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:mob/goat/death4",
+        "pitch": 0.4,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:mob/goat/death5",
+        "pitch": 0.4,
+        "volume": 1.8
+      }
+    ]
+  },
+  "entity.suendenbock.erwachen": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.erwachen",
+    "sounds": [
+      {
+        "name": "minecraft:block/chain/break1",
+        "pitch": 0.5,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break2",
+        "pitch": 0.5,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break3",
+        "pitch": 0.5,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break4",
+        "pitch": 0.5,
+        "volume": 1.8
+      }
+    ]
+  },
+  "entity.suendenbock.bruellen": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.bruellen",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "pitch": 0.65,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "pitch": 0.65,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "pitch": 0.65,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "pitch": 0.65,
+        "volume": 1.6
+      }
+    ]
+  },
+  "entity.suendenbock.scharren": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.scharren",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/step1",
+        "pitch": 0.7,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/step2",
+        "pitch": 0.7,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/step3",
+        "pitch": 0.7,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/step4",
+        "pitch": 0.7,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/step5",
+        "pitch": 0.7,
+        "volume": 1.6
+      }
+    ]
+  },
+  "entity.suendenbock.stoss": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.stoss",
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/throw",
+        "pitch": 0.7,
+        "volume": 1.6
+      }
+    ]
+  },
+  "entity.suendenbock.aufschlag": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.aufschlag",
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 0.7,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "pitch": 0.7,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "pitch": 0.7,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "pitch": 0.7,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.suendenbock.last": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.last",
+    "sounds": [
+      {
+        "name": "minecraft:block/chain/break1",
+        "pitch": 0.6,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break2",
+        "pitch": 0.6,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break3",
+        "pitch": 0.6,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break4",
+        "pitch": 0.6,
+        "volume": 1.8
+      }
+    ]
+  },
+  "entity.suendenbock.kette": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.kette",
+    "sounds": [
+      {
+        "name": "minecraft:block/chain/break1",
+        "pitch": 0.7,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break2",
+        "pitch": 0.7,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break3",
+        "pitch": 0.7,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:block/chain/break4",
+        "pitch": 0.7,
+        "volume": 1.8
+      }
+    ]
+  },
+  "entity.suendenbock.sprung": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.sprung",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/swoop1",
+        "pitch": 0.6,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop2",
+        "pitch": 0.6,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop3",
+        "pitch": 0.6,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop4",
+        "pitch": 0.6,
+        "volume": 1.4
+      }
+    ]
+  },
+  "entity.suendenbock.knien": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.knien",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/death1",
+        "pitch": 0.6,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/death2",
+        "pitch": 0.6,
+        "volume": 1.6
+      }
+    ]
+  },
+  "entity.suendenbock.erloest": {
+    "subtitle": "subtitles.fremde.entity.suendenbock.erloest",
+    "sounds": [
+      {
+        "name": "minecraft:block/bell/resonate",
+        "pitch": 0.7,
+        "volume": 1.8
+      }
+    ]
   }
 }

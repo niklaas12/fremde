@@ -117,6 +117,8 @@ public final class Ausruestung
     /** Gelbes Tuch: Entrueckung hoechstens Stufe II (08, Abschnitt 6.2), Wirkung in Entrueckung#grenze. */
     public static final DeferredItem<Ruestung> FAHLER_SCHLEIER = ruestung("fahler_schleier", Satz.SCHLEIER, ArmorItem.Type.HELMET, Rarity.RARE);
     /** Quallenkrone: Wasseratmung und Nachtsicht unter Wasser, dazu alles vom Gezeitenhelm. */
+    /** Vom erschlagenen Suendenbock ({@link Hornhelm}). */
+    public static final DeferredItem<Ruestung> HORNHELM = ruestung("hornhelm", Satz.HORN, ArmorItem.Type.HELMET, Rarity.EPIC);
     public static final DeferredItem<Ruestung> QUALLENHELM = ruestung("quallenhelm", Satz.QUALLE, ArmorItem.Type.HELMET, Rarity.EPIC,
             new Ruestung.Zusatz(Attributes.OXYGEN_BONUS, 3, ADD_VALUE), new Ruestung.Zusatz(Attributes.SUBMERGED_MINING_SPEED, 4, ADD_MULTIPLIED_TOTAL));
     /** Uraltpanzer: der schwerste Brustpanzer. */
@@ -206,6 +208,9 @@ public final class Ausruestung
     /** Bussstein und Pechfeder: erloest einen geschwaechten Verfluchten ({@link fantasyserver.fremde.fluch.Erloesung}). */
     public static final DeferredItem<Item> SEELENBALSAM = merke(WERKZEUG, FremdeItems.ITEMS.register("seelenbalsam",
             () -> new Item(new Item.Properties().stacksTo(16).fireResistant().rarity(Rarity.RARE))));
+    /** Vom erloesten Suendenbock. */
+    public static final DeferredItem<Suehneglocke> SUEHNEGLOCKE = merke(WERKZEUG, FremdeItems.ITEMS.register("suehneglocke",
+            () -> new Suehneglocke(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC))));
     /** Schwarzglut: zieht einmal aus der Lava ({@link Rettungsanker}). */
     public static final DeferredItem<Item> RETTUNGSANKER = merke(WERKZEUG, FremdeItems.ITEMS.register("rettungsanker",
             () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE))));

@@ -73,6 +73,21 @@ public final class FremdeEffekte
             () -> new Effekt(MobEffectCategory.HARMFUL, 0x4a4454)
                     .addAttributeModifier(Attributes.MOVEMENT_SPEED, Fremde.id("effect.busslast"), -0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /** Die fuenf Lasten des Suendenbocks, solange ein Spieler sie traegt ({@link fantasyserver.fremde.fuerst.Lasten}). */
+    public static final DeferredHolder<MobEffect, MobEffect> LAST_ZORN = last("zorn", 0xe0451f);
+    public static final DeferredHolder<MobEffect, MobEffect> LAST_GIER = last("gier", 0xf0b83c);
+    public static final DeferredHolder<MobEffect, MobEffect> LAST_TRAEGHEIT = last("traegheit", 0x6ab4e8);
+    public static final DeferredHolder<MobEffect, MobEffect> LAST_NEID = last("neid", 0x58d070);
+    /** Kein Springen: -1 mit ADD_MULTIPLIED_TOTAL laesst von der Sprungkraft nichts uebrig. */
+    public static final DeferredHolder<MobEffect, MobEffect> LAST_HOCHMUT = EFFEKTE.register("last_hochmut",
+            () -> new Effekt(MobEffectCategory.HARMFUL, 0xd8d0dc)
+                    .addAttributeModifier(Attributes.JUMP_STRENGTH, Fremde.id("effect.last_hochmut"), -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
+    private static DeferredHolder<MobEffect, MobEffect> last(final String name, final int farbe)
+    {
+        return EFFEKTE.register("last_" + name, () -> new Effekt(MobEffectCategory.HARMFUL, farbe));
+    }
+
     /** Kaelteschutz: keine Unterkuehlung, kein Erfrieren (Trank aus Frostessenz). */
     public static final DeferredHolder<MobEffect, MobEffect> KAELTESCHUTZ = EFFEKTE.register("kaelteschutz",
             () -> new Effekt(MobEffectCategory.BENEFICIAL, 0x9ad4f4));

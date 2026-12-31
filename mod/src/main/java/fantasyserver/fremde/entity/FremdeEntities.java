@@ -386,6 +386,8 @@ public final class FremdeEntities
             wesen("versunkener", Versunkener::new, 2.2f, 2.4f, Versunkener::attribute, 0x4a3f3b, 0xff7a2a);
     public static final DeferredHolder<EntityType<?>, EntityType<Namenloser>> NAMENLOSER =
             wesen("namenloser", Namenloser::new, 0.6f, 2.0f, Namenloser::attribute, 0xa59c95, 0x3d3a40);
+    public static final DeferredHolder<EntityType<?>, EntityType<Suendenbock>> SUENDENBOCK =
+            wesen("suendenbock", Suendenbock::new, 2.3f, 3.1f, Suendenbock::attribute, 0x38322f, 0xe0451f);
     // neu.py: Wesen
 
     /** Abgeloestes Glied des Gliederwurms, Brutling des Brutsacks und Hund der Wilden Jagd (keine Arten, kein Spawn-Ei). */
