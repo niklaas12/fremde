@@ -222,27 +222,31 @@ public class Welle2eTests
     }
 
     /** Allein: Fliegende Spieler anderer Tests waeren sonst sein Ziel. */
-    @GameTest(template = TEMPLATE, batch = "windreisser_allein", timeoutTicks = 200)
+    @GameTest(template = TEMPLATE, batch = "windreisser_allein", timeoutTicks = 2000)
     public static void windreisserStoesstUndSchwebt(final GameTestHelper h)
     {
         // Hoch ueber dem Testfeld: ausserhalb der Aufraeumzonen anderer Tests
         final BlockPos p = h.absolutePos(new BlockPos(1, 120, 1));
-        final Windreisser vogel = setze(h, FremdeEntities.WINDREISSER.get(), p);
-        final Pig ziel = setze(h, EntityType.PIG, p.offset(0, 0, 1));
-        ziel.setNoGravity(true);
-        h.assertTrue(vogel.inReichweite(ziel), "Ziel in Reichweite");
-        h.assertTrue(vogel.stossen(ziel), "Stoss trifft");
-        h.assertTrue(ziel.hasEffect(FremdeEffekte.FLUGBANN), "Treffer gibt Flugbann");
-        h.assertFalse(ziel.hasEffect(MobEffects.SLOW_FALLING), "Kein Langsamer Fall vom Windreisser");
-        h.assertTrue(vogel.stossPause() > 0, "Nach dem Stoss steigt er wieder auf");
-        ziel.discard();
+        // Er kreist in die Nachbarchunks, auch die muessen ticken
+        sobaldGeladen(h, p, 20, () -> {
+            final Windreisser vogel = setze(h, FremdeEntities.WINDREISSER.get(), p);
+            final Pig ziel = setze(h, EntityType.PIG, p.offset(0, 0, 1));
+            ziel.setNoGravity(true);
+            h.assertTrue(vogel.inReichweite(ziel), "Ziel in Reichweite");
+            h.assertTrue(vogel.stossen(ziel), "Stoss trifft");
+            h.assertTrue(ziel.hasEffect(FremdeEffekte.FLUGBANN), "Treffer gibt Flugbann");
+            h.assertFalse(ziel.hasEffect(MobEffects.SLOW_FALLING), "Kein Langsamer Fall vom Windreisser");
+            h.assertTrue(vogel.stossPause() > 0, "Nach dem Stoss steigt er wieder auf");
+            ziel.discard();
 
-        final double y = vogel.getY();
-        h.runAfterDelay(20, () -> {
-            h.assertTrue(vogel.isAlive() && vogel.getY() > y - 1, "Faellt nicht wie ein Stein");
-            h.assertTrue(vogel.getTarget() == null && vogel.ohneZiel() > 0, "Ohne Fliegende kein Ziel");
-            aufraeumen(h, p);
-            h.succeed();
+            final double y = vogel.getY();
+            h.runAfterDelay(20, () -> {
+                h.assertTrue(vogel.isAlive() && vogel.getY() > y - 1, "Faellt nicht wie ein Stein");
+                h.assertTrue(vogel.getTarget() == null && vogel.ohneZiel() >= 15, "Ohne Fliegende kein Ziel: " + vogel.getTarget() + ", " + vogel.ohneZiel());
+                aufraeumen(h, p);
+                TestChunks.freigeben(h, p, 20);
+                h.succeed();
+            });
         });
     }
 

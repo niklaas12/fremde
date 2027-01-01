@@ -42,7 +42,7 @@ import java.util.Optional;
  *     <li>Ring, Unruhe und Zivilisation gelten am Spieler, Biom, Licht und Tageszeit am Spawnort.</li>
  *     <li>Auswahl gewichtet nach Haeufigkeit (Vorkommen) mal Spawngewicht. Im Heimatland zaehlt die Haeufigkeit auch absolut:
  *     Was gerade erst einwandert, kommt dort wirklich selten.</li>
- *     <li>Im Nether laeuft er getrennt, mit eigener Ortssuche ({@link Netherboden}), eigenen Arten und eigenen Obergrenzen.</li>
+ *     <li>Im Nether und im End laeuft er getrennt, mit eigener Ortssuche ({@link Netherboden}, {@link Endboden}), eigenen Arten und eigenen Obergrenzen.</li>
  *     <li>Caps je Spieler (128 Bloecke) und global. Vanilla-Spawns bleiben unberuehrt. Himmelsjaeger zaehlen nicht mit,
  *     sie kommen ueber den Flugbann.</li>
  * </ul>
@@ -60,11 +60,12 @@ public final class Spawner
     /**
      * Lage eines Spawnorts. WASSER ist Wasser an der Oberflaeche in Meer, Fluss oder Strand, SEE stehendes Wasser an Land
      * (alle anderen Biome, auch Sumpf), HOEHLENSEE Wasser unter Tage mit Hoehlenluft darueber. NETHERBODEN ist natuerlicher Boden im
-     * Nether, LAVAUFER derselbe dicht an der Lava, LAVASEE die offene Oberflaeche eines Lavasees.
+     * Nether, LAVAUFER derselbe dicht an der Lava, LAVASEE die offene Oberflaeche eines Lavasees. ENDBODEN ist natuerlicher Boden im End,
+     * LEERE die Luft zwischen seinen Inseln.
      */
     public enum Lage
     {
-        OBERFLAECHE, UNTERGRUND, TIEFER_UNTERGRUND, WASSER, SEE, HOEHLENSEE, NETHERBODEN, LAVAUFER, LAVASEE
+        OBERFLAECHE, UNTERGRUND, TIEFER_UNTERGRUND, WASSER, SEE, HOEHLENSEE, NETHERBODEN, LAVAUFER, LAVASEE, ENDBODEN, LEERE
     }
 
     /** Ort "see": nur stehendes Wasser an Land (Lage {@link Lage#SEE}). */
@@ -80,6 +81,8 @@ public final class Spawner
     public static final String ORT_LAVAUFER = "lavaufer";
     /** Ort "lavasee": nur in der Lava eines offenen Sees (Lage {@link Lage#LAVASEE}). */
     public static final String ORT_LAVASEE = "lavasee";
+    /** Ort "leere": nur in der Luft zwischen den Inseln des Endes (Lage {@link Lage#LEERE}). */
+    public static final String ORT_LEERE = "leere";
     /** Biome, deren Wasser kein See ist. */
     private static final List<String> KEIN_SEE = List.of("#fremde:ozean", "#fremde:tiefsee", "#fremde:fluss", "#fremde:strand");
 
@@ -189,6 +192,8 @@ public final class Spawner
             case NETHERBODEN -> grund == Vorkommen.Grund.JA && !orte.contains(ORT_LAVAUFER) && !orte.contains(ORT_LAVASEE);
             case LAVAUFER -> grund == Vorkommen.Grund.JA && orte.contains(ORT_LAVAUFER);
             case LAVASEE -> grund == Vorkommen.Grund.JA && orte.contains(ORT_LAVASEE);
+            case ENDBODEN -> grund == Vorkommen.Grund.JA && !orte.contains(ORT_LEERE);
+            case LEERE -> grund == Vorkommen.Grund.JA && orte.contains(ORT_LEERE);
         };
     }
 
@@ -296,19 +301,19 @@ public final class Spawner
     /** Hoechstens so viele Wesen um einen Spieler in dieser Welt. */
     public static int obergrenze(final Welt welt, final int ring, final boolean bewohnt)
     {
-        return welt == Welt.NETHER ? (int) Math.round(Config.NETHER_CAP_SPIELER.get() * (bewohnt ? 1 : grenzFaktor(ring))) : obergrenze(ring, bewohnt);
+        return welt != Welt.OBERWELT ? (int) Math.round(welt.obergrenze() * (bewohnt ? 1 : grenzFaktor(ring))) : obergrenze(ring, bewohnt);
     }
 
     /** Hoechstens so viele davon feindlich. */
     public static int obergrenzeFeindlich(final Welt welt, final int ring, final boolean bewohnt)
     {
-        return welt == Welt.NETHER ? (int) Math.round(Config.NETHER_CAP_FEINDLICH.get() * (bewohnt ? 1 : grenzFaktor(ring))) : obergrenzeFeindlich(ring, bewohnt);
+        return welt != Welt.OBERWELT ? (int) Math.round(welt.obergrenzeFeindlich() * (bewohnt ? 1 : grenzFaktor(ring))) : obergrenzeFeindlich(ring, bewohnt);
     }
 
     /** Hoechstens so viele geladene Wesen in dieser Welt. */
     public static int obergrenzeGesamt(final Welt welt)
     {
-        return (welt == Welt.NETHER ? Config.NETHER_CAP_GLOBAL : Config.SPAWNER_CAP_GLOBAL).get();
+        return welt.obergrenzeGesamt();
     }
 
     /** Hoechstens so viele Wesen um einen Spieler (Oberwelt). */
@@ -377,7 +382,7 @@ public final class Spawner
             final Stufe stufe = Unruhe.stufe(level, pos);
             final double zivil = Zivilisation.grad(level, pos);
             double chance = chance(stufe, Ringe.ring(Ringe.ringWert(level, pos)), Ruhe.bewohnt(zivil));
-            // Im Nether ist fuer Minecraft immer Nacht, dort gaelte der Zuschlag staendig
+            // Im Nether und im End ist fuer Minecraft immer Nacht, dort gaelte der Zuschlag staendig
             if (welt == Welt.OBERWELT && stufe.ordinal() >= Stufe.AUFGEWUEHLT.ordinal() && !level.isDay())
             {
                 chance *= 1.3;
@@ -571,7 +576,7 @@ public final class Spawner
         return ort(level, x, z, spieler.getBlockY(), zufall);
     }
 
-    /** Ein Ort in dieser Saeule. {@code hoehe}: Hoehe des Spielers, zaehlt nur im Nether. */
+    /** Ein Ort in dieser Saeule. {@code hoehe}: Hoehe des Spielers, zaehlt nur im Nether und im End. */
     static Optional<Ort> ort(final ServerLevel level, final int x, final int z, final int hoehe, final RandomSource zufall)
     {
         if (!level.isLoaded(new BlockPos(x, 0, z)) || !level.isPositionEntityTicking(new BlockPos(x, hoehe, z)))
@@ -582,6 +587,10 @@ public final class Spawner
         {
             // Im Bruch des Suendenbocks stoert niemand
             return Netherboden.ort(level, x, z, hoehe, zufall).filter(o -> !fantasyserver.fremde.fuerst.Suendenbruch.darin(level, o.pos()));
+        }
+        if (Welt.von(level) == Welt.END)
+        {
+            return Endboden.ort(level, x, z, hoehe, zufall);
         }
         final BlockPos oben = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
         if (zufall.nextInt(4) == 0)
@@ -717,6 +726,10 @@ public final class Spawner
         if (lage == Lage.NETHERBODEN || lage == Lage.LAVAUFER || lage == Lage.LAVASEE)
         {
             return Netherboden.nebenan(level, p, lage);
+        }
+        if (lage == Lage.ENDBODEN || lage == Lage.LEERE)
+        {
+            return Endboden.nebenan(level, p, lage);
         }
         final int tiefe = lage == Lage.OBERFLAECHE ? 0 : 4;
         BlockPos q = p;

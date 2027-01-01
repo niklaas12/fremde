@@ -126,6 +126,7 @@ minecraft:entity_type fremde:basilisk
 minecraft:entity_type fremde:bergmoench
 minecraft:entity_type fremde:bernsteinkaefer
 minecraft:entity_type fremde:bilwis
+minecraft:entity_type fremde:blinkhase
 minecraft:entity_type fremde:bovistling
 minecraft:entity_type fremde:bovistpulver
 minecraft:entity_type fremde:brockengespenst
@@ -133,6 +134,7 @@ minecraft:entity_type fremde:brutling
 minecraft:entity_type fremde:brutsack
 minecraft:entity_type fremde:buesser
 minecraft:entity_type fremde:buschgrossmutter
+minecraft:entity_type fremde:chorusbock
 minecraft:entity_type fremde:distelhase
 minecraft:entity_type fremde:dornenkoenigin
 minecraft:entity_type fremde:dornenranke
@@ -203,6 +205,7 @@ minecraft:entity_type fremde:koenig_in_gelb
 minecraft:entity_type fremde:kraehenfuerst
 minecraft:entity_type fremde:kraehenpfeil
 minecraft:entity_type fremde:kristallhaeuter
+minecraft:entity_type fremde:leerenqualle
 minecraft:entity_type fremde:leitwolf
 minecraft:entity_type fremde:lichtdrache
 minecraft:entity_type fremde:lichtqualle
@@ -256,6 +259,7 @@ minecraft:entity_type fremde:seelenschlinger
 minecraft:entity_type fremde:sporenhirsch
 minecraft:entity_type fremde:staublaeufer
 minecraft:entity_type fremde:steinschild
+minecraft:entity_type fremde:steinsetzer
 minecraft:entity_type fremde:sternenrochen
 minecraft:entity_type fremde:sternling
 minecraft:entity_type fremde:strandlaeufer
@@ -273,6 +277,7 @@ minecraft:entity_type fremde:tiefenschleicher
 minecraft:entity_type fremde:traumschlaefer
 minecraft:entity_type fremde:uferschlinger
 minecraft:entity_type fremde:unkenkoenig
+minecraft:entity_type fremde:versatzwolf
 minecraft:entity_type fremde:versunkener
 minecraft:entity_type fremde:verwandter
 minecraft:entity_type fremde:wabenhummel
@@ -296,6 +301,9 @@ minecraft:entity_type fremde:wyrm
 minecraft:entity_type fremde:zauberfeld
 minecraft:entity_type fremde:zehrling
 minecraft:entity_type fremde:ziegensauger
+minecraft:item fremde:alte_kelle
+minecraft:item fremde:altes_lot
+minecraft:item fremde:ankerfrucht
 minecraft:item fremde:aschbaer_spawn_egg
 minecraft:item fremde:aschenflaum
 minecraft:item fremde:aschenhase_spawn_egg
@@ -319,6 +327,9 @@ minecraft:item fremde:bernsteinsplitter
 minecraft:item fremde:bestiarium
 minecraft:item fremde:bilwis_spawn_egg
 minecraft:item fremde:blasse_maske
+minecraft:item fremde:blinkfell
+minecraft:item fremde:blinkhase_spawn_egg
+minecraft:item fremde:blinkpfote
 minecraft:item fremde:bovistling_spawn_egg
 minecraft:item fremde:bovistpulver
 minecraft:item fremde:brockengespenst_spawn_egg
@@ -329,6 +340,8 @@ minecraft:item fremde:buschgrossmutter_spawn_egg
 minecraft:item fremde:bussschale
 minecraft:item fremde:bussstein
 minecraft:item fremde:chorstein
+minecraft:item fremde:chorusbock_spawn_egg
+minecraft:item fremde:chorusknospe
 minecraft:item fremde:distelfell
 minecraft:item fremde:distelhase_spawn_egg
 minecraft:item fremde:distelstiefel
@@ -506,6 +519,8 @@ minecraft:item fremde:kristallsplitter
 minecraft:item fremde:krustenschild
 minecraft:item fremde:launenmaske
 minecraft:item fremde:lederschwingen
+minecraft:item fremde:leerengallerte
+minecraft:item fremde:leerenqualle_spawn_egg
 minecraft:item fremde:leise_sohlen
 minecraft:item fremde:leitwolf_spawn_egg
 minecraft:item fremde:leitwolfzahn
@@ -670,6 +685,7 @@ minecraft:item fremde:spiegelschild
 minecraft:item fremde:sporenbeutel
 minecraft:item fremde:sporenduenger
 minecraft:item fremde:sporenhirsch_spawn_egg
+minecraft:item fremde:sprunggallerte
 minecraft:item fremde:spuerzahn
 minecraft:item fremde:stacheldolch
 minecraft:item fremde:stachelfalle
@@ -684,6 +700,7 @@ minecraft:item fremde:steinschuppen_beine
 minecraft:item fremde:steinschuppen_brust
 minecraft:item fremde:steinschuppen_helm
 minecraft:item fremde:steinschuppen_stiefel
+minecraft:item fremde:steinsetzer_spawn_egg
 minecraft:item fremde:sternenamulett
 minecraft:item fremde:sternenhaut
 minecraft:item fremde:sternenschuppe
@@ -725,6 +742,9 @@ minecraft:item fremde:unkenkrone
 minecraft:item fremde:uralter_harnisch
 minecraft:item fremde:uraltpanzer
 minecraft:item fremde:urschuppe
+minecraft:item fremde:versatzkette
+minecraft:item fremde:versatzwolf_spawn_egg
+minecraft:item fremde:versatzzahn
 minecraft:item fremde:versunkener_spawn_egg
 minecraft:item fremde:vogelscheuche
 minecraft:item fremde:wabenhummel_spawn_egg
@@ -843,6 +863,10 @@ minecraft:sound_event fremde:entity.bernsteinkaefer.hurt
 minecraft:sound_event fremde:entity.bilwis.ambient
 minecraft:sound_event fremde:entity.bilwis.death
 minecraft:sound_event fremde:entity.bilwis.hurt
+minecraft:sound_event fremde:entity.blinkhase.ambient
+minecraft:sound_event fremde:entity.blinkhase.blinken
+minecraft:sound_event fremde:entity.blinkhase.death
+minecraft:sound_event fremde:entity.blinkhase.hurt
 minecraft:sound_event fremde:entity.bovistling.ambient
 minecraft:sound_event fremde:entity.bovistling.death
 minecraft:sound_event fremde:entity.bovistling.hurt
@@ -861,6 +885,10 @@ minecraft:sound_event fremde:entity.buesser.stein
 minecraft:sound_event fremde:entity.buschgrossmutter.ambient
 minecraft:sound_event fremde:entity.buschgrossmutter.death
 minecraft:sound_event fremde:entity.buschgrossmutter.hurt
+minecraft:sound_event fremde:entity.chorusbock.ambient
+minecraft:sound_event fremde:entity.chorusbock.death
+minecraft:sound_event fremde:entity.chorusbock.hurt
+minecraft:sound_event fremde:entity.chorusbock.versetzen
 minecraft:sound_event fremde:entity.distelhase.ambient
 minecraft:sound_event fremde:entity.distelhase.death
 minecraft:sound_event fremde:entity.distelhase.hurt
@@ -1100,6 +1128,10 @@ minecraft:sound_event fremde:entity.kristallhaeuter.death
 minecraft:sound_event fremde:entity.kristallhaeuter.hurt
 minecraft:sound_event fremde:entity.kristallhaeuter.schritt
 minecraft:sound_event fremde:entity.kristallhaeuter.spiegeln
+minecraft:sound_event fremde:entity.leerenqualle.ambient
+minecraft:sound_event fremde:entity.leerenqualle.death
+minecraft:sound_event fremde:entity.leerenqualle.federn
+minecraft:sound_event fremde:entity.leerenqualle.hurt
 minecraft:sound_event fremde:entity.leitwolf.ambient
 minecraft:sound_event fremde:entity.leitwolf.death
 minecraft:sound_event fremde:entity.leitwolf.hurt
@@ -1308,6 +1340,12 @@ minecraft:sound_event fremde:entity.steinschild.ambient
 minecraft:sound_event fremde:entity.steinschild.death
 minecraft:sound_event fremde:entity.steinschild.hurt
 minecraft:sound_event fremde:entity.steinschild.zufrieden
+minecraft:sound_event fremde:entity.steinsetzer.ambient
+minecraft:sound_event fremde:entity.steinsetzer.death
+minecraft:sound_event fremde:entity.steinsetzer.einsturz
+minecraft:sound_event fremde:entity.steinsetzer.freude
+minecraft:sound_event fremde:entity.steinsetzer.hurt
+minecraft:sound_event fremde:entity.steinsetzer.setzen
 minecraft:sound_event fremde:entity.sternenrochen.ambient
 minecraft:sound_event fremde:entity.sternenrochen.death
 minecraft:sound_event fremde:entity.sternenrochen.hurt
@@ -1375,6 +1413,11 @@ minecraft:sound_event fremde:entity.uferschlinger.rammen
 minecraft:sound_event fremde:entity.unkenkoenig.ambient
 minecraft:sound_event fremde:entity.unkenkoenig.death
 minecraft:sound_event fremde:entity.unkenkoenig.hurt
+minecraft:sound_event fremde:entity.versatzwolf.ambient
+minecraft:sound_event fremde:entity.versatzwolf.death
+minecraft:sound_event fremde:entity.versatzwolf.hurt
+minecraft:sound_event fremde:entity.versatzwolf.satz
+minecraft:sound_event fremde:entity.versatzwolf.wahr
 minecraft:sound_event fremde:entity.versunkener.ambient
 minecraft:sound_event fremde:entity.versunkener.auftauchen
 minecraft:sound_event fremde:entity.versunkener.death

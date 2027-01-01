@@ -164,6 +164,11 @@ public final class Bestiarium
             Map.entry(FremdeItems.SEELENDOCHT, "kettenlaterne"),
             Map.entry(FremdeItems.KERNSPLITTER, "scherbenkern"),
             Map.entry(FremdeItems.STEINNAGEL, "greifling"),
+            Map.entry(FremdeItems.BLINKFELL, "blinkhase"),
+            Map.entry(FremdeItems.CHORUSKNOSPE, "chorusbock"),
+            Map.entry(FremdeItems.LEERENGALLERTE, "leerenqualle"),
+            Map.entry(FremdeItems.ALTES_LOT, "steinsetzer"),
+            Map.entry(FremdeItems.VERSATZZAHN, "versatzwolf"),
             // neu.py: Fundstuecke
             Map.entry(FremdeItems.MOOSFELL, "moosbock"),
             Map.entry(FremdeItems.DORNENFASER, "dornling"),

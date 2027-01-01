@@ -236,6 +236,22 @@ public final class Ausruestung
             () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
     public static final DeferredItem<Item> SCHERBENKRANZ = merke(WERKZEUG, FremdeItems.ITEMS.register("scherbenkranz",
             () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC))));
+    /** Blinkfell: laesst ein Nachbild zurueck und holt einen dorthin zurueck. */
+    public static final DeferredItem<Blinkpfote> BLINKPFOTE = merke(WERKZEUG, FremdeItems.ITEMS.register("blinkpfote",
+            () -> new Blinkpfote(new Item.Properties().durability(64).rarity(Rarity.UNCOMMON))));
+    /** Chorusknospe: holt aus der Leere zurueck. */
+    public static final DeferredItem<Ankerfrucht> ANKERFRUCHT = merke(WERKZEUG, FremdeItems.ITEMS.register("ankerfrucht",
+            () -> new Ankerfrucht(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)
+                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).alwaysEdible().build()))));
+    /** Leerengallerte: macht aus einem Sturz einen Sprung. */
+    public static final DeferredItem<Sprunggallerte> SPRUNGGALLERTE = merke(WERKZEUG, FremdeItems.ITEMS.register("sprunggallerte",
+            () -> new Sprunggallerte(new Item.Properties().stacksTo(16))));
+    /** Altes Lot: setzt fuenf Bloecke in einer Reihe. */
+    public static final DeferredItem<AlteKelle> ALTE_KELLE = merke(WERKZEUG, FremdeItems.ITEMS.register("alte_kelle",
+            () -> new AlteKelle(new Item.Properties().durability(1280).rarity(Rarity.RARE))));
+    /** Versatzzahn: Talisman, jedes fuenfte Geschoss geht vorbei ({@link Endschatz}). */
+    public static final DeferredItem<Item> VERSATZKETTE = merke(WERKZEUG, FremdeItems.ITEMS.register("versatzkette",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
     /** Glutfedern: loescht Feuer. */
     public static final DeferredItem<Reiherfaecher> REIHERFAECHER = merke(WERKZEUG, FremdeItems.ITEMS.register("reiherfaecher",
             () -> new Reiherfaecher(new Item.Properties().durability(96).fireResistant().rarity(Rarity.UNCOMMON))));

@@ -221,7 +221,7 @@ public final class Belebung
     /**
      * Belebt einen Chunk.
      *
-     * @param hoehe Hoehe des naechsten Spielers, zaehlt nur im Nether
+     * @param hoehe Hoehe des naechsten Spielers, zaehlt im Nether und ueber der Leere des Ends
      * @return Anzahl der Wesen
      */
     public static int belebe(final ServerLevel level, final Welt welt, final ChunkPos chunk, final int hoehe, final RandomSource zufall)

@@ -28,9 +28,10 @@ public final class RingSchriftzug
     private static final int STEHT = 64;
     private static final int AUS = 28;
     private static final int GESAMT = EIN + STEHT + AUS;
-    /** Je Ring: hell (oben) und satt (unten). Im Nether von Russgrau bis Glutrot. */
+    /** Je Ring: hell (oben) und satt (unten). Im Nether von Russgrau bis Glutrot, im End von Endstein bis Violett. */
     private static final Map<Welt, int[][]> FARBEN = Map.of(Welt.OBERWELT, new int[][] {{0xF4FFD8, 0x6FB04A}, {0xFFF3C4, 0xD9912E}, {0xDCFFF6, 0x2FA39A}, {0xF1E2FF, 0x8A55D0}, {0xFFE0D2, 0xC02A3A}},
-            Welt.NETHER, new int[][] {{0xE8E2DE, 0x8A807C}, {0xF2DCC4, 0xA8765A}, {0xFFE0B0, 0xC8743A}, {0xFFD08A, 0xE0561E}, {0xFFB090, 0xC41E1E}});
+            Welt.NETHER, new int[][] {{0xE8E2DE, 0x8A807C}, {0xF2DCC4, 0xA8765A}, {0xFFE0B0, 0xC8743A}, {0xFFD08A, 0xE0561E}, {0xFFB090, 0xC41E1E}},
+            Welt.END, new int[][] {{0xFBF8DC, 0xB8AE74}, {0xF4E8FF, 0xA47CD2}, {0xDDEBF2, 0x6E93AC}, {0xDCCBFF, 0x6A48B8}, {0xF6DCFF, 0x8A3C96}});
     private static final int KONTUR = 0x100C14;
     private static final int BAENDER = 7;
 

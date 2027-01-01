@@ -252,14 +252,19 @@ public final class FremdeBefehl
         final Welt welt = Welt.von(level);
         if (welt == null)
         {
-            zeile(src, "Die Fremde gibt es nur in der Oberwelt und im Nether.", ChatFormatting.GRAY);
+            zeile(src, "Die Fremde gibt es nur in der Oberwelt, im Nether und im End.", ChatFormatting.GRAY);
             return 1;
         }
         final double distanz = Ringe.distanz(level, pos);
         final double ringWert = Ringe.ringWert(level, pos);
         final int ring = Ringe.ring(ringWert);
         zeile(src, String.format(Locale.GERMAN, "%s, Ring %d – %s (Ringwert %.2f, %.0f Blöcke vom %s)",
-                welt.anzeige(), ring, welt.ringName(ring), ringWert, distanz, welt == Welt.OBERWELT ? "Weltspawn" : "Punkt unter dem Weltspawn"), ChatFormatting.YELLOW);
+                welt.anzeige(), ring, welt.ringName(ring), ringWert, distanz, switch (welt)
+                {
+                    case OBERWELT -> "Weltspawn";
+                    case NETHER -> "Punkt unter dem Weltspawn";
+                    case END -> "Mittelpunkt der Dracheninsel";
+                }), ChatFormatting.YELLOW);
 
         zeile(src, unruheText(level, pos), ChatFormatting.YELLOW);
         final String saison = Jahreszeit.aktuell(level);
@@ -345,7 +350,7 @@ public final class FremdeBefehl
         final CommandSourceStack src = ctx.getSource();
         if (Welt.von(src.getLevel()) == null)
         {
-            zeile(src, "Die Unruhe gibt es nur in der Oberwelt und im Nether.", ChatFormatting.GRAY);
+            zeile(src, "Die Unruhe gibt es nur in der Oberwelt, im Nether und im End.", ChatFormatting.GRAY);
             return 0;
         }
         zeile(src, unruheText(src.getLevel(), BlockPos.containing(src.getPosition())), ChatFormatting.GOLD);
@@ -358,7 +363,7 @@ public final class FremdeBefehl
         final CommandSourceStack src = ctx.getSource();
         if (Welt.von(src.getLevel()) == null)
         {
-            zeile(src, "Die Unruhe gibt es nur in der Oberwelt und im Nether.", ChatFormatting.RED);
+            zeile(src, "Die Unruhe gibt es nur in der Oberwelt, im Nether und im End.", ChatFormatting.RED);
             return 0;
         }
         final MinecraftServer server = src.getServer();
@@ -418,7 +423,7 @@ public final class FremdeBefehl
         final ServerLevel level = src.getLevel();
         if (Welt.von(level) == null)
         {
-            zeile(src, "Zivilisation zählt nur in der Oberwelt und im Nether.", ChatFormatting.GRAY);
+            zeile(src, "Zivilisation zählt nur in der Oberwelt, im Nether und im End.", ChatFormatting.GRAY);
             return 0;
         }
         final Zivilisation.Bewertung b = Zivilisation.bewerte(level, BlockPos.containing(src.getPosition()));

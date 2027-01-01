@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:versetzte",
+  "welt": "end",
+  "heimatring": 1,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:end_midlands",
+      "minecraft:end_highlands",
+      "minecraft:end_barrens"
+    ],
+    "heimat": [
+      "minecraft:end_midlands"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      3
+    ],
+    "gewicht": 12
+  }
+}

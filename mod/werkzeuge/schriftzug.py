@@ -1,6 +1,6 @@
 """Vorschau des Schriftzugs beim Betreten eines Rings (client/RingSchriftzug.java) mit der Schrift aus Minecraft.
 
-  python werkzeuge/schriftzug.py     schreibt bilder/schriftzug.png (Oberwelt) und bilder/schriftzug_nether.png
+  python werkzeuge/schriftzug.py     schreibt bilder/schriftzug.png (Oberwelt) bilder/schriftzug_nether.png und bilder/schriftzug_end.png
 Masse und Farben muessen zu RingSchriftzug.java passen.
 """
 import io
@@ -13,6 +13,8 @@ import vorschau_bloecke as vb
 
 FARBEN = [(0xF4FFD8, 0x6FB04A), (0xFFF3C4, 0xD9912E), (0xDCFFF6, 0x2FA39A), (0xF1E2FF, 0x8A55D0), (0xFFE0D2, 0xC02A3A)]
 NETHER = [(0xE8E2DE, 0x8A807C), (0xF2DCC4, 0xA8765A), (0xFFE0B0, 0xC8743A), (0xFFD08A, 0xE0561E), (0xFFB090, 0xC41E1E)]
+END = [(0xFBF8DC, 0xB8AE74), (0xF4E8FF, 0xA47CD2), (0xDDEBF2, 0x6E93AC), (0xDCCBFF, 0x6A48B8), (0xF6DCFF, 0x8A3C96)]
+HINTER_END = [((16, 12, 22), (190, 192, 140))] * 5
 HINTER_NETHER = [((60, 22, 20), (92, 38, 36))] * 5
 HINTER = [((120, 170, 225), (96, 150, 70)), ((150, 185, 225), (150, 140, 80)), ((120, 150, 170), (50, 85, 60)), ((70, 70, 110), (45, 50, 60)), ((225, 230, 240), (205, 215, 225))]
 B, H, F = 480, 270, 2     # GUI-Punkte und Pixel je Punkt
@@ -95,7 +97,7 @@ def main():
     z = schrift()
     with open(os.path.join(vb.ASSETS, "lang", "de_de.json"), encoding="utf-8") as f:
         t = json.load(f)
-    for welt, farben, hinter, datei in (("", FARBEN, HINTER, "schriftzug.png"), ("nether.", NETHER, HINTER_NETHER, "schriftzug_nether.png")):
+    for welt, farben, hinter, datei in (("", FARBEN, HINTER, "schriftzug.png"), ("nether.", NETHER, HINTER_NETHER, "schriftzug_nether.png"), ("end.", END, HINTER_END, "schriftzug_end.png")):
         alle = Image.new("RGB", (B * F * 2 + 10, H * F * 3 + 20), (30, 30, 30))
         for r in range(5):
             alle.paste(bild(z, farben[r], hinter[r], t[f"ring.fremde.{welt}{r}"], t[f"ring.fremde.{welt}{r}.zeile"]), (r % 2 * (B * F + 10), r // 2 * (H * F + 10)))

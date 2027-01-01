@@ -254,6 +254,11 @@ public final class FremdeClient
         event.registerEntityRenderer(FremdeEntities.KETTENLATERNE.get(), ctx -> augen(ctx, "kettenlaterne", true, 0.4f));
         event.registerEntityRenderer(FremdeEntities.SCHERBENKERN.get(), ScherbenkernRenderer::new);
         event.registerEntityRenderer(FremdeEntities.GREIFLING.get(), ctx -> augen(ctx, "greifling", true, 0.9f));
+        event.registerEntityRenderer(FremdeEntities.BLINKHASE.get(), BlinkhaseRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.CHORUSBOCK.get(), ChorusbockRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.LEERENQUALLE.get(), LeerenqualleRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.STEINSETZER.get(), SteinsetzerRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.VERSATZWOLF.get(), VersatzwolfRenderer::new);
         // neu.py: Renderer
         // Ausruestung
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.KRAEHENPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "kraehenpfeil"));
@@ -613,6 +618,123 @@ public final class FremdeClient
         }
     }
 
+    /** Blinkhase: Nach dem Sprung verblasst an der alten Stelle sein Nachbild. */
+    private static final class BlinkhaseRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Blinkhase>
+    {
+        private float deckkraft = 1f;
+
+        BlinkhaseRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Blinkhase>(Fremde.id("blinkhase"), true));
+            shadowRadius = 0.35f;
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        public boolean shouldRender(final fantasyserver.fremde.entity.Blinkhase hase, final net.minecraft.client.renderer.culling.Frustum sicht, final double x, final double y, final double z)
+        {
+            return super.shouldRender(hase, sicht, x, y, z) || hase.nachbild(0) > 0;
+        }
+
+        @Override
+        public void render(final fantasyserver.fremde.entity.Blinkhase hase, final float gier, final float teil, final com.mojang.blaze3d.vertex.PoseStack pose, final MultiBufferSource puffer,
+                           final int licht)
+        {
+            super.render(hase, gier, teil, pose, puffer, licht);
+            final float da = hase.nachbild(teil);
+            final net.minecraft.world.phys.Vec3 weg = hase.nachbildOrt().subtract(hase.getPosition(teil));
+            if (da <= 0 || weg.lengthSqr() > 32 * 32)
+            {
+                return;
+            }
+            deckkraft = 0.55f * da;
+            pose.pushPose();
+            pose.translate(weg.x, weg.y, weg.z);
+            super.render(hase, gier, teil, pose, puffer, licht);
+            pose.popPose();
+            deckkraft = 1f;
+        }
+
+        @Override
+        public software.bernie.geckolib.util.Color getRenderColor(final fantasyserver.fremde.entity.Blinkhase hase, final float teil, final int licht)
+        {
+            return deckkraft == 1f ? super.getRenderColor(hase, teil, licht) : software.bernie.geckolib.util.Color.ofRGBA(0.85f, 0.6f, 1f, deckkraft);
+        }
+
+        @Override
+        public RenderType getRenderType(final fantasyserver.fremde.entity.Blinkhase hase, final ResourceLocation textur, final MultiBufferSource puffer, final float teil)
+        {
+            return deckkraft == 1f ? super.getRenderType(hase, textur, puffer, teil) : RenderType.entityTranslucent(textur);
+        }
+    }
+
+    /** Leerenqualle: durchscheinend. Ihr Ursprung liegt am Saum der Glocke, damit man auf ihr landen kann, die Faeden haengen darunter. */
+    private static final class LeerenqualleRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Leerenqualle>
+    {
+        private static final float GROESSE = 1.13f;
+        private static final float SAUM = 2.2f;
+
+        LeerenqualleRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Leerenqualle>(Fremde.id("leerenqualle")));
+            shadowRadius = 0f;
+            withScale(GROESSE);
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        public net.minecraft.world.phys.Vec3 getRenderOffset(final fantasyserver.fremde.entity.Leerenqualle qualle, final float teil)
+        {
+            return new net.minecraft.world.phys.Vec3(0, -SAUM * qualle.getScale(), 0);
+        }
+
+        @Override
+        public RenderType getRenderType(final fantasyserver.fremde.entity.Leerenqualle qualle, final ResourceLocation textur, final MultiBufferSource puffer, final float teil)
+        {
+            return RenderType.entityTranslucent(textur);
+        }
+
+        @Override
+        protected int getBlockLightLevel(final fantasyserver.fremde.entity.Leerenqualle qualle, final BlockPos pos)
+        {
+            return Math.max(9, super.getBlockLightLevel(qualle, pos));
+        }
+    }
+
+    /** Versatzwolf: Gezeichnet wird er einen Schritt neben der Stelle, an der er steht, quer zum Blick. Der Schatten bleibt, wo er hingehoert. */
+    private static final class VersatzwolfRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Versatzwolf>
+    {
+        VersatzwolfRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Versatzwolf>(Fremde.id("versatzwolf"), true));
+            shadowRadius = 0.65f;
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        public boolean shouldRender(final fantasyserver.fremde.entity.Versatzwolf wolf, final net.minecraft.client.renderer.culling.Frustum sicht, final double x, final double y, final double z)
+        {
+            return super.shouldRender(wolf, sicht, x, y, z) || sicht.isVisible(wolf.getBoundingBoxForCulling().inflate(1.5));
+        }
+
+        @Override
+        public net.minecraft.world.phys.Vec3 getRenderOffset(final fantasyserver.fremde.entity.Versatzwolf wolf, final float teil)
+        {
+            final net.minecraft.client.Camera kamera = entityRenderDispatcher.camera;
+            if (kamera == null)
+            {
+                return net.minecraft.world.phys.Vec3.ZERO;
+            }
+            final net.minecraft.world.phys.Vec3 hin = wolf.getPosition(teil).subtract(kamera.getPosition()).multiply(1, 0, 1);
+            if (hin.lengthSqr() < 1.0E-4)
+            {
+                return net.minecraft.world.phys.Vec3.ZERO;
+            }
+            final net.minecraft.world.phys.Vec3 quer = new net.minecraft.world.phys.Vec3(-hin.z, 0, hin.x).normalize();
+            return quer.scale(wolf.versatz(teil) * fantasyserver.fremde.entity.Versatzwolf.DANEBEN);
+        }
+    }
+
     /** Ein Wesen, bei dem einzelne Knochen nur manchmal zu sehen sind. */
     private abstract static class TeileRenderer<T extends Mob & GeoEntity> extends GeoEntityRenderer<T>
     {
@@ -631,6 +753,80 @@ public final class FremdeClient
         {
             super.preRender(pose, wesen, modell, puffer, vc, erneut, teil, licht, overlay, farbe);
             teile(wesen, (knochen, da) -> modell.getBone(knochen).ifPresent(b -> b.setHidden(!da)));
+        }
+    }
+
+    /** Chorusbock: geschoren ohne Blueten. */
+    private static final class ChorusbockRenderer extends TeileRenderer<fantasyserver.fremde.entity.Chorusbock>
+    {
+        ChorusbockRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "chorusbock", true, 0.6f);
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Chorusbock bock, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            for (int i = 1; i <= 6; i++)
+            {
+                zeige.accept("bluete" + i, !bock.geschoren());
+            }
+        }
+    }
+
+    /** Steinsetzer: Sein Turm steht nur im Bild, jeder Stein ein wenig schief, solange ihm niemand Ziegel gegeben hat. */
+    private static final class SteinsetzerRenderer extends TeileRenderer<fantasyserver.fremde.entity.Steinsetzer>
+    {
+        SteinsetzerRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "steinsetzer", true, 0.5f);
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Steinsetzer wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            zeige.accept("stein", !wesen.fertigZuSehen());
+        }
+
+        @Override
+        public boolean shouldRender(final fantasyserver.fremde.entity.Steinsetzer wesen, final net.minecraft.client.renderer.culling.Frustum sicht, final double x, final double y, final double z)
+        {
+            return super.shouldRender(wesen, sicht, x, y, z) || wesen.hoehe() > 0 && wesen.stapel().map(p -> sicht.isVisible(new net.minecraft.world.phys.AABB(p).expandTowards(0, 1, 0))).orElse(false);
+        }
+
+        @Override
+        public void render(final fantasyserver.fremde.entity.Steinsetzer wesen, final float gier, final float teil, final com.mojang.blaze3d.vertex.PoseStack pose, final MultiBufferSource puffer,
+                           final int licht)
+        {
+            super.render(wesen, gier, teil, pose, puffer, licht);
+            final BlockPos p = wesen.stapel().orElse(null);
+            if (p == null || wesen.hoehe() == 0)
+            {
+                return;
+            }
+            final net.minecraft.world.phys.Vec3 weg = net.minecraft.world.phys.Vec3.atBottomCenterOf(p).subtract(wesen.getPosition(teil));
+            final int hell = net.minecraft.client.renderer.LevelRenderer.getLightColor(wesen.level(), p);
+            final java.util.Random zufall = new java.util.Random(p.asLong());
+            pose.pushPose();
+            pose.translate(weg.x, weg.y, weg.z);
+            for (int i = 0; i < wesen.hoehe(); i++)
+            {
+                // Je hoeher, desto schiefer. Gegebene Ziegel sitzen
+                final float schief = i < wesen.ziegel() || wesen.fertigZuSehen() ? 0 : 0.25f + i * 0.15f;
+                final float dreh = (zufall.nextFloat() - 0.5f) * 50 * schief;
+                pose.translate((zufall.nextFloat() - 0.5f) * 0.14f * schief, 0, (zufall.nextFloat() - 0.5f) * 0.14f * schief);
+                pose.pushPose();
+                pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(dreh));
+                pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees((zufall.nextFloat() - 0.5f) * 7 * schief));
+                pose.scale(0.62f, fantasyserver.fremde.entity.Steinsetzer.STEIN, 0.5f);
+                pose.translate(-0.5f, 0, -0.5f);
+                net.minecraft.client.Minecraft.getInstance().getBlockRenderer().renderSingleBlock(net.minecraft.world.level.block.Blocks.END_STONE_BRICKS.defaultBlockState(), pose, puffer, hell,
+                        net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, net.neoforged.neoforge.client.model.data.ModelData.EMPTY, null);
+                pose.popPose();
+                pose.translate(0, fantasyserver.fremde.entity.Steinsetzer.STEIN, 0);
+            }
+            pose.popPose();
         }
     }
 

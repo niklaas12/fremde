@@ -3063,6 +3063,96 @@ ITEMS["steinnagel"] = ({"o": "#0e080a", "n": "#2a1c22", "h": "#4a343c", "l": "#6
     "...oooo.........",
     "................"])
 
+ITEMS["blinkfell"] = ({"o": "#6e6c44", "f": "#dedeaa", "h": "#f4f4d6", "d": "#b4b27c", "n": "#1e1434", "s": "#e488ff"}, [
+    "................",
+    "..ooooo.........",
+    ".ofhhffoo.......",
+    ".ofhhhfffo......",
+    ".offhhffffn.....",
+    "..offfffdnsn....",
+    "..offfffnn..nn..",
+    "...offdns..nffo.",
+    "...offnn..nsffo.",
+    "...odfn..nnfhfo.",
+    "....on..nsffhfo.",
+    "......nnfffhffo.",
+    ".....nsfffffffo.",
+    ".....offfdfdfo..",
+    "......ooooooo...",
+    "................"])
+
+ITEMS["chorusknospe"] = ({"o": "#3c2640", "r": "#8b6590", "k": "#a77fab", "b": "#f2dcf6", "l": "#c9a2d2"}, [
+    "................",
+    "......oooo......",
+    ".....obbbbo.....",
+    "....oblbblbo....",
+    "...obbbbbbbbo...",
+    "...oblbllblbo...",
+    "...obbllllbbo...",
+    "....olbllblo....",
+    ".....okkkko.....",
+    "......orro......",
+    "......orro..oo..",
+    "......orrooorko.",
+    "......orrrrrkko.",
+    ".......ooorroo..",
+    ".........orro...",
+    "..........oo...."])
+
+ITEMS["leerengallerte"] = ({"o": "#1a0f34", "t": "#2a1a50", "m": "#4a2f86", "r": "#8c62d6", "s": "#f3d2ff", "p": "#2fb0a8"}, [
+    "................",
+    "................",
+    ".....oooooo.....",
+    "...oommmmmmoo...",
+    "..ommsmmmmrmmo..",
+    ".ommmmmmsmmrmmo.",
+    ".omtmmmmmmmmmmo.",
+    "ottsmmrmmmsmmmto",
+    "otttmmmmmmmmmtto",
+    "ottttsmmmmttttto",
+    ".otttttttttsttto",
+    ".opttsttttttttpo",
+    "..oopttttttpoo..",
+    "....oopttpoo....",
+    "......oooo......",
+    "................"])
+
+ITEMS["altes_lot"] = ({"o": "#4a3a10", "s": "#d8d0b8", "d": "#a89f84", "g": "#c8b04a", "h": "#ecd880", "k": "#8c7a30"}, [
+    "......sss.......",
+    ".....s...s......",
+    ".....d...s......",
+    "......d.s.......",
+    ".......s........",
+    ".......d........",
+    ".......s........",
+    ".......d........",
+    "......ooo.......",
+    ".....oghko......",
+    "....ogghgko.....",
+    "....oghhgko.....",
+    "....oggggko.....",
+    ".....ogggo......",
+    "......ogo.......",
+    ".......o........"])
+
+ITEMS["versatzzahn"] = ({"o": "#5a5834", "k": "#dcdaa4", "h": "#f4f2d0", "d": "#aeab74", "n": "#1e1628", "l": "#c35cf0"}, [
+    "................",
+    "...oooo.........",
+    "..ohhkko........",
+    "..ohkkkdo.......",
+    "..ohkkkdo.......",
+    "..okkkkdn.......",
+    "...okkdnl.......",
+    "....onnl..n.....",
+    ".....l..nnko....",
+    ".......lnkkdo...",
+    "........okkdo...",
+    "........ohkdo...",
+    ".........okdo...",
+    ".........okdo...",
+    "..........oo....",
+    "................"])
+
 # neu.py: Gegenstaende
 
 

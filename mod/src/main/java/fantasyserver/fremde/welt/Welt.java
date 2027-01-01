@@ -15,7 +15,10 @@ import java.util.List;
 public enum Welt
 {
     OBERWELT("oberwelt", "Oberwelt", Level.OVERWORLD, List.of("Heimatland", "Grenzland", "Wildnis", "Tiefe Fremde", "Das Unbekannte")),
-    NETHER("nether", "Nether", Level.NETHER, List.of("Die Schwelle", "Vorh\u00f6lle", "Aschenland", "Tiefe Glut", "Die Verdammnis"));
+    NETHER("nether", "Nether", Level.NETHER, List.of("Die Schwelle", "Vorh\u00f6lle", "Aschenland", "Tiefe Glut", "Die Verdammnis")),
+    END("end", "End", Level.END, List.of("Die Dracheninsel", "Splitterland", "Die Stille", "Tiefe Leere", "Das Vergessen"));
+
+    private static final Welt[] WELTEN = values();
 
     /** Name in den Datendateien ("welt": "nether"). */
     private final String schluessel;
@@ -55,7 +58,70 @@ public enum Welt
     /** Beginn von Ring 1 bis 4. */
     public int[] ringGrenzen()
     {
-        return this == OBERWELT ? Config.ringGrenzen() : Config.netherGrenzen();
+        return switch (this)
+        {
+            case OBERWELT -> Config.ringGrenzen();
+            case NETHER -> Config.netherGrenzen();
+            case END -> Config.endGrenzen();
+        };
+    }
+
+    /** Die Ringe des Endes liegen um die Dracheninsel, alle anderen um den Weltspawn. */
+    public boolean umDenSpawn()
+    {
+        return this != END;
+    }
+
+    public boolean aktiv()
+    {
+        return switch (this)
+        {
+            case OBERWELT -> true;
+            case NETHER -> Config.NETHER_AKTIV.get();
+            case END -> Config.END_AKTIV.get();
+        };
+    }
+
+    /** Hoechstens so viele Wesen um einen Spieler, ohne Ringfaktor. */
+    public int obergrenze()
+    {
+        return switch (this)
+        {
+            case OBERWELT -> Config.SPAWNER_CAP_SPIELER.get();
+            case NETHER -> Config.NETHER_CAP_SPIELER.get();
+            case END -> Config.END_CAP_SPIELER.get();
+        };
+    }
+
+    public int obergrenzeFeindlich()
+    {
+        return switch (this)
+        {
+            case OBERWELT -> Config.RUHE_CAP_FEINDLICH.get();
+            case NETHER -> Config.NETHER_CAP_FEINDLICH.get();
+            case END -> Config.END_CAP_FEINDLICH.get();
+        };
+    }
+
+    public int obergrenzeGesamt()
+    {
+        return switch (this)
+        {
+            case OBERWELT -> Config.SPAWNER_CAP_GLOBAL.get();
+            case NETHER -> Config.NETHER_CAP_GLOBAL.get();
+            case END -> Config.END_CAP_GLOBAL.get();
+        };
+    }
+
+    /** Punkte, ab denen eine Region voll zivilisiert ist. */
+    public double zivilPunkteVoll()
+    {
+        return switch (this)
+        {
+            case OBERWELT -> Config.ZIVIL_PUNKTE_VOLL.get();
+            case NETHER -> Config.NETHER_ZIVIL_PUNKTE_VOLL.get();
+            case END -> Config.END_ZIVIL_PUNKTE_VOLL.get();
+        };
     }
 
     /** Nur in der Oberwelt wandern die Arten, und Jahreszeit, Biom und Zivilisation verschieben ihre Front. */
@@ -66,17 +132,20 @@ public enum Welt
 
     public ServerLevel level(final MinecraftServer server)
     {
-        return this == OBERWELT || Config.NETHER_AKTIV.get() ? server.getLevel(dimension) : null;
+        return aktiv() ? server.getLevel(dimension) : null;
     }
 
     /** @return die Welt zu dieser Dimension oder {@code null}, wenn es die Fremde dort nicht gibt */
     public static Welt von(final Level level)
     {
-        if (level.dimension() == Level.OVERWORLD)
+        for (final Welt w : WELTEN)
         {
-            return OBERWELT;
+            if (w.dimension == level.dimension())
+            {
+                return w.aktiv() ? w : null;
+            }
         }
-        return level.dimension() == Level.NETHER && Config.NETHER_AKTIV.get() ? NETHER : null;
+        return null;
     }
 
     /** @return die Welt mit diesem Schluessel oder {@code null} */

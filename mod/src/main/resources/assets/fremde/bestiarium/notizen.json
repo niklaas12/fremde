@@ -34,6 +34,11 @@
   "x": 0.559,
   "y": 0.24
  },
+ "blinkhase": {
+  "ecke": "ol",
+  "x": 0.347,
+  "y": 0.517
+ },
  "bluetendornling": {
   "ecke": "or",
   "x": 0.535,
@@ -68,6 +73,11 @@
   "ecke": "or",
   "x": 0.5,
   "y": 0.309
+ },
+ "chorusbock": {
+  "ecke": "ol",
+  "x": 0.479,
+  "y": 0.382
  },
  "distelhase": {
   "ecke": "ol",
@@ -434,6 +444,11 @@
   "x": 0.392,
   "y": 0.424
  },
+ "leerenqualle": {
+  "ecke": "ul",
+  "x": 0.5,
+  "y": 0.316
+ },
  "leitwolf": {
   "ecke": "ol",
   "x": 0.75,
@@ -734,6 +749,11 @@
   "x": 0.434,
   "y": 0.417
  },
+ "steinsetzer": {
+  "ecke": "ur",
+  "x": 0.628,
+  "y": 0.632
+ },
  "sternenrochen": {
   "ecke": "or",
   "x": 0.684,
@@ -823,6 +843,11 @@
   "ecke": "or",
   "x": 0.722,
   "y": 0.486
+ },
+ "versatzwolf": {
+  "ecke": "ul",
+  "x": 0.458,
+  "y": 0.517
  },
  "versunkener": {
   "ecke": "ol",

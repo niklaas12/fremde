@@ -84,6 +84,7 @@ public final class AusruestungEreignisse
         bus.addListener(Tauschband::onInteract);
         Hornhelm.register(bus);
         Hoellentalismane.register(bus);
+        Endschatz.register(bus);
         Suehneglocke.register(bus);
         bus.addListener(Krustenschild::onBlock);
         bus.addListener(AusruestungEreignisse::onRueckstoss);
@@ -253,6 +254,7 @@ public final class AusruestungEreignisse
         if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer s)
         {
             Rettungsanker.tick(s);
+            Endschatz.tick(s);
         }
         if (!e.getEntity().level().isClientSide() && e.getEntity().tickCount % 10 == 0)
         {

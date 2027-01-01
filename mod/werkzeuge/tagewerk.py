@@ -29,6 +29,7 @@ FUTTER = {
     # Netherrack gehoert dazu, sonst faende eine Herde in der Netherwueste nichts
     "nether": ["minecraft:crimson_nylium", "minecraft:warped_nylium", "minecraft:crimson_roots", "minecraft:warped_roots", "minecraft:nether_sprouts", "minecraft:crimson_fungus",
                "minecraft:warped_fungus", "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:netherrack"],
+    "end": ["minecraft:end_stone", "minecraft:chorus_plant", "minecraft:chorus_flower"],
     "pilze": ["minecraft:crimson_fungus", "minecraft:warped_fungus", "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_nylium", "minecraft:warped_nylium",
               "minecraft:nether_wart_block", "minecraft:warped_wart_block"],
 }
@@ -120,6 +121,10 @@ ARTEN = {
     "aschenhase": ("nether", "schuebe"),
     "schwammbaer": ("pilze", "schuebe"),
     "wirrhirsch": ("nether", "schuebe herde"),
+    # End
+    "blinkhase": ("end", "schuebe"),
+    "chorusbock": ("end", "schuebe herde"),
+    "versatzwolf": (None, "schuebe herde"),
     "glutreiher": (None, "schuebe"),
 }
 
@@ -142,6 +147,7 @@ BEUTE = {
     "windreisser": ["minecraft:rabbit", "minecraft:chicken", "fremde:distelhase", "fremde:felsenmurmel", "fremde:schneehermelin"],
     "kettenhund": ["fremde:russbock", "fremde:aschenhase", "fremde:wirrhirsch"],
     "schwammbaer": ["fremde:warzling"],
+    "versatzwolf": ["fremde:blinkhase", "fremde:chorusbock"],
     "seelenschlinger": ["fremde:aschenhase"],
 }
 MODELL = {"aschkraehen": "aschkraehe"}

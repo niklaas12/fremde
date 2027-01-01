@@ -1,0 +1,24 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:versetzte",
+  "welt": "end",
+  "heimatring": 1,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:end_highlands",
+      "minecraft:end_midlands"
+    ],
+    "heimat": [
+      "minecraft:end_highlands"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      3,
+      5
+    ],
+    "gewicht": 10
+  }
+}

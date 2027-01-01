@@ -118,6 +118,11 @@ Der Flugbann gilt auch für die Sternenschwingen und die Lederschwingen.
 | **Steingriff** | 4 Steinnägel, 2 Leder | Blöcke 1,5 Blöcke weiter weg setzen und abbauen. Talisman oder Nebenhand (0.14.0) |
 | **Launenmaske** | 5 Maskensplitter, Ghastträne, Goldbarren | Unter 30 % Leben: löscht und heilt 6 Sekunden. Alle 90 Sekunden. Talisman oder Nebenhand (0.14.0) |
 | **Scherbenkranz** | 4 Kernsplitter, Magmacreme | Halbiert alle 20 Sekunden einen Schlag. Talisman oder Nebenhand (0.14.0) |
+| **Blinkpfote** | 3 Blinkfell, Enderperle, Goldklumpen | Lässt ein Nachbild zurück, der zweite Klick holt dich innerhalb von 10 Sekunden dorthin zurück (0.15.0) |
+| **Ankerfrucht** (2) | 2 Chorusknospen, Chorusfrucht, Goldklumpen | Holt dich eine Minute lang aus der Leere an die Stelle zurück, an der du sie gegessen hast (0.15.0) |
+| **Sprunggallerte** (2) | Leerengallerte, Schleimball | Macht aus einem Sturz einen Sprung (0.15.0) |
+| **Alte Kelle** | Altes Lot, 2 Eisenbarren, Holzstock | Setzt fünf Blöcke aus der anderen Hand in einer Reihe (0.15.0) |
+| **Versatzkette** | 3 Versatzzähne, 2 Ketten, Enderperle | Jedes fünfte Geschoss geht vorbei. Talisman oder Nebenhand (0.15.0) |
 | **Wurzelpfeife** | Klagewurzel über 2 Stöcken | Ruft bis 16 Blöcke entfernt, dort, wohin man blickt. Feindliche in 16 Blöcken gehen 6 Sekunden lang hin, Bosse nicht. Alle 30 Sekunden, 96-mal (Welle 10a) |
 | **Kettenleine** | Leine + 4 Kettenglieder | Leine, die nicht reißt (Welle 10a) |
 | **Falterlaterne** | Laterne + 2 Rauchstaub | Laterne, die flackert, wenn etwas Feindliches in 16 Blöcken ist (Welle 10a) |

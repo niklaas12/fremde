@@ -342,7 +342,7 @@ Das sind 35 neue Arten, 3 neue Bosse und ein neuer Kampf gegen den König, bei h
 |---|---|
 | 10a | Ringe je Welt, Schalter je Welt, Nether Ring 1 und 2 |
 | 10b | Nether Ring 3 und 4, Erlösen, Sündenbock |
-| 10c | End Ring 1 bis 4, Letzter Erbauer |
+| 10c | End Ring 1 bis 4, Letzter Erbauer. Teil 1 mit Ring 1 und 2 ist gebaut (0.15.0, [19-welle10c-end.md](19-welle10c-end.md)) |
 | 10d | Himmel: Dimension, Aufstieg und Rückkehr, Sphären 1 und 2, Decken und der Übergang mit dem Wolkenwal |
 | 10e | Himmel: Sphären 3 und 4, Himmelsleiter, Tor der Wächter, Palast, Morgenstern |
 | 10f | Karkosa: Dimension, Fluch, Ebene und Gräberfeld, Umkehr durch das Grab |

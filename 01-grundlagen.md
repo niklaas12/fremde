@@ -16,7 +16,7 @@ Dieses Dokument beschreibt die Systeme des Mods, unabhängig von den einzelnen W
 | Abhängigkeiten (hart) | GeckoLib |
 | Ecliptic Seasons 0.15.6 | Im Pack Pflicht. Technisch weich: Ohne den Mod gibt es keine Jahreszeit, alle Wesen sind aktiv und der Jahreszeiten-Vorstoß ist 0 |
 | Abhängigkeiten (weich, die Funktion entfällt ohne den Mod) | MineColonies, Apotheosis, Kataklysmen (siehe [04-kataklysmen.md](04-kataklysmen.md)) |
-| Dimension | Nur die Oberwelt. Nether und End bleiben unberührt. Ein Ausbau ist als Konzept beschrieben, aber nicht gebaut: [14-dimensionen.md](14-dimensionen.md). |
+| Dimension | Oberwelt, seit 0.11.0 der Nether und seit 0.15.0 das End (Ring 1 und 2), jeweils mit eigenen Ringen und Arten. Der weitere Ausbau steht in [14-dimensionen.md](14-dimensionen.md). |
 | Aufteilung | Server: Zähler, Front, Unruhe, Zivilisation, Spawning, KI. Client: Modelle, Sounds, Atmosphäre. |
 | Code | `_tools/fremde/mod/` im Modpack-Ordner (Wunsch des Users) |
 
@@ -84,6 +84,8 @@ Wer weit außen zuhause ist, bringt seine Stärke schon mit und bekommt weniger 
 | 2 | Aschenland | 1.500–2.500 |
 | 3 | Tiefe Glut | 2.500–3.500 |
 | 4 | Die Verdammnis | ab 3.500 |
+
+**End (0.15.0, Startwerte):** Auch dort gibt es eigene Ringe ohne Wanderung, gemessen ab der Mitte der Dracheninsel: Die Dracheninsel (bis 1.000), Splitterland (bis 4.000), Die Stille (bis 7.000), Tiefe Leere (bis 10.000), Das Vergessen. Einzelheiten in [19-welle10c-end.md](19-welle10c-end.md).
 
 ## 5. Wanderung und Front
 
@@ -465,6 +467,10 @@ Die Zivilisationsblöcke haben ein eigenes Format, siehe Abschnitt 8.
 | `nether.zivilPunkteFuerVoll` | 30 |
 | `nether.kettenhundJagtNurRennende` | an |
 | `nether.kraeheSuchweite` | 1 (Rasterfelder zu rund 430 Blöcken, 0 bis 3) |
+| `end.aktiv` | an |
+| `end.ringGrenzen` | 1000, 4000, 7000, 10000 |
+| `end.wesenJeSpieler`, `feindeJeSpieler`, `wesenGesamt` | 10 / 4 / 80 |
+| `end.zivilPunkteFuerVoll` | 30 |
 
 ## 15. Befehle
 

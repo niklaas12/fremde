@@ -107,7 +107,7 @@ public final class Zivilisation
         }
         final long region = Unruhe.region(pos);
         final Bewertung b = bewerte(regionSummen(level, welt, region), ZivilRegister.gruppen(welt),
-                (welt == Welt.NETHER ? Config.NETHER_ZIVIL_PUNKTE_VOLL : Config.ZIVIL_PUNKTE_VOLL).get());
+                welt.zivilPunkteVoll());
         final double kolonie = Kolonie.grad(level, pos);
         return new Bewertung(b.punkte(), b.kategorien(), b.mischung(), b.grad(), kolonie);
     }
@@ -227,10 +227,10 @@ public final class Zivilisation
         return z;
     }
 
-    /** Die Teile aller von der Welt erzeugten Bauwerke, die in diesen Chunk des Nethers ragen. In der Oberwelt leer: Doerfer zaehlen dort mit. */
+    /** Die Teile aller von der Welt erzeugten Bauwerke, die in diesen Chunk ragen (Nether und End). In der Oberwelt leer: Doerfer zaehlen dort mit. */
     private static List<BoundingBox> bauwerke(final LevelChunk chunk)
     {
-        if (!(chunk.getLevel() instanceof ServerLevel level) || Welt.von(level) != Welt.NETHER || !chunk.hasAnyStructureReferences())
+        if (!(chunk.getLevel() instanceof ServerLevel level) || Welt.von(level) == null || Welt.von(level) == Welt.OBERWELT || !chunk.hasAnyStructureReferences())
         {
             return List.of();
         }

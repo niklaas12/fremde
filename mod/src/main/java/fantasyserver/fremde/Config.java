@@ -21,6 +21,12 @@ public final class Config
     public static final ModConfigSpec.DoubleValue NETHER_ZIVIL_PUNKTE_VOLL;
     public static final ModConfigSpec.BooleanValue NETHER_HUND_NUR_RENNENDE;
     public static final ModConfigSpec.IntValue NETHER_KRAEHE_SUCHWEITE;
+    public static final ModConfigSpec.BooleanValue END_AKTIV;
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> END_GRENZEN;
+    public static final ModConfigSpec.IntValue END_CAP_SPIELER;
+    public static final ModConfigSpec.IntValue END_CAP_FEINDLICH;
+    public static final ModConfigSpec.IntValue END_CAP_GLOBAL;
+    public static final ModConfigSpec.DoubleValue END_ZIVIL_PUNKTE_VOLL;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_LEBEN;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_SCHADEN;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> RINGE_HEIMAT;
@@ -253,7 +259,7 @@ public final class Config
                 .comment("Chance je Versuch nach Unruhe-Stufe: Still, Wachsam, Unruhig, Aufgewuehlt, Erwacht. An bewohnten Orten hoechstens 0,15 bis 0,54")
                 .defineList("chanceNachUnruhe", List.of(0.35, 0.5, 0.7, 0.85, 1.0), () -> 0.5, o -> o instanceof Double d && d >= 0 && d <= 1);
         SPAWNER_FAKTOR_RING = BUILDER
-                .comment("Faktor auf die Spawnchance in Ring 0, 1, 2, 3 und 4, in Oberwelt und Nether: Je weiter weg vom Heimatland, desto mehr lebt dort. "
+                .comment("Faktor auf die Spawnchance in Ring 0, 1, 2, 3 und 4, in Oberwelt, Nether und End: Je weiter weg vom Heimatland, desto mehr lebt dort. "
                         + "Ueber 100 % Chance gibt es weitere Versuche. Die Obergrenzen wachsen halb so stark mit (Faktor 3 -> doppelt so viele). "
                         + "Gilt nicht an bewohnten Orten und nicht fuer Himmelsjaeger")
                 .defineList("faktorJeRing", List.of(1.0, 1.1, 1.5, 2.1, 3.0), () -> 1.0, o -> o instanceof Double d && d >= 0 && d <= 10);
@@ -296,6 +302,27 @@ public final class Config
         NETHER_KRAEHE_SUCHWEITE = BUILDER
                 .comment("So viele Felder rundum kennt eine Pechkraehe die Festungen und Bastionen, ein Feld ist etwa 430 Bloecke breit. 0: nur im eigenen")
                 .defineInRange("kraeheSuchweite", 1, 0, 3);
+        BUILDER.pop();
+
+        BUILDER.comment("Die Fremde im End: eigene Ringe um die Dracheninsel, eigene Arten, eigene Unruhe").push("end");
+        END_AKTIV = BUILDER
+                .comment("Aus = im End gibt es weder Ringe noch Wesen der Fremde")
+                .define("aktiv", true);
+        END_GRENZEN = BUILDER
+                .comment("Beginn von Ring 1, 2, 3 und 4 in Bloecken ab der Mitte der Dracheninsel, aufsteigend. Auf der Dracheninsel lebt nichts aus der Fremde")
+                .defineList("ringGrenzen", List.of(1000, 4000, 7000, 10000), () -> 1000, o -> o instanceof Integer i && i > 0);
+        END_CAP_SPIELER = BUILDER
+                .comment("Hoechstens so viele Wesen im Umkreis von 128 Bloecken um einen Spieler")
+                .defineInRange("wesenJeSpieler", 10, 0, 100);
+        END_CAP_FEINDLICH = BUILDER
+                .comment("Davon hoechstens so viele feindliche")
+                .defineInRange("feindeJeSpieler", 4, 0, 100);
+        END_CAP_GLOBAL = BUILDER
+                .comment("Hoechstens so viele geladene Wesen im ganzen End")
+                .defineInRange("wesenGesamt", 80, 0, 1000);
+        END_ZIVIL_PUNKTE_VOLL = BUILDER
+                .comment("Punkte, ab denen eine Region im End voll zivilisiert ist")
+                .defineInRange("zivilPunkteFuerVoll", 30.0, 1.0, 10000.0);
         BUILDER.pop();
 
         BUILDER.comment("Eliten ueber Apotheosis (nur wenn Apotheosis installiert ist und das Wesen ein 'elite' im Datapack hat)").push("eliten");
@@ -605,12 +632,23 @@ public final class Config
     /** Die vier Ringgrenzen im Nether. Ungueltige Listen fallen auf die Startwerte zurueck. */
     public static int[] netherGrenzen()
     {
-        final int[] g = NETHER_GRENZEN.get().stream().mapToInt(Integer::intValue).toArray();
+        return grenzen(NETHER_GRENZEN, "nether");
+    }
+
+    /** Die vier Ringgrenzen im End. Ungueltige Listen fallen auf die Startwerte zurueck. */
+    public static int[] endGrenzen()
+    {
+        return grenzen(END_GRENZEN, "end");
+    }
+
+    private static int[] grenzen(final ModConfigSpec.ConfigValue<List<? extends Integer>> wert, final String welt)
+    {
+        final int[] g = wert.get().stream().mapToInt(Integer::intValue).toArray();
         if (g.length == 4 && g[0] < g[1] && g[1] < g[2] && g[2] < g[3])
         {
             return g;
         }
-        Fremde.LOGGER.warn("nether.ringGrenzen braucht genau 4 aufsteigende Werte, es gelten die Startwerte");
-        return NETHER_GRENZEN.getDefault().stream().mapToInt(Integer::intValue).toArray();
+        Fremde.LOGGER.warn("{}.ringGrenzen braucht genau 4 aufsteigende Werte, es gelten die Startwerte", welt);
+        return wert.getDefault().stream().mapToInt(Integer::intValue).toArray();
     }
 }

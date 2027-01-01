@@ -193,6 +193,11 @@ WESEN = {
     "kettenlaterne": (modelle.kettenlaterne, 40),
     "scherbenkern": (modelle.scherbenkern, 28),
     "greifling": (modelle.greifling, 34),
+    "blinkhase": (modelle.blinkhase, 45),
+    "chorusbock": (modelle.chorusbock, 60),
+    "leerenqualle": (modelle.leerenqualle, 35),
+    "steinsetzer": (modelle.steinsetzer, 80),
+    "versatzwolf": (modelle.versatzwolf, 95),
 }
 
 # Seltene Varianten: Grundmodell, umgefaerbt wie in modelle.VARIANTEN
@@ -325,6 +330,11 @@ NOTIZEN = {
     "kettenlaterne": "ka2",
     "scherbenkern": "platte1",
     "greifling": "f2b",
+    "blinkhase": "hinten",
+    "chorusbock": "trieb1",
+    "leerenqualle": "bell",
+    "steinsetzer": "stein",
+    "versatzwolf": "scheibe2",
 }
 
 

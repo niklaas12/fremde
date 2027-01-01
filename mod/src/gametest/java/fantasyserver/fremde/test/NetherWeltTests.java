@@ -85,7 +85,6 @@ public final class NetherWeltTests
         h.assertTrue(Welt.NETHER.ringName(1).equals("Vorh\u00f6lle") && Ringe.name(1).equals("Grenzland"), "eigene Namen");
         final BlockPos p = h.getLevel().getSharedSpawnPos().east(1700);
         h.assertTrue(Ringe.ring(Ringe.ringWert(h.getLevel(), p)) == 0, "in der Oberwelt sind 1700 Bloecke noch Heimatland");
-        h.assertTrue(Welt.von(h.getLevel().getServer().getLevel(Level.END)) == null, "im End gibt es noch nichts");
         h.succeed();
     }
 

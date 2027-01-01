@@ -1,0 +1,25 @@
+{
+  "typ": "rudel",
+  "verhalten": "feindlich",
+  "familie": "fremde:versetzte",
+  "welt": "end",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:end_midlands",
+      "minecraft:end_barrens"
+    ],
+    "heimat": [
+      "minecraft:end_midlands"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      2,
+      4
+    ],
+    "gewicht": 9
+  },
+  "elite": "fremde:versatzwolf"
+}

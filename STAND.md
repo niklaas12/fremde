@@ -1,19 +1,26 @@
-# Wesen der Fremde – Stand 31.12.2026
+# Wesen der Fremde – Stand 01.01.2027
 
 | | |
 |---|---|
-| Version | 0.14.0 (fertig gebaut, nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
+| Version | 0.15.0 (fertig gebaut, nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
 | Freiwillig angebunden | Iron's Spellbooks ab 3.16 (fünf eigene Zauber), Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
-| Umfang | 185 Arten in 44 Familien |
-| Letzte Änderung am Mod | 31.12.2026 |
-| Automatische Tests | alle grün: voller Lauf mit 678 Tests, mit den echten Mod-Jars 695 und 17 Tests |
+| Umfang | 190 Arten in 47 Familien |
+| Letzte Änderung am Mod | 01.01.2027 |
+| Automatische Tests | alle grün: voller Lauf mit 694 Tests, mit den echten Mod-Jars 711 und 17 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
 
 ## Geplant
 
-- **End, Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Der Nether ist mit den Wellen 10a, 10b dem Nachschub und dem Höllenwerk fertig (`15` bis `18`).
+- **End, Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Der Nether ist mit den Wellen 10a, 10b dem Nachschub und dem Höllenwerk fertig (`15` bis `18`). Vom End fehlen noch Ring 3 und 4 (Leerenrochen, Schalenwanderer, Halbgesicht, Vergessener, Abgrundwal) und der Letzte Erbauer.
+
+## Neu in 0.15.0 (Welle 10c, Teil 1, Auftrag vom 01.01.2027)
+
+- **Das End hat Ringe:** Die Dracheninsel, Splitterland, Die Stille, Tiefe Leere, Das Vergessen, mit eigener Unruhe und Zivilisation (`19`, Abschnitte 1 bis 3).
+- **Fünf Arten, neue Klasse Gewandelte:** Blinkhase (lässt ein Nachbild zurück), Chorusbock (schickt dich fort), Leerenqualle (federt und trägt), Steinsetzer (baut, und es fällt um), Versatzwolf (steht neben seinem Bild), dazu die Elite Der Danebenläufer (`19`, Abschnitt 4).
+- **Fünf Gegenstände:** Blinkpfote, Ankerfrucht, Sprunggallerte, Alte Kelle, Versatzkette (`19`, Abschnitt 5).
+- Testplan: `testplans/fremde-welle10c.md`.
 
 ## Neu in 0.14.0 (Auftrag vom 31.12.2026)
 

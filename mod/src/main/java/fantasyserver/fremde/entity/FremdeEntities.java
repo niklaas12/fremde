@@ -412,6 +412,16 @@ public final class FremdeEntities
             wesen("scherbenkern", Scherbenkern::new, 1.5f, 1.9f, Scherbenkern::attribute, 0x525158, 0xff6a1e);
     public static final DeferredHolder<EntityType<?>, EntityType<Greifling>> GREIFLING =
             wesen("greifling", Greifling::new, 1.4f, 1.5f, Greifling::attribute, 0x6a3a3e, 0xff6a2a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Blinkhase>> BLINKHASE =
+            wesen("blinkhase", Blinkhase::new, 0.7f, 0.8f, Blinkhase::attribute, 0xdedeaa, 0xa465c4);
+    public static final DeferredHolder<EntityType<?>, EntityType<Chorusbock>> CHORUSBOCK =
+            wesen("chorusbock", Chorusbock::new, 1.0f, 1.9f, Chorusbock::attribute, 0xcfcc98, 0x8b6590);
+    public static final DeferredHolder<EntityType<?>, EntityType<Leerenqualle>> LEERENQUALLE =
+            wesen("leerenqualle", Leerenqualle::new, 2.4f, 1.0f, Leerenqualle::attribute, 0x2a1a50, 0x8c62d6);
+    public static final DeferredHolder<EntityType<?>, EntityType<Steinsetzer>> STEINSETZER =
+            wesen("steinsetzer", Steinsetzer::new, 0.8f, 2.7f, Steinsetzer::attribute, 0xa8976a, 0x1d1922);
+    public static final DeferredHolder<EntityType<?>, EntityType<Versatzwolf>> VERSATZWOLF =
+            wesen("versatzwolf", Versatzwolf::new, 1.0f, 1.3f, Versatzwolf::attribute, 0x33283f, 0xc35cf0);
     // neu.py: Wesen
 
     /** Abgeloestes Glied des Gliederwurms, Brutling des Brutsacks und Hund der Wilden Jagd (keine Arten, kein Spawn-Ei). */

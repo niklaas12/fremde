@@ -151,6 +151,7 @@ public final class Selten
             case UNTERGRUND, TIEFER_UNTERGRUND -> "untergrund";
             // Seltene Arten leben bisher nur in der Oberwelt
             case NETHERBODEN, LAVAUFER, LAVASEE -> "nether";
+            case ENDBODEN, LEERE -> "end";
         };
         if (!def.daten().lage().contains(l) && !(lage == Spawner.Lage.TIEFER_UNTERGRUND && def.daten().lage().contains(TIEFE)))
         {

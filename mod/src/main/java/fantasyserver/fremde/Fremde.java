@@ -179,6 +179,7 @@ public class Fremde
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Lebensweise::onZiel);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Ziele::onJoin);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Beziehungen::onDrops);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Leerenqualle::onSturz);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Aufruhr::onJoin);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Aufruhr::onTreffer);
         fantasyserver.fremde.drache.Schulter.register(NeoForge.EVENT_BUS);
@@ -203,7 +204,7 @@ public class Fremde
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) ->
                 Zivilisation.umgebungGeaendert(event.getEntity().level(), event.getEntity().blockPosition()));
-        // Wesen des Nethers bleiben dort
+        // Wesen des Nethers und des Endes bleiben dort
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent event) -> {
             final fantasyserver.fremde.wesen.WesenDefinition def = event.getEntity() instanceof fantasyserver.fremde.entity.FremdWesen w && w.wild()
                     ? Zurueckdraengen.definition(event.getEntity().getType()) : null;
