@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "art=ziegel": {
+      "model": "minecraft:block/end_stone_bricks"
+    },
+    "art=purpur": {
+      "model": "minecraft:block/purpur_block"
+    },
+    "art=pfeiler": {
+      "model": "minecraft:block/purpur_pillar"
+    },
+    "art=licht": {
+      "model": "minecraft:block/pearlescent_froglight"
+    },
+    "art=dach": {
+      "model": "minecraft:block/purple_terracotta"
+    }
+  }
+}

@@ -2,18 +2,25 @@
 
 | | |
 |---|---|
-| Version | 0.16.0 (fertig gebaut, nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
+| Version | 0.17.0 (fertig gebaut, nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
 | Freiwillig angebunden | Iron's Spellbooks ab 3.16 (fünf eigene Zauber), Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
-| Umfang | 195 Arten in 47 Familien |
+| Umfang | 196 Arten in 47 Familien |
 | Letzte Änderung am Mod | 01.01.2027 |
-| Automatische Tests | alle grün: voller Lauf mit 705 Tests, mit den echten Mod-Jars 722 und 17 Tests |
+| Automatische Tests | alle grün: voller Lauf mit 717 Tests, mit den echten Mod-Jars 734 und 17 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
 
 ## Geplant
 
-- **End, Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Der Nether ist mit den Wellen 10a, 10b dem Nachschub und dem Höllenwerk fertig (`15` bis `18`). Vom End fehlt noch der Letzte Erbauer.
+- **Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Der Nether ist mit den Wellen 10a, 10b dem Nachschub und dem Höllenwerk fertig (`15` bis `18`), das End mit Welle 10c (`19` und `20`). Als Nächstes kommt der Himmel.
+
+## Neu in 0.17.0 (Welle 10c, Teil 3, Auftrag vom 01.01.2027)
+
+- **Der Letzte Erbauer:** Boss des Vergessens in einer unfertigen Stadt mit drei Ebenen. Er baut den Platz im Kampf um, vorher leuchtet der Grundriss. Nach dem Sieg steht die Stadt einmal fertig da (`20`).
+- **Altes Lot:** zeigt im Vergessen zur nächsten unfertigen Stadt und weckt ihn.
+- **Letzter Bauplan:** baut ein kleines Bauwerk anderswo noch einmal, aus den eigenen Blöcken (`20`, Abschnitt 5).
+- Testplan: `testplans/fremde-letzter-erbauer.md`.
 
 ## Neu in 0.16.0 (Welle 10c, Teil 2, Auftrag vom 01.01.2027)
 

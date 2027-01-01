@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,zustand=wartet": {
+      "model": "fremde:block/grundstein_wartet"
+    },
+    "facing=north,zustand=wach": {
+      "model": "fremde:block/grundstein_wach"
+    },
+    "facing=north,zustand=leer": {
+      "model": "fremde:block/grundstein_leer"
+    },
+    "facing=east,zustand=wartet": {
+      "model": "fremde:block/grundstein_wartet",
+      "y": 90
+    },
+    "facing=east,zustand=wach": {
+      "model": "fremde:block/grundstein_wach",
+      "y": 90
+    },
+    "facing=east,zustand=leer": {
+      "model": "fremde:block/grundstein_leer",
+      "y": 90
+    },
+    "facing=south,zustand=wartet": {
+      "model": "fremde:block/grundstein_wartet",
+      "y": 180
+    },
+    "facing=south,zustand=wach": {
+      "model": "fremde:block/grundstein_wach",
+      "y": 180
+    },
+    "facing=south,zustand=leer": {
+      "model": "fremde:block/grundstein_leer",
+      "y": 180
+    },
+    "facing=west,zustand=wartet": {
+      "model": "fremde:block/grundstein_wartet",
+      "y": 270
+    },
+    "facing=west,zustand=wach": {
+      "model": "fremde:block/grundstein_wach",
+      "y": 270
+    },
+    "facing=west,zustand=leer": {
+      "model": "fremde:block/grundstein_leer",
+      "y": 270
+    }
+  }
+}

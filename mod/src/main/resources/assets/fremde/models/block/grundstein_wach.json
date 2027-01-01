@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/end_stone_bricks",
+    "sockel": "minecraft:block/purpur_block",
+    "stein": "minecraft:block/end_stone_bricks",
+    "ziegel": "minecraft:block/end_stone",
+    "plan": "fremde:block/grundstein_plan"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#sockel",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#sockel"
+        },
+        "north": {
+          "texture": "#sockel",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#sockel",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#sockel",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#sockel",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        4,
+        2
+      ],
+      "to": [
+        14,
+        13,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stein",
+          "uv": [
+            2,
+            2,
+            14,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#stein",
+          "uv": [
+            2,
+            2,
+            14,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#stein",
+          "uv": [
+            2,
+            2,
+            14,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#stein",
+          "uv": [
+            2,
+            2,
+            14,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#ziegel",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        13.03,
+        2
+      ],
+      "to": [
+        14,
+        13.03,
+        14
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "up": {
+          "texture": "#plan",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

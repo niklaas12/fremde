@@ -180,6 +180,7 @@ Jeder Gegner bekommt einen Anteil dieser Werte:
 | Erstgeborener | 90 % |
 | Heiliger Drache | 80 % |
 | Uralter Drache, Sündenbock | 70 % |
+| Letzter Erbauer | 75 % |
 | Alter Drache, Dunkelgestirn, Traumschläfer | 60 % |
 | Fremdfürsten, erwachsener Drache, Rübezahl | 50 % |
 | Junger Drache | 25 % |

@@ -128,6 +128,7 @@ Der Flugbann gilt auch für die Sternenschwingen und die Lederschwingen.
 | **Abgewandte Maske** | 4 Gesichtsscherben, Enderperle, Faden | Endermen und Halbgesichter darf man ansehen. Talisman oder Nebenhand (0.16.0) |
 | **Vergessensstaub** (2) | 2 Hohlknochen, Amethystscherbe, Chorusfrucht | Setzt die Ambosskosten des Werkzeugs in der anderen Hand zurück (0.16.0) |
 | **Abgrundhorn** | 3 Abgrundtran, Bockshorn | Ruft an einer Kante im End einen Abgrundwal, der einen zur nächsten Insel trägt (0.16.0) |
+| **Letzter Bauplan** | nur vom Letzten Erbauer | Merkt sich ein Bauwerk bis 9 × 9 × 9 und baut es aus dem eigenen Inventar noch einmal (0.17.0) |
 | **Wurzelpfeife** | Klagewurzel über 2 Stöcken | Ruft bis 16 Blöcke entfernt, dort, wohin man blickt. Feindliche in 16 Blöcken gehen 6 Sekunden lang hin, Bosse nicht. Alle 30 Sekunden, 96-mal (Welle 10a) |
 | **Kettenleine** | Leine + 4 Kettenglieder | Leine, die nicht reißt (Welle 10a) |
 | **Falterlaterne** | Laterne + 2 Rauchstaub | Laterne, die flackert, wenn etwas Feindliches in 16 Blöcken ist (Welle 10a) |

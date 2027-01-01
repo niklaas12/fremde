@@ -469,6 +469,11 @@
   "x": 0.75,
   "y": 0.361
  },
+ "letzter_erbauer": {
+  "ecke": "ol",
+  "x": 0.476,
+  "y": 0.281
+ },
  "lichtdrache": {
   "ecke": "or",
   "x": 0.594,

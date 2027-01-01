@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "fremde:unfertige_stadt",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 12,
+    "salt": 1690428118
+  }
+}

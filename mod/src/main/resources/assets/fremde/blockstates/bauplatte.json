@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "zustand=fest": [
+      {
+        "model": "minecraft:block/end_stone_bricks",
+        "weight": 14
+      },
+      {
+        "model": "minecraft:block/end_stone",
+        "weight": 2
+      },
+      {
+        "model": "minecraft:block/purpur_block",
+        "weight": 1
+      }
+    ],
+    "zustand=hell": {
+      "model": "fremde:block/bauplatte_hell"
+    },
+    "zustand=rot": {
+      "model": "fremde:block/bauplatte_rot"
+    },
+    "zustand=offen": {
+      "model": "minecraft:block/air"
+    }
+  }
+}

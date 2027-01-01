@@ -267,6 +267,9 @@ public final class Ausruestung
     /** Abgrundtran: ruft den Abgrundwal. */
     public static final DeferredItem<Abgrundhorn> ABGRUNDHORN = merke(WERKZEUG, FremdeItems.ITEMS.register("abgrundhorn",
             () -> new Abgrundhorn(new Item.Properties().durability(48).rarity(Rarity.RARE))));
+    /** Vom Letzten Erbauer: merkt sich ein kleines Bauwerk und baut es noch einmal. */
+    public static final DeferredItem<LetzterBauplan> LETZTER_BAUPLAN = merke(WERKZEUG, FremdeItems.ITEMS.register("letzter_bauplan",
+            () -> new LetzterBauplan(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC))));
     /** Glutfedern: loescht Feuer. */
     public static final DeferredItem<Reiherfaecher> REIHERFAECHER = merke(WERKZEUG, FremdeItems.ITEMS.register("reiherfaecher",
             () -> new Reiherfaecher(new Item.Properties().durability(96).fireResistant().rarity(Rarity.UNCOMMON))));

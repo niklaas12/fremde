@@ -264,6 +264,7 @@ public final class FremdeClient
         event.registerEntityRenderer(FremdeEntities.HALBGESICHT.get(), HalbgesichtRenderer::new);
         event.registerEntityRenderer(FremdeEntities.VERGESSENER.get(), VergessenerRenderer::new);
         event.registerEntityRenderer(FremdeEntities.ABGRUNDWAL.get(), AbgrundwalRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.LETZTER_ERBAUER.get(), LetzterErbauerRenderer::new);
         // neu.py: Renderer
         // Ausruestung
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.KRAEHENPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "kraehenpfeil"));
@@ -1083,6 +1084,30 @@ public final class FremdeClient
             {
                 zeige.accept("last_" + l.schluessel(), wesen.traegt(l));
             }
+        }
+    }
+
+    /** Letzter Erbauer: Mit jeder Phase faellt ein Stueck Mensch von ihm ab, erst rechts, dann links. */
+    private static final class LetzterErbauerRenderer extends TeileRenderer<fantasyserver.fremde.entity.LetzterErbauer>
+    {
+        LetzterErbauerRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "letzter_erbauer", true, 0.9f);
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.LetzterErbauer wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            final boolean rechts = wesen.gestalt() < 2;
+            final boolean links = wesen.gestalt() < 3;
+            for (final String teil : new String[] {"mensch_bein_", "mensch_mantel_", "mensch_gesicht_", "mensch_aermel_", "mensch_hand_"})
+            {
+                zeige.accept(teil + "r", rechts);
+                zeige.accept(teil + "l", links);
+            }
+            zeige.accept("finger_r", !rechts);
+            zeige.accept("finger_l", !links);
         }
     }
 

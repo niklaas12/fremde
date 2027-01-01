@@ -75,6 +75,7 @@ public class Fremde
         fantasyserver.fremde.koenig.StueckLeser.register(modBus);
         fantasyserver.fremde.kryptid.Kryptiden.register(modBus);
         fantasyserver.fremde.fuerst.Suendenbruch.register(modBus);
+        fantasyserver.fremde.fuerst.UnfertigeStadt.register(modBus);
         // Getraenke und Tees gibt es nur mit den passenden Mods (docs/fremde/11-kompatibilitaet.md)
         if (net.neoforged.fml.ModList.get().isLoaded("brewery"))
         {

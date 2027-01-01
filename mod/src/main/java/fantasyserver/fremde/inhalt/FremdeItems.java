@@ -315,6 +315,24 @@ public final class FremdeItems
     public static final DeferredBlock<fantasyserver.fremde.fuerst.BussketteBlock> BUSSKETTE = BLOCKS.register("busskette",
             () -> new fantasyserver.fremde.fuerst.BussketteBlock(BlockBehaviour.Properties.of().forceSolidOn().strength(1.5f, 6).noLootTable().noOcclusion().sound(SoundType.CHAIN)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    /** Grundstein der unfertigen Stadt, unzerstoerbar wie die Schale des Suendenbocks. */
+    public static final DeferredBlock<fantasyserver.fremde.fuerst.GrundsteinBlock> GRUNDSTEIN = BLOCKS.register("grundstein",
+            () -> new fantasyserver.fremde.fuerst.GrundsteinBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(-1, 3_600_000).noLootTable().noOcclusion()
+                    .sound(SoundType.STONE).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .lightLevel(z -> switch (z.getValue(fantasyserver.fremde.fuerst.GrundsteinBlock.ZUSTAND)) { case WARTET -> 7; case WACH -> 13; case LEER -> 0; })));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<fantasyserver.fremde.fuerst.GrundsteinBlockEntity>> GRUNDSTEIN_BE =
+            BLOCK_ENTITIES.register("grundstein", () -> BlockEntityType.Builder.of(fantasyserver.fremde.fuerst.GrundsteinBlockEntity::new, GRUNDSTEIN.get()).build(null));
+    public static final DeferredItem<BlockItem> GRUNDSTEIN_ITEM = ITEMS.registerSimpleBlockItem(GRUNDSTEIN, new Item.Properties().rarity(Rarity.EPIC));
+    /** Boden des Bauplatzes und die Steine, aus denen dort gebaut wird. Nur in der unfertigen Stadt, deshalb ohne Gegenstand. */
+    public static final DeferredBlock<fantasyserver.fremde.fuerst.BauplatteBlock> BAUPLATTE = BLOCKS.register("bauplatte",
+            () -> new fantasyserver.fremde.fuerst.BauplatteBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(-1, 3_600_000).noLootTable().sound(SoundType.STONE)
+                    .isValidSpawn((z, l, p, t) -> false).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .lightLevel(z -> switch (z.getValue(fantasyserver.fremde.fuerst.BauplatteBlock.ZUSTAND)) { case HELL -> 9; case ROT -> 3; default -> 0; })));
+    public static final DeferredBlock<fantasyserver.fremde.fuerst.BauwerkBlock> BAUWERK = BLOCKS.register("bauwerk",
+            () -> new fantasyserver.fremde.fuerst.BauwerkBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(-1, 3_600_000).noLootTable().sound(SoundType.STONE)
+                    .isValidSpawn((z, l, p, t) -> false).isSuffocating((z, l, p) -> false).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .lightLevel(z -> z.getValue(fantasyserver.fremde.fuerst.BauwerkBlock.ART) == fantasyserver.fremde.fuerst.BauwerkBlock.Art.LICHT ? 13 : 0)));
     public static final DeferredItem<BlockItem> STIMMENGLAS_ITEM = ITEMS.registerSimpleBlockItem(STIMMENGLAS, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
 
     /** Hainbluete (Haintraeger, gepflueckt): laesst Feldfruechte und Setzlinge in der Naehe schneller wachsen. */
@@ -514,7 +532,7 @@ public final class FremdeItems
     public static final DeferredItem<Item> BLINKFELL = ITEMS.registerSimpleItem("blinkfell", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> CHORUSKNOSPE = ITEMS.registerSimpleItem("chorusknospe", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> LEERENGALLERTE = ITEMS.registerSimpleItem("leerengallerte", new Item.Properties().rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<Item> ALTES_LOT = ITEMS.registerSimpleItem("altes_lot", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> ALTES_LOT = ITEMS.register("altes_lot", () -> new AltesLot(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<Item> VERSATZZAHN = ITEMS.registerSimpleItem("versatzzahn", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> LEERENHAUT = ITEMS.registerSimpleItem("leerenhaut", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> SCHALENSTUECK = ITEMS.registerSimpleItem("schalenstueck", new Item.Properties().rarity(Rarity.UNCOMMON));

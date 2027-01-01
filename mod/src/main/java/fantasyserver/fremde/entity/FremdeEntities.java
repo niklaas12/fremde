@@ -432,6 +432,8 @@ public final class FremdeEntities
             wesen("vergessener", Vergessener::new, 0.9f, 3.9f, Vergessener::attribute, 0x1b1720, 0x5a5240);
     public static final DeferredHolder<EntityType<?>, EntityType<Abgrundwal>> ABGRUNDWAL =
             wesen("abgrundwal", Abgrundwal::new, 3.6f, 4.2f, Abgrundwal::attribute, 0x2c2350, 0xc868f0);
+    public static final DeferredHolder<EntityType<?>, EntityType<LetzterErbauer>> LETZTER_ERBAUER =
+            wesen("letzter_erbauer", LetzterErbauer::new, 1.3f, 3.5f, LetzterErbauer::attribute, 0x5b4a72, 0xdcdca4);
     // neu.py: Wesen
 
     /** Abgeloestes Glied des Gliederwurms, Brutling des Brutsacks und Hund der Wilden Jagd (keine Arten, kein Spawn-Ei). */

@@ -1,0 +1,18 @@
+{
+  "typ": "fuerst",
+  "verhalten": "feindlich",
+  "familie": "fremde:alte_erbauer",
+  "welt": "end",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:end_highlands",
+      "minecraft:end_midlands",
+      "minecraft:end_barrens"
+    ]
+  },
+  "spawn": {
+    "licht": "egal"
+  }
+}

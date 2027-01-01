@@ -106,9 +106,15 @@ def matrizen(modell, pose):
 
 def ausgeblendet(modell):
     """Knochen der zweiten Gestalt (Ruebezahl), samt ihren Kindern."""
-    if modell.name != "ruebezahl":
+    if modell.name == "letzter_erbauer":
+        # --gestalt2 und --gestalt3: was in der Phase schon von ihm abgefallen ist (wie in FremdeClient)
+        g = 3 if "--gestalt3" in sys.argv else 2 if "--gestalt2" in sys.argv else 1
+        aus = {b["name"] for b in modell.bones if b["name"].startswith("mensch_") and (g == 3 or g == 2 and b["name"].endswith("_r"))}
+        aus |= {n for n, ab in (("finger_r", 2), ("finger_l", 3)) if g < ab}
+    elif modell.name == "ruebezahl":
+        aus = set(M.RUEBEZAHL_WANDERER if "--riese" in sys.argv else M.RUEBEZAHL_RIESE)
+    else:
         return set()
-    aus = set(M.RUEBEZAHL_WANDERER if "--riese" in sys.argv else M.RUEBEZAHL_RIESE)
     for b in modell.bones:
         if b.get("parent") in aus:
             aus.add(b["name"])

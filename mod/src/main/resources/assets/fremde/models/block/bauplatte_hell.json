@@ -1,0 +1,72 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/end_stone_bricks",
+    "ziegel": "minecraft:block/end_stone_bricks",
+    "plan": "fremde:block/plan_hell"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#ziegel",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#ziegel",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#ziegel",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#ziegel",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#ziegel",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#ziegel",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16.03,
+        0
+      ],
+      "to": [
+        16,
+        16.03,
+        16
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "up": {
+          "texture": "#plan"
+        }
+      }
+    }
+  ]
+}

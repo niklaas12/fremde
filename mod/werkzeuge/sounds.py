@@ -705,6 +705,17 @@ SOUNDS = {
     "entity.abgrundwal.death": ("mob/warden/death_", 2, 0.5, 0.6),
     "entity.abgrundwal.gesang": ("block/beacon/ambient", None, 0.5, 1.0),
     "entity.abgrundwal.fang": ("mob/slime/big", 4, 0.4, 0.9),
+    "entity.letzter_erbauer.ambient": ("mob/evocation_illager/idle", 4, 0.55, 1.3),
+    "entity.letzter_erbauer.hurt": ("mob/evocation_illager/hurt", 2, 0.6, 1.3),
+    "entity.letzter_erbauer.death": ("mob/endermen/death", None, 0.5, 1.8),
+    "entity.letzter_erbauer.erwachen": ("mob/evocation_illager/prepare_summon", None, 0.6, 1.8),
+    "entity.letzter_erbauer.schrei": ("mob/endermen/scream", 4, 0.55, 1.6),
+    "entity.letzter_erbauer.hieb": ("mob/irongolem/throw", None, 0.8, 1.3),
+    "entity.letzter_erbauer.zeichnen": ("block/amethyst/resonate", 4, 0.7, 1.4),
+    "entity.letzter_erbauer.schlag": ("random/explode", 4, 0.55, 1.6),
+    "entity.letzter_erbauer.einsturz": ("block/deepslate/break", 4, 0.5, 1.8),
+    "entity.letzter_erbauer.versetzen": ("mob/endermen/portal", None, 0.55, 1.2),
+    "entity.letzter_erbauer.bauen": ("block/deepslate/place", 6, 0.7, 1.8),
 }
 
 

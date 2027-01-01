@@ -1,6 +1,6 @@
 # Welle 10c: das End
 
-Teil 1 (0.15.0): Fundament und die fünf Arten aus Ring 1 und 2. Teil 2 (0.16.0): die fünf Arten aus Ring 3 und 4 (Abschnitte 4.6 bis 4.10). Es fehlt noch der Letzte Erbauer. Grundlage ist [14-dimensionen.md](14-dimensionen.md), Abschnitt 4. Alle Zahlen sind Startwerte von Claude.
+Teil 1 (0.15.0): Fundament und die fünf Arten aus Ring 1 und 2. Teil 2 (0.16.0): die fünf Arten aus Ring 3 und 4 (Abschnitte 4.6 bis 4.10). Der Letzte Erbauer steht in [20-letzter-erbauer.md](20-letzter-erbauer.md) (0.17.0). Grundlage ist [14-dimensionen.md](14-dimensionen.md), Abschnitt 4. Alle Zahlen sind Startwerte von Claude.
 
 ## 1. Ringe
 

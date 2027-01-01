@@ -708,6 +708,17 @@ public final class FremdeSounds
     public static final DeferredHolder<SoundEvent, SoundEvent> ABGRUNDWAL_TOD = sound("entity.abgrundwal.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> ABGRUNDWAL_GESANG = sound("entity.abgrundwal.gesang");
     public static final DeferredHolder<SoundEvent, SoundEvent> ABGRUNDWAL_FANG = sound("entity.abgrundwal.fang");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_RUF = sound("entity.letzter_erbauer.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_SCHMERZ = sound("entity.letzter_erbauer.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_TOD = sound("entity.letzter_erbauer.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_ERWACHEN = sound("entity.letzter_erbauer.erwachen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_SCHREI = sound("entity.letzter_erbauer.schrei");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_HIEB = sound("entity.letzter_erbauer.hieb");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_ZEICHNEN = sound("entity.letzter_erbauer.zeichnen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_SCHLAG = sound("entity.letzter_erbauer.schlag");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_EINSTURZ = sound("entity.letzter_erbauer.einsturz");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_VERSETZEN = sound("entity.letzter_erbauer.versetzen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ERBAUER_BAUEN = sound("entity.letzter_erbauer.bauen");
     // neu.py: Sounds
 
     private FremdeSounds()

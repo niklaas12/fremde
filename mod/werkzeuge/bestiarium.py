@@ -203,6 +203,7 @@ WESEN = {
     "halbgesicht": (modelle.halbgesicht, 75),
     "vergessener": (modelle.vergessener, 100),
     "abgrundwal": (modelle.abgrundwal, 35),
+    "letzter_erbauer": (modelle.letzter_erbauer, 35),
 }
 
 # Seltene Varianten: Grundmodell, umgefaerbt wie in modelle.VARIANTEN
@@ -345,6 +346,7 @@ NOTIZEN = {
     "halbgesicht": "head",
     "vergessener": "haelfte_l",
     "abgrundwal": "kiefer",
+    "letzter_erbauer": "head",
 }
 
 

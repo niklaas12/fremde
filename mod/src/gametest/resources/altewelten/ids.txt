@@ -27,6 +27,8 @@ minecraft:armor_material fremde:uralt
 minecraft:armor_material fremde:wandler
 minecraft:armor_material fremde:wasserdrachen
 minecraft:block fremde:baerenteppich
+minecraft:block fremde:bauplatte
+minecraft:block fremde:bauwerk
 minecraft:block fremde:bernsteinblock
 minecraft:block fremde:bernsteinlampe
 minecraft:block fremde:buessermal
@@ -54,6 +56,7 @@ minecraft:block fremde:glutfeuer
 minecraft:block fremde:glutglas
 minecraft:block fremde:greifenhorst
 minecraft:block fremde:grubenlampe
+minecraft:block fremde:grundstein
 minecraft:block fremde:hainbluete
 minecraft:block fremde:honigvorrat
 minecraft:block fremde:kadaver
@@ -107,6 +110,7 @@ minecraft:block fremde:wyrmei
 minecraft:block_entity_type fremde:bussschale
 minecraft:block_entity_type fremde:drachenaltar
 minecraft:block_entity_type fremde:drachenhort
+minecraft:block_entity_type fremde:grundstein
 minecraft:block_entity_type fremde:knochenhort
 minecraft:block_entity_type fremde:lichtnische
 minecraft:block_entity_type fremde:spur
@@ -210,6 +214,7 @@ minecraft:entity_type fremde:kristallhaeuter
 minecraft:entity_type fremde:leerenqualle
 minecraft:entity_type fremde:leerenrochen
 minecraft:entity_type fremde:leitwolf
+minecraft:entity_type fremde:letzter_erbauer
 minecraft:entity_type fremde:lichtdrache
 minecraft:entity_type fremde:lichtqualle
 minecraft:entity_type fremde:lindwurm
@@ -489,6 +494,7 @@ minecraft:item fremde:grubenseide
 minecraft:item fremde:grubenweberin_spawn_egg
 minecraft:item fremde:grundhuene_spawn_egg
 minecraft:item fremde:grundrochen_spawn_egg
+minecraft:item fremde:grundstein
 minecraft:item fremde:guetel_spawn_egg
 minecraft:item fremde:hainbluete
 minecraft:item fremde:halbgesicht_spawn_egg
@@ -540,6 +546,8 @@ minecraft:item fremde:leerenrochen_spawn_egg
 minecraft:item fremde:leise_sohlen
 minecraft:item fremde:leitwolf_spawn_egg
 minecraft:item fremde:leitwolfzahn
+minecraft:item fremde:letzter_bauplan
+minecraft:item fremde:letzter_erbauer_spawn_egg
 minecraft:item fremde:leuchtdruese
 minecraft:item fremde:lichtdrache_spawn_egg
 minecraft:item fremde:lichtdrachen_beine
@@ -1171,6 +1179,17 @@ minecraft:sound_event fremde:entity.leitwolf.ambient
 minecraft:sound_event fremde:entity.leitwolf.death
 minecraft:sound_event fremde:entity.leitwolf.hurt
 minecraft:sound_event fremde:entity.leitwolf.rufen
+minecraft:sound_event fremde:entity.letzter_erbauer.ambient
+minecraft:sound_event fremde:entity.letzter_erbauer.bauen
+minecraft:sound_event fremde:entity.letzter_erbauer.death
+minecraft:sound_event fremde:entity.letzter_erbauer.einsturz
+minecraft:sound_event fremde:entity.letzter_erbauer.erwachen
+minecraft:sound_event fremde:entity.letzter_erbauer.hieb
+minecraft:sound_event fremde:entity.letzter_erbauer.hurt
+minecraft:sound_event fremde:entity.letzter_erbauer.schlag
+minecraft:sound_event fremde:entity.letzter_erbauer.schrei
+minecraft:sound_event fremde:entity.letzter_erbauer.versetzen
+minecraft:sound_event fremde:entity.letzter_erbauer.zeichnen
 minecraft:sound_event fremde:entity.lichtdrache.ambient
 minecraft:sound_event fremde:entity.lichtdrache.death
 minecraft:sound_event fremde:entity.lichtdrache.hurt
@@ -1550,9 +1569,13 @@ minecraft:worldgen/configured_feature fremde:erdstall
 minecraft:worldgen/feature fremde:erdstall
 minecraft:worldgen/placed_feature fremde:erdstall
 minecraft:worldgen/structure fremde:suendenbruch
+minecraft:worldgen/structure fremde:unfertige_stadt
 minecraft:worldgen/structure_piece fremde:suendenbruch
+minecraft:worldgen/structure_piece fremde:unfertige_stadt
 minecraft:worldgen/structure_set fremde:suendenbruch
+minecraft:worldgen/structure_set fremde:unfertige_stadt
 minecraft:worldgen/structure_type fremde:suendenbruch
+minecraft:worldgen/structure_type fremde:unfertige_stadt
 neoforge:attachment_types fremde:bestiarium
 neoforge:attachment_types fremde:tun
 neoforge:biome_modifier fremde:erdstall

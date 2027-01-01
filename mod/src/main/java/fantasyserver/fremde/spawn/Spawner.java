@@ -590,7 +590,7 @@ public final class Spawner
         }
         if (Welt.von(level) == Welt.END)
         {
-            return Endboden.ort(level, x, z, hoehe, zufall);
+            return Endboden.ort(level, x, z, hoehe, zufall).filter(o -> !fantasyserver.fremde.fuerst.UnfertigeStadt.darin(level, o.pos()));
         }
         final BlockPos oben = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
         if (zufall.nextInt(4) == 0)

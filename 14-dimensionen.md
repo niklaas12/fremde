@@ -136,6 +136,7 @@ Der Einzige, der noch einen Plan hat. Er wartet in einer unfertigen Stadt im Ver
 - **Er baut im Kampf um:** Türme, Brücken und Decken entstehen und verschwinden. Vorher leuchtet der Grundriss kurz auf. Wer den Plan lesen kann, steht richtig.
 - Mit jeder Phase wird er mehr Enderman und baut schlechter: erst sauber, dann schief, zuletzt nur noch Löcher.
 - Nach dem Sieg steht das Bauwerk einmal fertig da, bevor es zerfällt.
+- Gebaut in 0.17.0, Einzelheiten in [20-letzter-erbauer.md](20-letzter-erbauer.md).
 
 ## 5. Der Himmel
 
@@ -342,7 +343,7 @@ Das sind 35 neue Arten, 3 neue Bosse und ein neuer Kampf gegen den König, bei h
 |---|---|
 | 10a | Ringe je Welt, Schalter je Welt, Nether Ring 1 und 2 |
 | 10b | Nether Ring 3 und 4, Erlösen, Sündenbock |
-| 10c | End Ring 1 bis 4, Letzter Erbauer. Ring 1 bis 4 sind gebaut (0.15.0 und 0.16.0, [19-welle10c-end.md](19-welle10c-end.md)), der Letzte Erbauer fehlt noch |
+| 10c | End Ring 1 bis 4, Letzter Erbauer. Alles gebaut: Ringe und Arten in 0.15.0 und 0.16.0 ([19-welle10c-end.md](19-welle10c-end.md)), der Letzte Erbauer in 0.17.0 ([20-letzter-erbauer.md](20-letzter-erbauer.md)) |
 | 10d | Himmel: Dimension, Aufstieg und Rückkehr, Sphären 1 und 2, Decken und der Übergang mit dem Wolkenwal |
 | 10e | Himmel: Sphären 3 und 4, Himmelsleiter, Tor der Wächter, Palast, Morgenstern |
 | 10f | Karkosa: Dimension, Fluch, Ebene und Gräberfeld, Umkehr durch das Grab |
