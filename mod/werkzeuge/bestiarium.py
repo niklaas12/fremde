@@ -198,6 +198,11 @@ WESEN = {
     "leerenqualle": (modelle.leerenqualle, 35),
     "steinsetzer": (modelle.steinsetzer, 80),
     "versatzwolf": (modelle.versatzwolf, 95),
+    "leerenrochen": (modelle.leerenrochen, 40),
+    "schalenwanderer": (modelle.schalenwanderer, 55),
+    "halbgesicht": (modelle.halbgesicht, 75),
+    "vergessener": (modelle.vergessener, 100),
+    "abgrundwal": (modelle.abgrundwal, 35),
 }
 
 # Seltene Varianten: Grundmodell, umgefaerbt wie in modelle.VARIANTEN
@@ -335,6 +340,11 @@ NOTIZEN = {
     "leerenqualle": "bell",
     "steinsetzer": "stein",
     "versatzwolf": "scheibe2",
+    "leerenrochen": "body",
+    "schalenwanderer": "schale",
+    "halbgesicht": "head",
+    "vergessener": "haelfte_l",
+    "abgrundwal": "kiefer",
 }
 
 

@@ -1,0 +1,29 @@
+{
+  "typ": "gross",
+  "verhalten": "passiv",
+  "familie": "fremde:leerentreiber",
+  "welt": "end",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:small_end_islands",
+      "minecraft:end_midlands",
+      "minecraft:end_barrens",
+      "minecraft:end_highlands"
+    ],
+    "heimat": [
+      "minecraft:small_end_islands"
+    ]
+  },
+  "orte": [
+    "leere"
+  ],
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  }
+}

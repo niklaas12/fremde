@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "fremde:abgrundwal",
     "fremde:aschbaer",
     "fremde:aschenhase",
     "fremde:aschkraehen",
@@ -32,6 +33,7 @@
     "fremde:grabwuehler",
     "fremde:grundhuene",
     "fremde:grundrochen",
+    "fremde:halbgesicht",
     "fremde:hemann",
     "fremde:hoehlenbaer",
     "fremde:holzweibel",
@@ -42,6 +44,7 @@
     "fremde:knochensammler",
     "fremde:kristallhaeuter",
     "fremde:leerenqualle",
+    "fremde:leerenrochen",
     "fremde:lichtqualle",
     "fremde:mahr",
     "fremde:moorbaer",
@@ -60,6 +63,7 @@
     "fremde:russbock",
     "fremde:saeulengaenger",
     "fremde:schaefchenwolke",
+    "fremde:schalenwanderer",
     "fremde:schlackenkroete",
     "fremde:schneegeist",
     "fremde:schneehermelin",

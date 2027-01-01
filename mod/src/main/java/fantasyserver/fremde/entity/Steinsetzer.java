@@ -473,15 +473,16 @@ public class Steinsetzer extends NeutralesWesen
             final double weit = mitte.subtract(position()).horizontalDistance();
             if (tick == 0 && (weit > 1.9 || Math.abs(mitte.y - getY()) > 1.5))
             {
-                if (weg++ % 15 == 0)
+                final Vec3 her = position().subtract(mitte).multiply(1, 0, 1).normalize().scale(1.4).add(mitte);
+                if (weg++ % 15 == 0 && weit >= 3)
                 {
-                    final Vec3 her = position().subtract(mitte).multiply(1, 0, 1).normalize().scale(1.4).add(mitte);
-                    if (!getNavigation().moveTo(her.x, mitte.y, her.z, 0.8) || weit < 3)
-                    {
-                        // Der Wegfinder haelt bis zu einen Block vorher an, die letzten Schritte geht er so
-                        getNavigation().stop();
-                        getMoveControl().setWantedPosition(her.x, mitte.y, her.z, 0.7);
-                    }
+                    getNavigation().moveTo(her.x, mitte.y, her.z, 0.8);
+                }
+                if (weit < 3 || getNavigation().isDone())
+                {
+                    // Der Wegfinder haelt bis zu einen Block vorher an, die letzten Schritte geht er so. Der Befehl gilt nur einen Tick
+                    getNavigation().stop();
+                    getMoveControl().setWantedPosition(her.x, mitte.y, her.z, 0.7);
                 }
                 return;
             }

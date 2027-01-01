@@ -264,7 +264,7 @@ final class TestHilfe
      * Unter Last laeuft sonst die Frist des Tests ab, bevor die Chunks da sind. 50 ms: Das Laden dauerte schon 4 Sekunden, bei 25 ms waren
      * damit 160 der ueblichen 200 Ticks verbraucht.
      */
-    private static void verschnaufen(final GameTestHelper h)
+    static void verschnaufen(final GameTestHelper h)
     {
         final int tick = h.getLevel().getServer().getTickCount();
         if (tick != zuletztVerschnauft)

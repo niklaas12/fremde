@@ -684,6 +684,30 @@ public final class FremdeSounds
     public static final DeferredHolder<SoundEvent, SoundEvent> VERSATZWOLF_TOD = sound("entity.versatzwolf.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> VERSATZWOLF_SATZ = sound("entity.versatzwolf.satz");
     public static final DeferredHolder<SoundEvent, SoundEvent> VERSATZWOLF_WAHR = sound("entity.versatzwolf.wahr");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEERENROCHEN_RUF = sound("entity.leerenrochen.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEERENROCHEN_SCHMERZ = sound("entity.leerenrochen.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEERENROCHEN_TOD = sound("entity.leerenrochen.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEERENROCHEN_GRUSS = sound("entity.leerenrochen.gruss");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHALENWANDERER_RUF = sound("entity.schalenwanderer.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHALENWANDERER_SCHMERZ = sound("entity.schalenwanderer.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHALENWANDERER_TOD = sound("entity.schalenwanderer.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCHALENWANDERER_UMZUG = sound("entity.schalenwanderer.umzug");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HALBGESICHT_RUF = sound("entity.halbgesicht.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HALBGESICHT_SCHMERZ = sound("entity.halbgesicht.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HALBGESICHT_TOD = sound("entity.halbgesicht.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HALBGESICHT_ATEM = sound("entity.halbgesicht.atem");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HALBGESICHT_SCHREI = sound("entity.halbgesicht.schrei");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HALBGESICHT_KLOPFEN = sound("entity.halbgesicht.klopfen");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERGESSENER_RUF = sound("entity.vergessener.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERGESSENER_SCHMERZ = sound("entity.vergessener.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERGESSENER_TOD = sound("entity.vergessener.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERGESSENER_GEHOERT = sound("entity.vergessener.gehoert");
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERGESSENER_TASTEN = sound("entity.vergessener.tasten");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ABGRUNDWAL_RUF = sound("entity.abgrundwal.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ABGRUNDWAL_SCHMERZ = sound("entity.abgrundwal.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ABGRUNDWAL_TOD = sound("entity.abgrundwal.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ABGRUNDWAL_GESANG = sound("entity.abgrundwal.gesang");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ABGRUNDWAL_FANG = sound("entity.abgrundwal.fang");
     // neu.py: Sounds
 
     private FremdeSounds()

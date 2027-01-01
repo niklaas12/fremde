@@ -125,6 +125,7 @@ ARTEN = {
     "blinkhase": ("end", "schuebe"),
     "chorusbock": ("end", "schuebe herde"),
     "versatzwolf": (None, "schuebe herde"),
+    "schalenwanderer": ("end", "schuebe"),
     "glutreiher": (None, "schuebe"),
 }
 

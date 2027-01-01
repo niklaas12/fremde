@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fremde:hohlknochen"
+    },
+    {
+      "item": "fremde:hohlknochen"
+    },
+    {
+      "tag": "c:gems/amethyst"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    }
+  ],
+  "result": {
+    "id": "fremde:vergessensstaub",
+    "count": 2
+  }
+}

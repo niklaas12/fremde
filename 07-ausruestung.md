@@ -123,6 +123,11 @@ Der Flugbann gilt auch für die Sternenschwingen und die Lederschwingen.
 | **Sprunggallerte** (2) | Leerengallerte, Schleimball | Macht aus einem Sturz einen Sprung (0.15.0) |
 | **Alte Kelle** | Altes Lot, 2 Eisenbarren, Holzstock | Setzt fünf Blöcke aus der anderen Hand in einer Reihe (0.15.0) |
 | **Versatzkette** | 3 Versatzzähne, 2 Ketten, Enderperle | Jedes fünfte Geschoss geht vorbei. Talisman oder Nebenhand (0.15.0) |
+| **Kantenband** | 3 Leerenhaut, 2 Faden, Phantomhaut | Wer über eine Kante rennt, läuft zwei Sekunden lang weiter. Talisman oder Nebenhand (0.16.0) |
+| **Einsiedlerschale** | 4 Schalenstücke, Kette | Still geduckt 60 % weniger Schaden. Talisman oder Nebenhand (0.16.0) |
+| **Abgewandte Maske** | 4 Gesichtsscherben, Enderperle, Faden | Endermen und Halbgesichter darf man ansehen. Talisman oder Nebenhand (0.16.0) |
+| **Vergessensstaub** (2) | 2 Hohlknochen, Amethystscherbe, Chorusfrucht | Setzt die Ambosskosten des Werkzeugs in der anderen Hand zurück (0.16.0) |
+| **Abgrundhorn** | 3 Abgrundtran, Bockshorn | Ruft an einer Kante im End einen Abgrundwal, der einen zur nächsten Insel trägt (0.16.0) |
 | **Wurzelpfeife** | Klagewurzel über 2 Stöcken | Ruft bis 16 Blöcke entfernt, dort, wohin man blickt. Feindliche in 16 Blöcken gehen 6 Sekunden lang hin, Bosse nicht. Alle 30 Sekunden, 96-mal (Welle 10a) |
 | **Kettenleine** | Leine + 4 Kettenglieder | Leine, die nicht reißt (Welle 10a) |
 | **Falterlaterne** | Laterne + 2 Rauchstaub | Laterne, die flackert, wenn etwas Feindliches in 16 Blöcken ist (Welle 10a) |

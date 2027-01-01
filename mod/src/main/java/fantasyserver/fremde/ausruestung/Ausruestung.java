@@ -252,6 +252,21 @@ public final class Ausruestung
     /** Versatzzahn: Talisman, jedes fuenfte Geschoss geht vorbei ({@link Endschatz}). */
     public static final DeferredItem<Item> VERSATZKETTE = merke(WERKZEUG, FremdeItems.ITEMS.register("versatzkette",
             () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
+    /** Leerenhaut: Talisman, traegt ein Stueck ueber die Kante hinaus ({@link Endschatz}). */
+    public static final DeferredItem<Item> KANTENBAND = merke(WERKZEUG, FremdeItems.ITEMS.register("kantenband",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
+    /** Schalenstuecke: Talisman, schuetzt, wer still geduckt bleibt. */
+    public static final DeferredItem<Item> EINSIEDLERSCHALE = merke(WERKZEUG, FremdeItems.ITEMS.register("einsiedlerschale",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
+    /** Gesichtsscherben: Talisman, man darf Endermen ansehen. */
+    public static final DeferredItem<Item> ABGEWANDTE_MASKE = merke(WERKZEUG, FremdeItems.ITEMS.register("abgewandte_maske",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
+    /** Hohlknochen: nimmt einem Werkzeug die Kosten frueherer Reparaturen. */
+    public static final DeferredItem<Vergessensstaub> VERGESSENSSTAUB = merke(WERKZEUG, FremdeItems.ITEMS.register("vergessensstaub",
+            () -> new Vergessensstaub(new Item.Properties().stacksTo(16).rarity(Rarity.RARE))));
+    /** Abgrundtran: ruft den Abgrundwal. */
+    public static final DeferredItem<Abgrundhorn> ABGRUNDHORN = merke(WERKZEUG, FremdeItems.ITEMS.register("abgrundhorn",
+            () -> new Abgrundhorn(new Item.Properties().durability(48).rarity(Rarity.RARE))));
     /** Glutfedern: loescht Feuer. */
     public static final DeferredItem<Reiherfaecher> REIHERFAECHER = merke(WERKZEUG, FremdeItems.ITEMS.register("reiherfaecher",
             () -> new Reiherfaecher(new Item.Properties().durability(96).fireResistant().rarity(Rarity.UNCOMMON))));

@@ -160,4 +160,76 @@ public final class EndschatzTests
         h.getLevel().addFreshEntity(a);
         return a;
     }
+
+    @GameTest(template = TEMPLATE, batch = "end_schatz_e", timeoutTicks = 300)
+    public static void kantenbandTraegtEinStueck(final GameTestHelper h)
+    {
+        versuch(h, (p, s) -> {
+            s.setSprinting(true);
+            Endschatz.kante(s);
+            s.setOnGround(false);
+            s.setDeltaMovement(0.3, -0.08, 0);
+            h.assertFalse(Endschatz.kante(s), "ohne Band faellt man");
+            s.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Ausruestung.KANTENBAND.get()));
+            s.setOnGround(true);
+            Endschatz.kante(s);
+            s.setOnGround(false);
+            int n = 0;
+            s.fallDistance = 3;
+            while (n < 100 && Endschatz.kante(s))
+            {
+                n++;
+                h.assertTrue(s.getDeltaMovement().y == 0 && s.fallDistance == 0, "auf gleicher Hoehe");
+                s.setDeltaMovement(0.3, -0.08, 0);
+            }
+            h.assertTrue(n == Endschatz.KANTE, "zwei Sekunden lang: " + n);
+            s.setOnGround(true);
+            Endschatz.kante(s);
+            s.setOnGround(false);
+            s.setDeltaMovement(0.3, 0.42, 0);
+            h.assertFalse(Endschatz.kante(s), "wer springt, faellt wie immer");
+            s.setDeltaMovement(0.3, -0.08, 0);
+            h.assertFalse(Endschatz.kante(s), "auch auf dem Weg nach unten");
+        });
+    }
+
+    @GameTest(template = TEMPLATE, batch = "end_schatz_f", timeoutTicks = 300)
+    public static void schaleMaskeUndStaub(final GameTestHelper h)
+    {
+        versuch(h, (p, s) -> {
+            s.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Ausruestung.EINSIEDLERSCHALE.get()));
+            s.setShiftKeyDown(true);
+            s.setPose(net.minecraft.world.entity.Pose.CROUCHING);
+            for (int i = 0; i <= Endschatz.STILL; i++)
+            {
+                h.assertFalse(Endschatz.verkrochen(s), "erst nach einer Sekunde");
+                Endschatz.tick(s);
+            }
+            h.assertTrue(Endschatz.verkrochen(s), "still geduckt");
+            final var treffer = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(s, new net.neoforged.neoforge.common.damagesource.DamageContainer(s.damageSources().generic(), 10));
+            final var schlag = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(s, new net.neoforged.neoforge.common.damagesource.DamageContainer(s.damageSources().cactus(), 10));
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(schlag);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(treffer);
+            h.assertTrue(Math.abs(schlag.getAmount() - 4) < 0.01 && treffer.getAmount() == 10, "60 % weniger, ausser was jede Ruestung durchdringt: " + schlag.getAmount() + ", " + treffer.getAmount());
+            s.moveTo(s.getX() + 1, s.getY(), s.getZ());
+            Endschatz.tick(s);
+            h.assertFalse(Endschatz.verkrochen(s), "wer sich ruehrt, kommt heraus");
+
+            s.setShiftKeyDown(false);
+            s.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Ausruestung.ABGEWANDTE_MASKE.get()));
+            final var ender = net.minecraft.world.entity.EntityType.ENDERMAN.create(h.getLevel());
+            h.assertTrue(net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.living.EnderManAngerEvent(ender, s)).isCanceled(), "Endermen bleiben ruhig");
+
+            final ItemStack schwert = new ItemStack(Items.DIAMOND_SWORD);
+            s.setItemInHand(InteractionHand.OFF_HAND, schwert);
+            final ItemStack staub = new ItemStack(Ausruestung.VERGESSENSSTAUB.get(), 2);
+            s.setItemInHand(InteractionHand.MAIN_HAND, staub);
+            staub.use(h.getLevel(), s, InteractionHand.MAIN_HAND);
+            h.assertTrue(staub.getCount() == 2, "ein neues Schwert hat nichts zu vergessen");
+            schwert.set(net.minecraft.core.component.DataComponents.REPAIR_COST, 31);
+            schwert.setDamageValue(40);
+            staub.use(h.getLevel(), s, InteractionHand.MAIN_HAND);
+            h.assertTrue(staub.getCount() == 1 && schwert.getOrDefault(net.minecraft.core.component.DataComponents.REPAIR_COST, 0) == 0 && schwert.getDamageValue() == 40, "nur der Amboss ist vergessen");
+        });
+    }
 }

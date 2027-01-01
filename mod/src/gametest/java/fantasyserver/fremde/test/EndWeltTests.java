@@ -107,11 +107,11 @@ public final class EndWeltTests
             {
                 for (final Spawner.Lage lage : new Spawner.Lage[] {Spawner.Lage.ENDBODEN, Spawner.Lage.LEERE})
                 {
-                    for (int i = 0; i < 12; i++)
+                    for (int i = 0; i < 40; i++)
                     {
                         final WesenDefinition d = Spawner.auswahl(e, new Spawner.Umstaende(ring, Stufe.ERWACHT, 0, null, SpawnerTests.biom(h, biom), lage, 0, false), 0, 0);
                         h.assertTrue(d == null || d.welt() == Welt.END && ring > 0 && biom != Biomes.THE_END, "End: " + (d == null ? "" : d.id()) + " in Ring " + ring);
-                        h.assertTrue(d == null || (lage == Spawner.Lage.LEERE) == d.id().getPath().equals("leerenqualle"), "am richtigen Ort: " + (d == null ? "" : d.id() + " " + lage));
+                        h.assertTrue(d == null || (lage == Spawner.Lage.LEERE) == List.of("leerenqualle", "leerenrochen", "abgrundwal").contains(d.id().getPath()), "am richtigen Ort: " + (d == null ? "" : d.id() + " " + lage));
                         if (d != null)
                         {
                             gesehen.add(ring + d.id().getPath());
@@ -120,9 +120,10 @@ public final class EndWeltTests
                 }
             }
         }
-        h.assertTrue(gesehen.containsAll(List.of("1blinkhase", "1chorusbock", "1leerenqualle", "2steinsetzer", "2versatzwolf")) && !gesehen.contains("1versatzwolf"), "Arten nach Ring: " + gesehen);
+        h.assertTrue(gesehen.containsAll(List.of("1blinkhase", "1chorusbock", "1leerenqualle", "2steinsetzer", "2versatzwolf", "3leerenrochen", "3schalenwanderer", "3halbgesicht", "4vergessener", "4abgrundwal"))
+                && !gesehen.contains("1versatzwolf") && !gesehen.contains("2halbgesicht") && !gesehen.contains("3vergessener"), "Arten nach Ring: " + gesehen);
         h.assertTrue(Spawner.obergrenze(Welt.END, 0, false) == Config.END_CAP_SPIELER.get() && Spawner.obergrenzeGesamt(Welt.END) == Config.END_CAP_GLOBAL.get(), "eigene Obergrenzen");
-        for (final var id : List.of("blinkhase", "chorusbock", "leerenqualle", "steinsetzer", "versatzwolf"))
+        for (final var id : List.of("blinkhase", "chorusbock", "leerenqualle", "steinsetzer", "versatzwolf", "leerenrochen", "schalenwanderer", "halbgesicht", "vergessener", "abgrundwal"))
         {
             final WesenDefinition d = WesenRegister.get(Fremde.id(id));
             h.assertTrue(d != null && d.welt() == Welt.END && d.pruefe().isEmpty(), id + ": " + (d == null ? "fehlt" : d.pruefe()));

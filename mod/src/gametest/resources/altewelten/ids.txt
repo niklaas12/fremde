@@ -118,6 +118,7 @@ minecraft:data_component_type fremde:drachenherz
 minecraft:data_component_type fremde:stimme
 minecraft:data_component_type fremde:urkraft
 minecraft:data_component_type fremde:urschuppe
+minecraft:entity_type fremde:abgrundwal
 minecraft:entity_type fremde:aschbaer
 minecraft:entity_type fremde:aschenhase
 minecraft:entity_type fremde:aschkraehen
@@ -185,6 +186,7 @@ minecraft:entity_type fremde:grundhuene
 minecraft:entity_type fremde:grundrochen
 minecraft:entity_type fremde:guetel
 minecraft:entity_type fremde:haintraeger
+minecraft:entity_type fremde:halbgesicht
 minecraft:entity_type fremde:hemann
 minecraft:entity_type fremde:hoehlenaal
 minecraft:entity_type fremde:hoehlenbaer
@@ -206,6 +208,7 @@ minecraft:entity_type fremde:kraehenfuerst
 minecraft:entity_type fremde:kraehenpfeil
 minecraft:entity_type fremde:kristallhaeuter
 minecraft:entity_type fremde:leerenqualle
+minecraft:entity_type fremde:leerenrochen
 minecraft:entity_type fremde:leitwolf
 minecraft:entity_type fremde:lichtdrache
 minecraft:entity_type fremde:lichtqualle
@@ -242,6 +245,7 @@ minecraft:entity_type fremde:russbock
 minecraft:entity_type fremde:saeulengaenger
 minecraft:entity_type fremde:sandlaeufer
 minecraft:entity_type fremde:schaefchenwolke
+minecraft:entity_type fremde:schalenwanderer
 minecraft:entity_type fremde:schattendrache
 minecraft:entity_type fremde:schattenlaeufer
 minecraft:entity_type fremde:scherbenkern
@@ -277,6 +281,7 @@ minecraft:entity_type fremde:tiefenschleicher
 minecraft:entity_type fremde:traumschlaefer
 minecraft:entity_type fremde:uferschlinger
 minecraft:entity_type fremde:unkenkoenig
+minecraft:entity_type fremde:vergessener
 minecraft:entity_type fremde:versatzwolf
 minecraft:entity_type fremde:versunkener
 minecraft:entity_type fremde:verwandter
@@ -301,6 +306,10 @@ minecraft:entity_type fremde:wyrm
 minecraft:entity_type fremde:zauberfeld
 minecraft:entity_type fremde:zehrling
 minecraft:entity_type fremde:ziegensauger
+minecraft:item fremde:abgewandte_maske
+minecraft:item fremde:abgrundhorn
+minecraft:item fremde:abgrundtran
+minecraft:item fremde:abgrundwal_spawn_egg
 minecraft:item fremde:alte_kelle
 minecraft:item fremde:altes_lot
 minecraft:item fremde:ankerfrucht
@@ -370,6 +379,7 @@ minecraft:item fremde:dreigesicht_spawn_egg
 minecraft:item fremde:duenenfuchs_spawn_egg
 minecraft:item fremde:echoschnecke_spawn_egg
 minecraft:item fremde:einladung
+minecraft:item fremde:einsiedlerschale
 minecraft:item fremde:eiskauz_spawn_egg
 minecraft:item fremde:eisweber_spawn_egg
 minecraft:item fremde:elfentanz_spawn_egg
@@ -428,6 +438,7 @@ minecraft:item fremde:gelbes_tuch
 minecraft:item fremde:gelbes_zeichen
 minecraft:item fremde:gelee_royale
 minecraft:item fremde:geliehene_stimme
+minecraft:item fremde:gesichtsscherbe
 minecraft:item fremde:geweih
 minecraft:item fremde:geweihaxt
 minecraft:item fremde:geweihhacke
@@ -480,12 +491,14 @@ minecraft:item fremde:grundhuene_spawn_egg
 minecraft:item fremde:grundrochen_spawn_egg
 minecraft:item fremde:guetel_spawn_egg
 minecraft:item fremde:hainbluete
+minecraft:item fremde:halbgesicht_spawn_egg
 minecraft:item fremde:handblasebalg
 minecraft:item fremde:harz
 minecraft:item fremde:hemann_spawn_egg
 minecraft:item fremde:himmelsambra
 minecraft:item fremde:hoehlenaal_spawn_egg
 minecraft:item fremde:hoehlenbaer_spawn_egg
+minecraft:item fremde:hohlknochen
 minecraft:item fremde:holzspaene
 minecraft:item fremde:holzweibel_spawn_egg
 minecraft:item fremde:hornhelm
@@ -496,6 +509,7 @@ minecraft:item fremde:huehnergott
 minecraft:item fremde:irrlicht_spawn_egg
 minecraft:item fremde:jungdrache_spawn_egg
 minecraft:item fremde:kadaver
+minecraft:item fremde:kantenband
 minecraft:item fremde:kernsplitter
 minecraft:item fremde:kettenglied
 minecraft:item fremde:kettenhaken
@@ -520,7 +534,9 @@ minecraft:item fremde:krustenschild
 minecraft:item fremde:launenmaske
 minecraft:item fremde:lederschwingen
 minecraft:item fremde:leerengallerte
+minecraft:item fremde:leerenhaut
 minecraft:item fremde:leerenqualle_spawn_egg
+minecraft:item fremde:leerenrochen_spawn_egg
 minecraft:item fremde:leise_sohlen
 minecraft:item fremde:leitwolf_spawn_egg
 minecraft:item fremde:leitwolfzahn
@@ -637,6 +653,8 @@ minecraft:item fremde:salamanderhaut
 minecraft:item fremde:salamanderstiefel
 minecraft:item fremde:sandlaeufer_spawn_egg
 minecraft:item fremde:schaefchenwolke_spawn_egg
+minecraft:item fremde:schalenstueck
+minecraft:item fremde:schalenwanderer_spawn_egg
 minecraft:item fremde:schattendrache_spawn_egg
 minecraft:item fremde:schattendrachen_beine
 minecraft:item fremde:schattendrachen_brust
@@ -742,6 +760,8 @@ minecraft:item fremde:unkenkrone
 minecraft:item fremde:uralter_harnisch
 minecraft:item fremde:uraltpanzer
 minecraft:item fremde:urschuppe
+minecraft:item fremde:vergessener_spawn_egg
+minecraft:item fremde:vergessensstaub
 minecraft:item fremde:versatzkette
 minecraft:item fremde:versatzwolf_spawn_egg
 minecraft:item fremde:versatzzahn
@@ -835,6 +855,11 @@ minecraft:potion fremde:theriak
 minecraft:potion fremde:unbemerkt
 minecraft:sound_event fremde:block.falkenei.knacken
 minecraft:sound_event fremde:block.falkenei.schluepfen
+minecraft:sound_event fremde:entity.abgrundwal.ambient
+minecraft:sound_event fremde:entity.abgrundwal.death
+minecraft:sound_event fremde:entity.abgrundwal.fang
+minecraft:sound_event fremde:entity.abgrundwal.gesang
+minecraft:sound_event fremde:entity.abgrundwal.hurt
 minecraft:sound_event fremde:entity.aschbaer.ambient
 minecraft:sound_event fremde:entity.aschbaer.bruellen
 minecraft:sound_event fremde:entity.aschbaer.death
@@ -1059,6 +1084,12 @@ minecraft:sound_event fremde:entity.grundrochen.hurt
 minecraft:sound_event fremde:entity.guetel.ambient
 minecraft:sound_event fremde:entity.guetel.death
 minecraft:sound_event fremde:entity.guetel.hurt
+minecraft:sound_event fremde:entity.halbgesicht.ambient
+minecraft:sound_event fremde:entity.halbgesicht.atem
+minecraft:sound_event fremde:entity.halbgesicht.death
+minecraft:sound_event fremde:entity.halbgesicht.hurt
+minecraft:sound_event fremde:entity.halbgesicht.klopfen
+minecraft:sound_event fremde:entity.halbgesicht.schrei
 minecraft:sound_event fremde:entity.hemann.ambient
 minecraft:sound_event fremde:entity.hemann.death
 minecraft:sound_event fremde:entity.hemann.hurt
@@ -1132,6 +1163,10 @@ minecraft:sound_event fremde:entity.leerenqualle.ambient
 minecraft:sound_event fremde:entity.leerenqualle.death
 minecraft:sound_event fremde:entity.leerenqualle.federn
 minecraft:sound_event fremde:entity.leerenqualle.hurt
+minecraft:sound_event fremde:entity.leerenrochen.ambient
+minecraft:sound_event fremde:entity.leerenrochen.death
+minecraft:sound_event fremde:entity.leerenrochen.gruss
+minecraft:sound_event fremde:entity.leerenrochen.hurt
 minecraft:sound_event fremde:entity.leitwolf.ambient
 minecraft:sound_event fremde:entity.leitwolf.death
 minecraft:sound_event fremde:entity.leitwolf.hurt
@@ -1264,6 +1299,10 @@ minecraft:sound_event fremde:entity.schaefchenwolke.ambient
 minecraft:sound_event fremde:entity.schaefchenwolke.death
 minecraft:sound_event fremde:entity.schaefchenwolke.hurt
 minecraft:sound_event fremde:entity.schaefchenwolke.shear
+minecraft:sound_event fremde:entity.schalenwanderer.ambient
+minecraft:sound_event fremde:entity.schalenwanderer.death
+minecraft:sound_event fremde:entity.schalenwanderer.hurt
+minecraft:sound_event fremde:entity.schalenwanderer.umzug
 minecraft:sound_event fremde:entity.schattendrache.ambient
 minecraft:sound_event fremde:entity.schattendrache.death
 minecraft:sound_event fremde:entity.schattendrache.hurt
@@ -1413,6 +1452,11 @@ minecraft:sound_event fremde:entity.uferschlinger.rammen
 minecraft:sound_event fremde:entity.unkenkoenig.ambient
 minecraft:sound_event fremde:entity.unkenkoenig.death
 minecraft:sound_event fremde:entity.unkenkoenig.hurt
+minecraft:sound_event fremde:entity.vergessener.ambient
+minecraft:sound_event fremde:entity.vergessener.death
+minecraft:sound_event fremde:entity.vergessener.gehoert
+minecraft:sound_event fremde:entity.vergessener.hurt
+minecraft:sound_event fremde:entity.vergessener.tasten
 minecraft:sound_event fremde:entity.versatzwolf.ambient
 minecraft:sound_event fremde:entity.versatzwolf.death
 minecraft:sound_event fremde:entity.versatzwolf.hurt

@@ -169,6 +169,11 @@ public final class Bestiarium
             Map.entry(FremdeItems.LEERENGALLERTE, "leerenqualle"),
             Map.entry(FremdeItems.ALTES_LOT, "steinsetzer"),
             Map.entry(FremdeItems.VERSATZZAHN, "versatzwolf"),
+            Map.entry(FremdeItems.LEERENHAUT, "leerenrochen"),
+            Map.entry(FremdeItems.SCHALENSTUECK, "schalenwanderer"),
+            Map.entry(FremdeItems.GESICHTSSCHERBE, "halbgesicht"),
+            Map.entry(FremdeItems.HOHLKNOCHEN, "vergessener"),
+            Map.entry(FremdeItems.ABGRUNDTRAN, "abgrundwal"),
             // neu.py: Fundstuecke
             Map.entry(FremdeItems.MOOSFELL, "moosbock"),
             Map.entry(FremdeItems.DORNENFASER, "dornling"),

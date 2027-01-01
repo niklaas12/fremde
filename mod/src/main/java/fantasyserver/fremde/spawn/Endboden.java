@@ -65,6 +65,35 @@ public final class Endboden
         return null;
     }
 
+    /** Kann man dort stehen? */
+    public static boolean trittfest(final net.minecraft.world.level.Level level, final BlockPos p)
+    {
+        return level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP) && level.getFluidState(p).isEmpty()
+                && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty();
+    }
+
+    private static final String LETZTER = "fremde.endboden";
+
+    /** Jede Sekunde, nur auf dem Server: Merkt sich, wo man im End zuletzt stand. */
+    public static void merke(final net.minecraft.world.entity.player.Player p)
+    {
+        if (p.onGround() && p.level().dimension() == net.minecraft.world.level.Level.END && trittfest(p.level(), p.blockPosition()))
+        {
+            p.getPersistentData().putLong(LETZTER, p.blockPosition().asLong());
+        }
+    }
+
+    /** Wo man zuletzt stand, oder {@code null}, wenn es die Stelle nicht mehr gibt. */
+    public static net.minecraft.world.phys.Vec3 letzterBoden(final net.minecraft.world.entity.player.Player p)
+    {
+        if (!p.getPersistentData().contains(LETZTER))
+        {
+            return null;
+        }
+        final BlockPos wo = BlockPos.of(p.getPersistentData().getLong(LETZTER));
+        return trittfest(p.level(), wo) ? net.minecraft.world.phys.Vec3.atBottomCenterOf(wo) : null;
+    }
+
     /** Natuerlicher Boden mit Platz darueber. */
     public static boolean boden(final ServerLevel level, final BlockPos p)
     {

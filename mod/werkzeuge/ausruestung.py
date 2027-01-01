@@ -713,6 +713,91 @@ SYMBOLE = {
         "......nnlnn.....",
         ".......zhd......",
         ".......zd......."]),
+    "kantenband": (dict(f="#dcdca4", d="#b9b97c", n="#1e1434", m="#33235a", s="#e488ff", k="#8a8f98"), "#3c3a26", [
+        "................",
+        "......kkk.......",
+        ".....k...k......",
+        ".....k...k......",
+        "..ffffkkkffff...",
+        ".ffddffffddfff..",
+        ".fnnnnnnnnnnff..",
+        ".dnsnnmmnnsndf..",
+        ".ffnnnnnnnnfff..",
+        "..dfff.fffffd...",
+        "...df...ffd.....",
+        "...ffd..dff.....",
+        "....ff...ffd....",
+        "....dnn...nnd...",
+        ".....s.....s....",
+        "................"]),
+    "einsiedlerschale": (dict(w="#efe6f2", r="#cdbfd2", d="#a894b0", n="#1e1434", l="#c868f0", k="#8a8f98"), "#4a3a54", [
+        ".....kkkkk......",
+        "....k.....k.....",
+        "....k.....k.....",
+        ".....k...k......",
+        "....rrwwwrr.....",
+        "...wwwrrrwww....",
+        "..wwwwwwwwwww...",
+        "..wrrwwwwwrrw...",
+        "..wwwwwwwwwww...",
+        "..nnlnnnnnlnn...",
+        "..rwwrrwrrwwr...",
+        "..rwwwwwwwwwr...",
+        "..drrwwwwwrrd...",
+        "...ddrrrrrdd....",
+        ".....ddddd......",
+        "................"]),
+    "abgewandte_maske": (dict(h="#b39a8a", l="#cdb6a6", d="#8a746c", a="#f4ecdc", b="#4a6a8c", s="#1d1922", t="#2e2636", v="#c868f0", k="#5f5076"), "#161218", [
+        "................",
+        "....hhhhsss.....",
+        "...llhhhsssss...",
+        "..llhhhhssstss..",
+        "..lhhhhhssssts..",
+        "k.hdddhhsssss.k.",
+        ".khaabhhsvvvsk..",
+        "..hhhhhdsvvvs...",
+        "..hhhhhdsssss...",
+        "..hhhhddsssss...",
+        "...hhhhhssss....",
+        "...hhddhssts....",
+        "....hhhhsss.....",
+        ".....hhhss......",
+        "......hhs.......",
+        "................"]),
+    "vergessensstaub": (dict(g="#8a8296", l="#b8b0c6", d="#584c66", n="#3a3244", s="#e488ff", b="#8a6a48", e="#6b4a30"), "#231c2a", [
+        "................",
+        ".....s....s.....",
+        "..........l.....",
+        ".......s.ll.....",
+        "....l...lll.s...",
+        ".......lggl.....",
+        "..s...lgggll....",
+        ".....lggdggll...",
+        "...llggdgsgggl..",
+        "..bbgggggggggbb.",
+        "..ebbbbbbbbbbbe.",
+        "...ebbbbbbbbbe..",
+        "....ebbbbbbbe...",
+        ".....eeeeeee....",
+        "................",
+        "................"]),
+    "abgrundhorn": (dict(f="#6a5596", d="#342a5c", h="#8d78b6", l="#c868f0", w="#ffe0ff", g="#c8b04a", k="#d8cfe8"), "#14102a", [
+        "................",
+        ".............gg.",
+        "............ghg.",
+        "...........dhg..",
+        "..........dhf...",
+        ".........dhff...",
+        "........dhfd....",
+        ".......ghfd.....",
+        "......gghg......",
+        ".....dhgg.......",
+        "..ddhhffd.......",
+        ".dlwhffd........",
+        ".dllhfd.........",
+        ".dwlld..........",
+        "..ddd...........",
+        "................"]),
     "handblasebalg": (dict(h="#5c2a35", i="#7a3c48", l="#8a4630", d="#6a3422", m="#c8963c", g="#ff8a2a"), "#1e0e12", [
         "................",
         "..hh........hh..",
@@ -1465,6 +1550,11 @@ def rezepte():
     formlos("sprunggallerte", ["leerengallerte", "minecraft:slime_ball"], 2)
     geformt("alte_kelle", ["I  ", "IL ", "  S"], {"I": "#c:ingots/iron", "L": "altes_lot", "S": "#c:rods/wooden"})
     geformt("versatzkette", ["K K", "ZPZ", " Z "], {"K": "minecraft:chain", "Z": "versatzzahn", "P": "minecraft:ender_pearl"})
+    geformt("kantenband", [" P ", "LLL", "F F"], {"P": "minecraft:phantom_membrane", "L": "leerenhaut", "F": "#c:strings"})
+    geformt("einsiedlerschale", [" K ", "SSS", " S "], {"K": "minecraft:chain", "S": "schalenstueck"})
+    geformt("abgewandte_maske", ["G G", "GPG", " F "], {"G": "gesichtsscherbe", "P": "minecraft:ender_pearl", "F": "#c:strings"})
+    formlos("vergessensstaub", ["hohlknochen", "hohlknochen", "#c:gems/amethyst", "minecraft:chorus_fruit"], 2)
+    geformt("abgrundhorn", [" T ", "THT"], {"T": "abgrundtran", "H": "minecraft:goat_horn"})
     geformt("reiherfaecher", ["FFF", " S "], {"F": "glutfeder", "S": "#c:rods/wooden"})
     formlos("stimmenglas", ["geliehene_stimme", "minecraft:glass_bottle"])
     geformt("saeulenherz", ["K K", " B "], {"K": "minecraft:chain", "B": "basaltkern"})
@@ -1545,13 +1635,13 @@ def tags():
     ergaenze_tag(*it, "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil", "wirrpfeil"))
     ergaenze_tag(*it, "enchantable", "bow", werte=v("frostbogen"))
     ergaenze_tag(*it, "enchantable", "durability", werte=v("frostbogen", "sternenschwingen", "lederschwingen", "schattenstein", "sturmfaecher"))
-    ergaenze_tag(*it, "enchantable", "durability", werte=v("spiegelschild", "krustenschild", "basiliskenauge", "wurzelpfeife", "reiherfaecher", "handblasebalg", "kettenhaken", "blinkpfote", "alte_kelle"))
+    ergaenze_tag(*it, "enchantable", "durability", werte=v("spiegelschild", "krustenschild", "basiliskenauge", "wurzelpfeife", "reiherfaecher", "handblasebalg", "kettenhaken", "blinkpfote", "alte_kelle", "abgrundhorn"))
     ergaenze_tag("c", "tags", "item", "tools", "shield", werte=v("spiegelschild", "krustenschild"))
     ergaenze_tag(*it, "enchantable", "equippable", werte=v("sternenschwingen", "lederschwingen"))
     ergaenze_tag(*it, "trim_materials", werte=v(*[z for z, _, _ in BESATZ.values()]))
     ergaenze_tag("c", "tags", "item", "tools", "bow", werte=v("frostbogen"))
     ergaenze_tag("minecraft", "tags", "entity_type", "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil", "wirrpfeil"))
-    ergaenze_tag("curios", "tags", "item", "charm", werte=v("mondamulett", "sternenamulett", "tauschband", "traumfaenger", "blasse_maske", "gelbes_zeichen", "drachenherz", "bussstein", "saeulenherz", "spuerzahn", "radsporn", "steingriff", "launenmaske", "scherbenkranz", "versatzkette"))
+    ergaenze_tag("curios", "tags", "item", "charm", werte=v("mondamulett", "sternenamulett", "tauschband", "traumfaenger", "blasse_maske", "gelbes_zeichen", "drachenherz", "bussstein", "saeulenherz", "spuerzahn", "radsporn", "steingriff", "launenmaske", "scherbenkranz", "versatzkette", "kantenband", "einsiedlerschale", "abgewandte_maske"))
     ergaenze_tag("minecraft", "tags", "block", "mineable", "pickaxe", werte=v("bernsteinblock", "drachenaltar"))
     # Ecliptic Seasons: Glutfellkapuze und Hitzeschutz verhindern den Hitzschlag (ohne die Mod wirkungslos)
     ergaenze_tag("eclipticseasons", "tags", "item", "heat_protective_helmets", werte=v("glutfell_helm"))

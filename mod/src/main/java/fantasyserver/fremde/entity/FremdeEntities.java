@@ -422,6 +422,16 @@ public final class FremdeEntities
             wesen("steinsetzer", Steinsetzer::new, 0.8f, 2.7f, Steinsetzer::attribute, 0xa8976a, 0x1d1922);
     public static final DeferredHolder<EntityType<?>, EntityType<Versatzwolf>> VERSATZWOLF =
             wesen("versatzwolf", Versatzwolf::new, 1.0f, 1.3f, Versatzwolf::attribute, 0x33283f, 0xc35cf0);
+    public static final DeferredHolder<EntityType<?>, EntityType<Leerenrochen>> LEERENROCHEN =
+            wesen("leerenrochen", Leerenrochen::new, 3.2f, 0.7f, Leerenrochen::attribute, 0xdcdca4, 0x1e1434);
+    public static final DeferredHolder<EntityType<?>, EntityType<Schalenwanderer>> SCHALENWANDERER =
+            wesen("schalenwanderer", Schalenwanderer::new, 1.1f, 1.0f, Schalenwanderer::attribute, 0xefe6f2, 0x7d5a8c);
+    public static final DeferredHolder<EntityType<?>, EntityType<Halbgesicht>> HALBGESICHT =
+            wesen("halbgesicht", Halbgesicht::new, 0.7f, 2.7f, Halbgesicht::attribute, 0x1d1922, 0xa8976a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Vergessener>> VERGESSENER =
+            wesen("vergessener", Vergessener::new, 0.9f, 3.9f, Vergessener::attribute, 0x1b1720, 0x5a5240);
+    public static final DeferredHolder<EntityType<?>, EntityType<Abgrundwal>> ABGRUNDWAL =
+            wesen("abgrundwal", Abgrundwal::new, 3.6f, 4.2f, Abgrundwal::attribute, 0x2c2350, 0xc868f0);
     // neu.py: Wesen
 
     /** Abgeloestes Glied des Gliederwurms, Brutling des Brutsacks und Hund der Wilden Jagd (keine Arten, kein Spawn-Ei). */

@@ -259,6 +259,11 @@ public final class FremdeClient
         event.registerEntityRenderer(FremdeEntities.LEERENQUALLE.get(), LeerenqualleRenderer::new);
         event.registerEntityRenderer(FremdeEntities.STEINSETZER.get(), SteinsetzerRenderer::new);
         event.registerEntityRenderer(FremdeEntities.VERSATZWOLF.get(), VersatzwolfRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.LEERENROCHEN.get(), LeerenrochenRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.SCHALENWANDERER.get(), SchalenwandererRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.HALBGESICHT.get(), HalbgesichtRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.VERGESSENER.get(), VergessenerRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.ABGRUNDWAL.get(), AbgrundwalRenderer::new);
         // neu.py: Renderer
         // Ausruestung
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.KRAEHENPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "kraehenpfeil"));
@@ -732,6 +737,102 @@ public final class FremdeClient
             }
             final net.minecraft.world.phys.Vec3 quer = new net.minecraft.world.phys.Vec3(-hin.z, 0, hin.x).normalize();
             return quer.scale(wolf.versatz(teil) * fantasyserver.fremde.entity.Versatzwolf.DANEBEN);
+        }
+    }
+
+    /** Leerenrochen: auch im Dunkeln ueber der Leere zu erkennen. */
+    private static final class LeerenrochenRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Leerenrochen>
+    {
+        LeerenrochenRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Leerenrochen>(Fremde.id("leerenrochen"), false));
+            shadowRadius = 0f;
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        protected int getBlockLightLevel(final fantasyserver.fremde.entity.Leerenrochen wesen, final BlockPos pos)
+        {
+            return Math.max(6, super.getBlockLightLevel(wesen, pos));
+        }
+
+        @Override
+        public boolean shouldRender(final fantasyserver.fremde.entity.Leerenrochen wesen, final net.minecraft.client.renderer.culling.Frustum sicht, final double x, final double y, final double z)
+        {
+            return super.shouldRender(wesen, sicht, x, y, z) || sicht.isVisible(wesen.getBoundingBox().inflate(1.5));
+        }
+    }
+
+    /** Schalenwanderer: Jede Schale hat eine andere Farbe. */
+    private static final class SchalenwandererRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Schalenwanderer>
+    {
+        SchalenwandererRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Schalenwanderer>(Fremde.id("schalenwanderer"), false));
+            shadowRadius = 0.5f;
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        /** Die Schale traegt ihre Farbe, der Krebs seine eigene. */
+        @Override
+        public void renderRecursively(final com.mojang.blaze3d.vertex.PoseStack pose, final fantasyserver.fremde.entity.Schalenwanderer wesen, final software.bernie.geckolib.cache.object.GeoBone knochen,
+                                      final RenderType art, final MultiBufferSource puffer, final com.mojang.blaze3d.vertex.VertexConsumer vc, final boolean erneut, final float teil,
+                                      final int licht, final int overlay, final int ton)
+        {
+            final int schale = fantasyserver.fremde.entity.Schalenwanderer.FARBEN[wesen.farbe()] | 0xFF000000;
+            super.renderRecursively(pose, wesen, knochen, art, puffer, vc, erneut, teil, licht, overlay, knochen.getName().equals("schale") ? net.minecraft.util.FastColor.ARGB32.multiply(ton, schale) : ton);
+        }
+    }
+
+    /** Halbgesicht. */
+    private static final class HalbgesichtRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Halbgesicht>
+    {
+        HalbgesichtRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Halbgesicht>(Fremde.id("halbgesicht"), true));
+            shadowRadius = 0.5f;
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+    }
+
+    /** Vergessener: In seinem Kopf leuchten Sterne, wenn er lauscht. */
+    private static final class VergessenerRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Vergessener>
+    {
+        VergessenerRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Vergessener>(Fremde.id("vergessener"), false));
+            shadowRadius = 0.6f;
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        public boolean shouldRender(final fantasyserver.fremde.entity.Vergessener wesen, final net.minecraft.client.renderer.culling.Frustum sicht, final double x, final double y, final double z)
+        {
+            return super.shouldRender(wesen, sicht, x, y, z) || sicht.isVisible(wesen.getBoundingBox().inflate(2));
+        }
+    }
+
+    /** Abgrundwal: doppelt so gross wie sein Modell, damit man in seinem Maul sitzen kann. */
+    private static final class AbgrundwalRenderer extends GeoEntityRenderer<fantasyserver.fremde.entity.Abgrundwal>
+    {
+        AbgrundwalRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, new DefaultedEntityGeoModel<fantasyserver.fremde.entity.Abgrundwal>(Fremde.id("abgrundwal"), false));
+            shadowRadius = 0f;
+            withScale(2f);
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        protected int getBlockLightLevel(final fantasyserver.fremde.entity.Abgrundwal wesen, final BlockPos pos)
+        {
+            return Math.max(7, super.getBlockLightLevel(wesen, pos));
+        }
+
+        @Override
+        public boolean shouldRender(final fantasyserver.fremde.entity.Abgrundwal wesen, final net.minecraft.client.renderer.culling.Frustum sicht, final double x, final double y, final double z)
+        {
+            return super.shouldRender(wesen, sicht, x, y, z) || sicht.isVisible(wesen.getBoundingBox().inflate(7));
         }
     }
 

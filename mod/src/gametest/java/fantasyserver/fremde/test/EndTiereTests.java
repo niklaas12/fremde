@@ -213,6 +213,7 @@ public final class EndTiereTests
             final Steinsetzer s = ruhig(setze(h, FremdeEntities.STEINSETZER.get(), p));
             final BlockPos[] turm = new BlockPos[1];
             h.startSequence().thenWaitUntil(() -> h.assertTrue(s.hoehe() == Steinsetzer.TURM, "sechs Steine hoch: " + s.hoehe())).thenExecute(() -> {
+                h.assertTrue(s.tickCount < 800, "er geht zuegig zum Bauplatz: " + s.tickCount);
                 turm[0] = s.stapel().orElseThrow();
                 h.assertTrue(h.getLevel().getBlockState(turm[0]).isAir(), "ohne einen Block zu setzen");
             }).thenWaitUntil(() -> h.assertTrue(s.hoehe() == 0 && s.stapel().isEmpty(), "dann faellt alles um")).thenExecute(() -> {

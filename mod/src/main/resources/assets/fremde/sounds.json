@@ -14983,5 +14983,545 @@
         "volume": 0.7
       }
     ]
+  },
+  "entity.leerenrochen.ambient": {
+    "subtitle": "subtitles.fremde.entity.leerenrochen.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/flap1",
+        "pitch": 0.5,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:mob/phantom/flap2",
+        "pitch": 0.5,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:mob/phantom/flap3",
+        "pitch": 0.5,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:mob/phantom/flap4",
+        "pitch": 0.5,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:mob/phantom/flap5",
+        "pitch": 0.5,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:mob/phantom/flap6",
+        "pitch": 0.5,
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.leerenrochen.hurt": {
+    "subtitle": "subtitles.fremde.entity.leerenrochen.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/hurt1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/phantom/hurt2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/phantom/hurt3",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.leerenrochen.death": {
+    "subtitle": "subtitles.fremde.entity.leerenrochen.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/death1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/phantom/death2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/phantom/death3",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.leerenrochen.gruss": {
+    "subtitle": "subtitles.fremde.entity.leerenrochen.gruss",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/resonate1",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate2",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate3",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate4",
+        "pitch": 0.7,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.schalenwanderer.ambient": {
+    "subtitle": "subtitles.fremde.entity.schalenwanderer.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/turtle/idle1",
+        "pitch": 0.9,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/turtle/idle2",
+        "pitch": 0.9,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/turtle/idle3",
+        "pitch": 0.9,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.schalenwanderer.hurt": {
+    "subtitle": "subtitles.fremde.entity.schalenwanderer.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity/shulker/hurt1",
+        "pitch": 1.3,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity/shulker/hurt2",
+        "pitch": 1.3,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity/shulker/hurt3",
+        "pitch": 1.3,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:entity/shulker/hurt4",
+        "pitch": 1.3,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.schalenwanderer.death": {
+    "subtitle": "subtitles.fremde.entity.schalenwanderer.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity/shulker/death1",
+        "pitch": 1.3,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity/shulker/death2",
+        "pitch": 1.3,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity/shulker/death3",
+        "pitch": 1.3,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity/shulker/death4",
+        "pitch": 1.3,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.schalenwanderer.umzug": {
+    "subtitle": "subtitles.fremde.entity.schalenwanderer.umzug",
+    "sounds": [
+      {
+        "name": "minecraft:entity/shulker/open1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:entity/shulker/open2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:entity/shulker/open3",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:entity/shulker/open4",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:entity/shulker/open5",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.halbgesicht.ambient": {
+    "subtitle": "subtitles.fremde.entity.halbgesicht.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/idle1",
+        "pitch": 0.8,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/endermen/idle2",
+        "pitch": 0.8,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/endermen/idle3",
+        "pitch": 0.8,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/endermen/idle4",
+        "pitch": 0.8,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/endermen/idle5",
+        "pitch": 0.8,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.halbgesicht.hurt": {
+    "subtitle": "subtitles.fremde.entity.halbgesicht.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/hit1",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/endermen/hit2",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/endermen/hit3",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/endermen/hit4",
+        "pitch": 0.8,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.halbgesicht.death": {
+    "subtitle": "subtitles.fremde.entity.halbgesicht.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/death",
+        "pitch": 0.8,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.halbgesicht.atem": {
+    "subtitle": "subtitles.fremde.entity.halbgesicht.atem",
+    "sounds": [
+      {
+        "name": "minecraft:mob/villager/haggle1",
+        "pitch": 0.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/villager/haggle2",
+        "pitch": 0.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/villager/haggle3",
+        "pitch": 0.5,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.halbgesicht.schrei": {
+    "subtitle": "subtitles.fremde.entity.halbgesicht.schrei",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/scream1",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/endermen/scream2",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/endermen/scream3",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/endermen/scream4",
+        "pitch": 0.8,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.halbgesicht.klopfen": {
+    "subtitle": "subtitles.fremde.entity.halbgesicht.klopfen",
+    "sounds": [
+      {
+        "name": "minecraft:dig/wood1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:dig/wood2",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:dig/wood3",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:dig/wood4",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.vergessener.ambient": {
+    "subtitle": "subtitles.fremde.entity.vergessener.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/stare",
+        "pitch": 0.5,
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.vergessener.hurt": {
+    "subtitle": "subtitles.fremde.entity.vergessener.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/hit1",
+        "pitch": 0.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/endermen/hit2",
+        "pitch": 0.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/endermen/hit3",
+        "pitch": 0.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/endermen/hit4",
+        "pitch": 0.5,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.vergessener.death": {
+    "subtitle": "subtitles.fremde.entity.vergessener.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/death",
+        "pitch": 0.5,
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.vergessener.gehoert": {
+    "subtitle": "subtitles.fremde.entity.vergessener.gehoert",
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/tendril_clicks_1",
+        "pitch": 0.8,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/tendril_clicks_2",
+        "pitch": 0.8,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/tendril_clicks_3",
+        "pitch": 0.8,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/tendril_clicks_4",
+        "pitch": 0.8,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/tendril_clicks_5",
+        "pitch": 0.8,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/warden/tendril_clicks_6",
+        "pitch": 0.8,
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.vergessener.tasten": {
+    "subtitle": "subtitles.fremde.entity.vergessener.tasten",
+    "sounds": [
+      {
+        "name": "minecraft:mob/phantom/swoop1",
+        "pitch": 0.5,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop2",
+        "pitch": 0.5,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop3",
+        "pitch": 0.5,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/phantom/swoop4",
+        "pitch": 0.5,
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.abgrundwal.ambient": {
+    "subtitle": "subtitles.fremde.entity.abgrundwal.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/heartbeat_1",
+        "pitch": 0.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_2",
+        "pitch": 0.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_3",
+        "pitch": 0.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_4",
+        "pitch": 0.5,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.abgrundwal.hurt": {
+    "subtitle": "subtitles.fremde.entity.abgrundwal.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/hurt_1",
+        "pitch": 0.5,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/warden/hurt_2",
+        "pitch": 0.5,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/warden/hurt_3",
+        "pitch": 0.5,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/warden/hurt_4",
+        "pitch": 0.5,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.abgrundwal.death": {
+    "subtitle": "subtitles.fremde.entity.abgrundwal.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/death_1",
+        "pitch": 0.5,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/warden/death_2",
+        "pitch": 0.5,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.abgrundwal.gesang": {
+    "subtitle": "subtitles.fremde.entity.abgrundwal.gesang",
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/ambient",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.abgrundwal.fang": {
+    "subtitle": "subtitles.fremde.entity.abgrundwal.fang",
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/big1",
+        "pitch": 0.4,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/slime/big2",
+        "pitch": 0.4,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/slime/big3",
+        "pitch": 0.4,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/slime/big4",
+        "pitch": 0.4,
+        "volume": 0.9
+      }
+    ]
   }
 }

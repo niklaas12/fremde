@@ -1,0 +1,26 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:alte_erbauer",
+  "welt": "end",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:end_barrens",
+      "minecraft:end_midlands",
+      "minecraft:end_highlands"
+    ],
+    "heimat": [
+      "minecraft:end_barrens"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 8
+  },
+  "elite": "fremde:vergessener"
+}

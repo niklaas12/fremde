@@ -516,6 +516,11 @@ public final class FremdeItems
     public static final DeferredItem<Item> LEERENGALLERTE = ITEMS.registerSimpleItem("leerengallerte", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> ALTES_LOT = ITEMS.registerSimpleItem("altes_lot", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> VERSATZZAHN = ITEMS.registerSimpleItem("versatzzahn", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> LEERENHAUT = ITEMS.registerSimpleItem("leerenhaut", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> SCHALENSTUECK = ITEMS.registerSimpleItem("schalenstueck", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> GESICHTSSCHERBE = ITEMS.registerSimpleItem("gesichtsscherbe", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> HOHLKNOCHEN = ITEMS.registerSimpleItem("hohlknochen", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> ABGRUNDTRAN = ITEMS.registerSimpleItem("abgrundtran", new Item.Properties().rarity(Rarity.UNCOMMON));
     // neu.py: Gegenstaende
 
     public static void register(final IEventBus modBus)
@@ -619,6 +624,11 @@ public final class FremdeItems
                 event.accept(LEERENGALLERTE);
                 event.accept(ALTES_LOT);
                 event.accept(VERSATZZAHN);
+                event.accept(LEERENHAUT);
+                event.accept(SCHALENSTUECK);
+                event.accept(GESICHTSSCHERBE);
+                event.accept(HOHLKNOCHEN);
+                event.accept(ABGRUNDTRAN);
                 // neu.py: INGREDIENTS
             }
             else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS)

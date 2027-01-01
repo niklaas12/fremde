@@ -180,6 +180,7 @@ public class Fremde
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Ziele::onJoin);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Beziehungen::onDrops);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Leerenqualle::onSturz);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Vergessener::onGeraeusch);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Aufruhr::onJoin);
         NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.entity.Aufruhr::onTreffer);
         fantasyserver.fremde.drache.Schulter.register(NeoForge.EVENT_BUS);

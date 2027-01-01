@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:alte_erbauer",
+  "welt": "end",
+  "heimatring": 3,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:end_midlands",
+      "minecraft:end_barrens",
+      "minecraft:end_highlands"
+    ],
+    "heimat": [
+      "minecraft:end_midlands"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 8
+  }
+}
