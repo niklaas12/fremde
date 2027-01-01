@@ -9,6 +9,9 @@
     "basis": [
       "#fremde:berge",
       "#fremde:ebene"
+    ],
+    "heimat": [
+      "#fremde:berge"
     ]
   },
   "spawn": {

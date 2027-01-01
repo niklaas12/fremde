@@ -1,0 +1,25 @@
+{
+  "typ": "gross",
+  "verhalten": "neutral",
+  "familie": "fremde:gefallene_tiere",
+  "welt": "nether",
+  "herkunft": "fremde:moorbaer",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:crimson_forest",
+      "minecraft:warped_forest"
+    ],
+    "heimat": [
+      "minecraft:crimson_forest"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 5
+  }
+}

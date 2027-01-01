@@ -278,16 +278,31 @@ public final class Spawner
         return bewohnt ? Math.min(chance(stufe), BEWOHNT_CHANCE[stufe.ordinal()]) : chance(stufe) * ringFaktor(ring);
     }
 
-    /** Hoechstens so viele Wesen um einen Spieler in dieser Welt. Im Nether zaehlt der Ring nicht mit. */
+    /** Die Obergrenzen wachsen halb so stark wie die Chance: aussen kommt schnell nach, wer fehlt, aber es wird nicht zu voll. */
+    public static double grenzFaktor(final int ring)
+    {
+        return Math.max(0, 1 + (ringFaktor(ring) - 1) / 2);
+    }
+
+    /** Ringfaktoren bis 0.13. Fuer Himmelsjaeger und Einbrueche gelten sie weiter: Davon soll es aussen nicht mehr geben als bisher. */
+    private static final double[] BISHER = {1, 1, 1, 1.2, 1.7};
+
+    /** Anteil, um den Himmelsjaeger und Einbrueche seltener gewaehlt werden, damit die hoehere Spawnrate sie nicht mitzieht. */
+    public static double ausgleich(final int ring)
+    {
+        return Math.min(1, BISHER[Math.min(ring, BISHER.length - 1)] / Math.max(0.01, ringFaktor(ring)));
+    }
+
+    /** Hoechstens so viele Wesen um einen Spieler in dieser Welt. */
     public static int obergrenze(final Welt welt, final int ring, final boolean bewohnt)
     {
-        return welt == Welt.NETHER ? Config.NETHER_CAP_SPIELER.get() : obergrenze(ring, bewohnt);
+        return welt == Welt.NETHER ? (int) Math.round(Config.NETHER_CAP_SPIELER.get() * (bewohnt ? 1 : grenzFaktor(ring))) : obergrenze(ring, bewohnt);
     }
 
     /** Hoechstens so viele davon feindlich. */
     public static int obergrenzeFeindlich(final Welt welt, final int ring, final boolean bewohnt)
     {
-        return welt == Welt.NETHER ? Config.NETHER_CAP_FEINDLICH.get() : obergrenzeFeindlich(ring, bewohnt);
+        return welt == Welt.NETHER ? (int) Math.round(Config.NETHER_CAP_FEINDLICH.get() * (bewohnt ? 1 : grenzFaktor(ring))) : obergrenzeFeindlich(ring, bewohnt);
     }
 
     /** Hoechstens so viele geladene Wesen in dieser Welt. */
@@ -300,14 +315,14 @@ public final class Spawner
     public static int obergrenze(final int ring, final boolean bewohnt)
     {
         final int cap = Config.SPAWNER_CAP_SPIELER.get();
-        return bewohnt ? Math.min(BEWOHNT_GESAMT, cap) : (int) Math.round(cap * ringFaktor(ring));
+        return bewohnt ? Math.min(BEWOHNT_GESAMT, cap) : (int) Math.round(cap * grenzFaktor(ring));
     }
 
     /** Hoechstens so viele davon feindlich (Oberwelt). */
     public static int obergrenzeFeindlich(final int ring, final boolean bewohnt)
     {
         final int cap = Config.RUHE_CAP_FEINDLICH.get();
-        return bewohnt ? Math.min(BEWOHNT_CAP, cap) : (int) Math.round(cap * ringFaktor(ring));
+        return bewohnt ? Math.min(BEWOHNT_CAP, cap) : (int) Math.round(cap * grenzFaktor(ring));
     }
 
     /**
@@ -404,7 +419,7 @@ public final class Spawner
     }
 
     /** Feindlich nach Klasse oder Wesen-Datei: Der Frostwolf ist zaehmbar und deshalb kein {@code Enemy}, zaehlt aber mit. */
-    private static boolean feindlich(final Mob mob)
+    static boolean feindlich(final Mob mob)
     {
         if (mob instanceof net.minecraft.world.entity.monster.Enemy)
         {
@@ -448,12 +463,12 @@ public final class Spawner
                     level.getMaxLocalRawBrightness(o.pos()), level.isDay(),
                     level.isRaining() && level.getBiome(o.pos()).value().getPrecipitationAt(o.pos()) != Biome.Precipitation.NONE);
             // Wesen ausserhalb der Stufen: eigene Chance je Wurf, vor der normalen Auswahl
-            final int eingebrochen = welt == Welt.OBERWELT ? Einbruch.versuch(level, ppos, o, u, zufall) : 0;
+            final int eingebrochen = welt == Welt.OBERWELT && zufall.nextDouble() < ausgleich(ringSpieler) ? Einbruch.versuch(level, ppos, o, u, zufall) : 0;
             if (eingebrochen > 0)
             {
                 return eingebrochen;
             }
-            final WesenDefinition def = auswahl(level, u, zivil, wurf);
+            final WesenDefinition def = auswahl(level, o.pos(), u, zivil, wurf);
             // Kryptiden sind scheu: nie an bewohnten Orten (10-kryptiden.md, Abschnitt 2)
             if (def == null || Ruhe.bewohnt(zivil) && fantasyserver.fremde.kryptid.Kryptiden.kryptid(def))
             {
@@ -490,11 +505,19 @@ public final class Spawner
         return ring != 0 || wurf < groesste;
     }
 
-    /**
-     * @param wurf Zufallszahl 0 bis 1 fuer {@link #findetStatt}, eine je Spawnversuch
-     */
+    /** Ohne Blick auf die Lieblingsbiome. */
     public static WesenDefinition auswahl(final ServerLevel level, final Umstaende u, final double zivil, final double wurf)
     {
+        return auswahl(level, null, u, zivil, wurf);
+    }
+
+    /**
+     * @param ort  Spawnort fuer die Lieblingsbiome ({@link fantasyserver.fremde.wesen.Heimat}) oder null
+     * @param wurf Zufallszahl 0 bis 1 fuer {@link #findetStatt}, eine je Spawnversuch
+     */
+    public static WesenDefinition auswahl(final ServerLevel level, final BlockPos ort, final Umstaende u, final double zivil, final double wurf)
+    {
+        final List<Holder<Biome>> umgebung = ort == null ? List.of() : fantasyserver.fremde.wesen.Heimat.umgebung(level, ort);
         double groesste = 0;
         final List<WesenDefinition> kandidaten = new ArrayList<>();
         final List<Double> gewichte = new ArrayList<>();
@@ -522,7 +545,8 @@ public final class Spawner
             if (g > 0)
             {
                 kandidaten.add(def);
-                gewichte.add(getrieben(def) ? g * GETRIEBEN : g);
+                gewichte.add(g * (getrieben(def) ? GETRIEBEN : 1) * (def.daten().orte().contains("himmel") ? ausgleich(u.ring()) : 1)
+                        * (ort == null ? 1 : fantasyserver.fremde.wesen.Heimat.faktor(def, u.biom(), umgebung)));
                 groesste = Math.max(groesste, g / def.daten().spawn().gewicht());
             }
         }
@@ -544,14 +568,20 @@ public final class Spawner
         final double abstand = min + zufall.nextDouble() * (max - min);
         final int x = (int) Math.floor(spieler.getX() + Math.cos(winkel) * abstand);
         final int z = (int) Math.floor(spieler.getZ() + Math.sin(winkel) * abstand);
-        if (!level.isLoaded(new BlockPos(x, 0, z)) || !level.isPositionEntityTicking(new BlockPos(x, spieler.getBlockY(), z)))
+        return ort(level, x, z, spieler.getBlockY(), zufall);
+    }
+
+    /** Ein Ort in dieser Saeule. {@code hoehe}: Hoehe des Spielers, zaehlt nur im Nether. */
+    static Optional<Ort> ort(final ServerLevel level, final int x, final int z, final int hoehe, final RandomSource zufall)
+    {
+        if (!level.isLoaded(new BlockPos(x, 0, z)) || !level.isPositionEntityTicking(new BlockPos(x, hoehe, z)))
         {
             return Optional.empty();
         }
         if (Welt.von(level) == Welt.NETHER)
         {
             // Im Bruch des Suendenbocks stoert niemand
-            return Netherboden.ort(level, x, z, spieler.getBlockY(), zufall).filter(o -> !fantasyserver.fremde.fuerst.Suendenbruch.darin(level, o.pos()));
+            return Netherboden.ort(level, x, z, hoehe, zufall).filter(o -> !fantasyserver.fremde.fuerst.Suendenbruch.darin(level, o.pos()));
         }
         final BlockPos oben = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
         if (zufall.nextInt(4) == 0)
@@ -626,6 +656,14 @@ public final class Spawner
     public static int spawneGruppe(final ServerLevel level, final WesenDefinition def, final Ort ort, final int anzahl, final RandomSource zufall,
                                    final int ring, final Stufe stufe, final double zivil)
     {
+        return spawneGruppe(level, def, ort, anzahl, zufall, ring, stufe, zivil, mob -> {
+        });
+    }
+
+    /** @param jedes laeuft fuer jedes Wesen der Gruppe, bevor es in die Welt kommt */
+    static int spawneGruppe(final ServerLevel level, final WesenDefinition def, final Ort ort, final int anzahl, final RandomSource zufall,
+                            final int ring, final Stufe stufe, final double zivil, final java.util.function.Consumer<Mob> jedes)
+    {
         final EntityType<?> typ = BuiltInRegistries.ENTITY_TYPE.get(def.entity());
         final int abstand = Config.SPAWNER_ABSTAND_MIN.get();
         final String saison = Jahreszeit.aktuell(level);
@@ -651,6 +689,7 @@ public final class Spawner
             }
             // Seltene Varianten zuerst; sie werden nie Elite (docs/fremde/03-bestiarium.md, Abschnitt 2.1)
             if (spawne(level, typ, p, MobSpawnType.EVENT, mob -> {
+                jedes.accept(mob);
                 if (!fantasyserver.fremde.entity.Varianten.wuerfeln(mob, def, saison))
                 {
                     Staerke.eliteWuerfeln(level, mob, def, stufe, ring, zivil, zufall);
@@ -781,6 +820,12 @@ public final class Spawner
         // Klagewurze stehen allein: Sonst waere man zwischen zwei Rufen gefangen
         if (typ == fantasyserver.fremde.entity.FremdeEntities.KLAGEWURZ.get() && !level.getEntitiesOfClass(fantasyserver.fremde.entity.Klagewurz.class,
                 new net.minecraft.world.phys.AABB(p).inflate(fantasyserver.fremde.entity.Klagewurz.ABSTAND)).isEmpty())
+        {
+            return null;
+        }
+        // Der Seelenschlinger kann nur im Seelensand schwimmen
+        if (typ == fantasyserver.fremde.entity.FremdeEntities.SEELENSCHLINGER.get() && grund == MobSpawnType.EVENT
+                && !fantasyserver.fremde.entity.Seelenschlinger.seelenboden(level, x, y, z))
         {
             return null;
         }

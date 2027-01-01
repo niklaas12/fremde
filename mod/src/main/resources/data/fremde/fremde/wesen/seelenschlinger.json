@@ -1,0 +1,22 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:gefallene_tiere",
+  "welt": "nether",
+  "herkunft": "fremde:moorschlinger",
+  "heimatring": 3,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:soul_sand_valley"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 9
+  },
+  "elite": "fremde:seelenschlinger"
+}

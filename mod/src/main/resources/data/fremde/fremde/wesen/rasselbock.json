@@ -9,6 +9,9 @@
       "#fremde:wald",
       "#fremde:taiga",
       "#fremde:berge"
+    ],
+    "heimat": [
+      "#fremde:wald"
     ]
   },
   "spawn": {

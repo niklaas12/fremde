@@ -181,9 +181,9 @@ public class Welle10aTests
             h.assertTrue(fantasyserver.fremde.spawn.Spawner.chance(st, 4, true) == fantasyserver.fremde.spawn.Spawner.chance(st, 1, true)
                     && fantasyserver.fremde.spawn.Spawner.chance(st, 4, true) <= 0.54, "zuhause ueberall gleich ruhig: " + st);
         }
-        h.assertTrue(fantasyserver.fremde.spawn.Spawner.obergrenze(4, false) == 24 && fantasyserver.fremde.spawn.Spawner.obergrenze(1, false) == 14
+        h.assertTrue(fantasyserver.fremde.spawn.Spawner.obergrenze(4, false) == 28 && fantasyserver.fremde.spawn.Spawner.obergrenze(1, false) == 15
                 && fantasyserver.fremde.spawn.Spawner.obergrenze(4, true) == 12, "Obergrenzen");
-        h.assertTrue(fantasyserver.fremde.spawn.Spawner.obergrenzeFeindlich(4, false) == 12 && fantasyserver.fremde.spawn.Spawner.obergrenzeFeindlich(4, true) == 4, "feindliche");
+        h.assertTrue(fantasyserver.fremde.spawn.Spawner.obergrenzeFeindlich(4, false) == 14 && fantasyserver.fremde.spawn.Spawner.obergrenzeFeindlich(4, true) == 4, "feindliche");
         h.succeed();
     }
 

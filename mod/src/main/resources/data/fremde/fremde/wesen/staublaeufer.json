@@ -13,6 +13,9 @@
     "basis": [
       "#fremde:savanne",
       "#fremde:wueste"
+    ],
+    "heimat": [
+      "#fremde:savanne"
     ]
   },
   "vorstoss": {

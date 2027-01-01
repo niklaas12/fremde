@@ -1,0 +1,31 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:russgefieder",
+  "welt": "nether",
+  "herkunft": "fremde:riesenlaeufer",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:soul_sand_valley",
+      "minecraft:crimson_forest",
+      "minecraft:warped_forest",
+      "minecraft:basalt_deltas"
+    ],
+    "heimat": [
+      "minecraft:basalt_deltas"
+    ]
+  },
+  "orte": [
+    "lavaufer"
+  ],
+  "spawn": {
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 9
+  }
+}

@@ -8,6 +8,9 @@
     "basis": [
       "#fremde:wueste",
       "#fremde:badlands"
+    ],
+    "heimat": [
+      "#fremde:wueste"
     ]
   },
   "spawn": {

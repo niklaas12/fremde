@@ -1,0 +1,25 @@
+{
+  "typ": "gross",
+  "verhalten": "feindlich",
+  "familie": "fremde:hoellenwerk",
+  "welt": "nether",
+  "heimatring": 4,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:basalt_deltas",
+      "minecraft:nether_wastes"
+    ],
+    "heimat": [
+      "minecraft:basalt_deltas"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 8
+  },
+  "elite": "fremde:scherbenkern"
+}

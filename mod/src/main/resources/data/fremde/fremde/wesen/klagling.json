@@ -8,6 +8,9 @@
     "basis": [
       "#fremde:taiga",
       "#fremde:dunkelwald"
+    ],
+    "heimat": [
+      "#fremde:dunkelwald"
     ]
   },
   "spawn": {

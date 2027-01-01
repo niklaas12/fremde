@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:hoellenwerk",
+  "welt": "nether",
+  "heimatring": 3,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:crimson_forest",
+      "minecraft:nether_wastes"
+    ],
+    "heimat": [
+      "minecraft:crimson_forest"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 9
+  },
+  "elite": "fremde:greifling"
+}

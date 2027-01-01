@@ -83,6 +83,7 @@ public final class AusruestungEreignisse
         bus.addListener(AusruestungEreignisse::onSpielerTick);
         bus.addListener(Tauschband::onInteract);
         Hornhelm.register(bus);
+        Hoellentalismane.register(bus);
         Suehneglocke.register(bus);
         bus.addListener(Krustenschild::onBlock);
         bus.addListener(AusruestungEreignisse::onRueckstoss);
@@ -94,6 +95,7 @@ public final class AusruestungEreignisse
         bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Wurzelpfeife.zuruecksetzen());
         bus.addListener(Lederschwingen::onRakete);
         bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Rettungsanker.zuruecksetzen());
+        bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Spuerzahn.zuruecksetzen());
         bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> Rettungsanker.vergiss(e.getEntity().getUUID()));
         bus.addListener((ItemTooltipEvent e) -> {
             final Component hinweis = Ausruestung.hinweis(e.getItemStack().getItem());
@@ -255,6 +257,8 @@ public final class AusruestungEreignisse
         if (!e.getEntity().level().isClientSide() && e.getEntity().tickCount % 10 == 0)
         {
             wirke(e.getEntity());
+            Spuerzahn.spuere(e.getEntity());
+            Hoellentalismane.wirke(e.getEntity());
         }
     }
 

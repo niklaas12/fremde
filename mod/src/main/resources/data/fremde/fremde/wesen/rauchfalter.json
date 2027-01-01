@@ -13,6 +13,9 @@
       "minecraft:crimson_forest",
       "minecraft:warped_forest",
       "minecraft:basalt_deltas"
+    ],
+    "heimat": [
+      "minecraft:crimson_forest"
     ]
   },
   "spawn": {

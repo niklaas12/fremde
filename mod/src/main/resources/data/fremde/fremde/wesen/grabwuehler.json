@@ -9,6 +9,9 @@
     "basis": [
       "#fremde:badlands",
       "#fremde:savanne"
+    ],
+    "heimat": [
+      "#fremde:badlands"
     ]
   },
   "spawn": {

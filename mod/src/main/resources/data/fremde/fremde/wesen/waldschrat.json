@@ -10,6 +10,9 @@
       "#fremde:taiga",
       "#fremde:altwald",
       "#fremde:dunkelwald"
+    ],
+    "heimat": [
+      "#fremde:dunkelwald"
     ]
   },
   "spawn": {

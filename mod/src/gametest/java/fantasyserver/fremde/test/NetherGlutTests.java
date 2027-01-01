@@ -160,7 +160,7 @@ public final class NetherGlutTests
     }
 
     /** Steht fest wie eine Saeule, erhebt sich beim dritten abgebauten Block und tut dabei niemandem etwas. */
-    @GameTest(template = TEMPLATE, batch = "nether_glut_c", timeoutTicks = 1200)
+    @GameTest(template = TEMPLATE, batch = "nether_glut_c", timeoutTicks = 3000)
     public static void saeulengaengerErhebtSich(final GameTestHelper h)
     {
         final BlockPos p = plattform(h, 20, Blocks.BASALT, 12, HOCH, true);

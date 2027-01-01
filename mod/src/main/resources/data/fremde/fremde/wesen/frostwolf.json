@@ -13,7 +13,10 @@
       "winter": [
         "#fremde:ueberall"
       ]
-    }
+    },
+    "heimat": [
+      "#fremde:kalt"
+    ]
   },
   "vorstoss": {
     "kataklysmus": {

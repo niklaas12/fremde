@@ -50,6 +50,8 @@ public final class Config
     public static final ModConfigSpec.IntValue SPAWNER_CAP_GLOBAL;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> SPAWNER_CHANCEN;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> SPAWNER_FAKTOR_RING;
+    public static final ModConfigSpec.DoubleValue SPAWNER_BELEBUNG;
+    public static final ModConfigSpec.BooleanValue SPAWNER_HEIMAT;
     public static final ModConfigSpec.IntValue SPAWNER_ABSTAND_MIN;
     public static final ModConfigSpec.IntValue SPAWNER_ABSTAND_MAX;
 
@@ -242,7 +244,7 @@ public final class Config
                 .comment("Sekunden zwischen zwei Spawnversuchen je Spieler")
                 .defineInRange("intervallSekunden", 10, 1, 600);
         SPAWNER_CAP_SPIELER = BUILDER
-                .comment("Hoechstens so viele Wesen im Umkreis von 128 Bloecken um einen Spieler, mal faktorNachRing. An bewohnten Orten hoechstens 12")
+                .comment("Hoechstens so viele Wesen im Umkreis von 128 Bloecken um einen Spieler, je Ring mehr (faktorJeRing, halb gerechnet). An bewohnten Orten hoechstens 12")
                 .defineInRange("wesenJeSpieler", 14, 0, 100);
         SPAWNER_CAP_GLOBAL = BUILDER
                 .comment("Hoechstens so viele geladene Wesen in der Oberwelt")
@@ -251,9 +253,16 @@ public final class Config
                 .comment("Chance je Versuch nach Unruhe-Stufe: Still, Wachsam, Unruhig, Aufgewuehlt, Erwacht. An bewohnten Orten hoechstens 0,15 bis 0,54")
                 .defineList("chanceNachUnruhe", List.of(0.35, 0.5, 0.7, 0.85, 1.0), () -> 0.5, o -> o instanceof Double d && d >= 0 && d <= 1);
         SPAWNER_FAKTOR_RING = BUILDER
-                .comment("Faktor auf Chance und Obergrenzen in Ring 0, 1, 2, 3 und 4: Die Fremden leben dort am dichtesten, wo sie zuhause sind. "
-                        + "Ueber 100 % Chance gibt es weitere Versuche. Gilt nicht an bewohnten Orten")
-                .defineList("faktorNachRing", List.of(1.0, 1.0, 1.0, 1.2, 1.7), () -> 1.0, o -> o instanceof Double d && d >= 0 && d <= 10);
+                .comment("Faktor auf die Spawnchance in Ring 0, 1, 2, 3 und 4, in Oberwelt und Nether: Je weiter weg vom Heimatland, desto mehr lebt dort. "
+                        + "Ueber 100 % Chance gibt es weitere Versuche. Die Obergrenzen wachsen halb so stark mit (Faktor 3 -> doppelt so viele). "
+                        + "Gilt nicht an bewohnten Orten und nicht fuer Himmelsjaeger")
+                .defineList("faktorJeRing", List.of(1.0, 1.1, 1.5, 2.1, 3.0), () -> 1.0, o -> o instanceof Double d && d >= 0 && d <= 10);
+        SPAWNER_BELEBUNG = BUILDER
+                .comment("Wesen leben schon in einer Gegend, wenn sie geladen wird: Anteil der Spawnchance, mit dem ein frisch geladener Chunk belebt wird. 0 = nie")
+                .defineInRange("belebungBeimLaden", 0.17, 0.0, 1.0);
+        SPAWNER_HEIMAT = BUILDER
+                .comment("Jede Art hat ein Lieblingsbiom (Feld biome.heimat): Dort und ringsum kommt sie oefter vor, anderswo seltener, und wer sich verlaeuft, geht zurueck")
+                .define("heimatbiome", true);
         SPAWNER_ABSTAND_MIN = BUILDER
                 .comment("Mindestabstand zum naechsten Spieler beim Spawnen")
                 .defineInRange("abstandMin", 24, 8, 128);
@@ -395,7 +404,7 @@ public final class Config
                 .comment("Mindestanteil feindlicher Spawns in voller Zivilisation")
                 .defineInRange("feindMinimum", 0.1, 0.0, 1.0);
         RUHE_CAP_FEINDLICH = BUILDER
-                .comment("Hoechstens so viele feindliche Wesen im Umkreis von 128 Bloecken um einen Spieler (Teil von wesenJeSpieler), mal faktorNachRing, an bewohnten Orten hoechstens 4")
+                .comment("Hoechstens so viele feindliche Wesen im Umkreis von 128 Bloecken um einen Spieler (Teil von wesenJeSpieler), je Ring mehr wie dort, an bewohnten Orten hoechstens 4")
                 .defineInRange("feindeJeSpieler", 7, 0, 100);
         BUILDER.pop();
 

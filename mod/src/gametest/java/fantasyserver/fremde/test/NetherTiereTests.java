@@ -242,11 +242,11 @@ public final class NetherTiereTests
         });
     }
 
-    private static Set<String> arten(final GameTestHelper h, final int ring, final ResourceKey<Biome> biom)
+    static Set<String> arten(final GameTestHelper h, final int ring, final ResourceKey<Biome> biom)
     {
         final Set<String> aus = new TreeSet<>();
         final var u = new Spawner.Umstaende(ring, Stufe.STILL, 0, null, SpawnerTests.biom(h, biom), Spawner.Lage.NETHERBODEN, 0, false);
-        for (double wurf = 0; wurf < 1; wurf += 0.02)
+        for (double wurf = 0; wurf < 1; wurf += 0.004)
         {
             final var def = Spawner.auswahl(NetherWeltTests.nether(h), u, 0, wurf);
             if (def != null)

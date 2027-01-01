@@ -1,0 +1,28 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:gefallene_tiere",
+  "welt": "nether",
+  "herkunft": "fremde:distelhase",
+  "heimatring": 1,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:soul_sand_valley",
+      "minecraft:crimson_forest",
+      "minecraft:warped_forest",
+      "minecraft:basalt_deltas"
+    ],
+    "heimat": [
+      "minecraft:nether_wastes"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      3
+    ],
+    "gewicht": 10
+  }
+}

@@ -9,6 +9,9 @@
       "#fremde:dschungel",
       "#fremde:wald",
       "minecraft:mangrove_swamp"
+    ],
+    "heimat": [
+      "#fremde:dschungel"
     ]
   },
   "spawn": {

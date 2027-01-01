@@ -11,6 +11,9 @@
       "minecraft:nether_wastes",
       "minecraft:crimson_forest",
       "minecraft:warped_forest"
+    ],
+    "heimat": [
+      "minecraft:crimson_forest"
     ]
   },
   "spawn": {

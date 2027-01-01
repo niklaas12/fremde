@@ -10,6 +10,9 @@
       "#fremde:kalt",
       "#fremde:taiga",
       "#fremde:schnee"
+    ],
+    "heimat": [
+      "#fremde:schnee"
     ]
   },
   "vorstoss": {

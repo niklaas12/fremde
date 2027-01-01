@@ -499,6 +499,18 @@ public final class FremdeItems
     public static final DeferredItem<Item> BASALTKERN = ITEMS.registerSimpleItem("basaltkern", new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> SCHWARZGLUT = ITEMS.registerSimpleItem("schwarzglut", new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<Item> GELIEHENE_STIMME = ITEMS.registerSimpleItem("geliehene_stimme", new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> ASCHENFLAUM = ITEMS.registerSimpleItem("aschenflaum", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> GLUTSPORE = ITEMS.registerSimpleItem("glutspore", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> RUECKENPILZ = ITEMS.registerSimpleItem("rueckenpilz", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> WIRRGEWEIH = ITEMS.registerSimpleItem("wirrgeweih", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> SCHLINGERZAHN = ITEMS.registerSimpleItem("schlingerzahn", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> GLUTFEDER = ITEMS.registerSimpleItem("glutfeder", new Item.Properties().fireResistant().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> BALGLEDER = ITEMS.registerSimpleItem("balgleder", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> RADSPEICHE = ITEMS.registerSimpleItem("radspeiche", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> MASKENSPLITTER = ITEMS.registerSimpleItem("maskensplitter", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> SEELENDOCHT = ITEMS.registerSimpleItem("seelendocht", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> KERNSPLITTER = ITEMS.registerSimpleItem("kernsplitter", new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> STEINNAGEL = ITEMS.registerSimpleItem("steinnagel", new Item.Properties().rarity(Rarity.UNCOMMON));
     // neu.py: Gegenstaende
 
     public static void register(final IEventBus modBus)
@@ -585,6 +597,18 @@ public final class FremdeItems
                 event.accept(BASALTKERN);
                 event.accept(SCHWARZGLUT);
                 event.accept(GELIEHENE_STIMME);
+                event.accept(ASCHENFLAUM);
+                event.accept(GLUTSPORE);
+                event.accept(RUECKENPILZ);
+                event.accept(WIRRGEWEIH);
+                event.accept(SCHLINGERZAHN);
+                event.accept(GLUTFEDER);
+                event.accept(BALGLEDER);
+                event.accept(RADSPEICHE);
+                event.accept(MASKENSPLITTER);
+                event.accept(SEELENDOCHT);
+                event.accept(KERNSPLITTER);
+                event.accept(STEINNAGEL);
                 // neu.py: INGREDIENTS
             }
             else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS)

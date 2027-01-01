@@ -10,6 +10,9 @@
       "#fremde:wueste",
       "#fremde:badlands",
       "#fremde:savanne"
+    ],
+    "heimat": [
+      "#fremde:savanne"
     ]
   },
   "vorstoss": {

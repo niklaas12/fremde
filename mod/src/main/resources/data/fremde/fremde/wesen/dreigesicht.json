@@ -1,0 +1,24 @@
+{
+  "typ": "einzel",
+  "verhalten": "neutral",
+  "familie": "fremde:hoellenwerk",
+  "welt": "nether",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:warped_forest",
+      "minecraft:crimson_forest"
+    ],
+    "heimat": [
+      "minecraft:warped_forest"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      1
+    ],
+    "gewicht": 6
+  }
+}

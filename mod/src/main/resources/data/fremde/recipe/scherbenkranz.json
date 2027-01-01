@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " K ",
+    "KCK",
+    " K "
+  ],
+  "key": {
+    "K": {
+      "item": "fremde:kernsplitter"
+    },
+    "C": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+  "result": {
+    "id": "fremde:scherbenkranz",
+    "count": 1
+  }
+}

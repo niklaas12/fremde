@@ -9,6 +9,9 @@
       "#fremde:wald",
       "#fremde:altwald",
       "#fremde:dunkelwald"
+    ],
+    "heimat": [
+      "#fremde:altwald"
     ]
   },
   "spawn": {

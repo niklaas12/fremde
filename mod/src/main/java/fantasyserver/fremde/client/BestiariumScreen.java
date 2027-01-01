@@ -543,6 +543,15 @@ public class BestiariumScreen extends Screen
         {
             links.add(new Stueck(Component.translatable("bestiarium.fremde.lebensraum"), TINTE, 1));
             links.add(new Stueck(Component.translatable(basis + ".lebensraum"), TINTE, 3));
+            if (!s.heimat().isEmpty())
+            {
+                final MutableComponent orte = Component.empty();
+                for (final String o : s.heimat())
+                {
+                    orte.append(orte.getSiblings().isEmpty() ? "" : ", ").append(Component.translatable(o));
+                }
+                links.add(new Stueck(Component.translatable("bestiarium.fremde.heimat", orte), GOLD, 3));
+            }
             if (!s.herkunft().isEmpty())
             {
                 links.add(new Stueck(Component.translatable("bestiarium.fremde.herkunft", Component.translatable(s.herkunft())), GOLD, 3));

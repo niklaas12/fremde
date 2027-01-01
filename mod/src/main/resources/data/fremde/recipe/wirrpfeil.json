@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "G",
+    "S",
+    "F"
+  ],
+  "key": {
+    "G": {
+      "item": "fremde:wirrgeweih"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "id": "fremde:wirrpfeil",
+    "count": 6
+  }
+}

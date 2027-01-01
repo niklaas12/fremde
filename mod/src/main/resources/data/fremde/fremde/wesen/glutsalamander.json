@@ -11,6 +11,9 @@
   "biome": {
     "basis": [
       "#fremde:ueberall"
+    ],
+    "heimat": [
+      "#fremde:badlands"
     ]
   },
   "vorstoss": {

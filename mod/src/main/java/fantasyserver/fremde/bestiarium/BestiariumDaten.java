@@ -62,10 +62,11 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
      * @param farbschlaege Uebersetzungsschluessel der gesehenen Farbschlaege
      * @param ringName   Uebersetzungsschluessel des Rings, leer in der Oberwelt (dort steht die Zahl)
      * @param herkunft   Uebersetzungsschluessel der Art, von der sie abstammt, oder leer. Erst wenn beide beobachtet sind
+     * @param heimat     Uebersetzungsschluessel der Lieblingsbiome, leer solange sie nicht beobachtet ist oder keins hat
      */
     public record Seite(ResourceLocation wesen, String name, ResourceLocation familie, int ring, int seltenheit, int stufe, int funde,
                         int erlegt, int noetig, int anatomie, int beobachtet, int vertraut, List<String> beute, List<Integer> koerper,
-                        Faehrte faehrte, List<String> farbschlaege, String ringName, String herkunft)
+                        Faehrte faehrte, List<String> farbschlaege, String ringName, String herkunft, List<String> heimat)
     {
         public static final StreamCodec<ByteBuf, Seite> CODEC = StreamCodec.of((buf, s) -> {
             ResourceLocation.STREAM_CODEC.encode(buf, s.wesen());
@@ -86,6 +87,7 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
             ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).encode(buf, s.farbschlaege());
             ByteBufCodecs.STRING_UTF8.encode(buf, s.ringName());
             ByteBufCodecs.STRING_UTF8.encode(buf, s.herkunft());
+            ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).encode(buf, s.heimat());
         }, buf -> new Seite(ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
                 ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
                 ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
@@ -93,7 +95,8 @@ public record BestiariumDaten(String spieler, long spieltag, List<Familie> famil
                 ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
                 ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf),
                 ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()).decode(buf), Faehrte.CODEC.decode(buf),
-                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf)));
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf)));
 
     }
 

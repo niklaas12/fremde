@@ -13,6 +13,9 @@
     "basis": [
       "#fremde:sumpf",
       "#fremde:wald"
+    ],
+    "heimat": [
+      "#fremde:sumpf"
     ]
   },
   "vorstoss": {

@@ -7,6 +7,9 @@
   "biome": {
     "basis": [
       "#fremde:ueberall"
+    ],
+    "heimat": [
+      "minecraft:lush_caves"
     ]
   },
   "spawn": {

@@ -12,6 +12,9 @@
     "basis": [
       "#fremde:sumpf",
       "#fremde:natur"
+    ],
+    "heimat": [
+      "#fremde:sumpf"
     ]
   },
   "spawn": {

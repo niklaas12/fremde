@@ -270,7 +270,7 @@ public final class NetherWeltTests
                 }
             }
         }
-        h.assertTrue(Spawner.obergrenze(Welt.NETHER, 4, false) == Config.NETHER_CAP_SPIELER.get() && Spawner.obergrenzeGesamt(Welt.NETHER) == Config.NETHER_CAP_GLOBAL.get()
+        h.assertTrue(Spawner.obergrenze(Welt.NETHER, 0, false) == Config.NETHER_CAP_SPIELER.get() && Spawner.obergrenzeGesamt(Welt.NETHER) == Config.NETHER_CAP_GLOBAL.get()
                 && Spawner.obergrenze(Welt.OBERWELT, 4, false) == Spawner.obergrenze(4, false), "eigene Obergrenzen");
         h.succeed();
     }

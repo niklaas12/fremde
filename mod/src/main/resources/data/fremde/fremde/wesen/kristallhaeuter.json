@@ -23,5 +23,10 @@
       "id": "prismenhaeuter",
       "chance": 0.01
     }
-  ]
+  ],
+  "biome": {
+    "heimat": [
+      "minecraft:dripstone_caves"
+    ]
+  }
 }

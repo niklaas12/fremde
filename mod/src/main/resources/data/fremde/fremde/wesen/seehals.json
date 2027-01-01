@@ -8,6 +8,9 @@
     "basis": [
       "#fremde:natur",
       "#fremde:fluss"
+    ],
+    "heimat": [
+      "#fremde:fluss"
     ]
   },
   "spawn": {

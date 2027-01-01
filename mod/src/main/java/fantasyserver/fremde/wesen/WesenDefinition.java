@@ -110,6 +110,7 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
         if (d.biome().basis().isEmpty() && d.orte().isEmpty()) fehler.add("biome.basis oder orte muss gesetzt sein");
         final List<String> biomEintraege = new ArrayList<>(d.biome().basis());
         d.biome().saison().values().forEach(biomEintraege::addAll);
+        biomEintraege.addAll(d.biome().heimat());
         biomEintraege.addAll(d.vorstoss().biom().keySet());
         biomEintraege.stream().filter(e -> ResourceLocation.tryParse(e.startsWith("#") ? e.substring(1) : e) == null)
                 .forEach(e -> fehler.add("Biom-Eintrag '" + e + "' ist kein gueltiges Biom oder Tag"));
@@ -153,11 +154,20 @@ public record WesenDefinition(ResourceLocation id, ResourceLocation entity, Date
 
     // ---------------------------------------------------------------- JSON-Struktur
 
-    public record Biome(List<String> basis, Map<String, List<String>> saison)
+    /**
+     * @param heimat Lieblingsbiome, Teil der Basisliste. Leer: der erste Eintrag der Basisliste, siehe {@link Heimat}
+     */
+    public record Biome(List<String> basis, Map<String, List<String>> saison, List<String> heimat)
     {
+        public Biome(final List<String> basis, final Map<String, List<String>> saison)
+        {
+            this(basis, saison, List.of());
+        }
+
         public static final Codec<Biome> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.listOf().optionalFieldOf("basis", List.of()).forGetter(Biome::basis),
-                Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("saison", Map.of()).forGetter(Biome::saison)
+                Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("saison", Map.of()).forGetter(Biome::saison),
+                Codec.STRING.listOf().optionalFieldOf("heimat", List.of()).forGetter(Biome::heimat)
         ).apply(i, Biome::new));
         public static final Biome LEER = new Biome(List.of(), Map.of());
     }

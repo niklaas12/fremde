@@ -1,19 +1,35 @@
-# Wesen der Fremde – Stand 30.12.2026
+# Wesen der Fremde – Stand 31.12.2026
 
 | | |
 |---|---|
-| Version | 0.12.0 (fertig gebaut, nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
+| Version | 0.14.0 (fertig gebaut, nicht installiert; im Spiel läuft 0.10.0), Mod-ID `fremde` |
 | Spiel | Minecraft 1.21.1, NeoForge 21.1.268, Java 21 |
 | Pflicht | GeckoLib ab 4.9 |
 | Freiwillig angebunden | Iron's Spellbooks ab 3.16 (fünf eigene Zauber), Kataklysmen ab 0.2, Ecliptic Seasons, MineColonies, Brewery und Herbal Brews (Let's Do) und weitere, siehe `11-kompatibilitaet.md` |
-| Umfang | 173 Arten in 43 Familien |
-| Letzte Änderung am Mod | 30.12.2026 |
-| Automatische Tests | alle grün: voller Lauf mit 652 Tests, mit den echten Mod-Jars 669 und 17 Tests |
+| Umfang | 185 Arten in 44 Familien |
+| Letzte Änderung am Mod | 31.12.2026 |
+| Automatische Tests | alle grün: voller Lauf mit 678 Tests, mit den echten Mod-Jars 695 und 17 Tests |
 | Im Spiel geprüft | zwei Rückmeldungen am 23.12.2026, umgesetzt in 0.1.1 und 0.1.2, Nachtests offen (`testplans/fremde-rueckmeldung.md`, `fremde-rueckmeldung-2.md`) |
 
 ## Geplant
 
-- **End, Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Der Nether ist mit Welle 10b fertig (`16-welle10b-nether.md`).
+- **End, Himmel und Karkosa:** Konzept in `14-dimensionen.md` (angenommen). Der Nether ist mit den Wellen 10a, 10b dem Nachschub und dem Höllenwerk fertig (`15` bis `18`).
+
+## Neu in 0.14.0 (Auftrag vom 31.12.2026)
+
+- **Höllenwerk, sechs eigene Nether-Arten:** Glutbalg (pustet und facht Öfen an), Flammenrad (rollt geradeaus, kippt an Wänden um), Dreigesicht (drei Launen, tauscht Gold), Greifling (packt und wirft), Kettenlaterne (zieht heran), Scherbenkern (sechs Platten statt Leben), dazu vier Eliten (`18`, Abschnitt 1).
+- **Sechs Gegenstände:** Handblasebalg, Kettenhaken, Radsporn, Steingriff, Launenmaske, Scherbenkranz.
+- **Belebte Gegenden:** Wesen stehen schon da, wenn ein Chunk geladen wird, und bleiben dort (`18`, Abschnitt 2).
+- **Lieblingsbiome:** Jede Art lebt am dichtesten in ihrem Biom und geht dorthin zurück (`18`, Abschnitt 3).
+- **Mehr Leben nach außen:** bis zum 3-Fachen in Ring 4, Himmelsjäger und bewohnte Orte unverändert (`18`, Abschnitt 4).
+- Testplan: `testplans/fremde-nether-eigene.md`.
+
+## Neu in 0.13.0 (Nether-Nachschub, Auftrag vom 31.12.2026)
+
+- **Sechs Arten:** Aschenhase (gräbt sich ein), Warzling (nur ein Pilz, solange man hinsieht), Schwammbär (Pilze zum Ernten auf dem Rücken), Wirrhirsch (die ganze Herde springt), Seelenschlinger (hört Schritte im Seelensand), Glutreiher (fischt in der Lava) (`17`, Abschnitt 2).
+- **Sechs Gegenstände:** Rauchbeutel, Sporendünger, Schwammsuppe, Wirrpfeile, Spürzahn, Reiherfächer (`17`, Abschnitt 3).
+- **Erlösen** geht auch bei ihnen, Kettenhunde haben mehr Beute.
+- Testplan: `testplans/fremde-nether-nachschub.md`.
 
 ## Neu in 0.12.0 (Welle 10b)
 

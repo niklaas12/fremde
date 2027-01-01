@@ -10,6 +10,9 @@
     "basis": [
       "minecraft:nether_wastes",
       "minecraft:basalt_deltas"
+    ],
+    "heimat": [
+      "minecraft:basalt_deltas"
     ]
   },
   "orte": [

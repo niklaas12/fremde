@@ -4,6 +4,11 @@
   "x": 0.729,
   "y": 0.392
  },
+ "aschenhase": {
+  "ecke": "ol",
+  "x": 0.674,
+  "y": 0.344
+ },
  "aschkraehen": {
   "ecke": "ol",
   "x": 0.712,
@@ -79,6 +84,11 @@
   "x": 0.535,
   "y": 0.517
  },
+ "dreigesicht": {
+  "ecke": "ul",
+  "x": 0.5,
+  "y": 0.545
+ },
  "duenenfuchs": {
   "ecke": "ol",
   "x": 0.708,
@@ -149,6 +159,11 @@
   "x": 0.733,
   "y": 0.413
  },
+ "flammenrad": {
+  "ecke": "ul",
+  "x": 0.531,
+  "y": 0.194
+ },
  "flimmergeist": {
   "ecke": "ol",
   "x": 0.521,
@@ -214,6 +229,11 @@
   "x": 0.51,
   "y": 0.628
  },
+ "glutbalg": {
+  "ecke": "ol",
+  "x": 0.632,
+  "y": 0.726
+ },
  "glutfalter": {
   "ecke": "or",
   "x": 0.688,
@@ -223,6 +243,11 @@
   "ecke": "ur",
   "x": 0.733,
   "y": 0.556
+ },
+ "glutreiher": {
+  "ecke": "ol",
+  "x": 0.601,
+  "y": 0.174
  },
  "glutrochen": {
   "ecke": "or",
@@ -258,6 +283,11 @@
   "ecke": "ur",
   "x": 0.66,
   "y": 0.674
+ },
+ "greifling": {
+  "ecke": "or",
+  "x": 0.719,
+  "y": 0.562
  },
  "grubenweberin": {
   "ecke": "ol",
@@ -353,6 +383,11 @@
   "ecke": "ol",
   "x": 0.729,
   "y": 0.375
+ },
+ "kettenlaterne": {
+  "ecke": "or",
+  "x": 0.628,
+  "y": 0.722
  },
  "klabautermann": {
   "ecke": "ol",
@@ -614,6 +649,11 @@
   "x": 0.521,
   "y": 0.205
  },
+ "scherbenkern": {
+  "ecke": "or",
+  "x": 0.67,
+  "y": 0.625
+ },
  "schlackenkroete": {
   "ecke": "ol",
   "x": 0.34,
@@ -649,6 +689,11 @@
   "x": 0.774,
   "y": 0.583
  },
+ "schwammbaer": {
+  "ecke": "ol",
+  "x": 0.507,
+  "y": 0.17
+ },
  "schwarzer_hund": {
   "ecke": "ul",
   "x": 0.753,
@@ -663,6 +708,11 @@
   "ecke": "ol",
   "x": 0.743,
   "y": 0.174
+ },
+ "seelenschlinger": {
+  "ecke": "ur",
+  "x": 0.708,
+  "y": 0.743
  },
  "silberbock": {
   "ecke": "ol",
@@ -799,6 +849,11 @@
   "x": 0.562,
   "y": 0.222
  },
+ "warzling": {
+  "ecke": "or",
+  "x": 0.493,
+  "y": 0.344
+ },
  "wasserdrache": {
   "ecke": "or",
   "x": 0.639,
@@ -828,6 +883,11 @@
   "ecke": "or",
   "x": 0.691,
   "y": 0.41
+ },
+ "wirrhirsch": {
+  "ecke": "ol",
+  "x": 0.545,
+  "y": 0.219
  },
  "wolkenotter": {
   "ecke": "ur",

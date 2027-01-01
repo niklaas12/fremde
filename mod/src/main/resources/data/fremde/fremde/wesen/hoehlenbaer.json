@@ -11,6 +11,9 @@
       "#fremde:taiga",
       "#fremde:berge",
       "#fremde:schnee"
+    ],
+    "heimat": [
+      "#fremde:berge"
     ]
   },
   "orte": [

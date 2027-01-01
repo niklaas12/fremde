@@ -106,6 +106,18 @@ Der Flugbann gilt auch für die Sternenschwingen und die Lederschwingen.
 | **Seelenbalsam** (2) | Bußstein, Pechfeder, Honigflasche, Glowstonestaub | Erlöst einen Verfluchten des Nethers, der höchstens noch die Hälfte seines Lebens hat ([16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 4) |
 | **Hornhelm** | Beute vom erschlagenen Sündenbock, kein Rezept | Kommt ein Angreifer von vorn angestürmt, bleiben 40 % des Schadens, man wird nicht zurückgestoßen, und er prallt ab. Dämpft auch den Aufprall im Gleitflug (Welle 10b) |
 | **Sühneglocke** | Beute vom erlösten Sündenbock, kein Rezept | Verfluchte in 16 Blöcken lassen 20 Sekunden lang ab, bis man sie schlägt. Alle 45 Sekunden (Welle 10b) |
+| **Rauchbeutel** | Aschenflaum, Holzkohle, Faden: 2 Stück | Rußwolke, in der dich Verfolger außer Bossen verlieren. Alle 10 Sekunden (0.13.0) |
+| **Sporendünger** | Glutspore, 2 Knochenmehl: 4 Stück | Netherwarze wächst eine Stufe (0.13.0) |
+| **Schwammsuppe** | 2 Rückenpilze, Schüssel | 9 Hunger, 8 Sekunden Regeneration, stapelbar bis 16 (0.13.0) |
+| **Wirrpfeil** | Wirrgeweih, Stock, Feder: 6 Stück | Der Getroffene steht 4 bis 8 Blöcke weiter, Bosse nicht (0.13.0) |
+| **Spürzahn** | Schlingerzahn, 3 Fäden | Schleichend und still leuchtet, was sich in 16 Blöcken am Boden bewegt. Talisman oder Nebenhand (0.13.0) |
+| **Reiherfächer** | 3 Glutfedern, Stock | Löscht Feuer an dir und Freunden in 5 Blöcken und die Flammen ringsum. 96 Nutzungen (0.13.0) |
+| **Handblasebalg** | 3 Balgleder, 2 Holzstöcke, Goldbarren | Pustet weg, was vor dir steht, lenkt Geschosse um und facht einen brennenden Ofen an (0.14.0) |
+| **Kettenhaken** | Seelendocht, 2 Ketten, Haken | Zieht Wesen und Gegenstände heran, 18 Blöcke weit, Bosse und Spieler nicht (0.14.0) |
+| **Radsporn** | 4 Radspeichen, Eisenbarren | Je länger du rennst, desto schneller, bis 30 %. Talisman oder Nebenhand (0.14.0) |
+| **Steingriff** | 4 Steinnägel, 2 Leder | Blöcke 1,5 Blöcke weiter weg setzen und abbauen. Talisman oder Nebenhand (0.14.0) |
+| **Launenmaske** | 5 Maskensplitter, Ghastträne, Goldbarren | Unter 30 % Leben: löscht und heilt 6 Sekunden. Alle 90 Sekunden. Talisman oder Nebenhand (0.14.0) |
+| **Scherbenkranz** | 4 Kernsplitter, Magmacreme | Halbiert alle 20 Sekunden einen Schlag. Talisman oder Nebenhand (0.14.0) |
 | **Wurzelpfeife** | Klagewurzel über 2 Stöcken | Ruft bis 16 Blöcke entfernt, dort, wohin man blickt. Feindliche in 16 Blöcken gehen 6 Sekunden lang hin, Bosse nicht. Alle 30 Sekunden, 96-mal (Welle 10a) |
 | **Kettenleine** | Leine + 4 Kettenglieder | Leine, die nicht reißt (Welle 10a) |
 | **Falterlaterne** | Laterne + 2 Rauchstaub | Laterne, die flackert, wenn etwas Feindliches in 16 Blöcken ist (Welle 10a) |

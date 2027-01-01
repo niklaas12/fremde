@@ -10,6 +10,9 @@
       "#fremde:sumpf",
       "#fremde:dschungel",
       "#fremde:fluss"
+    ],
+    "heimat": [
+      "#fremde:sumpf"
     ]
   },
   "spawn": {

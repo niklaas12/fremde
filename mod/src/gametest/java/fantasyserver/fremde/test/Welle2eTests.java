@@ -221,7 +221,8 @@ public class Welle2eTests
         h.succeed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    /** Allein: Fliegende Spieler anderer Tests waeren sonst sein Ziel. */
+    @GameTest(template = TEMPLATE, batch = "windreisser_allein", timeoutTicks = 200)
     public static void windreisserStoesstUndSchwebt(final GameTestHelper h)
     {
         // Hoch ueber dem Testfeld: ausserhalb der Aufraeumzonen anderer Tests

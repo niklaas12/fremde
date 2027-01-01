@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "passiv",
+  "familie": "fremde:hoellenwerk",
+  "welt": "nether",
+  "heimatring": 1,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:basalt_deltas",
+      "minecraft:crimson_forest"
+    ],
+    "heimat": [
+      "minecraft:nether_wastes"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 8
+  }
+}

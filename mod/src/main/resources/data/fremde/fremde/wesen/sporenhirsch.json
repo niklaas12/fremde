@@ -9,6 +9,9 @@
     "basis": [
       "#fremde:wald",
       "#fremde:altwald"
+    ],
+    "heimat": [
+      "#fremde:wald"
     ]
   },
   "vorstoss": {

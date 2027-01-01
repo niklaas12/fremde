@@ -9,6 +9,9 @@
       "#fremde:wald",
       "#fremde:ebene",
       "#fremde:berge"
+    ],
+    "heimat": [
+      "#fremde:berge"
     ]
   },
   "orte": [

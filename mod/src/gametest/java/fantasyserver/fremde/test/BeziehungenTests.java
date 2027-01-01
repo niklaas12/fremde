@@ -122,6 +122,8 @@ public class BeziehungenTests
     {
         final BlockPos p = plattform(h, 80, Blocks.GRASS_BLOCK, R, HOCH, true);
         sobaldGeladen(h, p, R + 3, () -> {
+            // Die Uhr der Testwelt laeuft von Lauf zu Lauf weiter, und nachts schlafen sie
+            h.getLevel().setDayTime(1000);
             final Mob a = setze(h, FremdeEntities.SCHNEEHERMELIN.get(), p.west(6));
             final Mob b = setze(h, FremdeEntities.SCHNEEHERMELIN.get(), p.east(6));
             Beziehungen.wecke(a);

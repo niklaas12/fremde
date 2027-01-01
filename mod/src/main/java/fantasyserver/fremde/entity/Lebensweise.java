@@ -2,6 +2,7 @@ package fantasyserver.fremde.entity;
 
 import fantasyserver.fremde.Config;
 import fantasyserver.fremde.Fremde;
+import fantasyserver.fremde.wesen.Heimat;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.function.Supplier;
@@ -70,6 +71,8 @@ public final class Lebensweise
     private static final Supplier<AttachmentType<Tun>> TUN = ATTACHMENTS.register("tun",
             () -> AttachmentType.builder(() -> Tun.NICHTS).sync(ByteBufCodecs.idMapper(i -> Tun.values()[Mth.clamp(i, 0, 2)], Tun::ordinal).cast()).build());
 
+    /** Persistente Daten: Jemand hat es woanders hingebracht, es geht nicht mehr zurueck ({@link Heimkehr}). */
+    public static final String UMGEZOGEN = "fremde_umgezogen";
     /** So nah weckt ein Spieler ein schlafendes Wesen, schleichend erst ganz nah. */
     public static final double WECKEN = 6;
     public static final double WECKEN_SCHLEICHEND = 2;
@@ -206,6 +209,10 @@ public final class Lebensweise
         if (BuiltInRegistries.BLOCK.getTag(futter).map(t -> t.size() > 0).orElse(false))
         {
             m.goalSelector.addGoal(5, new Weiden(m, futter));
+        }
+        if (!fantasyserver.fremde.spawn.Spawner.eigenerSpawner(m) && !Heimat.von(m.getType()).isEmpty())
+        {
+            m.goalSelector.addGoal(5, new Heimkehr(m));
         }
     }
 
@@ -927,6 +934,61 @@ public final class Lebensweise
         {
             mob.getNavigation().stop();
             freund = null;
+        }
+    }
+
+    /**
+     * Hat es sich aus seinem Lieblingsbiom verlaufen ({@link Heimat}), geht es in Etappen zurueck. Wer einmal an der Leine, im Boot oder zahm war,
+     * lebt fortan dort, wo man ihn hingebracht hat.
+     */
+    static final class Heimkehr extends Alltag
+    {
+        private static final int PAUSE = 300;
+        private static final int ETAPPE = 40;
+
+        Heimkehr(final PathfinderMob mob)
+        {
+            super(mob, PAUSE);
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse()
+        {
+            if ((mob.isLeashed() || mob.isPassenger()) && !mob.getPersistentData().getBoolean(UMGEZOGEN))
+            {
+                mob.getPersistentData().putBoolean(UMGEZOGEN, true);
+            }
+            if (mob.tickCount < naechste || !Config.SPAWNER_HEIMAT.get() || !(mob.level() instanceof ServerLevel sl) || !dran(PAUSE) || !(mob instanceof FremdWesen w)
+                    || !w.wild() || mob.hasRestriction() || mob.isPersistenceRequired() || mob.getPersistentData().getBoolean(UMGEZOGEN) || schlaeft(mob) || Aufruhr.getrieben(mob))
+            {
+                return false;
+            }
+            final List<String> heimat = Heimat.von(mob.getType());
+            if (heimat.isEmpty() || Heimat.daheim(sl, mob.blockPosition(), heimat))
+            {
+                return false;
+            }
+            final BlockPos ziel = Heimat.naechste(sl, mob.blockPosition(), heimat);
+            final Vec3 etappe = ziel == null ? null : DefaultRandomPos.getPosTowards(mob, 16, 7, Vec3.atBottomCenterOf(ziel), Math.PI / 3);
+            if (etappe == null)
+            {
+                return false;
+            }
+            naechste = mob.tickCount + ETAPPE + mob.getRandom().nextInt(ETAPPE);
+            return mob.getNavigation().moveTo(etappe.x, etappe.y, etappe.z, 1.0);
+        }
+
+        @Override
+        public boolean canContinueToUse()
+        {
+            return kann(mob) && !mob.getNavigation().isDone();
+        }
+
+        @Override
+        public void stop()
+        {
+            mob.getNavigation().stop();
         }
     }
 

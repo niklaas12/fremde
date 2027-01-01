@@ -13,6 +13,9 @@
       "#fremde:savanne",
       "#fremde:wueste",
       "#fremde:badlands"
+    ],
+    "heimat": [
+      "#fremde:savanne"
     ]
   },
   "vorstoss": {

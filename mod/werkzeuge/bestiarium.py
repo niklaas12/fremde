@@ -181,6 +181,18 @@ WESEN = {
     "versunkener": (modelle.versunkener, 35),
     "namenloser": (modelle.namenloser, 42),
     "suendenbock": (modelle.suendenbock, 30),
+    "aschenhase": (modelle.aschenhase, 62),
+    "warzling": (modelle.warzling, 50),
+    "schwammbaer": (modelle.schwammbaer, 30),
+    "wirrhirsch": (modelle.wirrhirsch, 32),
+    "seelenschlinger": (modelle.seelenschlinger, 34),
+    "glutreiher": (modelle.glutreiher, 27),
+    "glutbalg": (modelle.glutbalg, 30),
+    "flammenrad": (modelle.flammenrad, 70),
+    "dreigesicht": (modelle.dreigesicht, 42),
+    "kettenlaterne": (modelle.kettenlaterne, 40),
+    "scherbenkern": (modelle.scherbenkern, 28),
+    "greifling": (modelle.greifling, 34),
 }
 
 # Seltene Varianten: Grundmodell, umgefaerbt wie in modelle.VARIANTEN
@@ -301,6 +313,18 @@ NOTIZEN = {
     "versunkener": "arm_r",
     "namenloser": "head",
     "suendenbock": "last_neid",
+    "aschenhase": "ear_l",
+    "warzling": "cap",
+    "schwammbaer": "pilze",
+    "wirrhirsch": "geweih",
+    "seelenschlinger": "kiefer",
+    "glutreiher": "schnabel",
+    "glutbalg": "duese",
+    "flammenrad": "wirbel1",
+    "dreigesicht": "lacht",
+    "kettenlaterne": "ka2",
+    "scherbenkern": "platte1",
+    "greifling": "f2b",
 }
 
 

@@ -543,6 +543,210 @@ SYMBOLE = {
         ".....dsddsd.....",
         "......dddd......",
         "................"]),
+    "rauchbeutel": (dict(b="#5f585a", h="#8c8480", d="#3f3a3c", s="#c8b890", g="#ff7a2a"), "#1e1b1c", [
+        "................",
+        "......b..b......",
+        ".....bhb.hb.....",
+        "......bhhb......",
+        "......ssss......",
+        ".....s.hb.s.....",
+        ".....bhhbb......",
+        "....bhhbbbb.....",
+        "...bhhbbbbbd....",
+        "...hhbbbgbbd....",
+        "...hbbbbbbbd....",
+        "...bbbgbbbdd....",
+        "...dbbbbbbdd....",
+        "....dddbddd.....",
+        "................",
+        "................"]),
+    "sporenduenger": (dict(r="#c03a2c", l="#ffb35a", w="#f0dcc8", d="#8a1f24"), "#3a1012", [
+        "................",
+        "................",
+        "................",
+        ".......l........",
+        "......rrl.......",
+        ".....rlrrr......",
+        "....rrrwrrr.....",
+        "...rwrrrrlrr....",
+        "...rrrlrrrrw....",
+        "..drrrrrwrrrd...",
+        "..drlrrrrrlrdd..",
+        "..ddrrwrrrrddd..",
+        "...dddrrrdddd...",
+        ".....dddddd.....",
+        "................",
+        "................"]),
+    "schwammsuppe": (dict(b="#6a4a2c", h="#8a6640", d="#4a3220", g="#b8704a", l="#e0a070", r="#d8562c", w="#ffd8a0"), "#231a12", [
+        "................",
+        "................",
+        "................",
+        ".......rr.......",
+        "....rr.rwrr.....",
+        "...rwrrrrrrlg...",
+        "..grrrgglgrrgg..",
+        ".hhggglggggghhh.",
+        ".bhhhggggggghhd.",
+        ".bbbhhhhhhhhbbd.",
+        "..bbbbbbbbbbdd..",
+        "..dbbbbbbbbddd..",
+        "...ddbbbbbddd...",
+        ".....dddddd.....",
+        "................",
+        "................"]),
+    "wirrpfeil": (dict(s="#8a6640", t="#2a8a82", h="#6ff0dc", f="#e0e4e4", g="#a0a8a8"), "#0e2c2e", [
+        "................",
+        "..........t..t..",
+        "...........h.th.",
+        "..........t.th..",
+        "...........shht.",
+        "..........s.tt..",
+        ".........s......",
+        "........s.......",
+        ".......s........",
+        "......s.........",
+        ".....s..........",
+        "..f.s...........",
+        "..fgs...........",
+        "..ggfff.........",
+        "...ggf..........",
+        "................"]),
+    "spuerzahn": (dict(c="#8a6640", t="#b08850", n="#6a4a2c", w="#f0e8d8", h="#c8bca4", d="#8a7c68"), "#2a221c", [
+        "................",
+        "...c.......c....",
+        "..c.........c...",
+        "..c.........c...",
+        "..c.........c...",
+        "...c.......c....",
+        "....cc...cc.....",
+        "......ctc.......",
+        "......tnt.......",
+        ".....wwwhh......",
+        ".....wwwhd......",
+        ".....wwhhd......",
+        "......wwhd......",
+        "......wwd.......",
+        ".......w........",
+        "................"]),
+    "handblasebalg": (dict(h="#5c2a35", i="#7a3c48", l="#8a4630", d="#6a3422", m="#c8963c", g="#ff8a2a"), "#1e0e12", [
+        "................",
+        "..hh........hh..",
+        "..hih......hih..",
+        "...hih....hih...",
+        "....hihhhhih....",
+        "....hiiiiiih....",
+        "...mmmmmmmmmm...",
+        "...llllllllll...",
+        "...dddddddddd...",
+        "...llllllllll...",
+        "...dddddddddd...",
+        "...mmmmmmmmmm...",
+        ".....hmmmmh.....",
+        "......mmmm......",
+        ".......mm.......",
+        ".......gg......."]),
+    "kettenhaken": (dict(e="#5c6470", h="#8a94a2", d="#3a4048", s="#58d8e8", l="#d8ffff"), "#14181e", [
+        "................",
+        "..........hhh...",
+        ".........h..ee..",
+        ".........h...e..",
+        "..........hhe...",
+        ".........e......",
+        "........h.e.....",
+        "........e.h.....",
+        ".......e.e......",
+        "......h.e.......",
+        "......e.h.......",
+        "..s...hee.......",
+        "..ls..dd........",
+        "..sddddd........",
+        "...dddd.........",
+        "................"]),
+    "radsporn": (dict(k="#d8c8a8", h="#f0e6cc", d="#a08a68", g="#ff7a2a", l="#ffd060"), "#3a2c1c", [
+        "................",
+        ".......l........",
+        "...g..khk..g....",
+        "....kkhkkkk.....",
+        "...khk.d.kkk....",
+        "...kk..d..kk....",
+        "..khk..d..kkk...",
+        ".lkkddd.dddkkl..",
+        "..kkk..d..kkk...",
+        "...kk..d..kk....",
+        "...kkk.d.kkk....",
+        "....kkkkkkd.....",
+        "...g..kkd..g....",
+        ".......l........",
+        "................",
+        "................"]),
+    "steingriff": (dict(s="#6a3a3e", h="#86504e", d="#4e2a30", n="#1e1418", g="#ff6a2a"), "#180c0e", [
+        "................",
+        "...nn..nn.......",
+        "...hs..hs.nn....",
+        "...hs..hs.hs....",
+        "...hs..hs.hs.nn.",
+        "...hs..hs.hs.hs.",
+        "...hsshhsshs.hs.",
+        "...hhhhhhhhs.hs.",
+        ".nnhsssgsshsshs.",
+        ".hssssgggssssd..",
+        "..hssssgssssd...",
+        "...hssssssdd....",
+        "....hssssd......",
+        "....ddddd.......",
+        "....hsssd.......",
+        "................"]),
+    "launenmaske": (dict(t="#2f7a74", r="#8a3040", g="#d8a83a", s="#3c3036", l="#8fe8f0", w="#f0e0c0"), "#120c10", [
+        "................",
+        "................",
+        "...tttttttttt...",
+        "..tttttttttttt..",
+        "..tt..tttt..tt..",
+        "..t....tt....t..",
+        "..tttttttttttt..",
+        "..tltttrrttttt..",
+        "..tltttrrttltt..",
+        "..tlttttttttlt..",
+        "..ttt......ttt..",
+        "...t..tttt..t...",
+        "...gtttttttt.g..",
+        "....gggggggg....",
+        "......gggg......",
+        "................"]),
+    "scherbenkranz": (dict(s="#4b4a50", h="#68676d", d="#36353a", g="#ff6a1e", l="#ffb040", w="#fff0b0"), "#1e1d22", [
+        "................",
+        "......hhh.......",
+        "......hss.......",
+        "..hh..dsd..hh...",
+        ".hss.......hss..",
+        ".dsd..ggg..dsd..",
+        ".....glllg......",
+        "....gllwllg.....",
+        "....glwwwlg.....",
+        "....gllwllg.....",
+        ".hh..glllg..hh..",
+        ".hss..ggg..hss..",
+        ".dsd.......dsd..",
+        "......hhh.......",
+        "......hss.......",
+        "......dsd......."]),
+    "reiherfaecher": (dict(l="#ffd060", g="#ff8a3a", r="#c8441c", s="#5a2a20", h="#8a4a34"), "#2a1412", [
+        "................",
+        ".......gg.......",
+        "...gg..gl..gg...",
+        "...glr.gl.rlg...",
+        "....glrglrlg....",
+        ".gg..glglglg.gg.",
+        ".glr.rglglr.rlg.",
+        "..glr.rglr.rlg..",
+        "...glrrglrrlg...",
+        "....rlrgrrlr....",
+        ".....rrsrrr.....",
+        ".......ss.......",
+        ".......sh.......",
+        ".......ss.......",
+        ".......sh.......",
+        "................"]),
     "suehneglocke": (dict(k="#6c6562", K="#8a827e", g="#a8843a", h="#e0c070", d="#6e5220", n="#4a3614", r="#ff7a2a"), "#1e160c", [
         "................",
         "......kKKk......",
@@ -1160,6 +1364,18 @@ def rezepte():
     geformt("glutsalbe", ["H", "M", "B"], {"H": "gluthaut", "M": "minecraft:magma_cream", "B": "minecraft:bowl"}, art="misc")
     geformt("rettungsanker", [" K ", "IKI", " S "], {"K": "kettenglied", "I": "minecraft:iron_ingot", "S": "schwarzglut"})
     formlos("seelenbalsam", ["bussstein", "pechfeder", "minecraft:honey_bottle", "minecraft:glowstone_dust"], 2)
+    formlos("rauchbeutel", ["aschenflaum", "minecraft:charcoal", "minecraft:string"], 2)
+    formlos("sporenduenger", ["glutspore", "minecraft:bone_meal", "minecraft:bone_meal"], 4)
+    formlos("schwammsuppe", ["rueckenpilz", "rueckenpilz", "minecraft:bowl"])
+    geformt("wirrpfeil", ["G", "S", "F"], {"G": "wirrgeweih", "S": "#c:rods/wooden", "F": "minecraft:feather"}, 6)
+    geformt("spuerzahn", [" T ", "T T", " Z "], {"T": "minecraft:string", "Z": "schlingerzahn"})
+    geformt("handblasebalg", ["S S", "BBB", " G "], {"S": "#c:rods/wooden", "B": "balgleder", "G": "#c:ingots/gold"})
+    geformt("kettenhaken", ["  C", " C ", "DH "], {"C": "minecraft:chain", "D": "seelendocht", "H": "minecraft:tripwire_hook"})
+    geformt("radsporn", [" S ", "SIS", " S "], {"S": "radspeiche", "I": "#c:ingots/iron"})
+    geformt("steingriff", ["N N", "NLN", " L "], {"N": "steinnagel", "L": "minecraft:leather"})
+    geformt("launenmaske", ["MMM", "MTM", " G "], {"M": "maskensplitter", "T": "minecraft:ghast_tear", "G": "#c:ingots/gold"})
+    geformt("scherbenkranz", [" K ", "KCK", " K "], {"K": "kernsplitter", "C": "minecraft:magma_cream"})
+    geformt("reiherfaecher", ["FFF", " S "], {"F": "glutfeder", "S": "#c:rods/wooden"})
     formlos("stimmenglas", ["geliehene_stimme", "minecraft:glass_bottle"])
     geformt("saeulenherz", ["K K", " B "], {"K": "minecraft:chain", "B": "basaltkern"})
     geformt("fahler_schleier", ["TNT", "T T"], {"T": "gelbes_tuch", "N": "nahtgarn"})
@@ -1236,16 +1452,16 @@ def tags():
     ergaenze_tag(*it, "axes", werte=v("geweihaxt"))
     ergaenze_tag(*it, "shovels", werte=v("geweihschaufel", "wyrmschaufel"))
     ergaenze_tag(*it, "hoes", werte=v("geweihhacke"))
-    ergaenze_tag(*it, "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil"))
+    ergaenze_tag(*it, "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil", "wirrpfeil"))
     ergaenze_tag(*it, "enchantable", "bow", werte=v("frostbogen"))
     ergaenze_tag(*it, "enchantable", "durability", werte=v("frostbogen", "sternenschwingen", "lederschwingen", "schattenstein", "sturmfaecher"))
-    ergaenze_tag(*it, "enchantable", "durability", werte=v("spiegelschild", "krustenschild", "basiliskenauge", "wurzelpfeife"))
+    ergaenze_tag(*it, "enchantable", "durability", werte=v("spiegelschild", "krustenschild", "basiliskenauge", "wurzelpfeife", "reiherfaecher", "handblasebalg", "kettenhaken"))
     ergaenze_tag("c", "tags", "item", "tools", "shield", werte=v("spiegelschild", "krustenschild"))
     ergaenze_tag(*it, "enchantable", "equippable", werte=v("sternenschwingen", "lederschwingen"))
     ergaenze_tag(*it, "trim_materials", werte=v(*[z for z, _, _ in BESATZ.values()]))
     ergaenze_tag("c", "tags", "item", "tools", "bow", werte=v("frostbogen"))
-    ergaenze_tag("minecraft", "tags", "entity_type", "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil"))
-    ergaenze_tag("curios", "tags", "item", "charm", werte=v("mondamulett", "sternenamulett", "tauschband", "traumfaenger", "blasse_maske", "gelbes_zeichen", "drachenherz", "bussstein", "saeulenherz"))
+    ergaenze_tag("minecraft", "tags", "entity_type", "arrows", werte=v("kraehenpfeil", "windpfeil", "pechpfeil", "wirrpfeil"))
+    ergaenze_tag("curios", "tags", "item", "charm", werte=v("mondamulett", "sternenamulett", "tauschband", "traumfaenger", "blasse_maske", "gelbes_zeichen", "drachenherz", "bussstein", "saeulenherz", "spuerzahn", "radsporn", "steingriff", "launenmaske", "scherbenkranz"))
     ergaenze_tag("minecraft", "tags", "block", "mineable", "pickaxe", werte=v("bernsteinblock", "drachenaltar"))
     # Ecliptic Seasons: Glutfellkapuze und Hitzeschutz verhindern den Hitzschlag (ohne die Mod wirkungslos)
     ergaenze_tag("eclipticseasons", "tags", "item", "heat_protective_helmets", werte=v("glutfell_helm"))
@@ -1365,6 +1581,7 @@ def main():
     bild(pfeil("#2a2a2e", "#55555f", "#141418"), "entity", "projectiles", "kraehenpfeil")
     bild(pfeil("#a8c8dc", "#e8f6ff", "#6a94b4"), "entity", "projectiles", "windpfeil")
     bild(pfeil("#1a181f", "#565064", "#0e0c11"), "entity", "projectiles", "pechpfeil")
+    bild(pfeil("#e0e4e4", "#ffffff", "#a0a8a8"), "entity", "projectiles", "wirrpfeil")
     # Stachelfalle: Dornengeflecht, flach am Boden, mit gekreuzten Dornen darueber
     dornen = dict(g="#46562a", d="#2f3a1a", l="#5c6e30", t="#a89a6a", w="#d8cfa8")
     geflecht = male(dornen, [

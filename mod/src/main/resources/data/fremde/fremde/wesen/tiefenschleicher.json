@@ -17,5 +17,10 @@
     ],
     "gewicht": 6
   },
-  "elite": "fremde:tiefenschleicher"
+  "elite": "fremde:tiefenschleicher",
+  "biome": {
+    "heimat": [
+      "minecraft:dripstone_caves"
+    ]
+  }
 }

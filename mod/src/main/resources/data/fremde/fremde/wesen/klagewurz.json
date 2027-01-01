@@ -10,6 +10,9 @@
     "basis": [
       "minecraft:soul_sand_valley",
       "minecraft:crimson_forest"
+    ],
+    "heimat": [
+      "minecraft:soul_sand_valley"
     ]
   },
   "spawn": {

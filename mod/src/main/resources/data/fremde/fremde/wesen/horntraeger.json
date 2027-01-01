@@ -9,6 +9,9 @@
     "basis": [
       "#fremde:ebene",
       "#fremde:savanne"
+    ],
+    "heimat": [
+      "#fremde:savanne"
     ]
   },
   "spawn": {

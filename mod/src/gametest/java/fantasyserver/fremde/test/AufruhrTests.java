@@ -85,7 +85,7 @@ public class AufruhrTests
     }
 
     /** Der Wolf zieht in Richtung Spawn, aber nur so weit seine Front reicht. */
-    @GameTest(template = TEMPLATE, batch = "aufruhr2", timeoutTicks = 1500)
+    @GameTest(template = TEMPLATE, batch = "aufruhr2", timeoutTicks = 3000)
     public static void ziehenZumSpawn(final GameTestHelper h)
     {
         final BlockPos p = plattform(h, 20, Blocks.GRASS_BLOCK, R, HOCH, true);

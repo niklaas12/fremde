@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "N N",
+    "NLN",
+    " L "
+  ],
+  "key": {
+    "N": {
+      "item": "fremde:steinnagel"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "fremde:steingriff",
+    "count": 1
+  }
+}

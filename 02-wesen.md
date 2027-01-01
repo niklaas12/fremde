@@ -738,7 +738,7 @@ Flugdrache (Ring 1), Schuppling und Schuppenältester (Ring 2) und Glutsalamande
 
 ### Nether (0.11.0, 2026-12-30)
 
-Rußbock, Schlackenkröte und Pechkrähe (Vorhölle), Kettenhund, Büßer, Klagewurz und Rauchfalter (Aschenland) stehen mit allen Werten in [15-welle10a-nether.md](15-welle10a-nether.md), Abschnitt 5. Glutrochen und Säulengänger (Tiefe Glut, 0.12.0), Versunkener und Namenloser (Verdammnis, 0.12.0) stehen in [16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 2, der Boss **Sündenbock** dort in Abschnitt 5.
+Rußbock, Schlackenkröte und Pechkrähe (Vorhölle), Kettenhund, Büßer, Klagewurz und Rauchfalter (Aschenland) stehen mit allen Werten in [15-welle10a-nether.md](15-welle10a-nether.md), Abschnitt 5. Glutrochen und Säulengänger (Tiefe Glut, 0.12.0), Versunkener und Namenloser (Verdammnis, 0.12.0) stehen in [16-welle10b-nether.md](16-welle10b-nether.md), Abschnitt 2, der Boss **Sündenbock** dort in Abschnitt 5. Aschenhase, Warzling, Schwammbär, Wirrhirsch, Seelenschlinger und Glutreiher (0.13.0) stehen in [17-nether-nachschub.md](17-nether-nachschub.md). Das Höllenwerk mit Glutbalg, Flammenrad, Dreigesicht, Greifling, Kettenlaterne und Scherbenkern (0.14.0) steht in [18-nether-eigene.md](18-nether-eigene.md).
 
 ## 4. Neue Gegenstände (Überblick)
 

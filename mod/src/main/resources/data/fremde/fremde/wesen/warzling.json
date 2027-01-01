@@ -1,0 +1,25 @@
+{
+  "typ": "rudel",
+  "verhalten": "passiv",
+  "familie": "fremde:wurzelwerk_der_tiefe",
+  "welt": "nether",
+  "herkunft": "fremde:pilzling",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:crimson_forest",
+      "minecraft:warped_forest"
+    ],
+    "heimat": [
+      "minecraft:warped_forest"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      2,
+      4
+    ],
+    "gewicht": 9
+  }
+}

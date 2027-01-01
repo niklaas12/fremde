@@ -242,11 +242,24 @@ public final class FremdeClient
         event.registerEntityRenderer(FremdeEntities.VERSUNKENER.get(), VersunkenerRenderer::new);
         event.registerEntityRenderer(FremdeEntities.NAMENLOSER.get(), ctx -> geo(ctx, "namenloser", true, 0.4f));
         event.registerEntityRenderer(FremdeEntities.SUENDENBOCK.get(), SuendenbockRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.ASCHENHASE.get(), ctx -> geo(ctx, "aschenhase", true, 0.3f));
+        event.registerEntityRenderer(FremdeEntities.WARZLING.get(), WarzlingRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.SCHWAMMBAER.get(), SchwammbaerRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.WIRRHIRSCH.get(), ctx -> augen(ctx, "wirrhirsch", true, 0.6f));
+        event.registerEntityRenderer(FremdeEntities.SEELENSCHLINGER.get(), ctx -> augen(ctx, "seelenschlinger", false, 0f));
+        event.registerEntityRenderer(FremdeEntities.GLUTREIHER.get(), ctx -> augen(ctx, "glutreiher", true, 0.5f));
+        event.registerEntityRenderer(FremdeEntities.GLUTBALG.get(), ctx -> augen(ctx, "glutbalg", false, 0.6f));
+        event.registerEntityRenderer(FremdeEntities.FLAMMENRAD.get(), ctx -> augen(ctx, "flammenrad", false, 0.7f));
+        event.registerEntityRenderer(FremdeEntities.DREIGESICHT.get(), DreigesichtRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.KETTENLATERNE.get(), ctx -> augen(ctx, "kettenlaterne", true, 0.4f));
+        event.registerEntityRenderer(FremdeEntities.SCHERBENKERN.get(), ScherbenkernRenderer::new);
+        event.registerEntityRenderer(FremdeEntities.GREIFLING.get(), ctx -> augen(ctx, "greifling", true, 0.9f));
         // neu.py: Renderer
         // Ausruestung
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.KRAEHENPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "kraehenpfeil"));
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.WINDPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "windpfeil"));
         event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.PECHPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "pechpfeil"));
+        event.registerEntityRenderer(fantasyserver.fremde.ausruestung.Ausruestung.WIRRPFEIL_ENTITY.get(), ctx -> new FederpfeilRenderer(ctx, "wirrpfeil"));
     }
 
     /** Ziehen des Frostbogens: gleiche Stufen wie beim Vanilla-Bogen (models/item/frostbogen.json). */
@@ -544,7 +557,8 @@ public final class FremdeClient
     }
 
     /** Diese Arten gibt es auch erloest ({@link fantasyserver.fremde.fluch.Erloesung}), der Moosbock hat einen eigenen Renderer. */
-    private static final java.util.Set<String> RUSSSPUR = java.util.Set.of("nebelkroete", "aschkraehe", "glutfalter", "frostwolf");
+    private static final java.util.Set<String> RUSSSPUR = java.util.Set.of("nebelkroete", "aschkraehe", "glutfalter", "frostwolf", "distelhase", "pilzling",
+            "moorbaer", "riesenlaeufer");
 
     /** Russspur im Fell eines Erloesten, ueber jeder Variante: textures/entity/&lt;name&gt;_russ.png. */
     private static final class RussSchicht<T extends Mob & GeoEntity> extends software.bernie.geckolib.renderer.layer.GeoRenderLayer<T>
@@ -617,6 +631,79 @@ public final class FremdeClient
         {
             super.preRender(pose, wesen, modell, puffer, vc, erneut, teil, licht, overlay, farbe);
             teile(wesen, (knochen, da) -> modell.getBone(knochen).ifPresent(b -> b.setHidden(!da)));
+        }
+    }
+
+    /** Warzling: getarnt nur ein Pilz, ohne Augen und Glieder. */
+    private static final class WarzlingRenderer extends TeileRenderer<fantasyserver.fremde.entity.Warzling>
+    {
+        WarzlingRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "warzling", false, 0.35f);
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Warzling wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            zeige.accept("augen", !wesen.getarnt());
+        }
+    }
+
+    /** Dreigesicht: Nur der Kopf, der gerade wach ist, hat die Augen offen. */
+    private static final class DreigesichtRenderer extends TeileRenderer<fantasyserver.fremde.entity.Dreigesicht>
+    {
+        private static final String[] KOPF = {"weint", "lacht", "zuernt"};
+
+        DreigesichtRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "dreigesicht", false, 0.5f);
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Dreigesicht wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            for (int i = 0; i < KOPF.length; i++)
+            {
+                zeige.accept("offen_" + KOPF[i], wesen.laune().ordinal() == i);
+                zeige.accept("zu_" + KOPF[i], wesen.laune().ordinal() != i);
+            }
+        }
+    }
+
+    /** Scherbenkern: Was abgeschlagen ist, fehlt im Ring. */
+    private static final class ScherbenkernRenderer extends TeileRenderer<fantasyserver.fremde.entity.Scherbenkern>
+    {
+        ScherbenkernRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "scherbenkern", true, 0.8f);
+            addRenderLayer(new AugenSchicht<>(this));
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Scherbenkern wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            // Reihum gegenueber, damit der Ring nicht einseitig wird
+            final int[] folge = {1, 4, 2, 5, 3, 6};
+            for (int i = 0; i < folge.length; i++)
+            {
+                zeige.accept("platte" + folge[i], i < wesen.platten());
+            }
+        }
+    }
+
+    /** Schwammbaer: Geerntet fehlen die Pilze auf dem Ruecken. */
+    private static final class SchwammbaerRenderer extends TeileRenderer<fantasyserver.fremde.entity.Schwammbaer>
+    {
+        SchwammbaerRenderer(final EntityRendererProvider.Context ctx)
+        {
+            super(ctx, "schwammbaer", true, 1.1f);
+        }
+
+        @Override
+        protected void teile(final fantasyserver.fremde.entity.Schwammbaer wesen, final java.util.function.BiConsumer<String, Boolean> zeige)
+        {
+            zeige.accept("pilze", !wesen.geerntet());
         }
     }
 
@@ -942,6 +1029,10 @@ public final class FremdeClient
                 }
             });
             shadowRadius = schatten;
+            if (modell.equals("sporenhirsch"))
+            {
+                addRenderLayer(new RussSchicht<>(this, modell));
+            }
         }
 
         @Override

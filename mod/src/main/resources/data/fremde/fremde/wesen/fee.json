@@ -10,6 +10,9 @@
       "minecraft:meadow",
       "minecraft:cherry_grove",
       "minecraft:sunflower_plains"
+    ],
+    "heimat": [
+      "minecraft:flower_forest"
     ]
   },
   "aktiv": [

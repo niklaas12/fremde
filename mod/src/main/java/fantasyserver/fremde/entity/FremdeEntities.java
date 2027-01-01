@@ -388,6 +388,30 @@ public final class FremdeEntities
             wesen("namenloser", Namenloser::new, 0.6f, 2.0f, Namenloser::attribute, 0xa59c95, 0x3d3a40);
     public static final DeferredHolder<EntityType<?>, EntityType<Suendenbock>> SUENDENBOCK =
             wesen("suendenbock", Suendenbock::new, 2.3f, 3.1f, Suendenbock::attribute, 0x38322f, 0xe0451f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Aschenhase>> ASCHENHASE =
+            wesen("aschenhase", Aschenhase::new, 0.6f, 0.6f, Aschenhase::attribute, 0x6f6764, 0xd8cfc6);
+    public static final DeferredHolder<EntityType<?>, EntityType<Warzling>> WARZLING =
+            wesen("warzling", Warzling::new, 0.6f, 0.95f, Warzling::attribute, 0x8a1f24, 0xffb35a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Schwammbaer>> SCHWAMMBAER =
+            wesen("schwammbaer", Schwammbaer::new, 1.6f, 1.7f, Schwammbaer::attribute, 0x6b3f3c, 0xd8562c);
+    public static final DeferredHolder<EntityType<?>, EntityType<Wirrhirsch>> WIRRHIRSCH =
+            wesen("wirrhirsch", Wirrhirsch::new, 0.9f, 2.0f, Wirrhirsch::attribute, 0x1f4a4c, 0x3fd8c4);
+    public static final DeferredHolder<EntityType<?>, EntityType<Seelenschlinger>> SEELENSCHLINGER =
+            wesen("seelenschlinger", Seelenschlinger::new, 1.2f, 1.0f, Seelenschlinger::attribute, 0x4a3a2c, 0x5fd8e8);
+    public static final DeferredHolder<EntityType<?>, EntityType<Glutreiher>> GLUTREIHER =
+            wesen("glutreiher", Glutreiher::new, 0.9f, 2.7f, Glutreiher::attribute, 0x3a2f33, 0xff8a3a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Glutbalg>> GLUTBALG =
+            wesen("glutbalg", Glutbalg::new, 1.1f, 1.7f, Glutbalg::attribute, 0x8a4630, 0xff8a2a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Flammenrad>> FLAMMENRAD =
+            wesen("flammenrad", Flammenrad::new, 1.3f, 2.1f, Flammenrad::attribute, 0xd8c8a8, 0xff7a2a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Dreigesicht>> DREIGESICHT =
+            wesen("dreigesicht", Dreigesicht::new, 0.95f, 2.5f, Dreigesicht::attribute, 0x2f7a74, 0xd8a83a);
+    public static final DeferredHolder<EntityType<?>, EntityType<Kettenlaterne>> KETTENLATERNE =
+            wesen("kettenlaterne", Kettenlaterne::new, 0.95f, 2.5f, Kettenlaterne::attribute, 0x3a4048, 0x58d8e8);
+    public static final DeferredHolder<EntityType<?>, EntityType<Scherbenkern>> SCHERBENKERN =
+            wesen("scherbenkern", Scherbenkern::new, 1.5f, 1.9f, Scherbenkern::attribute, 0x525158, 0xff6a1e);
+    public static final DeferredHolder<EntityType<?>, EntityType<Greifling>> GREIFLING =
+            wesen("greifling", Greifling::new, 1.4f, 1.5f, Greifling::attribute, 0x6a3a3e, 0xff6a2a);
     // neu.py: Wesen
 
     /** Abgeloestes Glied des Gliederwurms, Brutling des Brutsacks und Hund der Wilden Jagd (keine Arten, kein Spawn-Ei). */

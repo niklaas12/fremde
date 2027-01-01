@@ -191,6 +191,11 @@ public final class Ausruestung
     public static final DeferredItem<FederpfeilItem> PECHPFEIL = merke(KAMPF, FremdeItems.ITEMS.register("pechpfeil",
             () -> new FederpfeilItem(PECHPFEIL_ENTITY, new Item.Properties())));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Federpfeil>> WIRRPFEIL_ENTITY = pfeil("wirrpfeil");
+    /** Wirrgeweih: Der Getroffene steht im naechsten Augenblick anderswo. */
+    public static final DeferredItem<FederpfeilItem> WIRRPFEIL = merke(KAMPF, FremdeItems.ITEMS.register("wirrpfeil",
+            () -> new FederpfeilItem(WIRRPFEIL_ENTITY, new Item.Properties())));
+
     // ---------------------------------------------------------------- Hilfsmittel und Talismane
 
     /** Kettenglied: Leine, die nicht reisst. */
@@ -202,6 +207,38 @@ public final class Ausruestung
     /** Gluthaut: Feuerschutz ohne Braustand. */
     public static final DeferredItem<Glutsalbe> GLUTSALBE = merke(WERKZEUG, FremdeItems.ITEMS.register("glutsalbe",
             () -> new Glutsalbe(new Item.Properties().stacksTo(16).fireResistant().rarity(Rarity.UNCOMMON))));
+    /** Aschenflaum: verschwinden wie der Aschenhase. */
+    public static final DeferredItem<Rauchbeutel> RAUCHBEUTEL = merke(WERKZEUG, FremdeItems.ITEMS.register("rauchbeutel",
+            () -> new Rauchbeutel(new Item.Properties().stacksTo(16))));
+    /** Glutspore: laesst Netherwarze wachsen. */
+    public static final DeferredItem<Sporenduenger> SPORENDUENGER = merke(WERKZEUG, FremdeItems.ITEMS.register("sporenduenger",
+            () -> new Sporenduenger(new Item.Properties())));
+    /** Rueckenpilze: Eintopf, die Schuessel bleibt. */
+    public static final DeferredItem<Item> SCHWAMMSUPPE = merke(WERKZEUG, FremdeItems.ITEMS.register("schwammsuppe",
+            () -> new Item(new Item.Properties().stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(9).saturationModifier(0.8f)
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 160), 1f)
+                    .usingConvertsTo(net.minecraft.world.item.Items.BOWL).build()))));
+    /** Schlingerzahn: Schritte spueren ({@link Spuerzahn}), Talisman oder Nebenhand. */
+    public static final DeferredItem<Item> SPUERZAHN = merke(WERKZEUG, FremdeItems.ITEMS.register("spuerzahn",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
+    /** Balgleder: pustet weg und facht Oefen an. */
+    public static final DeferredItem<Handblasebalg> HANDBLASEBALG = merke(WERKZEUG, FremdeItems.ITEMS.register("handblasebalg",
+            () -> new Handblasebalg(new Item.Properties().durability(160).rarity(Rarity.UNCOMMON))));
+    /** Seelendocht: zieht heran. */
+    public static final DeferredItem<Kettenhaken> KETTENHAKEN = merke(WERKZEUG, FremdeItems.ITEMS.register("kettenhaken",
+            () -> new Kettenhaken(new Item.Properties().durability(160).rarity(Rarity.RARE))));
+    /** Vier Talismane aus dem Hoellenwerk ({@link Hoellentalismane}). */
+    public static final DeferredItem<Item> RADSPORN = merke(WERKZEUG, FremdeItems.ITEMS.register("radsporn",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON))));
+    public static final DeferredItem<Item> STEINGRIFF = merke(WERKZEUG, FremdeItems.ITEMS.register("steingriff",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
+    public static final DeferredItem<Item> LAUNENMASKE = merke(WERKZEUG, FremdeItems.ITEMS.register("launenmaske",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
+    public static final DeferredItem<Item> SCHERBENKRANZ = merke(WERKZEUG, FremdeItems.ITEMS.register("scherbenkranz",
+            () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC))));
+    /** Glutfedern: loescht Feuer. */
+    public static final DeferredItem<Reiherfaecher> REIHERFAECHER = merke(WERKZEUG, FremdeItems.ITEMS.register("reiherfaecher",
+            () -> new Reiherfaecher(new Item.Properties().durability(96).fireResistant().rarity(Rarity.UNCOMMON))));
     /** Basaltkern: Wer schleicht, steht fest (Talisman oder Nebenhand, {@link AusruestungEreignisse}). */
     public static final DeferredItem<Item> SAEULENHERZ = merke(WERKZEUG, FremdeItems.ITEMS.register("saeulenherz",
             () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE))));
@@ -334,6 +371,7 @@ public final class Ausruestung
             DispenserBlock.registerProjectileBehavior(KRAEHENPFEIL.get());
             DispenserBlock.registerProjectileBehavior(WINDPFEIL.get());
             DispenserBlock.registerProjectileBehavior(PECHPFEIL.get());
+            DispenserBlock.registerProjectileBehavior(WIRRPFEIL.get());
         }));
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.COMBAT)

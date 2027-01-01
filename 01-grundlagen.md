@@ -260,6 +260,7 @@ Zivilisation wirkt **lokal pro Region** und hat zwei Effekte:
 
 - Es gibt einen **eigenen Spawner** pro Spieler. Er läuft nicht über die Biom-Spawnlisten, die Vanilla-Spawns bleiben also unberührt. Alle Wesen sind in der Kategorie `MISC` registriert und zählen deshalb auch nicht zu den Vanilla-Mob-Caps.
 - Alle 10 Sekunden (Startwert) gibt es je Spieler einen Spawnversuch. Weil die Ringe und Regionen groß sind, gelten Ring, Unruhe und Zivilisation am Spieler für den ganzen Bereich. Biom, Licht und Tageszeit zählen am Spawnort.
+- **Seit 0.14.0** stehen Wesen auch schon da, wenn ein Chunk geladen wird, jede Art hat ein Lieblingsbiom, und nach außen werden es mehr. Einzelheiten und gültige Obergrenzen: [18-nether-eigene.md](18-nether-eigene.md), Abschnitte 2 bis 4.
 - **Spawnort:** 24 bis 48 Blöcke vom Spieler entfernt (Startwerte), nie näher als 24 Blöcke an irgendeinem Spieler. Meist an der Oberfläche, in einem von vier Versuchen in einer Höhle darunter. Liegt an der Oberfläche Wasser, gilt der Ort als `wasser`.
 - **Chance je Versuch nach Unruhe-Stufe:** Still 15 %, Wachsam 25 %, Unruhig 40 %, Aufgewühlt 55 %, Erwacht 75 %. Ab „Aufgewühlt“ steigt sie nachts um 30 % (nächtliche Wellen).
 - **Caps:** höchstens 8 Wesen im Umkreis von 128 Blöcken um einen Spieler und 60 geladene Wesen in der Oberwelt. Gezähmte und gezüchtete Wesen zählen nicht mit, eine Herde auf dem Hof blockiert also keine Spawns. Die Spielregel `doMobSpawning` gilt auch für die Fremde.
@@ -451,7 +452,9 @@ Die Zivilisationsblöcke haben ein eigenes Format, siehe Abschnitt 8.
 | `bestiarium.koerperbauAbErlegten` | 6 / 4 / 2 / 2 (Rudel, Einzelwesen, Großwesen, Kryptiden) |
 | `spawner.intervallSekunden` | 10 |
 | `spawner.wesenJeSpieler` | 14 (bis 0.6.0 `wesenProSpieler`, 12) |
-| `spawner.faktorNachRing` | 1 / 1 / 1 / 1,2 / 1,7 (Ring 0 bis 4), auf Chance und Obergrenzen |
+| `spawner.faktorJeRing` | 1 / 1,1 / 1,5 / 2,1 / 3 (Ring 0 bis 4), auf die Chance, halb so stark auf die Obergrenzen (bis 0.13.0 `faktorNachRing`, 1 / 1 / 1 / 1,2 / 1,7) |
+| `spawner.belebungBeimLaden` | 0,17 |
+| `spawner.heimatbiome` | an |
 | `spawner.wesenWeltweit` | 160 (bis 0.6.0 `wesenGlobal`, 100) |
 | `spawner.chanceNachUnruhe` | 0,35 / 0,5 / 0,7 / 0,85 / 1,0 (bis 0.6.0 `chanceJeStufe`, 0,25 / 0,4 / 0,6 / 0,75 / 0,9) |
 | `spawner.abstandMin` | 24 |
@@ -553,3 +556,7 @@ Rückmeldung des Users, alle Zahlen sind Startwerte.
 
 - **An bewohnten Orten** ändert sich nichts: höchstens dieselbe Chance wie bisher, 12 Wesen, 4 davon feindlich.
 - **Unruhe:** Abschnitt 7. **Bestiarium:** [03-bestiarium.md](03-bestiarium.md), Abschnitt 1.4.
+
+## Nachtrag 31.12.2026 (Version 0.14.0)
+
+Die Tabelle von 0.7.0 gilt nicht mehr: Nach außen kommen deutlich mehr Wesen, neue Gegenden sind schon beim Laden belebt, und jede Art hält sich an ihr Lieblingsbiom ([18-nether-eigene.md](18-nether-eigene.md)).

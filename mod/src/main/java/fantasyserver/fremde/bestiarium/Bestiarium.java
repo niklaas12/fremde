@@ -152,6 +152,18 @@ public final class Bestiarium
             Map.entry(FremdeItems.BASALTKERN, "saeulengaenger"),
             Map.entry(FremdeItems.SCHWARZGLUT, "versunkener"),
             Map.entry(FremdeItems.GELIEHENE_STIMME, "namenloser"),
+            Map.entry(FremdeItems.ASCHENFLAUM, "aschenhase"),
+            Map.entry(FremdeItems.GLUTSPORE, "warzling"),
+            Map.entry(FremdeItems.RUECKENPILZ, "schwammbaer"),
+            Map.entry(FremdeItems.WIRRGEWEIH, "wirrhirsch"),
+            Map.entry(FremdeItems.SCHLINGERZAHN, "seelenschlinger"),
+            Map.entry(FremdeItems.GLUTFEDER, "glutreiher"),
+            Map.entry(FremdeItems.BALGLEDER, "glutbalg"),
+            Map.entry(FremdeItems.RADSPEICHE, "flammenrad"),
+            Map.entry(FremdeItems.MASKENSPLITTER, "dreigesicht"),
+            Map.entry(FremdeItems.SEELENDOCHT, "kettenlaterne"),
+            Map.entry(FremdeItems.KERNSPLITTER, "scherbenkern"),
+            Map.entry(FremdeItems.STEINNAGEL, "greifling"),
             // neu.py: Fundstuecke
             Map.entry(FremdeItems.MOOSFELL, "moosbock"),
             Map.entry(FremdeItems.DORNENFASER, "dornling"),
@@ -894,7 +906,8 @@ public final class Bestiarium
             seiten.add(new BestiariumDaten.Seite(a.id(), a.name(), f.id(), a.ring(), a.seltenheit(), e.stufe(), e.funde(), e.erlegt(), noetig(a), e.anatomie(),
                     fortschritt(e), vertraut, e.anatomie() >= BestiariumWissen.BEUTE ? Anatomie.beute(spieler.getServer(), a) : List.of(),
                     e.anatomie() >= BestiariumWissen.KOERPERBAU ? Anatomie.koerper(a) : List.of(), faehrte, farben,
-                    ringName(def, a), herkunft(def, e, w)));
+                    ringName(def, a), herkunft(def, e, w),
+                    def == null || e.stufe() < BestiariumWissen.BEOBACHTET ? List.of() : fantasyserver.fremde.wesen.Heimat.von(def).stream().map(Bestiarium::biomName).toList()));
         }
         final FremdeDaten fd = FremdeDaten.get(spieler.getServer());
         final List<ChronikEintrag> liste = fd.chronik();
@@ -911,6 +924,12 @@ public final class Bestiarium
     {
         return def == null || def.welt() == fantasyserver.fremde.welt.Welt.OBERWELT || a.ring() < 0 || a.ring() >= fantasyserver.fremde.welt.Ringe.ANZAHL
                 ? "" : def.welt().ringText(a.ring());
+    }
+
+    /** "#fremde:berge" heisst bei uns, "minecraft:warped_forest" beim Spiel. */
+    private static String biomName(final String eintrag)
+    {
+        return eintrag.startsWith("#") ? "heimat." + eintrag.substring(1).replace(':', '.') : "biome." + eintrag.replace(':', '.');
     }
 
     /** Von wem die Art abstammt, sobald man beide beobachtet hat. */

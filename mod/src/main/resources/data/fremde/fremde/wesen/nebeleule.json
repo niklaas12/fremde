@@ -14,6 +14,9 @@
       "#fremde:wald",
       "#fremde:altwald",
       "#fremde:taiga"
+    ],
+    "heimat": [
+      "#fremde:altwald"
     ]
   },
   "vorstoss": {

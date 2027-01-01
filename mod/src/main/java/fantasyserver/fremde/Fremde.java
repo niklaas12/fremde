@@ -90,6 +90,7 @@ public class Fremde
             Kataklysmus.onServerTick(event.getServer());
             Unruhe.onServerTick(event.getServer());
             Spawner.onServerTick(event.getServer());
+            fantasyserver.fremde.spawn.Belebung.onServerTick(event.getServer());
             fantasyserver.fremde.selten.Selten.onServerTick(event.getServer());
             fantasyserver.fremde.fuerst.Fuersten.onServerTick(event.getServer());
             fantasyserver.fremde.drache.Drachenhort.onServerTick(event.getServer());
@@ -154,6 +155,9 @@ public class Fremde
         });
         NeoForge.EVENT_BUS.addListener((ExplosionEvent.Detonate event) ->
                 event.getAffectedBlocks().forEach(pos -> Zivilisation.geaendert(event.getLevel(), pos)));
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.spawn.Belebung::onLaden);
+        NeoForge.EVENT_BUS.addListener(fantasyserver.fremde.spawn.Belebung::onVerschwinden);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> fantasyserver.fremde.spawn.Belebung.zuruecksetzen());
         NeoForge.EVENT_BUS.addListener((ChunkEvent.Unload event) -> {
             if (event.getLevel() instanceof net.minecraft.world.level.Level level)
             {

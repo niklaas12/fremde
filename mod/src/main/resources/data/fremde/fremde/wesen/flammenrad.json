@@ -1,0 +1,26 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:hoellenwerk",
+  "welt": "nether",
+  "heimatring": 2,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:nether_wastes",
+      "minecraft:soul_sand_valley",
+      "minecraft:basalt_deltas"
+    ],
+    "heimat": [
+      "minecraft:nether_wastes"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 8
+  },
+  "elite": "fremde:flammenrad"
+}

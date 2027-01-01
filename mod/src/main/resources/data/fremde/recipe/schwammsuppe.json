@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fremde:rueckenpilz"
+    },
+    {
+      "item": "fremde:rueckenpilz"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "fremde:schwammsuppe",
+    "count": 1
+  }
+}

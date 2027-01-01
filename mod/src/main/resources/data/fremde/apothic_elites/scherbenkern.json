@@ -1,0 +1,74 @@
+{
+  "type": "apotheosis:elite",
+  "success_chance": 0.0,
+  "entities": [
+    "fremde:scherbenkern"
+  ],
+  "affix_data": {
+    "affix_chance": 0.0
+  },
+  "basic_data": {
+    "constraints": {
+      "dimensions": [
+        "minecraft:the_nether"
+      ]
+    },
+    "name": {
+      "translate": "elite.fremde.scherbenkern",
+      "color": "gold"
+    },
+    "weights": {
+      "haven": {
+        "weight": 100,
+        "quality": 0.0
+      },
+      "frontier": {
+        "weight": 100,
+        "quality": 0.0
+      },
+      "ascent": {
+        "weight": 100,
+        "quality": 0.0
+      },
+      "summit": {
+        "weight": 100,
+        "quality": 0.0
+      },
+      "pinnacle": {
+        "weight": 100,
+        "quality": 0.0
+      }
+    },
+    "spawn_conditions": []
+  },
+  "stats": {
+    "enchant_chance": 0.0,
+    "enchantment_levels": {
+      "primary": 0,
+      "secondary": 0
+    },
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "value": {
+          "min": 30.0,
+          "max": 40.0
+        }
+      },
+      {
+        "attribute": "minecraft:generic.armor",
+        "operation": "add_value",
+        "value": {
+          "min": 4.0,
+          "max": 4.0
+        }
+      },
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "operation": "add_multiplied_total",
+        "value": 0.2
+      }
+    ]
+  }
+}

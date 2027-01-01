@@ -8,6 +8,9 @@
   "biome": {
     "basis": [
       "#fremde:ueberall"
+    ],
+    "heimat": [
+      "#fremde:berge"
     ]
   },
   "orte": [

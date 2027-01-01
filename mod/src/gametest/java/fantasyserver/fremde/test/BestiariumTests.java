@@ -138,7 +138,7 @@ public class BestiariumTests
         });
     }
 
-    @GameTest(template = TEMPLATE)
+    @GameTest(template = TEMPLATE, timeoutTicks = 600)
     public static void wissensstufen(final GameTestHelper h)
     {
         final BlockPos pos = hoch(h, 7, 1);

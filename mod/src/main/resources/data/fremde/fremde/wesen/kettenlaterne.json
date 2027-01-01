@@ -1,0 +1,25 @@
+{
+  "typ": "einzel",
+  "verhalten": "feindlich",
+  "familie": "fremde:hoellenwerk",
+  "welt": "nether",
+  "heimatring": 3,
+  "wanderzeit": 0,
+  "biome": {
+    "basis": [
+      "minecraft:soul_sand_valley",
+      "minecraft:basalt_deltas"
+    ],
+    "heimat": [
+      "minecraft:soul_sand_valley"
+    ]
+  },
+  "spawn": {
+    "gruppe": [
+      1,
+      2
+    ],
+    "gewicht": 8
+  },
+  "elite": "fremde:kettenlaterne"
+}

@@ -13,6 +13,9 @@
     "basis": [
       "#fremde:ebene",
       "#fremde:savanne"
+    ],
+    "heimat": [
+      "#fremde:ebene"
     ]
   },
   "spawn": {

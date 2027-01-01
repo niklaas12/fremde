@@ -29,6 +29,8 @@ FUTTER = {
     # Netherrack gehoert dazu, sonst faende eine Herde in der Netherwueste nichts
     "nether": ["minecraft:crimson_nylium", "minecraft:warped_nylium", "minecraft:crimson_roots", "minecraft:warped_roots", "minecraft:nether_sprouts", "minecraft:crimson_fungus",
                "minecraft:warped_fungus", "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:netherrack"],
+    "pilze": ["minecraft:crimson_fungus", "minecraft:warped_fungus", "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_nylium", "minecraft:warped_nylium",
+              "minecraft:nether_wart_block", "minecraft:warped_wart_block"],
 }
 
 # Art: (Futter oder None, uebrige Merkmale)
@@ -115,6 +117,10 @@ ARTEN = {
     "russbock": ("nether", "schuebe herde"),
     "kettenhund": (None, "schuebe herde waermt"),
     "pechkraehe": (None, "schuebe"),
+    "aschenhase": ("nether", "schuebe"),
+    "schwammbaer": ("pilze", "schuebe"),
+    "wirrhirsch": ("nether", "schuebe herde"),
+    "glutreiher": (None, "schuebe"),
 }
 
 # Ergaenzt die Beute, die schon in den Tags steht (handgepflegt, wird nicht ueberschrieben)
@@ -134,12 +140,14 @@ BEUTE = {
     # Vom Horst aus im Sturzflug (Horst.jagen)
     "sturmschwinge": ["minecraft:sheep", "minecraft:goat", "minecraft:rabbit", "fremde:reifgams", "fremde:moosbock", "fremde:felsenmurmel"],
     "windreisser": ["minecraft:rabbit", "minecraft:chicken", "fremde:distelhase", "fremde:felsenmurmel", "fremde:schneehermelin"],
-    "kettenhund": ["fremde:russbock"],
+    "kettenhund": ["fremde:russbock", "fremde:aschenhase", "fremde:wirrhirsch"],
+    "schwammbaer": ["fremde:warzling"],
+    "seelenschlinger": ["fremde:aschenhase"],
 }
 MODELL = {"aschkraehen": "aschkraehe"}
 
 # Vorhandene Haltung als Ruhelage uebernehmen
-OHNE_POSE = {"sturmschwinge", "windreisser"}  # jagen im Flug
+OHNE_POSE = {"sturmschwinge", "windreisser", "seelenschlinger"}  # jagen im Flug oder unter dem Sand
 VORLAGE = ("misc.sleep", "misc.schlafen")
 # Schleifende Ketten: Haltung beim Fressen und Ruhen
 SCHLEIFT = {"kettenhund": {"misc.fressen": {"kette_l1": (42, 0, -4), "kette_r1": (42, 0, 4), "kette_l2": (-54, 0, 0), "kette_r2": (-54, 0, 0)},

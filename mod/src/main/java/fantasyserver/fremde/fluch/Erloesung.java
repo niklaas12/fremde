@@ -93,9 +93,11 @@ public final class Erloesung
     {
         if (tiere == null)
         {
-            tiere = Map.of(FremdeEntities.RUSSBOCK.get(), FremdeEntities.MOOSBOCK, FremdeEntities.SCHLACKENKROETE.get(), FremdeEntities.NEBELKROETE,
-                    FremdeEntities.PECHKRAEHE.get(), FremdeEntities.ASCHKRAEHEN, FremdeEntities.RAUCHFALTER.get(), FremdeEntities.GLUTFALTER,
-                    FremdeEntities.KETTENHUND.get(), FremdeEntities.FROSTWOLF);
+            tiere = Map.ofEntries(Map.entry(FremdeEntities.RUSSBOCK.get(), FremdeEntities.MOOSBOCK), Map.entry(FremdeEntities.SCHLACKENKROETE.get(), FremdeEntities.NEBELKROETE),
+                    Map.entry(FremdeEntities.PECHKRAEHE.get(), FremdeEntities.ASCHKRAEHEN), Map.entry(FremdeEntities.RAUCHFALTER.get(), FremdeEntities.GLUTFALTER),
+                    Map.entry(FremdeEntities.KETTENHUND.get(), FremdeEntities.FROSTWOLF), Map.entry(FremdeEntities.ASCHENHASE.get(), FremdeEntities.DISTELHASE),
+                    Map.entry(FremdeEntities.WARZLING.get(), FremdeEntities.PILZLING), Map.entry(FremdeEntities.SCHWAMMBAER.get(), FremdeEntities.MOORBAER),
+                    Map.entry(FremdeEntities.WIRRHIRSCH.get(), FremdeEntities.SPORENHIRSCH), Map.entry(FremdeEntities.GLUTREIHER.get(), FremdeEntities.RIESENLAEUFER));
         }
         return tiere;
     }
@@ -107,7 +109,8 @@ public final class Erloesung
         {
             material = Map.of(FremdeEntities.GLUTROCHEN.get(), FremdeItems.GLUTHAUT, FremdeEntities.SAEULENGAENGER.get(), FremdeItems.BASALTKERN,
                     FremdeEntities.KLAGEWURZ.get(), FremdeItems.KLAGEWURZEL, FremdeEntities.VERSUNKENER.get(), FremdeItems.SCHWARZGLUT,
-                    FremdeEntities.BUESSER.get(), FremdeItems.BUSSSTEIN, FremdeEntities.NAMENLOSER.get(), FremdeItems.GELIEHENE_STIMME);
+                    FremdeEntities.BUESSER.get(), FremdeItems.BUSSSTEIN, FremdeEntities.NAMENLOSER.get(), FremdeItems.GELIEHENE_STIMME,
+                    FremdeEntities.SEELENSCHLINGER.get(), FremdeItems.SCHLINGERZAHN);
         }
         return material;
     }

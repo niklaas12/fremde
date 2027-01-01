@@ -289,9 +289,10 @@ public class Welle2Tests
         h.succeed();
     }
 
-    @GameTest(template = TEMPLATE)
+    @GameTest(template = TEMPLATE, timeoutTicks = 600)
     public static void hummelGibtHonig(final GameTestHelper h)
     {
+        TestHilfe.sobaldGeladen(h, h.absolutePos(BlockPos.ZERO), 6, () -> {
         final Wabenhummel hummel = h.spawn(FremdeEntities.WABENHUMMEL.get(), new BlockPos(1, 2, 1));
         h.assertTrue(hummel.fuettern(), "gefuettert gibt sie Honig");
         h.assertTrue(!h.getLevel().getEntitiesOfClass(ItemEntity.class, hummel.getBoundingBox().inflate(4),
@@ -300,5 +301,6 @@ public class Welle2Tests
         h.assertTrue(FremdeItems.FREMDHONIG.get().components().has(net.minecraft.core.component.DataComponents.FOOD), "Fremdhonig ist essbar");
         aufraeumen(h, h.absolutePos(BlockPos.ZERO), null);
         h.succeed();
+        });
     }
 }

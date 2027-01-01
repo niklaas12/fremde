@@ -68,6 +68,8 @@ Gemessen wird ab dem Punkt unter dem Weltspawn (Koordinaten geteilt durch 8). Di
 | **Versunkener** | 4 | feindlich, groß | Riese | Steckt bis zur Brust im Boden und zieht sich mit den Armen voran |
 | **Namenloser** | 4 | feindlich | unbekannt | Hat alles vergessen und leiht sich Stimmen: Schafe, Dorfbewohner, einen Mitspieler, der gerade Schaden nimmt |
 
+Sechs weitere Arten kamen mit 0.13.0 dazu ([17-nether-nachschub.md](17-nether-nachschub.md)), sechs ohne Vorbild in der Oberwelt mit 0.14.0 ([18-nether-eigene.md](18-nether-eigene.md)).
+
 ### 3.3 Erlösen
 
 Der Fluch lässt sich lösen, wie bei den Dorfbewohnern, die zu Zombies wurden: das Wesen schwächen, dann **Seelenbalsam** geben (Rezept aus Büßer- und Pechkrähen-Funden). Nach einer Weile steht dort das Tier, das es einmal war, zahm und mit einer kleinen Rußspur im Fell. Der Rußbock wird zum Moosbock, der Kettenhund zum Frostwolf. So gibt es neben dem Töten einen zweiten Weg, und im Bestiarium zählt er als Zähmen. Bei Büßern und Namenlosen wirkt der Balsam auch. Sie verneigen sich und gehen.
